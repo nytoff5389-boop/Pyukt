@@ -154,10 +154,15 @@ const CHAPTERS=[
    pdf:{f:'pdf/ch3.pdf',mb:4.7},
    toc:[{n:'ปก เล่ม 3 บทที่ 3',p:35},{n:'สารบัญ',p:36},{n:'1. ความหมายของ aliquot method',p:37},{n:'2. การชั่งสารด้วยวิธี aliquot',p:40},{n:'2.1 ปริมาณน้อยสุดที่ชั่งได้ (SR)',p:41,s:1},{n:'2.2 เลือก factor และหา diluent',p:41,s:1},{n:'2.3 ชั่ง aliquot และตรวจคำตอบ',p:44,s:1},
     {n:'3. การตวงสารด้วยวิธี aliquot',p:48},{n:'3.1 กฎ 20% ของกระบอกตวง',p:49,s:1},{n:'3.2 factor น้ำ และตวง aliquot',p:50,s:1},{n:'4. เปรียบเทียบการชั่งและการตวง',p:53}]},
-  {id:4},{id:5},{id:6}
+  {id:4,ready:true,name:'ใบสั่งยาและฉลากยา',en:'Prescription, Latin abbreviations และ Labeling',p:55,n:26,book:4,
+   pdf:{f:'pdf/ch4.pdf',mb:5.3},
+   toc:[{n:'ปก เล่ม 4 บทที่ 4',p:55},{n:'สารบัญ',p:56},{n:'บทนำ และตัวย่อภาษาละติน',p:57},{n:'1. ใบสั่งยาและฉลากยา ความหมาย',p:64},{n:'2. ส่วนประกอบของใบสั่งยา 8 ส่วน',p:65},{n:'2.1 ส่วนที่ 1 ถึง 3',p:67,s:1},{n:'2.2 ส่วนที่ 4 ถึง 5',p:68,s:1},{n:'2.3 ส่วนที่ 6 ถึง 8',p:69,s:1},
+    {n:'3. ประเภทของใบสั่งยา',p:69},{n:'3.1 ใบสั่งยาอิเล็กทรอนิกส์ (e-prescription)',p:70,s:1},{n:'3.2 ใบสั่งยาผู้ป่วยในและใบสั่งยาพิเศษ',p:73,s:1},{n:'4. ฉลากยา',p:74},
+    {n:'5. การอ่าน แปล และตรวจสอบใบสั่งยา',p:75},{n:'5.1 ฝึกหัดอ่านใบสั่งยา',p:76,s:1},{n:'5.2 ตรวจสอบ 10 ข้อ และความคลาดเคลื่อน',p:77,s:1},{n:'5.3 ตัวอย่างใบสั่งยาที่มีปัญหา',p:78,s:1},{n:'5.4 ฝึกหัดตรวจสอบใบสั่งยาและฉลาก',p:79,s:1}]},
+  {id:5},{id:6}
 ];
 const chOf=id=>CHAPTERS.find(c=>c.id===id);
-const BOOK={title:'สรุปการคำนวณเภสัช PHT111',n:54,ch:CHAPTERS.filter(c=>c.ready)};
+const BOOK={title:'สรุปการคำนวณเภสัช PHT111',n:80,ch:CHAPTERS.filter(c=>c.ready)};
 const soon=id=>{toast(`บทที่ ${id} coming soon`);};
 const pageSrc=p=>`book/p-${String(p).padStart(3,'0')}.webp`;
 const pageCh=p=>{let c=BOOK.ch[0].id;for(const x of BOOK.ch) if(p>=x.p) c=x.id;return c;};
@@ -1204,7 +1209,7 @@ function set2Slide(){ const S=(pg,o={})=>({src:'แบบฝึกในสไ�
 /* ---------- หน้าข้อสอบบทที่ 2 ---------- */
 const QLV2=[['mix','ผสม','ทุกระดับ'],['easy','ง่าย','แปลงหน่วยตรงๆ'],['mid','ปานกลาง','ข้ามหน่วย ค่า exact'],['hard','ยาก','โจทย์หลายขั้น']];
 const GOLD=[['1 gr','64.8 mg','≈ 65 mg'],['1 g','15.432 gr',''],['1 ℥ (apo)','31.1 g','480 gr'],['1 oz (avoir)','28.35 g','437.5 gr'],['1 lb apo','373.2 g','12 ℥'],['1 lb avoir','453.6 g','16 oz'],['1 mL','16.23 minims',''],['1 f℥','29.57 mL','≈ 30 mL'],['1 pint','473 mL','16 f℥'],['1 kg','2.20 lb',''],['1 ช้อนชา','5 mL',''],['1 ช้อนโต๊ะ','15 mL','3 ช้อนชา']];
-function chSw(cur){ return `<div class="qchsw" role="tablist" aria-label="เลือกบท">${[[1,'บทที่ 1','เลขโรมัน เลขนัยสำคัญ'],[2,'บทที่ 2','มาตรชั่งและตวง'],[3,'บทที่ 3','Aliquot method']].map(([id,t,d])=>`<button class="qchb rp ${cur===id?'on':''}" role="tab" aria-selected="${cur===id}" data-qch="${id}" data-soft="1"><b>${t}</b><small>${d}</small></button>`).join('')}</div>`; }
+function chSw(cur){ return `<div class="qchsw" role="tablist" aria-label="เลือกบท">${[[1,'บทที่ 1','เลขโรมัน เลขนัยสำคัญ'],[2,'บทที่ 2','มาตรชั่งและตวง'],[3,'บทที่ 3','Aliquot method'],[4,'บทที่ 4','ใบสั่งยา']].map(([id,t,d])=>`<button class="qchb rp ${cur===id?'on':''}" role="tab" aria-selected="${cur===id}" data-qch="${id}" data-soft="1"><b>${t}</b><small>${d}</small></button>`).join('')}</div>`; }
 function quiz2HTML(){
   const Z=ST.qz; Z.tps2=Z.tps2||TP2.slice(); Z.diff2=Z.diff2||'mix';
   const tp=TP2.map(k=>Z.tp[k]).filter(Boolean), ans=tp.reduce((a,s)=>a+s.all,0), ok=tp.reduce((a,s)=>a+s.ok,0), acc=ans?Math.round(ok/ans*100):null;
@@ -1377,6 +1382,7 @@ function cylSVG(step,v){
 function quizHTML(){
   if(UI.ch===9){ UI.ch=2; UI.wpJump=1; }
   if(UI.ch===3) return quiz3HTML();
+  if(UI.ch===4) return quiz4HTML();
   if(UI.ch===2) return quiz2HTML();
   const Z=ST.qz, acc=Z.ans?Math.round(Z.ok/Z.ans*100):null;
   const seg=(arr,cur,attr)=>`<div class="lvseg ${arr.length===3?'q3':''}" role="radiogroup">${arr.map(([id,n,d])=>`<button class="ls rp ${cur===id?'on':''}" role="radio" aria-checked="${cur===id}" ${attr}="${id}" data-soft="1"><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
@@ -1438,7 +1444,7 @@ function quizBind(){
   $$('[data-qtp]').forEach(b=>b.onclick=()=>{const k=b.dataset.qtp;Z.tps=Z.tps.includes(k)?Z.tps.filter(x=>x!==k):[...Z.tps,k];save();rr();});
   $$('[data-qall]').forEach(b=>b.onclick=()=>{Z.tps=Z.tps.length===TP1.length?[]:TP1.slice();save();rr();});
   $$('[data-qch]').forEach(b=>b.onclick=()=>{UI.ch=+b.dataset.qch;render();window.scrollTo(0,0);});
-  quiz2Bind(); quiz3Bind();
+  quiz2Bind(); quiz3Bind(); quiz4Bind();
   $$('[data-qn]').forEach(b=>b.onclick=()=>{Z.n=+b.dataset.qn;save();rr();});
   $$('[data-qset]').forEach(b=>b.onclick=()=>startQuiz(b.dataset.qset));
   $$('[data-qone]').forEach(b=>b.onclick=()=>startQuiz('gen',{tps:[b.dataset.qone]}));
@@ -1728,8 +1734,240 @@ function quiz3Bind(){
 }
 
 
+/* ===================== บทที่ 4 ใบสั่งยาและฉลากยา (เล่ม 4) ===================== */
+/* เลขหน้าในหนังสือรวม: บทที่ 4 เริ่มหน้า 55 */
+const C4P=p=>54+p;
+Object.assign(QT,{
+  abb4:{n:'ตัวย่อภาษาละติน',pg:C4P(3),ch:4},
+  sig4:{n:'แปลวิธีใช้ยา (Sig.)',pg:C4P(21),ch:4},
+  rxp4:{n:'ส่วนประกอบใบสั่งยา',pg:C4P(11),ch:4},
+  qty4:{n:'จำนวนยาที่จ่ายและวันรับยา',pg:C4P(22),ch:4},
+  lab4:{n:'ตรวจฉลากยา',pg:C4P(25),ch:4},
+  con4:{n:'ทฤษฎีบทที่ 4',pg:C4P(10),ch:4}
+});
+const TP4=Object.keys(QT).filter(k=>QT[k].ch===4);
+/* ข้อช้อยส์ข้อความ: ตัวเลือกข้อแรกถูก */
+function MC4(t,lv,stem,big,opts,exp,pg,sub,x){ const sh=shuf(opts.slice(0,4));
+  return Object.assign({t,lv,stem,big:big||'',fields:[{kind:'text',show:opts[0],acc:[]}],exp:Array.isArray(exp)?exp:[exp],id:t+'|'+sub,mc:{opts:sh,ans:sh.indexOf(opts[0])},mcOnly:true,plain:true,pg:pg||QT[t].pg},x||{}); }
+const Q4=(t,lv,stem,big,val,o,exp,wr,dp,x)=>withNum(Q2(t,lv,stem,big,[NF(val,o)],exp,x||{}),wr,dp);
+/* เลือกตัวลวงไม่ซ้ำ: กลุ่มเดียวกันก่อน แล้วค่อยเติมจากทั้งหมด */
+function dis4(right,same,all){ const out=[]; for(const s of shuf(same).concat(shuf(all))){ if(s!==right&&!out.includes(s)) out.push(s); if(out.length>=3) break; } return [right,...out]; }
+
+/* ---------- ตัวย่อ: [ตัวย่อ, ความหมาย, กลุ่ม, ระดับ] ---------- */
+const AB4=[
+ ['q.d.','วันละ 1 ครั้ง','f','easy'],['b.i.d.','วันละ 2 ครั้ง','f','easy'],['t.i.d.','วันละ 3 ครั้ง','f','easy'],['q.i.d.','วันละ 4 ครั้ง','f','easy'],
+ ['q 6 h','ทุก 6 ชั่วโมง','f','easy'],['BIW','สัปดาห์ละ 2 ครั้ง','f','hard'],['TIW','สัปดาห์ละ 3 ครั้ง','f','hard'],['ATC','ตลอด 24 ชั่วโมงตามเวลาสม่ำเสมอ (around the clock)','f','hard'],
+ ['a.c.','ก่อนอาหาร','w','easy'],['p.c.','หลังอาหาร','w','easy'],['h.s.','ก่อนนอน','w','easy'],['stat','ทันที','w','easy'],['p.r.n.','เมื่อมีอาการ หรือตามต้องการ','w','easy'],['u.d.','ตามแพทย์สั่ง (as directed)','w','mid'],
+ ['p.o.','รับประทาน (ทางปาก)','r','easy'],['I.M.','ฉีดเข้ากล้ามเนื้อ','r','mid'],['I.V.','ฉีดเข้าหลอดเลือดดำ','r','mid'],['s.c.','ฉีดเข้าใต้ผิวหนัง','r','mid'],['SL','อมใต้ลิ้น','r','hard'],['top','ใช้ภายนอก ทาเฉพาะที่','r','hard'],
+ ['o.d.','ตาขวา','e','mid'],['o.s.','ตาซ้าย','e','mid'],['o.u.','ตาทั้งสองข้าง','e','mid'],['a.d.','หูขวา','e','mid'],['a.s.','หูซ้าย','e','mid'],['a.u.','หูทั้งสองข้าง','e','mid'],
+ ['gtt.','หยด','d','easy'],['tsp','ช้อนชา (5 mL)','d','easy'],['tbsp','ช้อนโต๊ะ (15 mL)','d','easy'],['tab','ยาเม็ด','d','easy'],['cap','ยาแคปซูล','d','easy'],
+ ['supp.','ยาเหน็บ','d','mid'],['susp.','ยาน้ำแขวนตะกอน','d','mid'],['syr.','ยาน้ำเชื่อม','d','mid'],['ung.','ยาขี้ผึ้ง','d','mid'],
+ ['Rx','recipe แปลว่า take thou of (สัญลักษณ์เริ่มสั่งยา)','x','easy'],['Sig.','signa ให้เขียนวิธีใช้ลงบนฉลาก','x','easy'],['Disp.','จ่ายยา (dispense)','x','easy'],['M. ft.','ผสมแล้วทำเป็น (misce fiat)','x','mid'],
+ ['aa','อย่างละเท่า ๆ กัน (of each)','x','hard'],['q.s.','ปริมาณที่เพียงพอ (a sufficient quantity)','x','hard'],['ad','เติมจนครบ (up to)','x','hard'],['ss','ครึ่งหนึ่ง','x','mid'],['c̄','กับ (with)','x','mid'],['NR','ห้ามเติมยาซ้ำ (no refill)','x','hard'],
+ ['HBP','ความดันโลหิตสูง','m','mid'],['N & V','คลื่นไส้อาเจียน','m','hard'],['HA','ปวดศีรษะ','m','hard'],['SOB','หายใจลำบาก (shortness of breath)','m','hard'],['NPO','งดน้ำงดอาหาร (nothing by mouth)','m','hard'],
+ ['NS','น้ำเกลือ 0.9% (normal saline)','m','hard'],['D5W','dextrose 5% ในน้ำ','m','hard'],['APAP','acetaminophen (paracetamol)','m','hard'],['HCTZ','hydrochlorothiazide','m','hard']];
+const AB4N={f:'ความถี่',w:'เวลาใช้ยา',r:'วิธีให้ยา',e:'ตาและหู',d:'รูปแบบยาและหน่วยตวง',x:'คำสั่งในใบสั่งยา',m:'โรคและสารละลาย'};
+function bAbb4(i,rev){ const [a,m,g]=AB4[i], same=AB4.filter(x=>x[2]===g);
+  if(rev) return MC4('abb4',AB4[i][3],`ข้อใดคือตัวย่อที่แปลว่า "${m}"`,'',dis4(a,same.map(x=>x[0]),AB4.map(x=>x[0])),[`<b>${esc(a)}</b> = ${esc(m)} (กลุ่ม${AB4N[g]})`],null,'r'+i);
+  return MC4('abb4',AB4[i][3],'ตัวย่อนี้แปลว่าอะไร',a,dis4(m,same.map(x=>x[1]),AB4.map(x=>x[1])),[`<b>${esc(a)}</b> = ${esc(m)} (กลุ่ม${AB4N[g]})`],null,'f'+i); }
+
+/* ---------- ประกอบ Sig.: จำนวน ความถี่ เวลา ---------- */
+const RN4=[['i',1],['ii',2],['iii',3],['ss','ครึ่ง']], FQ4=[['q.d.','วันละ 1 ครั้ง'],['b.i.d.','วันละ 2 ครั้ง'],['t.i.d.','วันละ 3 ครั้ง'],['q.i.d.','วันละ 4 ครั้ง'],['q 4 h','ทุก 4 ชั่วโมง'],['q 6 h','ทุก 6 ชั่วโมง'],['q 8 h','ทุก 8 ชั่วโมง']];
+const TM4=[['a.c.','ก่อนอาหาร'],['p.c.','หลังอาหาร'],['h.s.','ก่อนนอน'],['p.r.n.','เมื่อมีอาการ']], EY4=[['o.d.','ตาขวา'],['o.s.','ตาซ้าย'],['o.u.','ตาทั้งสองข้าง'],['a.d.','หูขวา'],['a.s.','หูซ้าย'],['a.u.','หูทั้งสองข้าง']];
+const FM4=[['tab','เม็ด','รับประทาน'],['cap','แคปซูล','รับประทาน'],['tsp','ช้อนชา (5 mL)','รับประทาน'],['tbsp','ช้อนโต๊ะ (15 mL)','รับประทาน']];
+function sigMake(kind){ const o={kind,n:pick(kind==='gtt'?RN4.slice(0,3):RN4),f:pick(FQ4),tm:pick(TM4),fm:pick(FM4),ey:pick(EY4)}; if(o.fm[0].startsWith('t')&&o.fm[0]!=='tab'&&o.n[0]==='ss') o.n=RN4[0]; return o; }
+function sigLat(o){ return o.kind==='gtt'?`gtt. ${o.n[0]} ${o.ey[0]} ${o.f[0]}${o.tm[0]==='p.r.n.'?' p.r.n.':''}`:`${o.fm[0]} ${o.n[0]} p.o. ${o.f[0]} ${o.tm[0]}`; }
+function sigTh(o){ const n=o.n[1]==='ครึ่ง'?'ครึ่ง':o.n[1];
+  if(o.kind==='gtt'){ const pl=o.ey[1].includes('สอง')?'ข้างละ ':''; return `หยอด${o.ey[1]} ${pl}${n} หยด ${o.f[1]}${o.tm[0]==='p.r.n.'?' เมื่อมีอาการ':''}`; }
+  return `${o.fm[2]}ครั้งละ ${n} ${o.fm[1]} ${o.f[1]} ${o.tm[1]}`; }
+/* เปลี่ยนส่วนเดียวของ Sig. ให้เป็นตัวลวง */
+function sigAlt(o,part){ const c=Object.assign({},o), oth=(arr,cur)=>{const r=arr.filter(x=>x[0]!==cur[0]); return r.length?pick(r):cur;};
+  if(part==='n') c.n=oth(o.kind==='gtt'?RN4.slice(0,3):RN4.slice(0,3),o.n); else if(part==='f') c.f=oth(FQ4,o.f); else if(part==='tm') c.tm=oth(o.kind==='gtt'?TM4.slice(2):TM4,o.tm);
+  else if(part==='ey') c.ey=oth(EY4,o.ey); else if(part==='fm') c.fm=oth(FM4.filter(x=>o.n[0]!=='ss'||x[0]==='tab'),o.fm); return c; }
+const SIGP4={n:'จำนวนต่อครั้ง',f:'ความถี่',tm:'เวลาที่ใช้ยา',ey:'ตำแหน่งที่หยอด',fm:'รูปแบบยาหรือหน่วยตวง'};
+function sigWhy(o){ const w=o.kind==='gtt'?[`gtt. = หยด`,`${o.n[0]} = ${o.n[1]}`,`${o.ey[0]} = ${o.ey[1]}`,`${o.f[0]} = ${o.f[1]}`]:[`${o.fm[0]} = ${o.fm[1]}`,`${o.n[0]} = ${o.n[1]}`,'p.o. = รับประทาน',`${o.f[0]} = ${o.f[1]}`,`${o.tm[0]} = ${o.tm[1]}`];
+  return w.map(esc).join(' · '); }
+
+/* ---------- ส่วนประกอบใบสั่งยา 8 ส่วน ---------- */
+const RXP4=[['ชื่อและที่อยู่ของผู้เขียนใบสั่งยา (prescriber)','แพทย์ ทันตแพทย์ สัตวแพทย์ พร้อมลายเซ็นและเลขที่ใบอนุญาต'],['ข้อมูลของผู้ป่วย','ชื่อ-สกุล อายุ เพศ ที่อยู่ หรือ HN กันจ่ายยาผิดคน'],['วันที่เขียนใบสั่งยา','ใช้ตรวจว่ายาพอ และนับวัน refill หรือวันนัด'],
+ ['สัญลักษณ์ Rx (superscription)','ย่อจาก recipe แปลว่า take thou of'],['รายการยาที่สั่ง (inscription)','ชื่อยา ความแรง รูปแบบ ปริมาณ หน่วยเมตริก'],['คำสั่งถึงเภสัชกร (subscription)','วิธีผสมหรือเตรียมยา (M. ft.) และจำนวนที่จ่าย (Disp.)'],
+ ['วิธีใช้ยาสำหรับผู้ป่วย (transcription หรือ signa)','ขึ้นต้นด้วย Sig. ให้เขียนวิธีใช้ลงฉลาก'],['ข้อแนะนำพิเศษ','refill ใช้ยา generic แทนได้หรือไม่ ติดฉลาก ข้อระวัง']];
+const RXX4=[['Rx','สัญลักษณ์ Rx (superscription)'],['Amoxicillin 500 mg cap.','รายการยาที่สั่ง (inscription)'],['M. ft. ung. Disp. 10 g','คำสั่งถึงเภสัชกร (subscription)'],['Sig. cap i p.o. q.i.d. p.c.','วิธีใช้ยาสำหรับผู้ป่วย (transcription หรือ signa)'],
+ ['Refill 6 times · Generic if available','ข้อแนะนำพิเศษ'],['Mary Smith, 123 Broad Street','ข้อมูลของผู้ป่วย'],['Jan 9, 20yy','วันที่เขียนใบสั่งยา'],['John M. Brown, M.D. Lic. 12345','ชื่อและที่อยู่ของผู้เขียนใบสั่งยา (prescriber)'],
+ ['Disp. #30 tablets','คำสั่งถึงเภสัชกร (subscription)'],['HCTZ 50 mg','รายการยาที่สั่ง (inscription)']];
+
+/* ---------- เลขโรมันใน Disp. ---------- */
+const RD4=[12,14,20,24,28,30,40,48,56,60,90,100,120];
+
+const GEN4={
+  abb4(lv){ const ids=AB4.map((x,i)=>i).filter(i=>lv==='mix'||AB4[i][3]===lv||(lv==='hard'&&AB4[i][3]==='mid')); const i=pick(ids.length?ids:AB4.map((x,i)=>i)); return bAbb4(i,lv!=='easy'&&Math.random()<.4); },
+
+  sig4(lv){ const kind=lv==='easy'?'po':pick(['po','gtt']), o=sigMake(kind), lat=sigLat(o), th=sigTh(o);
+    const parts=kind==='gtt'?['n','f','ey']:['n','f','tm','fm']; const alts=[];
+    for(const p of shuf(parts)){ const a=sigTh(sigAlt(o,p)); if(a!==th&&!alts.includes(a)) alts.push(a); if(alts.length>=3) break; }
+    if(lv==='hard'&&kind==='po'&&Math.random()<.5){ const d=pick([5,7,10,14]); const x=MC4('sig4',lv,'แปลคำสั่งนี้ให้ถูกต้องที่สุด',lat+' × '+d+' d',[th+' นาน '+d+' วัน',...alts.map(a=>a+' นาน '+d+' วัน')],[sigWhy(o),`× ${d} d = นาน ${d} วัน`],null,'h'+lat+d); return x; }
+    return MC4('sig4',lv,'แปลคำสั่งนี้ให้ถูกต้องที่สุด','Sig. '+lat,[th,...alts],[sigWhy(o),`จึงเขียนฉลากว่า <b>${esc(th)}</b>`],null,lv+lat); },
+
+  rxp4(lv){ if(lv==='easy'){ const i=ri(0,7); return MC4('rxp4',lv,`ส่วนที่ ${i+1} ของใบสั่งยาคืออะไร`,'',dis4(RXP4[i][0],[],RXP4.map(x=>x[0])),[`ส่วนที่ ${i+1} = <b>${esc(RXP4[i][0])}</b> ${esc(RXP4[i][1])}`],C4P(11),'e'+i); }
+    if(lv==='mid'){ const i=ri(0,7); return MC4('rxp4',lv,`"${RXP4[i][1]}" เป็นรายละเอียดของส่วนใดในใบสั่งยา`,'',dis4(RXP4[i][0],[],RXP4.map(x=>x[0])),[`เป็นส่วนที่ ${i+1} <b>${esc(RXP4[i][0])}</b>`],C4P(11),'m'+i); }
+    const [t,a]=pick(RXX4); return MC4('rxp4',lv,'ข้อความนี้ในใบสั่งยาอยู่ในส่วนใด',t,dis4(a,[],RXP4.map(x=>x[0])),[`<b>${esc(t)}</b> อยู่ในส่วน ${esc(a)}`,'จำ super คือ Rx บนสุด, in คือยาข้างใน, sub คือสั่งเภสัชกร, signa คือวิธีใช้บนฉลาก'],C4P(11),'h'+t); },
+
+  qty4(lv){
+    if(lv==='easy'){ const n=pick(RD4), r=toRoman(n).toLowerCase(), fm=pick([['tab.','เม็ด'],['cap.','แคปซูล'],['supp.','แท่ง']]);
+      return Q4('qty4',lv,`ใบสั่งยาเขียน Disp. ${fm[0]} No. ${r} ต้องจ่ายยากี่${fm[1]}`,`No. ${r}`,n,{dp:0,unit:fm[1]},[`${r} เป็นเลขโรมัน = <b>${n}</b>`,`จึงจ่าย ${n} ${fm[1]}`],[n+10,n-10,n/2,n*2],0,{sub:'e'+n+fm[0]}); }
+    if(lv==='mid'){ if(Math.random()<.5){ const k=pick([1,2]), f=pick([[2,'b.i.d.'],[3,'t.i.d.'],[4,'q.i.d.']]), d=pick([5,7,10,14]), N=k*f[0]*d;
+        return Q4('qty4',lv,`Sig. tab ${k===1?'i':'ii'} p.o. ${f[1]} p.c. × ${d} d ต้องจ่ายยากี่เม็ด`,`${k} × ${f[0]} × ${d}`,N,{dp:0,unit:'เม็ด'},[`${k===1?'i':'ii'} = ${k} เม็ด, ${f[1]} = วันละ ${f[0]} ครั้ง, × ${d} d = ${d} วัน`,`${k} × ${f[0]} × ${d} = <b>${N} เม็ด</b>`],[k*d,f[0]*d,N+k*f[0],N/2],0,{sub:'t'+k+f[0]+d}); }
+      const s=pick([['tsp',5,'ช้อนชา'],['tbsp',15,'ช้อนโต๊ะ']]), k=pick([1,2]), f=pick([[3,'t.i.d.'],[4,'q.i.d.'],[4,'q 6 h ATC'],[3,'q 8 h']]), d=pick([5,7,10]), V=s[1]*k*f[0]*d;
+      return Q4('qty4',lv,`Sig. ${s[0]} ${k===1?'i':'ii'} p.o. ${f[1]} × ${d} d ต้องจ่ายยาน้ำทั้งหมดกี่ mL`,`${k} ${s[2]} × ${f[0]} × ${d}`,V,{dp:0,unit:'mL'},[`${s[0]} = ${s[2]} ${s[1]} mL ครั้งละ ${k*s[1]} mL`,`${f[1]} = วันละ ${f[0]} ครั้ง`,`${k*s[1]} × ${f[0]} × ${d} = <b>${fm(V)} mL</b>`],[V/s[1]*(s[1]===5?15:5),k*s[1]*d,V/f[0]*(f[0]+1)],0,{sub:'l'+s[0]+k+f[0]+d}); }
+    if(Math.random()<.5){ const b=pick([60,100,120]), s=pick([['tsp',5,'ช้อนชา'],['tbsp',15,'ช้อนโต๊ะ']]), k=pick([1,2,3]), f=pick([[2,'b.i.d.'],[3,'t.i.d.'],[4,'q.i.d.']]), d=pick([5,7,10]), V=s[1]*k*f[0]*d, nb=Math.ceil(V/b-1e-9);
+      return Q4('qty4',lv,`ยาน้ำขวดละ ${b} mL ใบสั่งยาเขียน Sig. ${s[0]} ${RN4[k-1][0]} p.o. ${f[1]} p.c. × ${d} d ต้องจ่ายอย่างน้อยกี่ขวดจึงพอใช้ครบ`,`${k} ${s[2]} × ${f[0]} × ${d} ÷ ${b} mL`,nb,{dp:0,unit:'ขวด'},[`ครั้งละ ${k} × ${s[1]} = ${k*s[1]} mL`,`ทั้งหมด ${k*s[1]} × ${f[0]} × ${d} = ${fm(V)} mL`,`${fm(V)} ÷ ${b} = ${fm(V/b,2)} จึงต้องจ่าย <b>${nb} ขวด</b>`],[nb+1,Math.max(1,nb-1),Math.ceil(V/s[1]/b)],0,{sub:'b'+b+s[0]+k+f[0]+d}); }
+    const n=pick([30,60,90]), per=pick([1,2]), days=n/per;
+    return Q4('qty4',lv,`ผู้ป่วยได้ยา No. ${toRoman(n)} Sig. tab ${per===1?'i':'ii'} q AM (วันละ ${per===1?'1 เม็ด':'2 เม็ด'}) ยาจะใช้ได้กี่วัน แล้วควรกลับมารับยาในวันถัดไป`,`${n} ÷ ${per}`,days,{dp:0,unit:'วัน'},[`${toRoman(n)} = ${n} เม็ด`,`${n} ÷ ${per} = <b>${days} วัน</b> แล้วกลับมารับยาวันที่ ${days+1} นับจากวันเริ่ม`,'ตัวอย่างในเล่ม HCTZ No. XC วันละ 1 เม็ด เริ่ม 1 มิ.ย. หมด 29 ส.ค. กลับมา 30 ส.ค.'],[days+1,days-1,n*per],0,{sub:'d'+n+per}); },
+
+  lab4(lv){ const kind=lv==='easy'?'po':pick(['po','gtt']), o=sigMake(kind), parts=kind==='gtt'?['n','f','ey']:['n','f','tm','fm'];
+    if(Math.random()<.2){ return MC4('lab4',lv,`ใบสั่งยาเขียน "${sigLat(o)}" ฉลากเขียนว่า "${sigTh(o)}" ฉลากนี้ผิดที่ใด`,'',['ถูกต้องทั้งหมด',...shuf(parts).slice(0,3).map(p=>SIGP4[p]+'ผิด')],[sigWhy(o),'ฉลากตรงกับใบสั่งยาทุกส่วน'],null,'ok'+sigLat(o)); }
+    const p=pick(parts), w=sigAlt(o,p);
+    return MC4('lab4',lv,`ใบสั่งยาเขียน "${sigLat(o)}" แต่ฉลากเขียนว่า "${sigTh(w)}" ฉลากนี้ผิดที่ใด`,'',[SIGP4[p]+'ผิด',...shuf(parts.filter(x=>x!==p)).slice(0,2).map(x=>SIGP4[x]+'ผิด'),'ถูกต้องทั้งหมด'],[sigWhy(o),`ฉลากที่ถูกคือ <b>${esc(sigTh(o))}</b>`],null,lv+sigLat(o)+p); },
+
+  con4(lv){ const ids=CON4.map((c,i)=>i).filter(i=>lv==='mix'||CON4[i][3]===lv); return bCon4(pick(ids.length?ids:CON4.map((c,i)=>i))); }
+};
+Object.assign(GEN,GEN4);
+
+/* ---------- ทฤษฎีบทที่ 4: [คำถาม, ตัวเลือก (ข้อแรกถูก), เหตุผล, ระดับ, หน้าในเล่ม 4] ---------- */
+const CON4=[
+ ['ใบสั่งยา (prescription) คืออะไร',['คำสั่งการรักษาด้วยยาที่เขียนโดยผู้ประกอบวิชาชีพที่มีอำนาจสั่งยาตามกฎหมาย','เอกสารโฆษณายาของบริษัทยา','ฉลากที่ติดบนภาชนะบรรจุยา','ใบเสร็จค่ายาของร้านยา'],'ใบสั่งยาเขียนหรือบันทึกโดยผู้ประกอบวิชาชีพที่ได้รับอนุญาต เช่น แพทย์ ทันตแพทย์ สัตวแพทย์','easy',10],
+ ['เหตุใดใบสั่งยานิยมเขียนเป็นภาษาละตินหรือตัวย่อ',['เป็นภาษาสากลที่บุคลากรทางการแพทย์เข้าใจตรงกัน','เพื่อให้ผู้ป่วยอ่านไม่ออก','เพราะกฎหมายห้ามใช้ภาษาไทย','เพราะเขียนได้เร็วกว่าเท่านั้น'],'ภาษาละตินและตัวย่อเป็นภาษาสากลในการสื่อสารระหว่างบุคลากรทางการแพทย์','easy',3],
+ ['สัญลักษณ์ Rx ย่อมาจากคำใดและแปลว่าอะไร',['recipe แปลว่า take thou of','receive แปลว่า รับยา','prescription แปลว่า ใบสั่งยา','remedy แปลว่า การรักษา'],'Rx (superscription) ย่อจาก recipe แปลว่า take thou of หรือ you take','easy',11],
+ ['ส่วนใดของใบสั่งยาที่เป็นคำสั่งถึงเภสัชกร เช่น M. ft. และ Disp.',['subscription','superscription','inscription','transcription'],'subscription คือคำสั่งให้เภสัชกรเตรียมหรือผสมยาและบอกจำนวนที่จ่าย','mid',11],
+ ['ส่วน inscription ของใบสั่งยาคืออะไร',['รายการยาที่สั่ง ชื่อยา ความแรง และปริมาณ','วิธีใช้ยาสำหรับผู้ป่วย','สัญลักษณ์ Rx','ลายเซ็นผู้สั่งยา'],'inscription คือรายการยาที่อยู่ข้างใน ทั้งชื่อการค้าหรือชื่อสามัญ ความแรง และปริมาณ หน่วยเมตริก','mid',11],
+ ['Sig. ย่อมาจากคำว่าอะไร และหมายความว่าอย่างไร',['signa ให้เขียนวิธีใช้ลงบนฉลาก','signature ลายเซ็นแพทย์','significant ยาสำคัญ','sign อาการแสดงของโรค'],'Sig. หรือ S. ย่อจาก signa แปลว่า write on the label','easy',11],
+ ['ข้อใดเป็นข้อแนะนำพิเศษ (ส่วนที่ 8) ในใบสั่งยา',['Refill 6 times และ Generic if available','Amoxicillin 500 mg','Disp. 20 tablets','Sig. 1 tab tid pc'],'ข้อแนะนำพิเศษ เช่น จำนวนครั้ง refill ใช้ generic แทนได้ ติดฉลาก และข้อระวังพิเศษ','mid',15],
+ ['Tylenol กับ acetaminophen ต่างกันอย่างไร',['Tylenol เป็นชื่อการค้า acetaminophen เป็นชื่อสามัญ','Tylenol เป็นชื่อสามัญ acetaminophen เป็นชื่อการค้า','เป็นยาคนละตัวกัน','acetaminophen เป็นชื่อบริษัทผู้ผลิต'],'ชื่อการค้า (trade name) เช่น Tylenol ชื่อสามัญ (generic name) เช่น acetaminophen','easy',14],
+ ['ใบสั่งยาที่มีตัวยาหลายชนิดและให้เภสัชกรปรุงยาขึ้นใหม่ จัดเป็นใบสั่งยาประเภทใด',['ใบสั่งยาซับซ้อน (compound)','ใบสั่งยาง่าย ๆ (simple)','ใบสั่งยาอิเล็กทรอนิกส์','ใบสั่งยาพิเศษ'],'compound/complex prescription มีหลายตัวยาหรือมีคำสั่งให้ปรุงเตรียมยา','mid',15],
+ ['ใบสั่งยาเสพติดให้โทษจัดเป็นใบสั่งยาประเภทใด',['ใบสั่งยาพิเศษ','ใบสั่งยาง่าย ๆ','ใบสั่งยาผู้ป่วยใน','ใบสั่งยาซับซ้อน'],'ยาควบคุมพิเศษหรือยาเสพติดต้องใช้แบบฟอร์มพิเศษ กรอกข้อมูลผู้ป่วยเพิ่ม และทำตามกฎหมาย','mid',19],
+ ['ฉลากยาใช้ภายนอกมักเป็นสีใด',['สีแดง','สีน้ำเงิน','สีเขียว','สีเหลือง'],'ฉลากยารับประทานมักเป็นสีน้ำเงิน ยาใช้ภายนอกมักเป็นสีแดง และต้องระบุว่าห้ามรับประทาน','easy',20],
+ ['ข้อใดไม่ควรเขียนบนฉลากยาที่ให้ผู้ป่วย',['ตัวย่อภาษาละติน เช่น tid pc','วันที่จ่ายยา','วิธีใช้ยา','คำเตือนและการเก็บรักษา'],'ฉลากต้องเข้าใจง่าย ไม่ใช้ตัวย่อหรือภาษาที่เข้าใจยาก','mid',20],
+ ['ข้อใดต่อไปนี้ไม่ใช่ส่วนประกอบของฉลากยาที่ดี',['ราคาต้นทุนของยา','ข้อมูลผู้ป่วย','ชื่อยาและความแรง','การเก็บรักษา'],'ฉลากควรมี ข้อมูลผู้ป่วย วันที่ ชื่อยา ขนาดและจำนวน วิธีใช้ ข้อบ่งใช้ คำเตือน การเก็บรักษา และข้อมูลอื่น','mid',20],
+ ['ในใบสั่งยาตา o.d. หมายถึงอะไร',['ตาขวา','วันละ 1 ครั้ง','ตาซ้าย','ตาทั้งสองข้าง'],'o.d. = oculus dexter ตาขวา ระวังอย่าสับสนกับ once daily','mid',10],
+ ['tsp กับ tbsp ต่างกันกี่เท่า',['3 เท่า (5 mL กับ 15 mL)','2 เท่า','5 เท่า','เท่ากัน'],'tsp ช้อนชา 5 mL tbsp ช้อนโต๊ะ 15 mL ต่างกัน 3 เท่า เป็นจุดที่ฉลากผิดบ่อย','easy',10],
+ ['M. ft. susp. แปลว่าอะไร',['ผสมแล้วทำเป็นยาน้ำแขวนตะกอน','ผสมแล้วทำเป็นยาเหน็บ','ผสมแล้วทำเป็นยาน้ำเชื่อม','ผสมแล้วทำเป็นยาขี้ผึ้ง'],'M. ft. = misce fiat ผสมแล้วทำเป็น และ susp. = suspension ยาน้ำแขวนตะกอน','mid',10],
+ ['ถ้าคำสั่งในใบสั่งยาไม่ชัดเจน เภสัชกรควรทำอย่างไร',['สอบถามหรือปรึกษาผู้สั่งยาก่อนจัดเตรียมยา','เดาจากยาที่คล้ายกัน','จ่ายยาไปก่อนแล้วโทรถามทีหลัง','ให้ผู้ป่วยเลือกเอง'],'เมื่อสงสัยต้องติดต่อผู้สั่งยาก่อนเตรียมยาเสมอ','easy',21],
+ ['การจ่ายยาครั้งแรกนับเป็น refill หรือไม่',['ไม่นับ refill เริ่มนับตั้งแต่การจ่ายครั้งถัดไป','นับเป็น refill ครั้งที่ 1','นับเฉพาะยาเสพติด','แล้วแต่ร้านยา'],'ในตัวอย่าง Lipitor ฉลากเขียน refill 5 ผิด เพราะการจ่ายครั้งแรกไม่นับเป็น refill','hard',25],
+ ['ใบสั่งยาเขียน Effexor แต่ยาจริงคือ Effexor XR ปัญหานี้คืออะไร',['รูปแบบยาไม่ครบ อาจจ่ายผิดชนิดออกฤทธิ์นาน','ชื่อผู้ป่วยผิด','วันที่ผิด','ขนาดยาสูงเกิน'],'ไม่เขียน XR ทำให้อาจได้ยาชนิดออกฤทธิ์ปกติแทนชนิดออกฤทธิ์นาน','hard',24],
+ ['ใบสั่ง amoxicillin syrup ทั้งที่ยาจริงเป็น suspension จัดเป็นความคลาดเคลื่อนแบบใด',['Wrong dosage form','Wrong route','Wrong frequency','Wrong patient'],'สั่งรูปแบบยาไม่ตรงกับที่มีจริง คือ wrong dosage form','hard',23],
+ ['ฉลากเขียนวันที่ปี 2565 แต่ใบสั่งยาลงวันที่ 15-11-2023 ปีที่ถูกคือ',['2566','2565','2567','2023 เท่านั้น'],'พ.ศ. = ค.ศ. + 543 ดังนั้น 2023 + 543 = 2566','mid',25],
+ ['ประเด็นแรกที่เภสัชกรควรตรวจในใบสั่งยาคืออะไร',['ข้อมูลผู้สั่งยา ชื่อ ลายเซ็น เลขใบประกอบวิชาชีพ','ราคายา','ยี่ห้อที่ผู้ป่วยชอบ','สีของฉลาก'],'การตรวจ 10 ข้อเริ่มจากข้อมูลผู้สั่งยา ซึ่งสำคัญมากโดยเฉพาะยาเสพติด','mid',23],
+ ['บทบาทของเภสัชกรกับใบสั่งยาเรียงตามลำดับข้อใดถูก',['รับ อ่าน เช็ค รวบรวมยา ชั่ง เตรียมยา เขียนฉลาก บรรจุ','เขียนฉลาก รับ อ่าน บรรจุ','บรรจุ เช็ค รับ อ่าน','ชั่ง รับ เขียนฉลาก อ่าน'],'receiving, reading, checking, collecting, weighing, compounding, labeling, packaging','hard',10]
+];
+function bCon4(i){ const [st,opts,why,lv,pg]=CON4[i]; return MC4('con4',lv,st,'',opts,[why],C4P(pg),String(i)); }
+
+/* ---------- แบบฝึกหัดใบสั่งยา (ไฟล์แบบฝึกหัด) ---------- */
+/* ตัวลวง: เปลี่ยนคำในคำตอบทีละจุด */
+const SW4=[['วันละ 2 ครั้ง','วันละ 3 ครั้ง'],['วันละ 3 ครั้ง','วันละ 2 ครั้ง'],['วันละ 4 ครั้ง','วันละ 1 ครั้ง'],['หลังอาหาร','ก่อนอาหาร'],['ก่อนนอน','ก่อนอาหาร'],['ช้อนชา (5 mL)','ช้อนโต๊ะ (15 mL)'],['ช้อนโต๊ะ (15 mL)','ช้อนชา (5 mL)'],['ช้อนชา','ช้อนโต๊ะ'],
+ ['เมื่อปวด','ทุกเช้า'],['เมื่อมีอาการปวด','ทุกวันจนหมด'],['ทุก 4 ชั่วโมง','วันละ 4 ครั้ง'],['ทุก 6 ชั่วโมง','วันละ 6 ครั้ง'],['ทุก 12 ชั่วโมง','วันละ 12 ครั้ง'],['ทุก 3 ชั่วโมง','วันละ 3 ครั้ง'],['ฉีดเข้ากล้ามเนื้อ','ฉีดเข้าหลอดเลือดดำ'],
+ ['12 แท่ง','2 แท่ง'],['ยาขี้ผึ้ง','ยาครีม'],['ยาน้ำแขวนตะกอน','ยาน้ำเชื่อม'],['ยาน้ำเชื่อม','ยาน้ำแขวนตะกอน'],['นาน 5 วัน','นาน 15 วัน'],['นาน 7 วัน','นาน 1 สัปดาห์ครึ่ง'],['นาน 3 วัน','วันละ 3 ครั้ง'],['ข้างละ 2 หยด','ข้างละ 1 หยด'],['ยาเหน็บทวารหนัก','ยาเหน็บช่องคลอด'],['รับประทาน','อมใต้ลิ้น'],['10 กรัม','10 มิลลิกรัม'],['เมื่อคลื่นไส้อาเจียน','ก่อนอาหาร'],['เมื่อปวดศีรษะ','ทุก 4 ชั่วโมง'],['ทาบริเวณที่ปวด','รับประทาน'],['ทาครีม','รับประทานยา'],['ครั้งละ 1 เม็ด','ครั้งละ 2 เม็ด'],['ครั้งละ 1 แคปซูล','ครั้งละ 4 แคปซูล'],['ครั้งละ 1 ช้อนโต๊ะ','ครั้งละ 3 ช้อนชา'],['จ่ายยาเหน็บ','ทำยาเหน็บ'],['ผสมแล้วทำเป็น','ละลายแล้วทำเป็น'],['15 mEq','15 mg']];
+function swAlts(s){ const out=[]; for(const [a,b] of shuf(SW4)){ if(s.includes(a)){ const v=s.replace(a,b); if(v!==s&&!out.includes(v)) out.push(v); } if(out.length>=3) break; }
+  for(let g=0;out.length<3&&g<20;g++){ const v=out.length?swAlts1(out[g%out.length]):s; if(v&&v!==s&&!out.includes(v)) out.push(v); }
+  return out.slice(0,3); }
+function swAlts1(s){ for(const [a,b] of shuf(SW4)) if(s.includes(a)) return s.replace(a,b); return null; }
+const WS4=[['Disp. sup. rect. no. xii','จ่ายยาเหน็บทวารหนัก (rectal suppository) จำนวน 12 แท่ง','xii = 12, sup. rect. = ยาเหน็บทวารหนัก'],
+ ['Ibuprofen 400 mg tab. 1 tab bid pc for pain','Ibuprofen 400 mg รับประทานครั้งละ 1 เม็ด วันละ 2 ครั้ง หลังอาหาร เมื่อปวด','bid = วันละ 2 ครั้ง, pc = หลังอาหาร'],
+ ['M. ft. ung. Disp. 10 g','ผสมแล้วทำเป็นยาขี้ผึ้ง (ointment) จ่าย 10 กรัม','M. ft. = ผสมแล้วทำเป็น, ung. = ยาขี้ผึ้ง'],
+ ['Antacil® 1 tbsp PO tid pc','รับประทานครั้งละ 1 ช้อนโต๊ะ (15 mL) วันละ 3 ครั้ง หลังอาหาร','tbsp = ช้อนโต๊ะ 15 mL, tid = วันละ 3 ครั้ง'],
+ ['Gtt. ii each eye q. 4 h. p.r.n. pain','หยอดตาข้างละ 2 หยด ทุก 4 ชั่วโมง เมื่อมีอาการปวด','gtt. ii = 2 หยด, q. 4 h. = ทุก 4 ชั่วโมง'],
+ ['Appl. cream bid. for pain prn.','ทาครีมวันละ 2 ครั้ง เมื่อมีอาการปวด','appl. = ทา, bid = วันละ 2 ครั้ง, prn = เมื่อมีอาการ'],
+ ['Tsp i syr q 6 hr prn pain','รับประทานยาน้ำเชื่อม (syrup) ครั้งละ 1 ช้อนชา (5 mL) ทุก 6 ชั่วโมง เมื่อปวด','tsp i = 1 ช้อนชา, q 6 hr = ทุก 6 ชั่วโมง'],
+ ['Minocycline HCl susp. 1 tsp. PO qid. for 5 d','รับประทานยาน้ำแขวนตะกอน ครั้งละ 1 ช้อนชา วันละ 4 ครั้ง นาน 5 วัน','susp. = ยาน้ำแขวนตะกอน, qid = วันละ 4 ครั้ง'],
+ ['Cefamandole nafate 250 mg. IM q. 12 h.','Cefamandole 250 mg ฉีดเข้ากล้ามเนื้อ (IM) ทุก 12 ชั่วโมง','IM = ฉีดเข้ากล้ามเนื้อ, q. 12 h. = ทุก 12 ชั่วโมง'],
+ ['Potassium chloride 15 mEq PO bid pc','Potassium chloride 15 mEq รับประทานวันละ 2 ครั้ง หลังอาหาร','PO = รับประทาน, bid pc = วันละ 2 ครั้งหลังอาหาร'],
+ ['Prochlorperazine 10 mg. IM q. 3 h. prn N&V','Prochlorperazine 10 mg ฉีดเข้ากล้ามเนื้อ ทุก 3 ชั่วโมง เมื่อคลื่นไส้อาเจียน','N&V = คลื่นไส้อาเจียน, q. 3 h. = ทุก 3 ชั่วโมง'],
+ ['Paracetamol 500 mg PO tid pc prn headache','Paracetamol 500 mg รับประทานวันละ 3 ครั้ง หลังอาหาร เมื่อปวดศีรษะ','tid pc = วันละ 3 ครั้งหลังอาหาร, prn = เมื่อมีอาการ'],
+ ['Lorazepam 0.5 mg hs for 3 day','Lorazepam 0.5 mg รับประทานก่อนนอน นาน 3 วัน','hs = ก่อนนอน'],
+ ['Diclofenac gel apply bid prn pain','Diclofenac gel ทาบริเวณที่ปวด วันละ 2 ครั้ง เมื่อมีอาการปวด','apply = ทา, bid = วันละ 2 ครั้ง'],
+ ['Amoxicillin 500 mg cap. PO qid pc for 7 d','Amoxicillin 500 mg รับประทานครั้งละ 1 แคปซูล วันละ 4 ครั้ง หลังอาหาร นาน 7 วัน','cap. = แคปซูล, qid pc = วันละ 4 ครั้งหลังอาหาร']];
+function set4Sheet(){ const S=no=>({src:'แบบฝึกหัดใบสั่งยา',no:'ข้อ '+no});
+  const L=WS4.map(([lat,th,why],i)=>MC4('sig4',i<4?'easy':'mid','จงแปลคำสั่งยานี้',lat,[th,...swAlts(th)],[esc(why),`แปลว่า <b>${esc(th)}</b>`],C4P(22),'ws'+i,S('1.'+(i+1))));
+  const P=RXP4.map(([n,d],i)=>MC4('rxp4','mid',`ส่วนที่ ${i+1} ของใบสั่งยาคือข้อใด`,'',dis4(n,[],RXP4.map(x=>x[0])),[`ส่วนที่ ${i+1} <b>${esc(n)}</b> ${esc(d)}`],C4P(11),'ws2'+i,S('2.'+(i+1))));
+  const X=[
+   MC4('lab4','mid','ใบสั่งยา Amoxicillin 250 mg/5 mL จ่าย 100 mL แต่ฉลากเขียนความแรง 250 mL/5 mL ข้อใดถูก','',['หน่วยความแรงผิด ต้องเป็น 250 mg/5 mL','ถูกต้องแล้ว','ต้องเป็น 250 g/5 mL','ต้องเป็น 500 mg/5 mL'],['ความแรงยาน้ำบอกเป็น mg ต่อ mL ฉลากเขียน mL ผิดหน่วย และยังไม่ระบุปริมาณที่จ่าย 100 mL'],C4P(25),'ws3',S(3)),
+   MC4('lab4','mid','ใบสั่งยา Clindamycin 5 tsp po tid pc 7 days ฉลากเขียน "ครั้งละ 5 ช้อนโต๊ะ" ข้อใดถูก','',['tsp คือช้อนชา ต้องเป็นครั้งละ 5 ช้อนชา','ถูกต้องแล้ว','ต้องเป็นครั้งละ 1 ช้อนโต๊ะ','ต้องเป็นครั้งละ 5 mL'],['tsp = ช้อนชา 5 mL ส่วน tbsp = ช้อนโต๊ะ 15 mL'],C4P(25),'ws4a',S('4.1')),
+   Q4('qty4','hard','ใบสั่งยา Clindamycin 75 mg/5 mL Sig. 5 tsp po tid pc × 7 days ต้องใช้ยาน้ำทั้งหมดกี่ mL','5 tsp × 3 × 7',525,{dp:0,unit:'mL'},['5 ช้อนชา = 25 mL','25 × 3 × 7 = <b>525 mL</b>','แต่จ่ายเพียง ii = 2 ขวด × 60 mL = 120 mL ยาไม่พอ ควรสอบถามแพทย์'],[120,175,1575],0,{sub:'ws4b',...S('4.1')}),
+   MC4('lab4','mid','ใบสั่งยาลงวันที่ 15-11-2023 ฉลากเขียน 11 พฤศจิกายน 2566 ข้อใดถูก','',['วันที่ผิด ต้องเป็น 15 พฤศจิกายน 2566','ถูกต้องแล้ว','ต้องเป็น 15 พฤศจิกายน 2565','ต้องเป็น 11 พฤศจิกายน 2023'],['ใบสั่งยาเขียน 15 ไม่ใช่ 11 และ 2023 + 543 = 2566'],C4P(25),'ws4c',S('4.1')),
+   MC4('lab4','mid','ใบสั่งยา Dex oph® gtt. ii o.u. ฉลากเขียน "หยอดตาขวา ข้างละ 2 หยด" ข้อใดถูก','',['o.u. คือตาทั้งสองข้าง ไม่ใช่ตาขวา','ถูกต้องแล้ว','o.u. คือตาซ้าย','o.u. คือหูทั้งสองข้าง'],['o.u. = oculus uterque ตาทั้งสองข้าง ส่วนตาขวาคือ o.d.'],C4P(25),'ws4d',S('4.2')),
+   MC4('lab4','mid','ช่วงหลังของใบสั่งยา Dex oph® เขียน gtt. i bid × 14 d ฉลากเขียน "ข้างละ 2 หยด" ข้อใดถูก','',['gtt. i คือ 1 หยด ต้องเป็นข้างละ 1 หยด','ถูกต้องแล้ว','gtt. i คือ 10 หยด','gtt. i คือ 1 mL'],['i = 1 ดังนั้น gtt. i = 1 หยด'],C4P(25),'ws4e',S('4.2')),
+   MC4('lab4','easy','ใบสั่งยา Ibuprofen 400 mg tab No. xx ฉลากเขียน "จำนวน 20 ขวด" ข้อใดถูก','',['หน่วยผิด ต้องเป็น 20 เม็ด','ถูกต้องแล้ว','ต้องเป็น 2 ขวด','ต้องเป็น 10 เม็ด'],['xx = 20 และยาเป็นชนิดเม็ด จึงต้องเป็น 20 เม็ด'],C4P(25),'ws4f',S('4.3'))];
+  return [...L,...P,...X]; }
+
+/* ---------- ตัวอย่างในสไลด์ ---------- */
+function set4Slide(){ const S=sl=>({src:'ตัวอย่างในสไลด์',no:'สไลด์ '+sl});
+  return [
+  MC4('sig4','easy','แปลคำสั่งนี้','2 gtt. O.s. o.d. bid',['หยอดตาซ้ายและตาขวา ข้างละ 2 หยด วันละ 2 ครั้ง','หยอดตาซ้าย 2 หยด วันละ 1 ครั้ง','หยอดตาขวา 2 หยด วันละ 2 ครั้ง','หยอดหูทั้งสองข้าง ข้างละ 2 หยด วันละ 2 ครั้ง'],['O.S. = ตาซ้าย, O.D. = ตาขวา, bid = วันละ 2 ครั้ง'],C4P(10),'sl15a',S(15)),
+  MC4('sig4','easy','แปลคำสั่งนี้','M. ft. susp.',['ผสมแล้วทำเป็นยาน้ำแขวนตะกอน (suspension)','ผสมแล้วทำเป็นยาเหน็บ','ผสมแล้วทำเป็นยาน้ำเชื่อม','ผสมแล้วทำเป็นยาขี้ผึ้ง'],['M. ft. = ผสมแล้วทำเป็น, susp. = suspension'],C4P(10),'sl15b',S(15)),
+  MC4('sig4','mid','แปลคำสั่งนี้','Ft. sup. no xii',['ทำเป็นยาเหน็บ 12 แท่ง','ทำเป็นยาเหน็บ 2 แท่ง','ทำเป็นยาน้ำแขวนตะกอน 12 ขวด','ทำเป็นยาเม็ด 12 เม็ด'],['Ft. = ทำ, sup. = ยาเหน็บ, xii = 12'],C4P(21),'sl63a',S(63)),
+  MC4('sig4','mid','แปลคำสั่งนี้','Caps. i q.i.d. p.c. et h.s.',['รับประทาน 1 แคปซูล วันละ 4 ครั้ง หลังอาหารและก่อนนอน','รับประทาน 1 แคปซูล วันละ 4 ครั้ง ก่อนอาหาร','รับประทาน 1 แคปซูล วันละ 3 ครั้ง หลังอาหาร','รับประทาน 4 แคปซูล ก่อนนอน'],['q.i.d. = วันละ 4 ครั้ง, p.c. et h.s. = หลังอาหารและก่อนนอน'],C4P(21),'sl63b',S(63)),
+  MC4('sig4','mid','แปลคำสั่งนี้','gtt. ii o.u. every a.m.',['หยอดตาทั้งสองข้าง ข้างละ 2 หยด ทุกเช้า','หยอดตาขวา 2 หยด ทุกเช้า','หยอดหูทั้งสองข้าง ข้างละ 2 หยด ทุกเช้า','หยอดตาทั้งสองข้าง ข้างละ 2 หยด ก่อนนอน'],['o.u. = ตาทั้งสองข้าง, a.m. = ตอนเช้า'],C4P(21),'sl63c',S(63)),
+  MC4('sig4','hard','แปลคำสั่งนี้','tab. ii stat, tab. i q. 6 h. × 7 d',['รับประทาน 2 เม็ดทันที แล้ว 1 เม็ดทุก 6 ชั่วโมง นาน 7 วัน','รับประทาน 2 เม็ด ทุก 6 ชั่วโมง นาน 7 วัน','รับประทาน 1 เม็ดทันที แล้ว 2 เม็ดวันละ 6 ครั้ง','รับประทาน 2 เม็ดวันละ 7 ครั้ง'],['stat = ทันที, q. 6 h. = ทุก 6 ชั่วโมง, × 7 d = นาน 7 วัน'],C4P(21),'sl63d',S(63)),
+  Q4('qty4','easy','HCTZ 50 mg No. XC ต้องจ่ายยากี่เม็ด','No. XC',90,{dp:0,unit:'เม็ด'},['XC = 100 − 10 = <b>90</b>'],[110,100,9],0,{sub:'sl64a',...S(64)}),
+  Q4('qty4','mid','HCTZ 50 mg No. XC Sig. i q AM เริ่มใช้ 1 มิ.ย. ยาจะใช้ได้กี่วัน','90 ÷ 1',90,{dp:0,unit:'วัน'},['วันละ 1 เม็ด 90 เม็ด = <b>90 วัน</b>','ยาหมด 29 ส.ค. จึงกลับมารับยา 30 สิงหาคม'],[30,45,180],0,{sub:'sl64b',...S(64)}),
+  MC4('qty4','hard','HCTZ No. XC วันละ 1 เม็ด เริ่ม 1 มิ.ย. ควรกลับมารับยาวันใด','',['30 สิงหาคม','1 กันยายน','29 สิงหาคม','1 สิงหาคม'],['มิ.ย. 30 วัน + ก.ค. 31 วัน = 61 วัน ยาวันที่ 62 ถึง 90 อยู่ใน ส.ค. คือ 1 ถึง 29 ส.ค.','ยาหมด 29 ส.ค. กลับมารับยา <b>30 สิงหาคม</b>'],C4P(22),'sl64c',S(64)),
+  Q4('qty4','mid','Sig. 5 mL q 6 h ATC × 10 d ต้องจ่าย (Disp.) กี่ mL','5 mL × 4 × 10',200,{dp:0,unit:'mL'},['q 6 h ATC = ทุก 6 ชั่วโมงตลอดวัน = วันละ 4 ครั้ง','5 × 4 × 10 = <b>200 mL</b>'],[50,300,120],0,{sub:'sl65',...S(65)}),
+  MC4('lab4','mid','ใบสั่งยา Lipitor 10 mg tablets แต่ฉลากเขียน capsules ข้อใดถูก','',['รูปแบบยาผิด ใบสั่งยาเป็น tablets','ถูกต้องแล้ว','ความแรงผิด','refill ผิด'],['Rx calls for tablets but label indicates capsules'],C4P(25),'sl73a',S(73)),
+  MC4('lab4','hard','ใบสั่งยาเขียน Refill 6 times แต่ฉลากเขียน refill 5 ข้อใดถูก','',['ผิด ต้องเป็น 6 เพราะการจ่ายครั้งแรกไม่นับเป็น refill','ถูก เพราะการจ่ายครั้งแรกนับไปแล้ว 1 ครั้ง','ต้องเป็น 7','ไม่ต้องเขียน refill บนฉลาก'],['Refill 5 times is incorrect การจ่ายครั้งแรกไม่นับเป็น refill'],C4P(25),'sl73b',S(73)),
+  MC4('lab4','mid','ใบสั่งยาไม่ได้ระบุเวลา แต่ฉลากเติม "in the morning" เอง ข้อใดถูก','',['ผิด เภสัชกรเติมวิธีใช้เองไม่ได้','ถูก เพราะช่วยผู้ป่วย','ถูก ถ้าเป็นยาความดัน','ไม่มีผลอะไร'],['Sig: in the morning has been added ฉลากต้องตรงกับใบสั่งยา'],C4P(25),'sl73c',S(73)),
+  MC4('lab4','mid','ฉลากยา Lipitor ไม่มีชื่อยาและความแรง 10 mg ข้อใดถูก','',['ผิด ฉลากต้องมีชื่อยาและความแรง','ถูก ไม่จำเป็นต้องมี','ใส่เฉพาะชื่อยาก็พอ','ใส่เฉพาะความแรงก็พอ'],['Rx calls for drug name/strength on label: an omission'],C4P(25),'sl73d',S(73))
+  ]; }
+
+/* ---------- หน้าข้อสอบบทที่ 4 ---------- */
+const QLV4=[['mix','ผสม','ทุกระดับ'],['easy','ง่าย','ตัวย่อพื้นฐาน'],['mid','ปานกลาง','แปลและคิด'],['hard','ยาก','ตัวย่อยากและหลายขั้น']];
+const RXF=[['q.d. bid tid qid','วันละ 1 2 3 4 ครั้ง'],['ac pc hs','ก่อนอาหาร หลังอาหาร ก่อนนอน'],['stat prn','ทันที เมื่อมีอาการ'],['o.d. o.s. o.u.','ตาขวา ซ้าย ทั้งสองข้าง'],['tsp tbsp','5 mL กับ 15 mL'],['M. ft. / Disp.','ผสมทำเป็น / จ่าย'],['Sig.','เขียนลงฉลาก'],['จำนวนที่จ่าย','ต่อครั้ง × ความถี่ × วัน']];
+function quiz4HTML(){
+  const Z=ST.qz; Z.tps4=Z.tps4||TP4.slice(); Z.diff4=Z.diff4||'mix';
+  const tp=TP4.map(k=>Z.tp[k]).filter(Boolean), ans=tp.reduce((a,s)=>a+s.all,0), ok=tp.reduce((a,s)=>a+s.ok,0), acc=ans?Math.round(ok/ans*100):null;
+  const seg=(arr,cur,attr)=>`<div class="lvseg ${arr.length===3?'q3':''}" role="radiogroup">${arr.map(([id,n,d])=>`<button class="ls rp ${cur===id?'on':''}" role="radio" aria-checked="${cur===id}" ${attr}="${id}" data-soft="1"><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
+  const S=Z.sets||{}, best=id=>{const x=S[id];return x?Math.round(x.best/x.n*100):null;};
+  const wr=Z.wrong.filter(w=>qch(w.t)===4);
+  const card=(id,t,n,d)=>{const p=best(id);return `<button class="thb rp" data-qset="${id}"><b class="num">${n}</b><span><b>${t}</b><small>${d}${p!=null?` · ดีสุด ${p}%`:''}</small></span>${I.play}</button>`;};
+  return pageHead('ข้อสอบบทที่ 4','ใบสั่งยาและฉลากยา · ตัวย่อละติน แปล Sig. ตรวจฉลาก · ทุกข้อมีเฉลยพร้อมเหตุผล')+chSw(4)+`
+   <section class="qhero qh-solo">
+    <div class="qhero-b"><div class="qstat"><div><b class="num">${ans}</b><small>ทำแล้ว (ข้อ)</small></div><div><b class="num">${acc==null?'–':acc+'%'}</b><small>แม่นยำ</small></div><div><b class="num">${Z.best}</b><small>ถูกติดกัน</small></div></div>
+     <div class="qstyle"><span class="qstyle-l">รูปแบบการตอบ</span>${seg(QSTYLE,Z.style,'data-qstyle')}<small>ข้อแปลและตรวจฉลากเป็นช้อยส์เสมอ ข้อคำนวณพิมพ์ตอบได้</small></div></div></section>
+
+   ${zone(1,'เตรียมตัว','จำตัวย่อที่เจอบ่อยให้ขึ้นใจ แล้วค่อยลุยข้อสอบ',I.bulb,'z0')}
+   <section class="zcard gold"><h3 class="zc-t">${I.spark}ตัวย่อทองของบทนี้</h3><p class="zc-d">ความถี่ เวลา ตา หู หน่วยตวง และคำสั่งถึงเภสัชกร</p>
+    <div class="goldg">${RXF.map(([a,b])=>`<div class="gd"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+    <button class="btn ghost lg rp wide" data-bkpg="${C4P(1)}">${I.book}อ่านสรุปบทที่ 4 (26 หน้า)</button></section>
+
+   ${zone(2,'ข้อสอบทฤษฎี','ช้อยส์ล้วน ตอบผิดมีเฉลยพร้อมเหตุผล',I.quiz,'z1')}
+   <section class="thcard"><header><span class="th-ic">${I.quiz}</span><div><h2>ข้อช้อยทฤษฎีบทที่ 4</h2><p>ช้อยส์ล้วน <b class="num">${CON4.length}</b> ข้อ ใบสั่งยา ประเภท ฉลาก และความคลาดเคลื่อน</p><span class="sc-tag">ช้อยส์อย่างเดียว</span></div></header>
+    <div class="thgrid">${card('c4:th','ทำทั้งหมด',CON4.length,'สลับข้อทุกครั้ง')}${card('c4:ab','ตัวย่อทั้งหมด',AB4.length,'ท่องตัวย่อละตินครบทุกตัว')}</div></section>
+
+   ${zone(3,'แบบฝึกหัดและตัวอย่างในสไลด์','โจทย์ชุดเดียวกับไฟล์ที่ส่งมา',I.book,'z1')}
+   <section class="thcard"><header><span class="th-ic">${I.book}</span><div><h2>แบบฝึกหัดใบสั่งยา</h2><p>แปลคำสั่ง 15 ข้อ ส่วนประกอบ 8 ส่วน และตรวจฉลาก</p><span class="sc-tag">ช้อยส์และพิมพ์ตอบ</span></div></header>
+    <div class="thgrid">${card('c4:sh','แบบฝึกหัดใบสั่งยา',set4Sheet().length,'ข้อ 1 ถึง 4 ตามไฟล์')}${card('c4:sl','ตัวอย่างในสไลด์',set4Slide().length,'แปลคำสั่ง HCTZ No. XC, Disp. 200 mL และฉลาก Lipitor')}</div></section>
+
+   ${zone(4,'ฝึกซ้อม','ไม่จำกัดจำนวนข้อ อยากหยุดตอนไหนกด "หยุดและดูสรุป"',I.dice,'z2')}
+   ${wr.length?`<button class="qmode warn rp" data-qset="wrong"><span class="qm-ic">${I.alert}</span><span><b>ทำข้อที่เคยผิดอีกครั้ง</b><small class="num">${wr.length} ข้อ ตอบถูกแล้วจะออกจากรายการ</small></span>${I.play}</button>`:''}
+   <section class="zcard"><h3 class="zc-t">${I.dice}สุ่มโจทย์บทที่ 4</h3><p class="zc-d">สุ่มใบสั่งยาใหม่ทุกครั้ง เลือกระดับและเรื่องได้</p>
+    <h4 class="mini">ระดับ</h4>${seg(QLV4,Z.diff4,'data-q4diff')}
+    <h4 class="mini">เรื่อง <button class="link sm rp" data-q4all="1">${Z.tps4.length===TP4.length?'เอาออกทั้งหมด':'เลือกทั้งหมด'}</button></h4>
+    <div class="fchips">${TP4.map(k=>`<button class="fchip rp ${Z.tps4.includes(k)?'on':''}" data-q4tp="${k}" data-soft="1" aria-pressed="${Z.tps4.includes(k)}">${Z.tps4.includes(k)?I.check:''}${QT[k].n}${k!=='qty4'?' <i class="mc-tag">ช้อยส์</i>':''}</button>`).join('')}</div>
+    <button class="btn lg rp wide" data-qset="gen4" ${Z.tps4.length?'':'disabled'}>${I.dice}เริ่มสุ่มโจทย์</button></section>
+
+   ${zone(5,'ข้อสอบตามหัวข้อ','เลือกหัวข้อแล้วเริ่มทำได้เลย',I.quiz,'z1')}
+   <section class="zcard"><h3 class="zc-t">${I.book}บทที่ 4 · ใบสั่งยาและฉลากยา</h3><p class="zc-d">แตะหัวข้อที่อยากทำ ทำได้ไม่จำกัดข้อ</p>
+    <div class="list">${TP4.map(k=>{const a=tpAcc(k),s=Z.tp[k];return `<button class="trow rp" data-q4one="${k}"><span class="trow-b"><b>${QT[k].n}</b><small class="num">${s?`ทำแล้ว ${s.all} ข้อ`:'ยังไม่เคยทำ'}</small></span><span class="macc num ${a==null?'new':a>=80?'hi':a>=50?'mid':'lo'}">${a==null?'ใหม่':a+'%'}</span><span class="trow-go">${I.play}</span></button>`;}).join('')}</div></section>
+   ${CHAPTERS.filter(c=>!c.ready).map(c=>`<button class="xrow soon rp" data-soon="${c.id}"><span class="sc-ic">${I.lock}</span><span><b>บทที่ ${c.id}</b><small>${esc(c.name||'')}</small></span><i class="mc-tag">soon</i></button>`).join('')}</div>`;
+}
+function quiz4Bind(){
+  const Z=ST.qz, rr=()=>{const y=scrollY;render();scrollTo(0,y);};
+  $$('[data-q4diff]').forEach(b=>b.onclick=()=>{Z.diff4=b.dataset.q4diff;save();rr();});
+  $$('[data-q4tp]').forEach(b=>b.onclick=()=>{const k=b.dataset.q4tp;Z.tps4=Z.tps4.includes(k)?Z.tps4.filter(x=>x!==k):[...Z.tps4,k];save();rr();});
+  $$('[data-q4all]').forEach(b=>b.onclick=()=>{Z.tps4=Z.tps4.length===TP4.length?[]:TP4.slice();save();rr();});
+  $$('[data-q4one]').forEach(b=>b.onclick=()=>startQuiz('gen',{tps:[b.dataset.q4one],diff:Z.diff4||'mix'}));
+}
+
 function genList(tps,n,diff){ const out=[],seen=new Set(); let guard=0;
-  while(out.length<n&&guard++<n*30){ const t=tps[out.length%tps.length]; const lv=diff==='mix'?pick(['easy','mid','hard']):diff; const q=GEN[t]((t==='concept'||t==='con2'||t==='con3')&&diff==='mix'?'mix':lv); if(seen.has(q.id)) continue; seen.add(q.id); out.push(q); }
+  while(out.length<n&&guard++<n*30){ const t=tps[out.length%tps.length]; const lv=diff==='mix'?pick(['easy','mid','hard']):diff; const q=GEN[t]((t==='concept'||t==='con2'||t==='con3'||t==='con4'||t==='abb4')&&diff==='mix'?'mix':lv); if(seen.has(q.id)) continue; seen.add(q.id); out.push(q); }
   return shuf(out); }
 function startQuiz(kind,o={}){
   const Z=ST.qz; let list,title;
@@ -1742,11 +1980,16 @@ function startQuiz(kind,o={}){
   else if(kind==='c3:th'){ list=shuf(CON3.map((_,i)=>bCon3(i))); title='ข้อช้อยทฤษฎีบทที่ 3'; o.stop=true; }
   else if(kind==='c3:sh'){ list=set3Sheet(); title='แบบฝึกหัด aliquot'; o.stop=true; }
   else if(kind==='c3:sl'){ list=set3Slide(); title='ตัวอย่างในสไลด์บทที่ 3'; o.stop=true; }
+  else if(kind==='c4:th'){ list=shuf(CON4.map((_,i)=>bCon4(i))); title='ข้อช้อยทฤษฎีบทที่ 4'; o.stop=true; }
+  else if(kind==='c4:ab'){ list=shuf(AB4.map((_,i)=>bAbb4(i,false))); title='ตัวย่อภาษาละตินทั้งหมด'; o.stop=true; }
+  else if(kind==='c4:sh'){ list=set4Sheet(); title='แบบฝึกหัดใบสั่งยา'; o.stop=true; }
+  else if(kind==='c4:sl'){ list=set4Slide(); title='ตัวอย่างในสไลด์บทที่ 4'; o.stop=true; }
   else if(kind==='c2:sl'){ list=set2Slide(); title='แบบฝึกในสไลด์บทที่ 2'; o.stop=true; }
   else if(kind==='wrong'){ const c=UI.ch||1; list=shuf(Z.wrong.filter(x=>qch(x.t)===c).map(x=>Object.assign({},x))); if(!list.length) return toast('ไม่มีข้อที่เคยผิด'); title='ข้อที่เคยผิด บทที่ '+c; }
   else { if(/^wp:/.test(kind)){ const k=kind.slice(3); o.tps=WPK.includes(k)?[k]:WPK; o.diff=k==='new'?'new':'mix'; o.title=k==='new'?'โจทย์ปัญหา · ข้อที่ยังไม่ผ่าน':WPK.includes(k)?QT[k].n:'โจทย์ปัญหา 500 ข้อ · สุ่มคละ'; kind='gen'; }
     if(kind==='gen2'){ o.tps=o.tps||Z.tps2; o.diff=o.diff||Z.diff2||'mix'; kind='gen'; }
     if(kind==='gen3'){ o.tps=o.tps||Z.tps3||TP3; o.diff=o.diff||Z.diff3||'mix'; kind='gen'; }
+    if(kind==='gen4'){ o.tps=o.tps||Z.tps4||TP4; o.diff=o.diff||Z.diff4||'mix'; kind='gen'; }
     const tps=o.tps||Z.tps, df=o.diff||Z.diff; if(!tps.length) return toast('เลือกอย่างน้อย 1 เรื่อง'); list=genList(tps,5,df); o.endless={tps,diff:df}; title=tps.length===1?QT[tps[0]].n:'สุ่มโจทย์ '+(qch(tps[0])>1?'บทที่ '+qch(tps[0])+' ':'')+(df==='mix'?'ทุกระดับ':LVN[df]); if(o.title) title=o.title; else if(tps.every(t=>QT[t].ch==='wp')) title=tps.length===1?QT[tps[0]].n:'โจทย์ปัญหา 500 ข้อ'; }
   /* กำหนดรูปแบบการตอบของแต่ละข้อ */
   list.forEach((q,i)=>qAs(q,i));
@@ -1825,7 +2068,7 @@ function qNext(){ const P=QP;
 function qFinish(){
   const P=QP; P.done=true; const n=P.res.length, ok=P.res.filter(r=>r.ok).length, p=n?Math.round(ok/n*100):0;
   ST.qz.last={title:P.title,ok,n,t:Date.now()};
-  if(/^(sh|sl|th|c2):/.test(P.kind)&&n===P.list.length){ ST.qz.sets=ST.qz.sets||{}; const r=ST.qz.sets[P.kind]; if(!r||ok>r.best) ST.qz.sets[P.kind]={best:ok,n}; }
+  if(/^(sh|sl|th|c2|c3|c4):/.test(P.kind)&&n===P.list.length){ ST.qz.sets=ST.qz.sets||{}; const r=ST.qz.sets[P.kind]; if(!r||ok>r.best) ST.qz.sets[P.kind]={best:ok,n}; }
   save();
   const by={}; P.res.forEach(r=>{const k=r.q.t; by[k]=by[k]||[0,0]; by[k][1]++; if(r.ok) by[k][0]++;});
   $('#qp').innerHTML=`<div class="pbar"><div class="pbar-in"><button class="ib2 rp" id="qx" aria-label="ปิด">${I.x}</button><b>สรุปผล · ${esc(P.title)}</b></div></div>
@@ -1967,7 +2210,7 @@ function homeHTML(){
      <p class="last">ความคืบหน้าเก็บไว้ในเครื่องนี้</p>
     </div>
    </section>
-   <div class="sec"><div><h2>บทเรียน</h2><p>ตอนนี้เปิดให้อ่านบทที่ 1 ถึง 3 (เล่ม 1 ถึง 3)</p></div><button class="link rp" data-tab="book">อ่านหนังสือ ${I.chev}</button></div>
+   <div class="sec"><div><h2>บทเรียน</h2><p>ตอนนี้เปิดให้อ่านบทที่ 1 ถึง 4 (เล่ม 1 ถึง 4)</p></div><button class="link rp" data-tab="book">อ่านหนังสือ ${I.chev}</button></div>
    <div class="chgrid">${CHAPTERS.map(chCard).join('')}</div>
    <div class="sec"><div><h2>เครื่องมือ</h2></div></div>
    <div class="tools">
@@ -1975,7 +2218,7 @@ function homeHTML(){
     <button class="tool rp wp-tool" data-qgo="3"><span class="tool-ic">${I.flame}</span><span><b>โจทย์ปัญหา 500 ข้อ</b><small>อยู่ในข้อสอบบทที่ 2 · ข้อเขียนเติมคำตอบ สุ่มคละ 4 แบบ เฉลยเทียบบัญญัติไตรยางศ์</small></span>${I.chev}</button>
     <button class="tool rp" data-qgo="2"><span class="tool-ic">${I.quiz}</span><span><b>ข้อสอบบทที่ 2 มาตรชั่งและตวง</b><small>ข้อสอบทฤษฎี แบบฝึกหัดในชีท สุ่มโจทย์ 7 หัวข้อ</small></span>${I.chev}</button>
     <button class="tool rp" data-qgo="1"><span class="tool-ic">${I.quiz}</span><span><b>ข้อสอบบทที่ 1</b><small>${ST.qz.ans?`ทำแล้ว ${ST.qz.ans} ข้อ · แม่นยำ ${Math.round(ST.qz.ok/ST.qz.ans*100)}%`:'พิมพ์ตอบ ช้อยส์ พร้อมเฉลย'}</small></span>${I.chev}</button>
-    <button class="tool rp" data-read="1"><span class="tool-ic">${I.book}</span><span><b>อ่านหนังสือ</b><small>บทที่ 1 ถึง 3 · ${BOOK.n} หน้า ซูมได้</small></span>${I.chev}</button>
+    <button class="tool rp" data-read="1"><span class="tool-ic">${I.book}</span><span><b>อ่านหนังสือ</b><small>บทที่ 1 ถึง 4 · ${BOOK.n} หน้า ซูมได้</small></span>${I.chev}</button>
     <button class="tool rp" data-dl="1"><span class="tool-ic">${I.dl}</span><span><b>ดาวน์โหลด PDF</b><small>บันทึกเก็บไว้อ่านแบบออฟไลน์</small></span>${I.chev}</button>
     <button class="tool rp" data-act="timer"><span class="tool-ic">${I.timer}</span><span><b>ตั้งเวลาอ่านหนังสือ</b><small>นับถอยหลัง และเตือนพักสายตาทุก ${ST.rest.min} นาที</small></span>${I.chev}</button>
    </div></div>`;
