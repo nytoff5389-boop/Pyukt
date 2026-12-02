@@ -22,7 +22,7 @@ h1{font-size:21px;margin:22px 0 4px;font-weight:600}
 #lock .logo{font-size:22px;display:flex;justify-content:center;margin-bottom:22px}
 #lock h2{margin:0 0 30px;text-align:center;font:300 clamp(52px,14vw,64px)/1.05 Inter,sans-serif;color:#fff}
 #lock label span{display:block;color:var(--ac);font-size:13px;font-weight:500;margin-bottom:4px}
-#code{width:100%;height:42px;border:0;border-bottom:1.5px solid #3a3a3a;background:transparent;color:#fff;font:700 22px Inter,monospace;letter-spacing:.32em;outline:none;padding:0 2px;border-radius:0}
+#code{width:100%;height:42px;border:0;border-bottom:1.5px solid #3a3a3a;background:transparent;color:#fff;font:700 22px Inter,monospace;letter-spacing:.12em;outline:none;padding:0 2px;border-radius:0}
 #code:focus{border-bottom:2px solid var(--ac)}#code::placeholder{color:#666;font-weight:400;font-size:15px;letter-spacing:.02em}
 .act{display:flex;justify-content:flex-end;margin-top:34px}
 #enter{min-width:112px;height:42px;padding:0 24px;border:0;border-radius:3px;background:var(--ac);color:#fff;font:600 16px Inter,sans-serif;letter-spacing:.05em;cursor:pointer}
@@ -48,7 +48,7 @@ h1{font-size:21px;margin:22px 0 4px;font-weight:600}
   <form id="lock" autocomplete="off">
     <div class="logo"><span>HUM</span><span class="l2">noi</span></div>
     <h2>Password</h2>
-    <label><span>รหัสผ่าน</span><input id="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="16" placeholder="รหัส 10 หลัก" autocomplete="off"></label>
+    <label><span>รหัสผ่าน</span><input id="code" type="password" maxlength="64" placeholder="กรอกรหัสผ่าน" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     <div class="act"><button id="enter" type="submit">ENTER</button></div>
     <div class="bar" id="bar"><i></i></div>
     <div id="lmsg" role="alert"></div>
@@ -77,7 +77,7 @@ h1{font-size:21px;margin:22px 0 4px;font-weight:600}
 <script>
 // ลิงก์ใช้ได้ 24 ชั่วโมง · ไฟล์ PDF ถูกเข้ารหัส AES-256-GCM ด้วยรหัสผ่าน (PBKDF2-SHA256) ถอดในเครื่องผู้ใช้เท่านั้น
 var EXPIRES = Date.parse('2026-12-03T15:05:00Z');
-var M = { salt: '08783678e73dba90a0a7e8916d4a993f', iv: 'ad630d5d62a7b7e8ebb45ef4', it: 250000, civ: 'aa4de4e589f8baa243aaf426', chk: '02cbc46eb4b808300a02105bb29698537ee721a961e1311cd5', size: 20395119 };
+var M = { salt: 'ea4038f1f0517d0fc01bd320133039b1', iv: 'edc57cfecff0881f17f62950', it: 250000, civ: 'e841a80455c028c49717c9e6', chk: 'dba98d816154897e1bb4c9fdff0334377bbd45eadf5175a692', size: 20395119 };
 var $ = function (i) { return document.getElementById(i); };
 function hex(h) { return new Uint8Array(h.match(/../g).map(function (x) { return parseInt(x, 16); })); }
 function left() {
@@ -103,7 +103,7 @@ async function download(onp) {
 }
 $('lock').addEventListener('submit', async function (e) {
   e.preventDefault();
-  var code = $('code').value.replace(/\D/g, ''), btn = $('enter'), msg = $('lmsg'), bar = $('bar');
+  var code = $('code').value.normalize('NFC').trim(), btn = $('enter'), msg = $('lmsg'), bar = $('bar');
   if (!code) { msg.textContent = 'กรุณากรอกรหัส'; return; }
   btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ…'; msg.textContent = '';
   try {
