@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <title>HUMnoi</title>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796215540';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796414081';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -333,7 +333,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 /* หน้าดาวน์โหลด: เริ่มโหลดไฟล์โมเดลทันทีที่เปิดหน้า (ระหว่างกรอกรหัสก็โหลดอยู่เบื้องหลัง)
    แล้วส่งข้อมูลให้ app.js ใช้ต่อ ไม่ต้องโหลดซ้ำ */
 (function () {
-  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796215540', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796215540', sz: 2333912 }];
+  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796414081', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796414081', sz: 2333912 }];
   var $ = function (i) { return document.getElementById(i); }, got = {}, tot = 0, appReady = false, musOk = false, closed = false, t0 = Date.now();
   F.forEach(function (f) { tot += f.sz; got[f.k] = 0; });
   var mb = function (b) { return (b / 1048576).toFixed(1); };
@@ -380,7 +380,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 /* ล็อคหน้าเว็บ: เก็บเฉพาะค่าแฮช (PBKDF2-SHA256) ของรหัส ไม่เก็บรหัสจริง
    ปลดล็อคแล้วจำไว้ในเครื่อง จนกว่าจะรีเซ็ตทั้งหมด (เพิ่มเลข epoch ใน lock.json) */
 (function () {
-  var CFG = { salt: '7744ec0fe1fda13bb3c6cc52f8d7e6e8', it: 200000, h: ["04fff50fd7a2123b0fb5bb292330138682580274681e706a56dd2825e6fb6bcc", "0a2bc863217cbc593952869e806cc31a4cc01f632d04f7d22c650d6e4c771490", "124b49b694b7bd5dce98b6bc6eb19fc3fd4ae38b4c9dc8f69a7d8cfd5f32eb1d", "1bb6b1cdc337f25493195b08b7d4e7a242ebba6f1c969bd1b004f88c3535e49d", "29a6af801817d35852431d9d7ca9be466ed8d31a067e991f07ba4bd7760b337a", "2c6b9e99fd44f7cd37691ef563b4e22b606a6212410cc6cc276d8c01f283592b", "51431e2df346a04e4738686c3417344412e5405b4c08d66fe4ce826107d59602", "58f5c461a9f72f9aa7aa228ab95b7de09f7edc3a4a5c91b20e1d6da1ddabcb77", "67d7928c34db5650ade10d4706be93fcc01db6d61d2b4e52ba77f855c6f40229", "75b295bb223c070ffb1396f58cc1c543abf50f98b8fbee17d2aceaa724d5fe48", "86a309f459b952e565400e05e351f98224425be4bb7f17e63f4a5d3cb60a80e1", "8cf00c9189405cdc754b96030e57ed12cd7db3c09404b8ea434020fe834a152e", "a83a21fd0f5ff6a5b820eb80b2cca43afc3b62f0f1f22f334e1d9af0ee0afff3", "a83fe91f0c87a14b6f84564a6cedfb110dd4e478aeae330fd0f8fe35486b8df1", "aa80620f13c440ad45e68433328f0347ba3de5d57d151006756c755c7fba3f04", "b7c573f5d9774823faa1f05eae830640e2181b629be990c3d34f07b47282b9c8", "e22ecf7c763b5d1c3e093d3d77f9e9454691799d125620d6920af5b737b41d35"] }, EPOCH0 = 1, KEY = 'hn-unlock';
+  var CFG = { salt: 'd12e4d83866924b28daffabfd6f0e007', it: 200000, h: ["b7be7edd723a266b0ad6cda1f8eb0911b39f13d248cb19cac4ada8b0490028a3"] }, EPOCH0 = 1, KEY = 'hn-unlock-v2';
   var el = document.getElementById('lock'), get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   function check(epoch) { if (get() === String(epoch)) { el.hidden = true; document.dispatchEvent(new Event('hn-unlocked')); } else { el.hidden = false; setTimeout(function () { var i = document.getElementById('lkIn'); i && i.focus(); }, 50); } window.HN_EPOCH = epoch; }
   check(EPOCH0);
@@ -414,7 +414,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
   <header id="hd">
     <div class="hd-top">
       <b class="ht-b">HUM<span>noi</span> ANATOMY</b>
-      <nav class="ht-l"><button data-go="bone">กระดูก</button><button data-go="mus">กล้ามเนื้อ</button><button data-bk="1">สมุดสรุปกระดูก</button><button data-bk="1:1">สไลด์ EP.1</button><button data-bk="2:1">สไลด์ EP.2</button><a href="../../prompt/">Prompt ปักหมุด</a></nav>
+      <nav class="ht-l"><button data-go="bone">กระดูก</button><button data-go="mus">กล้ามเนื้อ</button><button data-bk="1">สมุดสรุปกระดูก</button><button data-bk="1:1">สไลด์ EP.1</button><button data-bk="2:1">สไลด์ EP.2</button><a href="../prompt/">Prompt ปักหมุด</a></nav>
       <small id="brandSub">ระบบกระดูกโครงร่าง · บทที่ 3</small>
     </div>
     <div class="hd-main">
@@ -455,6 +455,6 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="scrim"></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">สมุดสรุป Anatomy เล่ม 2</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="notebook.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสมุด"></div></div>
-<script type="module" src="app.js?v=1796215540"></script>
+<script type="module" src="app.js?v=1796414081"></script>
 </body>
 </html>
