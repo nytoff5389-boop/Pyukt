@@ -1,7 +1,7 @@
 /* PAYAPkuytok: หน้าใส่รหัสเข้าใช้งานครั้งแรก (เก็บเฉพาะค่าแฮช ไม่เก็บรหัสจริง) */
 (function(){
   var QR=(document.currentScript&&document.currentScript.src||'ui/gate.js').replace(/gate\.js.*$/,'img/contact-qr.jpg');
-  var KEY='payap.auth', HASH='ece9c2bac263eb80e1de8aa2e5f5dc8d6999d61d978ed4de61cb5d10dace5380', SALT='payapkuytok|';
+  var KEY='payap.auth', HASH='a932df144f87a2a6bf527cbc1d04bf2b63b54f3fead84d015708661d49f25f27', SALT='payapkuytok|';
   function sha256(str){
     var K=[],H=[],i,j,n=2,c=0,isP;
     function frac(x){return ((x-Math.floor(x))*4294967296)|0;}
