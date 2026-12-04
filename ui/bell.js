@@ -1,7 +1,7 @@
 /* PAYAPkuytok · ปุ่มกระดิ่ง: รายการอัปเดตล่าสุด + สมัครรับแจ้งเตือนบนมือถือ/ไอแพดผ่านแอพ ntfy */
 (function(){
   var cs=document.currentScript; if(!cs) return;
-  var BASE=new URL('../',cs.src).href, SITE='https://nytoff5389-boop.github.io/px5/';
+  var BASE=new URL('../',cs.src).href, SITE='https://nytoff5389-boop.github.io/Pyukt/';
   var TOPIC='payapkuytok-f8ad123d', KEY='px.bell.seen', LIST=[];
   var APPSTORE='https://apps.apple.com/app/ntfy/id1625396347', PLAY='https://play.google.com/store/apps/details?id=io.heckel.ntfy';
   var SUBJ={anatomy:'Anatomy',calc:'calc',chem:'เคมีฟิสิกส์',bio:'Biochem',all:'ทั้งเว็บ'};

@@ -16,7 +16,7 @@ jobs:
       - name: Send new updates to ntfy
         env:
           TOPIC: payapkuytok-f8ad123d
-          SITE: https://nytoff5389-boop.github.io/px5/
+          SITE: https://nytoff5389-boop.github.io/Pyukt/
         run: |
           git show HEAD~1:updates.json > old.json 2>/dev/null || echo '[]' > old.json
           node -e '
