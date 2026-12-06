@@ -2247,7 +2247,7 @@ function setHTML(){
    </div>
    <div class="sec"><div><h2>ทั่วไป</h2></div></div>
    <div class="panel">
-    <div class="setrow"><span><b>โหมดมืด</b><small>ใช้ร่วมกันทั้งเว็บ PAYAPkuytok</small></span><button class="sw rp ${ST.theme==='dark'?'on':''}" data-act="theme" role="switch" aria-label="โหมดมืด" aria-checked="${ST.theme==='dark'}"></button></div>
+    <div class="setrow"><span><b>โหมดมืด</b><small>ใช้ร่วมกันทั้งเว็บ PayapD+</small></span><button class="sw rp ${ST.theme==='dark'?'on':''}" data-act="theme" role="switch" aria-label="โหมดมืด" aria-checked="${ST.theme==='dark'}"></button></div>
     <div class="setrow"><span><b>เสียงกดปุ่ม</b><small>เสียงคลิกสั้นๆ แบบไอโฟนเมื่อกดปุ่ม</small></span><button class="sw rp ${ST.sound?'on':''}" data-act="sound" data-silent="1" role="switch" aria-label="เสียงกดปุ่ม" aria-checked="${ST.sound}"></button></div>
    </div></div>`;
 }

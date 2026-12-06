@@ -1,4 +1,4 @@
-/* PAYAPkuytok · ปุ่มกระดิ่ง: รายการอัปเดตล่าสุด + สมัครรับแจ้งเตือนบนมือถือ/ไอแพดผ่านแอพ ntfy */
+/* PayapD+ · ปุ่มกระดิ่ง: รายการอัปเดตล่าสุด + สมัครรับแจ้งเตือนบนมือถือ/ไอแพดผ่านแอพ ntfy */
 (function(){
   var cs=document.currentScript; if(!cs) return;
   var BASE=new URL('../',cs.src).href, SITE='https://nytoff5389-boop.github.io/Pyukt/';

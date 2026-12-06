@@ -26,14 +26,14 @@ const route=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
 let cleanup=[];
 function toast(t){ $$('.toast').forEach(x=>x.remove()); const d=document.createElement('div'); d.className='toast'; d.setAttribute('role','status'); d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
 function ring(p,size,cls){ const r=(size-10)/2, c=2*Math.PI*r; return `<div class="ring ${cls||''}" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle class="tr" cx="${size/2}" cy="${size/2}" r="${r}"/><circle class="fg" cx="${size/2}" cy="${size/2}" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p/100)).toFixed(1)}"/></svg><b style="font-size:${Math.round(size*.24)}px">${p}<small>%</small></b></div>`; }
-const top=(cur,sub)=>`<header class="bx-top"><div class="r"><a class="bk" href="../" aria-label="กลับหน้าหลัก PAYAPkuytok">${ic('chevron_left')}<span>PAYAPkuytok</span></a>
+const top=(cur,sub)=>`<header class="bx-top"><div class="r"><a class="bk" href="../" aria-label="กลับหน้าหลัก PayapD+">${ic('chevron_left')}<span>PayapD+</span></a>
    <div class="tt"><b>Biochemistry</b><small>${esc(sub||'PHB104 · คาร์โบไฮเดรต และลิพิดส์')}</small></div>
    <button class="ibtn" data-act="theme" aria-label="สลับโหมดสว่างหรือมืด" title="สลับโหมดสว่างหรือมืด">${ic(document.documentElement.dataset.theme==='dark'?'sun':'moon')}</button></div>
   <nav class="bx-nav" aria-label="เมนูวิชา">${[['','หน้าแรก','house'],['book/1','สมุดบทที่ 1','book_open'],['book/2','สมุดบทที่ 2','book_open'],['exam','ข้อสอบ','clipboard_check']].map(x=>`<a href="#/${x[0]}" class="${cur===x[0]?'on':''}" ${cur===x[0]?'aria-current="page"':''}>${ic(x[2])}${x[1]}</a>`).join('')}</nav></header>`;
 
 /* ---------- หน้าแรก ---------- */
 function vHome(v){
-  document.title='Biochem PHB104 · PAYAPkuytok';
+  document.title='Biochem PHB104 · PayapD+';
   const acc=DB.ans?pct(DB.ok,DB.ans)+'%':'–', rd=k=>pct((DB.pgMax[k]||1)-1,BOOKS[k].n-1);
   const bk=k=>{ const b=BOOKS[k]; return `<article class="bx-bk"><div class="cv" style="background-image:url(${b.img})"><span class="tag">บทที่ ${k}</span></div><div class="bd"><h3>${esc(b.t)}</h3><p>${esc(b.en)} · สมุด ${b.n} หน้า</p>
      <div class="bx-pr"><div class="bar"><i style="width:${rd(k)}%"></i></div><span class="num">อ่านแล้ว ${rd(k)}%</span></div>

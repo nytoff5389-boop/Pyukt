@@ -1,4 +1,4 @@
-# PAYAPkuytok
+# PayapD+
 
 เว็บอ่านสรุปและฝึกทำข้อสอบ 3 วิชา ในที่เดียว (static site สำหรับ GitHub Pages)
 

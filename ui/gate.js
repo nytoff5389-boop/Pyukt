@@ -1,4 +1,4 @@
-/* PAYAPkuytok: หน้าใส่รหัสเข้าใช้งานครั้งแรก (เก็บเฉพาะค่าแฮช ไม่เก็บรหัสจริง) */
+/* PayapD+: หน้าใส่รหัสเข้าใช้งานครั้งแรก (เก็บเฉพาะค่าแฮช ไม่เก็บรหัสจริง) */
 (function(){
   var QR=(document.currentScript&&document.currentScript.src||'ui/gate.js').replace(/gate\.js.*$/,'img/contact-qr.jpg');
   var KEY='payap.auth', HASH='a932df144f87a2a6bf527cbc1d04bf2b63b54f3fead84d015708661d49f25f27', SALT='payapkuytok|';
@@ -43,7 +43,7 @@
     if(document.getElementById('gate')) return;
     var g=document.createElement('div'); g.id='gate'; g.setAttribute('role','dialog'); g.setAttribute('aria-modal','true'); g.setAttribute('aria-label','เข้าสู่ระบบ');
     g.innerHTML='<form autocomplete="on" novalidate><div class="g-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>'
-     +'<h1>PAYAP<i>kuytok</i></h1><p>ใส่รหัสเข้าใช้งานครั้งแรก ครั้งต่อไปเข้าได้เลยไม่ต้องใส่อีก</p>'
+     +'<h1>Payap<i>D+</i></h1><p>ใส่รหัสเข้าใช้งานครั้งแรก ครั้งต่อไปเข้าได้เลยไม่ต้องใส่อีก</p>'
      +'<label for="gate-pw">รหัสเข้าใช้งาน</label><div class="g-in"><input id="gate-pw" type="password" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="gate-err">'
      +'<button type="button" class="g-eye" aria-label="แสดงหรือซ่อนรหัส"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div>'
      +'<div class="g-err" id="gate-err" role="alert"></div><button class="g-go" type="submit">เข้าสู่ระบบ</button><small>เครื่องนี้จะจำไว้ให้หลังเข้าครั้งแรก</small><div class="g-qr"><img src="'+QR+'" alt="คิวอาร์โค้ดติดต่อขอรหัส" width="132" height="132"><div><b>หมายเหตุ</b><span>ใครอยากได้รหัส ติดต่อได้โดยสแกนคิวอาร์โค้ดนี้</span></div></div></form>';

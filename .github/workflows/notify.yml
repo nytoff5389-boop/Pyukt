@@ -23,7 +23,7 @@ jobs:
             const fs=require("fs");
             const now=JSON.parse(fs.readFileSync("updates.json","utf8")), old=JSON.parse(fs.readFileSync("old.json","utf8"));
             const seen=new Set(old.map(u=>u.id)), fresh=now.filter(u=>!seen.has(u.id)).sort((a,b)=>a.id-b.id).slice(-3);
-            fs.writeFileSync("msgs.json",JSON.stringify(fresh.map(u=>({topic:process.env.TOPIC,title:"PAYAPkuytok: "+u.t,message:u.m||u.t,tags:["bell"],click:new URL(u.h||"",process.env.SITE).href}))));
+            fs.writeFileSync("msgs.json",JSON.stringify(fresh.map(u=>({topic:process.env.TOPIC,title:"PayapD+: "+u.t,message:u.m||u.t,tags:["bell"],click:new URL(u.h||"",process.env.SITE).href}))));
             console.log("new updates:",fresh.length);'
           # รอให้เว็บอัปเดตเสร็จก่อน คนกดแจ้งเตือนแล้วจะเจอหน้าใหม่
           sleep 60

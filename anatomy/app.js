@@ -2214,7 +2214,7 @@ function setHTML(){
    <div class="sec"><div><h2>ทั่วไป</h2></div></div>
    <div class="panel">
     <div class="setrow col"><span><b>ระดับโจทย์เริ่มต้น</b><small>ใช้กับปุ่มเริ่มทำโจทย์ทุกที่</small></span>${lvSeg(ST.diff)}</div>
-    <div class="setrow"><span><b>โหมดมืด</b><small>ใช้ร่วมกันทั้งเว็บ PAYAPkuytok</small></span><button class="sw rp ${ST.theme==='dark'?'on':''}" data-act="theme" role="switch" aria-label="โหมดมืด" aria-checked="${ST.theme==='dark'}"></button></div>
+    <div class="setrow"><span><b>โหมดมืด</b><small>ใช้ร่วมกันทั้งเว็บ PayapD+</small></span><button class="sw rp ${ST.theme==='dark'?'on':''}" data-act="theme" role="switch" aria-label="โหมดมืด" aria-checked="${ST.theme==='dark'}"></button></div>
     <div class="setrow"><span><b>เสียงตอนกด</b><small>เสียงสั้นๆ เมื่อกดปุ่มและตอบ</small></span><button class="sw rp ${ST.sound?'on':''}" data-act="sound" data-silent="1" role="switch" aria-label="เสียงตอนกด" aria-checked="${ST.sound}"></button></div>
    </div>
    <button class="danger rp" data-act="reset">${I.reset} ล้างคะแนน ประวัติ และข้อที่ผิดทั้งหมด</button></div>`;

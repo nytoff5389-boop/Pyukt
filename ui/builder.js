@@ -1,4 +1,4 @@
-/* PAYAPkuytok · หน้าต่างจัดชุดโจทย์ (ระดับ บท หัวข้อ) ใช้ร่วมกันใน Biochem และเคมีฟิสิกส์ แบบเดียวกับ Anatomy
+/* PayapD+ · หน้าต่างจัดชุดโจทย์ (ระดับ บท หัวข้อ) ใช้ร่วมกันใน Biochem และเคมีฟิสิกส์ แบบเดียวกับ Anatomy
    PKBuilder.open({eyebrow,title,chapters:[{id,n}],topics:[{id,ch,n}],ch:[ids],tp:[ids],lv,onSave(st),onStart({tps,lv,title,ch})}) */
 (function(){
   var LVL=[{id:'mix',n:'ผสม',d:'สุ่มทุกระดับ'},{id:'easy',n:'ง่าย',d:'ความจำ ถามตรง'},{id:'mid',n:'ปานกลาง',d:'ความจำ และเชื่อมโยง'},{id:'hard',n:'ยาก',d:'วิเคราะห์'}];

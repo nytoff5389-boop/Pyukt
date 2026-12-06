@@ -1,4 +1,4 @@
-/* PAYAPkuytok · หน้าเว็บหลัก (แดชบอร์ด คลังสรุป ข้อสอบ บุ๊กมาร์ก ความก้าวหน้า) */
+/* PayapD+ · หน้าเว็บหลัก (แดชบอร์ด คลังสรุป ข้อสอบ บุ๊กมาร์ก ความก้าวหน้า) */
 (function(){
 'use strict';
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
@@ -72,7 +72,7 @@ const expHTML=(q,open)=>`<details class="exp" ${open?'open':''}><summary>${ic('l
 const NAV=[['','house','หน้าหลัก','Overview'],['library','library','อ่านหนังสือ','Study Library'],['exams','clipboard_check','ทำข้อสอบ','Practice Exams'],['progress','chart_no_axes_column','ความก้าวหน้า','Progress & Analytics']];
 function shell(){
   $('#app').innerHTML=`<aside class="side" aria-label="เมนูหลัก">
-    <a class="brand" href="#/" aria-label="PAYAPkuytok หน้าหลัก"><span class="lg">${ic('book_open_check')}</span><b>PAYAP<i>kuytok</i></b></a>
+    <a class="brand" href="#/" aria-label="PayapD+ หน้าหลัก"><span class="lg">${ic('book_open_check')}</span><b>Payap<i>D+</i></b></a>
     <nav class="nav">${NAV.map(n=>`<a href="#/${n[0]}" data-nav="${n[0]}" title="${n[2]}">${ic(n[1])}<span>${n[2]}</span></a>`).join('')}</nav>
     <div class="sp"></div><p class="cred">สรุปและข้อสอบ 4 วิชา<br>BI112 · PHT111 · PHB102 · PHB104</p></aside>
   <div class="main"><header class="top">
@@ -99,7 +99,7 @@ function render(){
   const v=$('#view'); v.style.animation='none'; void v.offsetWidth; v.style.animation='';
   const after=fn(v,a,b); if(typeof after==='function') after();
   if(!render.keep) scrollTo(0,0); render.keep=false;
-  document.title=(v.dataset.title?v.dataset.title+' · ':'')+'PAYAPkuytok';
+  document.title=(v.dataset.title?v.dataset.title+' · ':'')+'PayapD+';
 }
 const rerender=()=>{ render.keep=true; render(); };
 

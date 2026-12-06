@@ -1,4 +1,4 @@
-/* PAYAPkuytok · ชั้นหนังสือโค้ง 3 มิติ
+/* PayapD+ · ชั้นหนังสือโค้ง 3 มิติ
    สันหนังสือเรียงโค้งลึกเข้าไปสองข้าง เล่มที่เลือกหมุน 90 องศาหันปกออกมา
    ใช้ requestAnimationFrame วงเดียว + Web Animations API ไม่ใช้การจางด้วย opacity */
 (function(){
@@ -31,9 +31,9 @@
       var p=PAL[i%PAL.length], b=document.createElement('div'); b.className='bk'; b.dataset.i=i;
       b.style.setProperty('--c',p[0]); b.style.setProperty('--ct',p[1]);
       var cover='<div class="ph" style="background-image:url('+it.img+');background-position:'+(it.pos||'50% 50%')+'"></div><div class="hg"></div>'+
-        '<div class="bd"><small>'+esc(it.code)+' · '+esc(it.kind)+'</small><b>'+esc(it.t)+'</b><i>PAYAPkuytok</i></div>';
+        '<div class="bd"><small>'+esc(it.code)+' · '+esc(it.kind)+'</small><b>'+esc(it.t)+'</b><i>PayapD+</i></div>';
       b.innerHTML='<div class="f sp"><span class="cd">'+esc(it.code)+'</span><span class="tt">'+esc(it.short||it.t)+'</span><span class="no">'+esc(it.no)+'</span><i class="sd"></i></div>'+
-        '<div class="f cv">'+cover+'<i class="sd"></i></div><div class="f pe"><i class="sd"></i></div><div class="f bc"><span>PAYAPkuytok</span><i class="sd"></i></div>';
+        '<div class="f cv">'+cover+'<i class="sd"></i></div><div class="f pe"><i class="sd"></i></div><div class="f bc"><span>PayapD+</span><i class="sd"></i></div>';
       st.appendChild(b); return b;
     });
     var ticks=items.map(function(it,i){ var t=document.createElement('i'); if(groups.some(function(g){return g.i===i;})) t.className='mj'; rl.appendChild(t); return t; });
