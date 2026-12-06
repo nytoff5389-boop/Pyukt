@@ -1,10 +1,10 @@
 // PayapA+ · หน้าผิวหนังและเนื้อเยื่อ (บทที่ 2) — โมเดล 3D + หมุดชี้ + แผงข้อมูล + สไลด์
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796573635';
-import { buildModel } from './skin_models.js?v=1796573635';
-import { IMGS } from './skin_imgs.js?v=1796573635';
-import { ART } from './skin_art.js?v=1796573635';
+import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796574092';
+import { buildModel } from './skin_models.js?v=1796574092';
+import { IMGS } from './skin_imgs.js?v=1796574092';
+import { ART } from './skin_art.js?v=1796574092';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 if (window.HN_SPLASH) window.HN_SPLASH.step(60);   // โหลด three.js และข้อมูลเสร็จแล้ว
@@ -310,10 +310,10 @@ function applyArt() {
   const on = artMode(), id = cur.mv.id, A = ART[id];
   cur.M.root.visible = !on;
   for (const [f, a] of Object.entries(artObj)) { if (on && f === A.f) continue; if (a.root) a.root.visible = false; if (f !== A?.f) freeArt(f); }
-  $('#artCap').hidden = !on; $('#artLoad').hidden = true;
+  $('#artLoad').hidden = true;
   if (!on) return need();
-  $('#artCap').innerHTML = `<b>${esc(A.name)}</b><small>โมเดลโดย ${esc(A.by)} · <a href="${esc(A.url)}" target="_blank" rel="noopener">Sketchfab</a> · <a href="${esc(A.licurl)}" target="_blank" rel="noopener">${esc(A.lic)}</a></small><button class="press" id="artProc">แบบมีป้ายชื่อ</button>`;
-  $('#artProc').onclick = () => $('#tArt').click();
+
+
   const a = artOf(id);
   if (a?.root) { placeArt(a, id); a.root.visible = true; }
   else {
