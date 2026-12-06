@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#000000">
-<title>HUMnoi</title>
+<title>PayapA+</title>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796414081';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796566661';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -239,7 +239,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 
 
 /* ---------- lock screen ---------- */
-/* ---------- โลโก้ HUMnoi ---------- */
+/* ---------- โลโก้ PayapA+ ---------- */
 .logo{display:inline-flex;align-items:center;gap:.1em;font:800 58px/1 Inter,sans-serif;letter-spacing:-.035em;white-space:nowrap}
 .logo .l1{color:#fff}.logo .l2{background:var(--ac);color:#000;border-radius:.13em;padding:.03em .15em .09em}
 /* ---------- หน้ารหัสผ่าน ---------- */
@@ -273,6 +273,19 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 .sp-bar.wait i{width:30%!important;animation:spwait 1.1s ease-in-out infinite}@keyframes spwait{from{left:-30%}to{left:100%}}
 .sp-row{margin-top:12px;text-align:center;font-size:14px}.sp-row b{color:#fff;font-variant-numeric:tabular-nums}
 #spErr{margin-top:18px;color:#ff7a6b;font-size:13px}#spErr button{margin-top:10px;height:38px;padding:0 18px;border-radius:3px;background:var(--ac);color:#000;font-weight:600}
+.hd-nav a.navlink{position:relative;display:inline-flex;align-items:center;gap:7px;padding:0 18px;color:#fff;font:700 13px/1 Inter,"IBM Plex Sans Thai",sans-serif;letter-spacing:.03em;text-decoration:none;white-space:nowrap;flex:none}.hd-nav a.navlink svg{width:15px;height:15px;color:#9a9a9a}.hd-nav a.navlink:hover{background:#262626}.hd-nav a.navlink.on:after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:2px;background:var(--ac)}.hd-nav a.navlink.on svg{color:var(--ac)}
+@media (max-width:759px){.hd-nav a.navlink{padding:0 12px;font-size:12.5px}}
+/* ---------- ท่าทาง ---------- */
+.pzlive{background:var(--s2);border:1px solid var(--line2);border-radius:12px;padding:12px;margin:12px 0}
+.pzg{margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}.pzg-t{display:flex;align-items:baseline;gap:10px}.pzg-t b{font:800 30px/1 Inter,sans-serif;color:var(--ac);font-variant-numeric:tabular-nums;min-width:74px}.pzg-t span{color:var(--tx);font-weight:600;font-size:14px}
+.pzbar{position:relative;height:10px;border-radius:5px;background:var(--s3);margin:10px 0 6px;overflow:visible}.pzbar .f{position:absolute;top:0;bottom:0;background:var(--ac);border-radius:5px;opacity:.85}.pzbar .z{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--tx2)}.pzbar .c{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--ac);box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.pzlim{display:flex;justify-content:space-between;color:var(--tx2);font-size:11.5px}.pzparts{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:12.5px;color:var(--tx2)}.pzparts b{color:var(--tx)}
+.pzrom{margin:0;padding-left:18px}.pzrom li{margin:3px 0}.pzsrc{color:var(--tx2);font-size:12px;margin:6px 0 0}.pzmp{margin:8px 0;color:var(--tx2);font-size:13.5px}.pzmp b{color:var(--tx)}
+.pzph{min-height:46px}.pzph b{display:block;font-size:20px;color:var(--ac);line-height:1.2}.pzph span{color:var(--tx2);font-size:13.5px}
+.pzctl{display:flex;gap:8px;margin-top:10px}.pzctl button{flex:1;min-height:40px;border-radius:8px;background:var(--s3);color:var(--tx);font-weight:600}
+.pzdl{margin:0}.pzdl dt{font-weight:700;margin-top:8px;padding:2px 8px;border-radius:6px;display:inline-block;transition:background .2s,color .2s}.pzdl dd{margin:2px 0 0 8px;color:var(--tx2);font-size:13.5px}
+.pzdl dt.on{background:var(--ac);color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:7px 11px;border-radius:999px;background:var(--s3);color:var(--tx);font-size:13px}
 /* ---------- responsive ---------- */
 #scrim{display:none}
 @media (max-width:1099px){
@@ -311,7 +324,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 <body>
 <div id="lock" hidden>
   <form class="lk-card" id="lkForm" autocomplete="off">
-    <div class="logo"><span class="l1">HUM</span><span class="l2">noi</span></div>
+    <div class="logo"><span class="l1">Payap</span><span class="l2">A+</span></div>
     <h1>Password</h1>
     <label class="lk-f"><span>รหัสผ่าน</span><input id="lkIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="16" placeholder="รหัส 10 หลัก" aria-label="รหัสปลดล็อค" autocomplete="off"></label>
     <div class="lk-act"><button id="lkBtn" type="submit">ENTER</button></div>
@@ -322,7 +335,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="loading">
   <div class="sp-in">
-    <div class="logo"><span class="l1">HUM</span><span class="l2">noi</span></div>
+    <div class="logo"><span class="l1">Payap</span><span class="l2">A+</span></div>
     <p class="sp-sub">3D Anatomy · กระดูกและกล้ามเนื้อ</p>
     <div class="sp-bar wait" id="spBar"><i></i></div>
     <div class="sp-row"><b id="spPct"></b></div>
@@ -333,7 +346,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 /* หน้าดาวน์โหลด: เริ่มโหลดไฟล์โมเดลทันทีที่เปิดหน้า (ระหว่างกรอกรหัสก็โหลดอยู่เบื้องหลัง)
    แล้วส่งข้อมูลให้ app.js ใช้ต่อ ไม่ต้องโหลดซ้ำ */
 (function () {
-  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796414081', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796414081', sz: 2333912 }];
+  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796566661', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796566661', sz: 2333912 }];
   var $ = function (i) { return document.getElementById(i); }, got = {}, tot = 0, appReady = false, musOk = false, closed = false, t0 = Date.now();
   F.forEach(function (f) { tot += f.sz; got[f.k] = 0; });
   var mb = function (b) { return (b / 1048576).toFixed(1); };
@@ -413,20 +426,22 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 <div id="app">
   <header id="hd">
     <div class="hd-top">
-      <b class="ht-b">HUM<span>noi</span> ANATOMY</b>
-      <nav class="ht-l"><button data-go="bone">กระดูก</button><button data-go="mus">กล้ามเนื้อ</button><button data-bk="1">สมุดสรุปกระดูก</button><button data-bk="1:1">สไลด์ EP.1</button><button data-bk="2:1">สไลด์ EP.2</button><a href="../prompt/">Prompt ปักหมุด</a></nav>
+      <b class="ht-b">Payap<span>A+</span> ANATOMY</b>
+      <nav class="ht-l"><button data-go="bone">กระดูก</button><button data-go="mus">กล้ามเนื้อ</button><a href="skin.html">ผิวหนัง &amp; เนื้อเยื่อ</a><button data-bk="1">สมุดสรุปกระดูก</button><button data-bk="1:1">สไลด์ EP.1</button><button data-bk="2:1">สไลด์ EP.2</button><a href="../prompt/">Prompt ปักหมุด</a></nav>
       <small id="brandSub">ระบบกระดูกโครงร่าง · บทที่ 3</small>
     </div>
     <div class="hd-main">
       <button id="menu" aria-label="แสดง/ซ่อนสารบัญ" title="แสดง/ซ่อนสารบัญ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <button class="brand" id="brand" aria-label="หน้าแรก"><span class="l1">HUM</span><span class="l2">noi</span></button>
+      <button class="brand" id="brand" aria-label="หน้าแรก"><span class="l1">Payap</span><span class="l2">A+</span></button>
       <form class="search" id="sform" onsubmit="return false"><input id="q" placeholder="ค้นหา เช่น femur, biceps, ซี่โครง" autocomplete="off" enterkeyhint="search"><button type="submit" class="sbtn" aria-label="ค้นหา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></button><div id="res" class="scroll" hidden></div></form>
       <button id="focusBtn" class="hbtn press" title="ซ่อนแถบทั้งหมด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tx">เต็มจอ</span></button>
     </div>
     <div class="hd-nav scroll" id="modeSeg" role="tablist" aria-label="เลือกเนื้อหา">
       <button data-mode="bone" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4a2 2 0 1 0-3 2.6L15.4 17a2 2 0 1 0 2.6 3 2 2 0 1 0 1.4-2.6L9 7a2 2 0 0 0-1-3z"/></svg><span>กระดูก</span></button>
       <button data-mode="mus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c2-6 3-9 7-11 3-1.5 5 0 6 2-2 0-3 1-4 3-2 4-5 6-9 6z"/><path d="M9 14c1.5-1 3-1.5 5-1.5" stroke-opacity=".55"/></svg><span>กล้ามเนื้อ</span></button>
+      <a class="navlink" href="skin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8c3-2 6 2 9 0s6-2 9 0"/><path d="M3 13c3-2 6 2 9 0s6-2 9 0" stroke-opacity=".6"/><path d="M3 18c3-2 6 2 9 0s6-2 9 0" stroke-opacity=".35"/></svg><span>ผิวหนัง</span></a>
       <button data-dd="sec" class="ddb"><span>หมวดหมู่</span><svg class="car" viewBox="0 0 10 6"><path d="M0 0h10L5 6z" fill="currentColor"/></svg></button>
+      <button data-dd="pose" class="ddb"><span>ท่าทาง</span><svg class="car" viewBox="0 0 10 6"><path d="M0 0h10L5 6z" fill="currentColor"/></svg></button>
       <button data-dd="les" class="ddb"><span>บทเรียน</span><svg class="car" viewBox="0 0 10 6"><path d="M0 0h10L5 6z" fill="currentColor"/></svg></button>
       <button data-dd="book" class="nbook"><span>สมุด / สไลด์</span></button>
     </div>
@@ -455,6 +470,6 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="scrim"></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">สมุดสรุป Anatomy เล่ม 2</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="notebook.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสมุด"></div></div>
-<script type="module" src="app.js?v=1796414081"></script>
+<script type="module" src="app.js?v=1796566661"></script>
 </body>
 </html>
