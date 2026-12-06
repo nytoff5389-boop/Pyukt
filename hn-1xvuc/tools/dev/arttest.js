@@ -11,15 +11,15 @@ const { chromium, devices } = require('playwright'); const fs = require('fs');
     await p.waitForFunction(() => window.__skin && window.__skin.cur, null, { timeout: 60000 });
     const R = {};
     // หน้าแรก = skin → โมเดลศิลปิน
-    await p.waitForFunction(() => __skin.art.skin && __skin.art.skin.root, null, { timeout: 60000 });
-    R.skin = await p.evaluate(() => ({ procVisible: __skin.cur.M.root.visible, artVisible: __skin.art.skin.root.visible, cap: !document.getElementById('artCap').hidden, pins: document.querySelectorAll('#labels .lbl').length, tArt: document.querySelector('#tArt span').textContent, tLabels: getComputedStyle(document.getElementById('tLabels')).display }));
+    await p.waitForFunction(() => __skin.artOf('skin') && __skin.artOf('skin').root, null, { timeout: 60000 });
+    R.skin = await p.evaluate(() => ({ procVisible: __skin.cur.M.root.visible, artVisible: __skin.artOf('skin').root.visible, bg: getComputedStyle(document.getElementById('stage')).backgroundColor, cap: !document.getElementById('artCap').hidden, pins: document.querySelectorAll('#labels .lbl').length, tArt: document.querySelector('#tArt span').textContent, tLabels: getComputedStyle(document.getElementById('tLabels')).display }));
     // epidermis → โหลด Sieben
     await p.evaluate(() => __skin.open('epidermis'));
-    await p.waitForFunction(() => __skin.art.epidermis && __skin.art.epidermis.root && __skin.art.epidermis.root.visible, null, { timeout: 60000 });
-    R.epi = await p.evaluate(() => { const b = new (__skin.cam.position.constructor)(); return { skinArtHidden: !__skin.art.skin.root.visible, camDist: __skin.cam.position.distanceTo(__skin.ctl.target).toFixed(3), R: __skin.cur.R.toFixed(3) }; });
+    await p.waitForFunction(() => __skin.artOf('epidermis') && __skin.artOf('epidermis').root && __skin.artOf('epidermis').root.visible, null, { timeout: 60000 });
+    R.epi = await p.evaluate(() => { const b = new (__skin.cam.position.constructor)(); return { skinFreed: !__skin.artOf('skin'), loaded: Object.keys(__skin.art), camDist: __skin.cam.position.distanceTo(__skin.ctl.target).toFixed(3), R: __skin.cur.R.toFixed(3) }; });
     // สลับเป็นแบบมีป้าย
     await p.evaluate(() => document.getElementById('tArt').click()); await p.waitForTimeout(300);
-    R.proc = await p.evaluate(() => ({ proc: __skin.st.proc, procVisible: __skin.cur.M.root.visible, artVisible: __skin.art.epidermis.root.visible, pins: document.querySelectorAll('#labels .lbl').length, cap: !document.getElementById('artCap').hidden }));
+    R.proc = await p.evaluate(() => ({ proc: __skin.st.proc, procVisible: __skin.cur.M.root.visible, artVisible: __skin.artOf('epidermis').root.visible, pins: document.querySelectorAll('#labels .lbl').length, cap: !document.getElementById('artCap').hidden }));
     // แตะชิปส่วนประกอบตอนอยู่โหมดศิลปิน → ไปโมเดลมีป้าย + โฟกัส
     await p.evaluate(() => { document.getElementById('tArt').click(); }); await p.waitForTimeout(200);
     await p.evaluate(() => document.querySelector('#pbody [data-part]').click()); await p.waitForTimeout(200);

@@ -24,7 +24,7 @@ nav ol{columns:2;column-gap:28px;padding-left:20px}@media (max-width:640px){nav 
 <body>
 <main>
 <h1>PayapA+ — Handoff สำหรับเซสชันใหม่</h1>
-<p class="mut">อัปเดต 2026-12-06 · สรุปทุกอย่างที่ต้องรู้เพื่อทำงานต่อ (ไม่มีรหัสผ่าน โทเคน หรือข้อมูลส่วนตัวในไฟล์นี้)</p>
+<p class="mut">อัปเดต 2026-12-06 (รอบ 2) · สรุปทุกอย่างที่ต้องรู้เพื่อทำงานต่อ (ไม่มีรหัสผ่าน โทเคน หรือข้อมูลส่วนตัวในไฟล์นี้)</p>
 
 <div class="card warn">
 <b>อ่านก่อน</b>
@@ -73,7 +73,7 @@ nav ol{columns:2;column-gap:28px;padding-left:20px}@media (max-width:640px){nav 
 <tr><td><code>build.txt</code></td><td>เลข build ปัจจุบัน — หน้าเว็บเช็กไฟล์นี้แล้วรีโหลดเองเมื่อมีเวอร์ชันใหม่</td></tr>
 <tr><td><code>tools/stamp.sh</code></td><td>ใส่เลข <code>?v=</code> ใหม่ใน index.html app.js skin.html skin.js + build.txt — <b>รันทุกครั้งก่อน commit</b></td></tr>
 <tr><td><code>tools/build_glb.py</code>, <code>build_muscles.py</code>, <code>landmarks.py</code>, <code>build.sh</code></td><td>สคริปต์สร้าง skeleton.glb / muscles.glb / landmarks (งานเก่า)</td></tr>
-<tr><td><code>tools/dev/</code></td><td>สคริปต์ที่ใช้ในเซสชันนี้: ค้นรูป Commons (<code>wmsearch.py</code>, <code>wminfo.py</code>), ดาวน์โหลด (<code>commons_dl.py</code>), สร้าง timg + skin_imgs.js (<code>build_imgs.py</code>), ดาวน์โหลด Sketchfab (<code>sfget.py</code>), ทดสอบ (<code>arttest.js</code>, <code>sesstest.js</code>), พรีวิวโมเดล (<code>prev.html/js</code>), metadata (<code>commons_info.json</code>, <code>sketchfab_meta.json</code>) — path ในสคริปต์ชี้ scratchpad เดิม ต้องแก้ path ก่อนใช้</td></tr>
+<tr><td><code>tools/dev/</code></td><td>สคริปต์ที่ใช้ในเซสชันนี้: ค้นรูป Commons (<code>wmsearch.py</code>, <code>wminfo.py</code>), ดาวน์โหลด (<code>commons_dl.py</code>), สร้าง timg + skin_imgs.js (<code>build_imgs.py</code>), ดาวน์โหลด Sketchfab (<code>sfget.py</code>), ทดสอบ (<code>arttest.js</code>, <code>arttest2.js</code>, <code>sesstest.js</code>), พรีวิวโมเดล (<code>prev.html/js</code>), metadata (<code>commons_info.json</code>, <code>sketchfab_meta.json</code>) — path ในสคริปต์ชี้ scratchpad เดิม ต้องแก้ path ก่อนใช้</td></tr>
 </table>
 
 <h2 id="deploy">3. ขั้นตอน commit → PR → merge (“เมิจ”)</h2>
@@ -127,26 +127,28 @@ gh api repos/nytoff5389-boop/Pyukt/actions/runs?per_page=3   # ดูว่า p
 <h2 id="skin">6. หน้าผิวหนัง: 3 โหมดการแสดงผล</h2>
 <table>
 <tr><th>โหมด</th><th>หัวข้อ</th><th>พฤติกรรม</th></tr>
-<tr><td><b>โมเดลศิลปิน</b> (ค่าเริ่มต้นถ้ามีใน <code>ART</code>)</td><td>skin, epidermis, e-sco, e-gland, e-pseudo, e-trans</td><td>โหลด GLB (GLTFLoader + MeshoptDecoder) ปรับขนาด/ตำแหน่งให้ตรงกับโมเดลจำลอง · แสดงเครดิต <code>#artCap</code> · ไม่มีหมุด · ปุ่ม “แบบมีป้ายชื่อ” / dock <code>#tArt</code> สลับไปโมเดลจำลอง · แตะชื่อส่วนในแผง → สลับเป็นโมเดลมีป้ายและโฟกัสส่วนนั้น (<code>st.proc</code>)</td></tr>
+<tr><td><b>โมเดลศิลปิน</b> (ค่าเริ่มต้นถ้ามีใน <code>ART</code>)</td><td>skin, hair, glands, epidermis, e-sco, e-gland, e-pseudo, e-trans</td><td>โหลด GLB (GLTFLoader + MeshoptDecoder) ปรับขนาด/ตำแหน่งให้ตรงกับโมเดลจำลอง · แสดงเครดิต <code>#artCap</code> · ไม่มีหมุด · ปุ่ม “แบบมีป้ายชื่อ” / dock <code>#tArt</code> สลับไปโมเดลจำลอง · แตะชื่อส่วนในแผง → สลับเป็นโมเดลมีป้ายและโฟกัสส่วนนั้น (<code>st.proc</code>)</td></tr>
 <tr><td><b>รูปจริง</b> (ถ้ามีใน <code>IMGS</code>)</td><td>nail, e-ssq, e-scu, e-sqnk, e-scub, e-scol, c-loose, c-dirr, c-dreg, c-adipose</td><td><code>#stage.imgmode</code> ซ่อน canvas · ตัวดูรูป <code>#iv</code>: สองนิ้ว pinch-zoom, ลากเลื่อน, แตะสองครั้งขยาย 2.5× / กลับพอดีจอ, ล้อเมาส์, ปุ่ม − + ⤢, thumbnail, คำบรรยาย+เครดิต · ปุ่ม “โมเดล 3D” (<code>st.v3d</code>) และ dock <code>#tImg</code> “รูปจริง” สลับกลับ</td></tr>
-<tr><td><b>โมเดลจำลองมีป้ายชื่อ</b></td><td>ทุกหัวข้อ (hair, glands, e-sco…, e-sqk ใช้โหมดนี้เป็นหลัก)</td><td>โมเดล procedural จาก <code>skin_models.js</code> พร้อมหมุดชื่อ แตะเลือกส่วน X-ray แอนิเมชันยืด–หด (transitional)</td></tr>
+<tr><td><b>โมเดลจำลองมีป้ายชื่อ</b></td><td>ทุกหัวข้อ (e-sqk ใช้โหมดนี้เป็นหลัก)</td><td>โมเดล procedural จาก <code>skin_models.js</code> พร้อมหมุดชื่อ แตะเลือกส่วน X-ray แอนิเมชันยืด–หด (transitional)</td></tr>
 </table>
-<p class="mut">แผงข้อมูลด้านขวา/ล่างแสดงเนื้อหาจากสไลด์บทที่ 2 + ปุ่มเปิดหน้าสไลด์ + หัวข้อ “ที่มาของโมเดล 3D” / “ที่มาของรูป”</p>
+<p class="mut">ฉากหลังของหน้าผิวหนังมี<b>ระบบสลับ 2 โทน</b>: สว่าง = เทาอ่อน #d6d8db (ค่าเริ่มต้น เห็นเส้นขนสีเข้ม) / มืด = ดำ — ปุ่ม dock <code>#tBg</code> “พื้นหลัง” และปุ่ม ◐ <code>#ivBg</code> ในตัวดูรูป · จำค่าใน <code>localStorage['pa-bg']</code> และตั้ง class <code>html.bg-dark</code> ตั้งแต่ &lt;head&gt; กันกระพริบ · CSS var <code>--stg</code> · JS <code>BG</code>/<code>setBg()</code> เปลี่ยน scene.background สีเส้นชี้ป้าย และสีเข็มหมุด · แผงข้อมูลด้านขวา/ล่างแสดงเนื้อหาจากสไลด์บทที่ 2 + ปุ่มเปิดหน้าสไลด์ + หัวข้อ “ที่มาของโมเดล 3D” / “ที่มาของรูป”</p>
 
 <h2 id="credits">7. แหล่งที่มาโมเดลและรูป</h2>
-<h3>โมเดล 3D (Sketchfab)</h3>
+<h3>โมเดล 3D (Sketchfab) — เวอร์ชันรายละเอียดเต็ม</h3>
 <table>
 <tr><th>หัวข้อ</th><th>ไฟล์</th><th>โมเดล / ผู้สร้าง</th><th>สัญญาอนุญาต</th></tr>
-<tr><td>skin</td><td>tart/skin-iqcenter.glb (2.7 MB)</td><td><a href="https://sketchfab.com/3d-models/anatomy-of-the-skin-bf864eec8ba4422c83817b12613a6e64">Anatomy of the Skin</a> — iqcenter</td><td>CC BY 4.0</td></tr>
-<tr><td>epidermis</td><td>tart/epidermis-sieben.glb (2.9 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-skin-reduced-file-size-3e37ced587c346a3b1e08c8e2586e1bf">Epithelium of the Skin (reduced)</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
-<tr><td>e-sco</td><td>tart/duodenum-sieben.glb (4.3 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-duodenum-reduced-file-size-5085c74a8ec74c5d911726a4f2247eaf">Epithelium of the Duodenum (reduced)</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
-<tr><td>e-gland</td><td>tart/colon-sieben.glb (3.6 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-colon-reduced-file-size-37437a8fe99f48eda1bc8dd26aa80e02">Epithelium of the Colon (reduced)</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
-<tr><td>e-pseudo</td><td>tart/trachea-sieben.glb (5.2 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-trachea-reduced-file-size-e6a90e7f97da4b72a3f49d2b6b3a04bd">Epithelium of the Trachea (reduced)</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
-<tr><td>e-trans</td><td>tart/bladder-sieben.glb (2.1 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-bladder-reduced-file-size-d7a4772c99334b88a86cc8862ba2c48d">Epithelium of the Bladder (reduced)</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
+<tr><td>skin, hair, glands</td><td>tart/skin-carranza.glb (13.9 MB, 1.09M verts)</td><td><a href="https://sketchfab.com/3d-models/skin-diagram-cross-section-2a3ce982ddad4380a030a4fa406f251b">Skin Diagram Cross-Section</a> — carranzamerojennifer</td><td>CC BY 4.0</td></tr>
+<tr><td>epidermis</td><td>tart/epidermis-sieben-full.glb (7.9 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-skin-the-epidermis-d3b554d33c3d4008a1fbbd12927fc2d1">Epithelium of the skin: The Epidermis</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
+<tr><td>e-sco</td><td>tart/duodenum-sieben-full.glb (10.4 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-duodenum-9e24c98f1e924d40a274acb03428fab4">Epithelium of the Duodenum</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
+<tr><td>e-gland</td><td>tart/colon-sieben-full.glb (14.1 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-colon-8973d00c48b848c08beb9d1ff01bdb0e">Epithelium of the Colon</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
+<tr><td>e-pseudo</td><td>tart/trachea-sieben-full.glb (9.8 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-trachea-cb418d1b3f234f04bd3e17075970b222">Epithelium of the Trachea</a> — Sieben Medical Art</td><td>CC BY 4.0</td></tr>
+<tr><td>e-trans</td><td>tart/bladder-sieben-full.glb (7.4 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-bladder-a5174dcebd2e478d88b65a85a500c344">Epithelium of the Bladder</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
 </table>
 <ul>
-<li>บีบอัดด้วย <code>gltf-transform optimize --compress meshopt --simplify false --texture-compress webp --texture-size 1024</code> (ไม่ลดรายละเอียด/ไม่แก้รูปทรง — โมเดล ND ใช้ตามต้นฉบับ, การบีบอัดเป็น technical modification ที่ CC 4.0 อนุญาต) · เว็บนี้ไม่แสวงกำไร (NC)</li>
-<li>ดูแล้วไม่ใช้ (หน้าตาการ์ตูนเกินไป): Adipose Fat Cell UGA, Melanocyte UGA, Single hair follicle (mixistudios), Fibroblast, Macrophage · ตัวเลือกอื่นที่เคยเจอ: Skin Cross Section Model (iqcenter, 1.6M faces), GLS Perivascular Adipose (CC BY, 24 MB), Sieben epidermis เวอร์ชันเต็ม (1.3M faces)</li>
+<li>ผู้ใช้ขอ “รายละเอียดครบที่สุด เหมือนจริงที่สุด” → ใช้เวอร์ชันเต็ม (ไม่ใช่ reduced file size) · บีบอัดด้วย <code>gltf-transform optimize --compress meshopt --simplify false --texture-compress webp --texture-size 2048</code> (ไม่ลดรายละเอียด/ไม่แก้รูปทรง — ND ใช้ตามต้นฉบับ, การบีบอัดเป็น technical modification ที่ CC 4.0 อนุญาต) · เว็บไม่แสวงกำไร (NC)</li>
+<li>โหลดทีละไฟล์ตามหัวข้อ และปล่อยหน่วยความจำ (dispose) ไฟล์ก่อนหน้าเมื่อเปลี่ยนหัวข้อ (<code>freeArt</code>) — skin/hair/glands ใช้ไฟล์เดียวกัน · <code>view</code> ใน <code>skin_art.js</code> = มุมกล้องเริ่มต้นที่เลือกจากการเรนเดอร์</li>
+<li>ลองแล้วไม่ใช้: iqcenter Anatomy of the Skin / Skin Cross Section Model (เส้นเกินลอย), eLearningUMCG Anatomy of the skin (NC-SA, มีป้ายตัวหนังสือฝังในโมเดล), saanatomy Connective Tissue (ชิ้นส่วนกระจาย), UGA Adipose/Melanocyte, hair follicle (การ์ตูน), RoomEnvironment env map (ทำโมเดล Sieben ซีดขาว)</li>
+<li>หลอดเลือดในโมเดลผิวหนังเป็นสีเข้มตามเท็กซ์เจอร์ต้นฉบับ (ไม่ใช่บั๊ก)</li>
 </ul>
 <h3>รูปจริง (Wikimedia Commons)</h3>
 <p>รายการเต็ม (ไฟล์ คำบรรยาย ผู้สร้าง สัญญาอนุญาต ลิงก์ต้นฉบับ) อยู่ใน <code>hn-1xvuc/skin_imgs.js</code> และแสดงในแผง “ที่มาของรูป” ของแต่ละหัวข้อ · แหล่งหลัก: Laboratoires Servier (Smart-Servier, CC BY-SA 3.0), BruceBlaus/Blausen (CC BY 3.0), OpenStax (CC BY 3.0), Berkshire Community College Bioscience Image Library (CC0), Echinaceapallida (CC BY-SA 4.0), Veeresh likhitha (CC BY-SA 4.0)</p>
@@ -161,7 +163,7 @@ gh api repos/nytoff5389-boop/Pyukt/actions/runs?per_page=3   # ดูว่า p
 
 <h2 id="todo">9. งานค้าง / ไอเดียต่อ</h2>
 <ul>
-<li>หัวข้อที่ยังเป็นโมเดลจำลองอย่างเดียว: hair, glands, e-sqk (keratinized) — ค้นโมเดลศิลปิน (CC BY/BY-NC-ND) หรือรูป Commons เพิ่ม</li>
+<li>หัวข้อที่ยังเป็นโมเดลจำลองอย่างเดียว: e-sqk (keratinized) — ค้นโมเดลศิลปิน (CC BY/BY-NC-ND) หรือรูป Commons เพิ่ม</li>
 <li>หัวข้อรูปจริงอาจหาโมเดลศิลปินมาแทนได้ภายหลัง (เช่น adipose ที่สวยกว่า, nail)</li>
 <li>โมเดลศิลปินยังไม่มีป้ายชื่อบนตัวโมเดล — ถ้าต้องการ อาจเพิ่มหมุดตำแหน่งเองแบบแยก layer (ห้ามแก้ไฟล์ ND)</li>
 <li>หน้า skin.html เปิดแท็บใหม่จะเริ่มที่หัวข้อผิวหนัง (ไม่ redirect ไปหน้ากระดูก) — ถ้าผู้ใช้อยากให้ไปหน้าแรกเสมอ แก้ที่สคริปต์ <code>pa-seen</code> ใน skin.html</li>
@@ -174,6 +176,8 @@ gh api repos/nytoff5389-boop/Pyukt/actions/runs?per_page=3   # ดูว่า p
 <li>ย้ายมา repo Pyukt (<code>hn-1xvuc/</code>) — PR #1</li>
 <li>หน้าโหลด PayapA+ บน skin.html — PR #2</li>
 <li>โมเดลศิลปิน Sketchfab 6 หัวข้อ + รูปจริง Commons 10 หัวข้อ (pinch-zoom) + หน้าโหลดครั้งเดียวต่อแท็บ/กลับหน้าที่ค้าง + ไฟล์นี้ — PR #3</li>
+<li>ฉากหลังเทาอ่อนในหน้าผิวหนัง + เปลี่ยนเป็นโมเดลรายละเอียดเต็ม (skin ใหม่จาก carranzamerojennifer ใช้กับ hair/glands ด้วย) + โหลดทีละไฟล์ — PR #4</li>
+<li>ระบบสลับฉากหลัง มืด (ดำ) / สว่าง (เทาอ่อน) ในหน้าผิวหนัง — รวมใน PR #4</li>
 </ol>
 </main>
 </body>

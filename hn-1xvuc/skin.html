@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#000000">
 <title>PayapA+ · ผิวหนังและเนื้อเยื่อ</title>
+<script>/* โทนฉากหลังของเวที: สว่าง (เทาอ่อน) หรือ มืด (ดำ) จำค่าไว้ในเครื่อง */
+try { if (localStorage.getItem('pa-bg') === 'dark') document.documentElement.classList.add('bg-dark'); } catch (e) { }</script>
+<style>:root{--stg:#d6d8db;--stg-tx:#4a4d52}html.bg-dark{--stg:#000;--stg-tx:#a1a1a6}</style>
 <script>/* หน้าโหลดแสดงครั้งเดียวต่อการเปิดแท็บ: โหลดเสร็จแล้ว รีเฟรช/สลับหน้า/แอปถูกโหลดใหม่ จะไม่ขึ้นหน้าโหลดอีก
    และกลับไปหน้าที่ค้างไว้ (sessionStorage อยู่จนกว่าจะปัดปิดแท็บ) · เปิดแท็บใหม่ = เริ่มที่ท่ามาตรฐาน (หน้าแรก) */
 (function () { var S = null; try { S = window.sessionStorage; S.getItem('x'); } catch (e) { S = null; }
@@ -17,7 +20,7 @@
 })();</script>
 <style>.nosplash #loading{display:none!important}</style>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796572856';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796573635';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +42,7 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #app{position:fixed;inset:0;display:grid;grid-template-columns:var(--nav) 1fr var(--pn);grid-template-rows:calc(var(--hd) + var(--st)) minmax(0,1fr);grid-template-areas:"hd hd hd" "nav stage panel"}
 #hd{grid-area:hd;display:flex;flex-direction:column;padding-top:var(--st);background:#000;z-index:20;min-width:0}
 #nav{grid-area:nav;border-right:1px solid var(--line);background:var(--s1);padding:10px 10px calc(24px + var(--sb)) calc(10px + var(--sl));min-height:0}
-#stage{grid-area:stage;position:relative;overflow:hidden;background:#000;min-height:0}
+#stage{grid-area:stage;position:relative;overflow:hidden;background:var(--stg);min-height:0;transition:background .25s}
 #panel{grid-area:panel;border-left:1px solid var(--line);background:var(--s1);display:flex;flex-direction:column;min-height:0;z-index:15}
 
 /* ---------- header ---------- */
@@ -107,6 +110,7 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #labels{position:absolute;inset:0;pointer-events:none}
 .lbl{position:absolute;left:0;top:0;pointer-events:auto;overflow:hidden;font:600 12.5px/1.2 var(--f);color:#111;background:rgba(244,244,246,.95);border:0;padding:5px 10px;border-radius:7px;white-space:nowrap;will-change:transform;animation:lblin .35s both;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.lbl{box-shadow:0 0 0 1px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.25)}
 .lbl.dim{background:#3a3a40;color:#c9c9cf;opacity:.8}
 .lbl.foc{background:var(--ac)!important;color:#1a1006!important;opacity:1}
 .lbl.ln{background:#111114;color:#f2f2f2;border:1px solid #3a3a40;font-weight:500;font-size:13px;padding:6px 10px;box-shadow:none}
@@ -167,14 +171,14 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #tBook{background:#1d1a16;border-color:#3b3226}
 /* toast */
 /* ภาพจริงแทนโมเดล (pinch-zoom) */
-#iv{position:absolute;inset:0;z-index:4;background:#050506;display:none}
+#iv{position:absolute;inset:0;z-index:4;background:var(--stg);display:none;transition:background .25s}
 #stage.imgmode #iv{display:block}
 #stage.imgmode #cvs,#stage.imgmode #lines,#stage.imgmode #labels,#stage.imgmode #viewbar,#stage.imgmode #dock{display:none}
 #ivVp{position:absolute;left:0;right:0;top:var(--ivt,60px);bottom:var(--ivb,0px);overflow:hidden;touch-action:none;cursor:grab}
 #ivVp:active{cursor:grabbing}
-#ivImg{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none;-webkit-user-drag:none;opacity:0;transition:opacity .25s;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#fff}
+#ivImg{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none;-webkit-user-drag:none;opacity:0;transition:opacity .25s;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.22);background:#fff}
 #ivImg.ok{opacity:1}
-#ivSpin{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);color:var(--tx3);font-size:13px;pointer-events:none}
+#ivSpin{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);color:var(--stg-tx);font-size:13px;pointer-events:none}
 #ivBar{position:absolute;left:12px;right:12px;bottom:calc(var(--ivb,0px) + 10px);display:flex;flex-direction:column;gap:8px;pointer-events:none;z-index:5}
 #ivBar>*{pointer-events:auto}
 #ivCap{align-self:flex-start;max-width:min(680px,100%);background:rgba(13,13,15,.88);border:1px solid var(--line2);border-radius:12px;padding:7px 12px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -202,6 +206,8 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #artLoad{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;background:rgba(13,13,15,.9);border:1px solid var(--line2);border-radius:12px;padding:10px 16px;font-size:13px;color:var(--tx2);pointer-events:none}
 #tArt{background:#1a1622;border-color:#342a45}
 @media (max-width:759px){#artCap{bottom:calc(30dvh + 60px);max-width:calc(100% - 90px)}}
+#tBg .bgi{fill:currentColor}
+.ivz .ivbg{font-size:17px}
 #tImg{background:#16191d;border-color:#26303b}
 @media (max-width:759px){#ivTh{max-width:100%}.ivrow{flex-wrap:wrap}#ivCap b{font-size:12.5px}.ivz button{min-width:36px;height:36px}}
 #toast{position:absolute;left:50%;top:64px;transform:translate(-50%,-10px);opacity:0;pointer-events:none;z-index:8;background:#1c1c20;border:1px solid var(--line2);border-left:3px solid var(--ac);border-radius:10px;padding:9px 14px;max-width:min(440px,calc(100% - 32px));box-shadow:0 12px 30px rgba(0,0,0,.6);transition:opacity .2s,transform .25s cubic-bezier(.3,.7,.4,1.3)}
@@ -465,7 +471,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
   <main id="stage">
     <canvas id="cvs"></canvas><svg id="lines"></svg><div id="labels"></div>
     <div id="iv"><div id="ivVp" aria-label="ภาพประกอบ ซูมด้วยสองนิ้ว"><img id="ivImg" alt="" draggable="false"></div><div id="ivSpin">กำลังโหลดรูป…</div><div id="ivHint">ใช้สองนิ้วถ่างเพื่อซูม · ลากเพื่อเลื่อน · แตะสองครั้งเพื่อขยาย</div>
-      <div id="ivBar"><div id="ivCap"></div><div class="ivrow"><div id="ivTh" class="scroll"></div><div class="ivz"><button id="ivOut" aria-label="ซูมออก">−</button><span class="ivp" id="ivPct">100%</span><button id="ivIn" aria-label="ซูมเข้า">+</button><button id="ivFit" aria-label="พอดีจอ">⤢</button><button class="iv3d" id="ivTo3d">โมเดล 3D</button></div></div></div>
+      <div id="ivBar"><div id="ivCap"></div><div class="ivrow"><div id="ivTh" class="scroll"></div><div class="ivz"><button id="ivOut" aria-label="ซูมออก">−</button><span class="ivp" id="ivPct">100%</span><button id="ivIn" aria-label="ซูมเข้า">+</button><button id="ivFit" aria-label="พอดีจอ">⤢</button><button id="ivBg" class="ivbg" aria-label="สลับพื้นหลัง มืด/สว่าง">◐</button><button class="iv3d" id="ivTo3d">โมเดล 3D</button></div></div></div>
     </div>
     <div id="artCap" hidden></div><div id="artLoad" hidden></div>
     <div id="crumbs"></div>
@@ -476,6 +482,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
       <button class="dk" id="tXray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4" stroke-opacity=".6"/><path d="M4 16l8 4 8-4" stroke-opacity=".35"/></svg><span>ชั้นผิว</span><small></small></button>
       <button class="dk" id="tAnim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg><span>ยืด–หด</span><small></small></button>
       <button class="dk" id="tBook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>สไลด์</span><small></small></button>
+      <button class="dk" id="tBg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><path class="bgi" stroke="none" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg><span>พื้นหลัง</span><small></small></button>
       <button class="dk" id="tArt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>โมเดลศิลปิน</span><small></small></button>
       <button class="dk" id="tImg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg><span>รูปจริง</span><small></small></button>
     </div>
@@ -486,6 +493,6 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="scrim"></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">บทที่ 2 เนื้อเยื่อ · ระบบปกคลุมร่างกาย</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="tissues.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสไลด์"></div></div>
-<script type="module" src="skin.js?v=1796572856"></script>
+<script type="module" src="skin.js?v=1796573635"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
   for (const u of process.argv.slice(2)) {
     await p.goto('http://localhost:8768/prev.html?f=sfopt/' + u + '.glb');
     await p.waitForFunction(() => document.title.startsWith('done') || document.title.startsWith('err'), null, { timeout: 120000 });
-    console.log(u, await p.title()); await p.screenshot({ path: 'pv-' + u.slice(0, 6) + '.png' });
+    console.log(u, await p.title()); await p.screenshot({ path: (process.env.PV || 'pv-') + u.slice(0, 6) + '.png' });
   }
   await b.close();
 })();

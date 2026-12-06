@@ -1,0 +1,21 @@
+const { chromium, devices } = require('playwright'); const fs = require('fs');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  const c = await b.newContext({ ...devices['iPad Pro 11'], deviceScaleFactor: 1 });
+  const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.route('https://unpkg.com/**', r => { const f = __dirname + '/node_modules/three/' + r.request().url().split('three@0.160.0/')[1].split('?')[0]; r.fulfill({ body: fs.readFileSync(f), contentType: 'application/javascript' }); });
+  await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  await p.goto('http://localhost:8767/hn-1xvuc/skin.html');
+  await p.waitForFunction(() => window.__skin && __skin.artOf('skin')?.root, null, { timeout: 90000 });
+  await p.evaluate(() => __skin.open('hair')); await p.waitForTimeout(300);
+  console.log('hair', await p.evaluate(() => ({ same: __skin.artOf('hair') === __skin.artOf('skin'), vis: __skin.artOf('hair').root.visible, cap: document.querySelector('#artCap b').textContent })));
+  await p.evaluate(() => __skin.open('glands')); await p.waitForTimeout(300);
+  console.log('glands', await p.evaluate(() => ({ vis: __skin.artOf('glands').root.visible, files: Object.keys(__skin.art) })));
+  await p.evaluate(() => __skin.open('e-gland')); await p.waitForTimeout(150); await p.evaluate(() => __skin.open('e-trans'));
+  await p.waitForFunction(() => __skin.artOf('e-trans')?.root?.visible, null, { timeout: 120000 }); await p.waitForTimeout(4000);
+  console.log('switch', await p.evaluate(() => ({ files: Object.keys(__skin.art), sceneArtRoots: __skin.cur && __skin.cam.parent ? __skin.cam.parent.children.filter(o => o.type === 'Group' && o.scale.x !== 1).length : -1, proc: __skin.st.proc })));
+  await p.evaluate(() => __skin.open('e-sco')); await p.waitForFunction(() => __skin.artOf('e-sco')?.root?.visible, null, { timeout: 120000 });
+  await p.evaluate(() => __skin.open('e-pseudo')); await p.waitForFunction(() => __skin.artOf('e-pseudo')?.root?.visible, null, { timeout: 120000 });
+  console.log('final', await p.evaluate(() => Object.keys(__skin.art)), 'errors', errs);
+  await b.close();
+})();

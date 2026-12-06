@@ -4,10 +4,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const f = new URLSearchParams(location.search).get('f'), dir = (new URLSearchParams(location.search).get('d') || '0.5,0.4,1').split(',').map(Number);
 const R = new THREE.WebGLRenderer({ antialias: true }); R.setSize(800, 600); R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(R.domElement);
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 800 / 600, .001, 1e5); scene.add(cam);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xd6d8db); const cam = new THREE.PerspectiveCamera(30, 800 / 600, .001, 1e5); scene.add(cam);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1a1a, .8)); const k = new THREE.DirectionalLight(0xffffff, 1.5); k.position.set(2, 3, 3); cam.add(k);
+if (new URLSearchParams(location.search).get('e')) { const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; }
 const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder);
 l.load(f, g => { scene.add(g.scene); const b = new THREE.Box3().setFromObject(g.scene), c = b.getCenter(new THREE.Vector3()), r = b.getBoundingSphere(new THREE.Sphere()).radius;
   cam.position.copy(c).add(new THREE.Vector3(...dir).normalize().multiplyScalar(r * 2.3)); cam.lookAt(c); cam.near = r / 100; cam.far = r * 20; cam.updateProjectionMatrix();

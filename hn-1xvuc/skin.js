@@ -1,10 +1,10 @@
 // PayapA+ · หน้าผิวหนังและเนื้อเยื่อ (บทที่ 2) — โมเดล 3D + หมุดชี้ + แผงข้อมูล + สไลด์
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796572856';
-import { buildModel } from './skin_models.js?v=1796572856';
-import { IMGS } from './skin_imgs.js?v=1796572856';
-import { ART } from './skin_art.js?v=1796572856';
+import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796573635';
+import { buildModel } from './skin_models.js?v=1796573635';
+import { IMGS } from './skin_imgs.js?v=1796573635';
+import { ART } from './skin_art.js?v=1796573635';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 if (window.HN_SPLASH) window.HN_SPLASH.step(60);   // โหลด three.js และข้อมูลเสร็จแล้ว
@@ -16,7 +16,10 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 // ---------- ฉาก ----------
 const stage = $('#stage'), cvs = $('#cvs');
 const R = new THREE.WebGLRenderer({ canvas: cvs, antialias: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
-const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
+// ฉากหลัง 2 โทน: สว่าง = เทาอ่อน (เห็นเส้นขน/โครงสร้างสีเข้ม) · มืด = ดำ — สลับด้วยปุ่ม “พื้นหลัง”
+const BG = { light: { c: 0xd6d8db, line: 'rgba(28,28,32,.6)', needle: 0x8a8f98 }, dark: { c: 0x000000, line: 'rgba(255,255,255,.55)', needle: 0xdedede } };
+let bgDark = document.documentElement.classList.contains('bg-dark'); const bgT = () => BG[bgDark ? 'dark' : 'light'];
+const scene = new THREE.Scene(); scene.background = new THREE.Color(bgT().c);
 const cam = new THREE.PerspectiveCamera(30, 1, .01, 200); scene.add(cam);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1a1a, .8));
 const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(2, 3, 3); cam.add(key);
@@ -63,7 +66,7 @@ function applyLook() {
 // ---------- หมุดชี้ ----------
 const pinG = new THREE.Group(); scene.add(pinG);
 const lblBox = $('#labels'), svg = $('#lines'); let pins = [], occDirty = true;
-const headMat = new THREE.MeshStandardMaterial({ color: 0xe5484d, roughness: .4 }), headFoc = new THREE.MeshStandardMaterial({ color: 0xff9000, roughness: .4 }), needleMat = new THREE.MeshStandardMaterial({ color: 0xdedede, roughness: .5 });
+const headMat = new THREE.MeshStandardMaterial({ color: 0xe5484d, roughness: .4 }), headFoc = new THREE.MeshStandardMaterial({ color: 0xff9000, roughness: .4 }), needleMat = new THREE.MeshStandardMaterial({ color: bgT().needle, roughness: .5 });
 function buildPins() {
   pinG.clear(); lblBox.textContent = ''; svg.textContent = ''; pins = [];
   if (!st.labels || artMode()) return need();
@@ -96,7 +99,7 @@ function drawLabels() {
       for (let n = 0; n < 40 && best === null; n++) { const k = n % 2 ? (n + 1) / 2 : -n / 2, y = it.y - q.h / 2 + k * (q.h + 3); if (y < f.t || y + q.h > f.b) continue; if (free(x2, y, q.w, q.h)) { best = y; lx = x2; } } }
     if (best !== null) ly = best; ly = Math.max(4, Math.min(r.height - q.h - 4, ly));
     placed.push({ x: lx, y: ly, w: q.w, h: q.h }); q.el.style.transform = `translate(${lx | 0}px,${ly | 0}px)`;
-    { const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', it.x); l.setAttribute('y1', it.y); l.setAttribute('x2', left ? lx + q.w : lx); l.setAttribute('y2', ly + q.h / 2); l.setAttribute('stroke', 'rgba(255,255,255,.55)'); l.setAttribute('stroke-width', '1.2'); svg.appendChild(l); }
+    { const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', it.x); l.setAttribute('y1', it.y); l.setAttribute('x2', left ? lx + q.w : lx); l.setAttribute('y2', ly + q.h / 2); l.setAttribute('stroke', bgT().line); l.setAttribute('stroke-width', '1.2'); svg.appendChild(l); }
   }
   if (occDirty && !moving) { occDirty = false; const ray = new THREE.Raycaster(), vis = []; cur.M.root.traverse(o => { if (o.isMesh && o.visible && o.material !== ghostMat && !(o.material.transparent && o.material.opacity < .7)) vis.push(o); });
     for (const q of pins) { const d = q.head.clone().sub(cam.position), dist = d.length(); ray.set(cam.position, d.normalize()); ray.far = dist; const h = ray.intersectObjects(vis, false)[0]; q.el.classList.toggle('dim', !!h && h.distance < dist - cur.R * .02); } }
@@ -114,7 +117,7 @@ let tw = null;
 function frame(dir) {
   if (imgMode()) ivLayout();
   const r = stage.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; cam.aspect = r.width / r.height;
-  const b = new THREE.Box3(), ar = artMode() && artObj[cur.mv.id]?.root;
+  const b = new THREE.Box3(), ar = artMode() && artOf(cur.mv.id)?.root;
   if (ar) b.setFromObject(ar); else cur.M.root.traverse(o => { if (o.isMesh && o.visible) b.expandByObject(o); });
   if (b.isEmpty()) b.copy(cur.box);
   const c = b.getCenter(V3()), f = freeRect(), fov = cam.fov * Math.PI / 180, th = Math.tan(fov / 2);
@@ -195,6 +198,7 @@ function syncDock() {
   set('#tLabels', st.labels, st.labels ? 'เปิด' : 'ปิด'); set('#tXray', st.xray, st.xray ? 'โปร่งใส' : 'ทึบ', hasXr); set('#tAnim', st.anim, st.anim ? 'กำลังเล่น' : 'หยุด', !!cur?.mv.anim);
   const am = artMode(); set('#tArt', false, am ? 'มีป้ายชื่อ' : 'Sketchfab', !!ART[cur?.mv.id]); const ta = $('#tArt span'); if (ta) ta.textContent = am ? 'แบบมีป้าย' : 'โมเดลศิลปิน';
   if (am) { $('#tLabels').style.display = 'none'; $('#tXray').style.display = 'none'; $('#tAnim').style.display = 'none'; }
+  set('#tBg', false, bgDark ? 'มืด' : 'สว่าง');
   set('#tImg', false, (IMGS[cur?.mv.id] || []).length + ' รูป', !!IMGS[cur?.mv.id]);
   set('#tBook', false, 'หน้า ' + ((st.focus && PARTS[st.focus][3][0]) || cur?.mv.pg[0] || ''));
 }
@@ -203,6 +207,11 @@ $('#tXray').onclick = () => { st.xray = !st.xray; applyLook(); syncDock(); occDi
 $('#tAnim').onclick = () => { st.anim = !st.anim; if (!st.anim) resetAnim(); syncDock(); renderPanel(); need(); };
 $('#tBook').onclick = () => openBook((st.focus && PARTS[st.focus][3][0]) || cur.mv.pg[0], st.focus ? PARTS[st.focus][0] : cur.mv.t);
 $('#tArt').onclick = () => { st.proc = !st.proc; if (!st.proc) st.focus = null; open(st.m, st.proc ? st.focus : null, { nohist: true, explicit: true }); };
+function setBg(dark) {
+  bgDark = dark; document.documentElement.classList.toggle('bg-dark', dark); try { localStorage.setItem('pa-bg', dark ? 'dark' : 'light'); } catch (e) { }
+  scene.background.set(bgT().c); needleMat.color.set(bgT().needle); svg.querySelectorAll('line').forEach(l => l.setAttribute('stroke', bgT().line)); syncDock(); need();
+}
+$('#tBg').onclick = () => setBg(!bgDark);
 $('#tImg').onclick = () => { st.v3d = false; syncImg(); renderPanel(); syncDock(); };
 const dock = $('#dock'); $('#dkHide').onclick = () => { dock.classList.add('hid'); setTimeout(() => frame(), 60); }; $('#dkShow').onclick = () => { dock.classList.remove('hid'); setTimeout(() => frame(), 60); };
 $('#focusBtn').onclick = () => { const on = !$('#focusBtn').classList.contains('on'); $('#focusBtn').classList.toggle('on', on); dock.classList.toggle('hid', on); $('#viewbar').classList.toggle('hid', on); if (innerWidth >= 1100) document.body.classList.toggle('navhide', on); setTimeout(() => frame(), 280); };
@@ -273,33 +282,44 @@ R.setAnimationLoop(now => {
 
 // ---------- โมเดลศิลปิน (Sketchfab) ----------
 const gl = new GLTFLoader(); gl.setMeshoptDecoder(MeshoptDecoder);
-const artObj = {};   // id → { root, p: Promise }
+const artObj = {};   // ไฟล์ → { root, sp, p: Promise } · เก็บไว้ทีละไฟล์ (ไฟล์ใหญ่ ปล่อยหน่วยความจำของไฟล์ก่อนหน้า)
+const artOf = id => ART[id] && artObj[ART[id].f];
 function artMode() { return !!(cur && ART[cur.mv.id] && !st.proc && !imgMode()); }
+function freeArt(f) {
+  const a = artObj[f]; if (!a) return; delete artObj[f]; if (!a.root) return;
+  scene.remove(a.root);
+  a.root.traverse(o => { if (!o.isMesh) return; o.geometry?.dispose(); [].concat(o.material || []).forEach(m => { for (const v of Object.values(m)) if (v && v.isTexture) v.dispose(); m.dispose(); }); });
+}
+function placeArt(a, id) {   // ปรับขนาดและตำแหน่งให้ตรงกับโมเดลจำลองของหัวข้อนั้น กล้อง/มุมมองจึงใช้ร่วมกันได้
+  const ts = new THREE.Box3().setFromObject(cache[id].root).getBoundingSphere(new THREE.Sphere()), k = ts.radius / a.sp.radius;
+  a.root.scale.setScalar(k); a.root.position.copy(ts.center).sub(a.sp.center.clone().multiplyScalar(k)); a.root.updateMatrixWorld(true);
+}
 function loadArt(id) {
-  const a = artObj[id] || (artObj[id] = {}); if (a.p) return a.p;
-  a.p = new Promise((res, rej) => gl.load(ART[id].f, g => {
-    const r = g.scene, M = cache[id]; r.updateMatrixWorld(true);
-    // ปรับขนาดและตำแหน่งให้ตรงกับโมเดลจำลอง กล้อง/มุมมองจึงใช้ร่วมกันได้
-    const b = new THREE.Box3().setFromObject(r), sp = b.getBoundingSphere(new THREE.Sphere());
-    const tb = new THREE.Box3().setFromObject(M.root), ts = tb.getBoundingSphere(new THREE.Sphere()), k = ts.radius / sp.radius;
-    r.scale.setScalar(k); r.position.copy(ts.center).sub(sp.center.clone().multiplyScalar(k));
-    r.traverse(o => { if (o.isMesh) { o.frustumCulled = true; if (o.material) o.material.side = THREE.DoubleSide; } });
-    r.visible = false; scene.add(r); a.root = r; res(r);
+  const f = ART[id].f, a = artObj[f] || (artObj[f] = {}); if (a.p) return a.p;
+  a.p = new Promise((res, rej) => gl.load(f, g => {
+    const r = g.scene; r.updateMatrixWorld(true);
+    a.sp = new THREE.Box3().setFromObject(r).getBoundingSphere(new THREE.Sphere());
+    r.traverse(o => { if (o.isMesh && o.material) [].concat(o.material).forEach(m => { m.side = THREE.DoubleSide; }); });
+    r.visible = false; a.root = r; scene.add(r);
+    if (artObj[f] !== a) { artObj[f] = a; freeArt(f); return rej(new Error('stale')); }   // ผู้ใช้เปลี่ยนหัวข้อไปแล้ว
+    res(r);
   }, e => { const t = $('#artLoad'); if (t && e.total) t.textContent = 'กำลังโหลดโมเดล 3D ' + Math.round(e.loaded / e.total * 100) + '%'; }, rej));
   return a.p;
 }
 function applyArt() {
   const on = artMode(), id = cur.mv.id, A = ART[id];
   cur.M.root.visible = !on;
-  for (const [k, a] of Object.entries(artObj)) if (a.root) a.root.visible = on && k === id;
+  for (const [f, a] of Object.entries(artObj)) { if (on && f === A.f) continue; if (a.root) a.root.visible = false; if (f !== A?.f) freeArt(f); }
   $('#artCap').hidden = !on; $('#artLoad').hidden = true;
   if (!on) return need();
   $('#artCap').innerHTML = `<b>${esc(A.name)}</b><small>โมเดลโดย ${esc(A.by)} · <a href="${esc(A.url)}" target="_blank" rel="noopener">Sketchfab</a> · <a href="${esc(A.licurl)}" target="_blank" rel="noopener">${esc(A.lic)}</a></small><button class="press" id="artProc">แบบมีป้ายชื่อ</button>`;
   $('#artProc').onclick = () => $('#tArt').click();
-  if (!artObj[id]?.root) {
+  const a = artOf(id);
+  if (a?.root) { placeArt(a, id); a.root.visible = true; }
+  else {
     $('#artLoad').hidden = false; $('#artLoad').textContent = 'กำลังโหลดโมเดล 3D…';
     loadArt(id).then(() => { if (cur.mv.id === id && artMode()) { applyArt(); frame(V3(...A.view).normalize()); } })
-      .catch(() => { $('#artLoad').textContent = 'โหลดโมเดลศิลปินไม่สำเร็จ · แสดงโมเดลจำลองแทน'; st.proc = true; setTimeout(() => open(st.m, null, { nohist: true, keepView: true }), 1200); });
+      .catch(e => { if (e && e.message === 'stale') return; if (cur.mv.id !== id) return; $('#artLoad').textContent = 'โหลดโมเดลศิลปินไม่สำเร็จ · แสดงโมเดลจำลองแทน'; st.proc = true; setTimeout(() => open(st.m, null, { nohist: true, keepView: true }), 1200); });
   }
   need();
 }
@@ -394,6 +414,7 @@ ivVp.addEventListener('wheel', e => {
 }, { passive: false });
 const ivStep = f => { if (!iv.w) return; const a = ivArea(), z = ivZoomAt(a.w / 2, a.ah / 2, Math.min(ivMax(), Math.max(iv.fit, iv.s * f))); ivTo(ivClamp(z.s, z.x, z.y)); };
 $('#ivIn').onclick = () => ivStep(1.6); $('#ivOut').onclick = () => ivStep(1 / 1.6); $('#ivFit').onclick = () => iv.w && ivTo(ivClamp(iv.fit, 0, 0));
+$('#ivBg').onclick = () => setBg(!bgDark);
 $('#ivTo3d').onclick = () => { st.v3d = true; syncImg(); renderPanel(); syncDock(); frame(); };
 $('#ivTh').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b || +b.dataset.k === iv.i) return; iv.i = +b.dataset.k; ivShow(); });
 addEventListener('keydown', e => {
@@ -405,6 +426,6 @@ addEventListener('keydown', e => {
 buildNav(); resize();
 const [k0, a0, b0] = location.hash.replace(/^#/, '').split('/');
 open(k0 === 'm' && MV(a0) ? a0 : 'skin', k0 === 'm' && b0 ? b0 : null, { nohist: true });
-window.__skin = { open, st, get cur() { return cur; }, cam, ctl, art: artObj, iv };
+window.__skin = { open, st, get cur() { return cur; }, cam, ctl, art: artObj, artOf, iv, setBg, get bgDark() { return bgDark; } };
 // ปิดหน้าโหลดหลังวาดโมเดลแรกเสร็จ
 if (window.HN_SPLASH) { window.HN_SPLASH.step(85); requestAnimationFrame(() => requestAnimationFrame(() => window.HN_SPLASH.ready())); }

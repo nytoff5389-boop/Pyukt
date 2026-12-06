@@ -1,11 +1,15 @@
-// โมเดล 3D ที่ศิลปินปั้น (Sketchfab) — แสดงเป็นค่าเริ่มต้นของหัวข้อนั้น สลับไปโมเดลจำลองที่มีป้ายชื่อได้
-// ไฟล์ใน tart/ บีบอัดแบบ meshopt (ไม่ลดรายละเอียด ไม่แก้รูปทรง) — โมเดล NoDerivs ใช้ตามต้นฉบับ
+// โมเดล 3D ที่ศิลปินปั้น (Sketchfab) — ใช้เวอร์ชันรายละเอียดเต็ม แสดงเป็นค่าเริ่มต้นของหัวข้อนั้น สลับไปโมเดลจำลองที่มีป้ายชื่อได้
+// ไฟล์ใน tart/ บีบอัดแบบ meshopt + webp (ไม่ลดรายละเอียด ไม่แก้รูปทรง) — โมเดล NoDerivs ใช้ตามต้นฉบับ
+// view = ทิศมุมกล้องเริ่มต้น (เลือกจากการเรนเดอร์ดูแล้ว ให้เห็นโครงสร้างสำคัญ)
 const SIEBEN = { by: 'Sieben Medical Art', lic: 'CC BY-NC-ND 4.0', licurl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/', nd: true };
+const SKIN = { f: 'tart/skin-carranza.glb', name: 'Skin Diagram Cross-Section', by: 'carranzamerojennifer', lic: 'CC BY 4.0', licurl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://sketchfab.com/3d-models/skin-diagram-cross-section-2a3ce982ddad4380a030a4fa406f251b', view: [0.6, 0.35, 1] };
 export const ART = {
-  skin: { f: 'tart/skin-iqcenter.glb', name: 'Anatomy of the Skin', by: 'iqcenter', lic: 'CC BY 4.0', licurl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://sketchfab.com/3d-models/anatomy-of-the-skin-bf864eec8ba4422c83817b12613a6e64', view: [0.55, 0.42, 1] },
-  epidermis: { f: 'tart/epidermis-sieben.glb', name: 'Epithelium of the Skin', ...SIEBEN, url: 'https://sketchfab.com/3d-models/epithelium-of-the-skin-reduced-file-size-3e37ced587c346a3b1e08c8e2586e1bf', view: [0.5, 0.35, 1] },
-  'e-sco': { f: 'tart/duodenum-sieben.glb', name: 'Epithelium of the Duodenum', ...SIEBEN, url: 'https://sketchfab.com/3d-models/epithelium-of-the-duodenum-reduced-file-size-5085c74a8ec74c5d911726a4f2247eaf', view: [0.5, 0.35, 1] },
-  'e-gland': { f: 'tart/colon-sieben.glb', name: 'Epithelium of the Colon (goblet cells)', ...SIEBEN, url: 'https://sketchfab.com/3d-models/epithelium-of-the-colon-reduced-file-size-37437a8fe99f48eda1bc8dd26aa80e02', view: [0.5, 0.35, 1] },
-  'e-pseudo': { f: 'tart/trachea-sieben.glb', name: 'Epithelium of the Trachea', ...SIEBEN, url: 'https://sketchfab.com/3d-models/epithelium-of-the-trachea-reduced-file-size-e6a90e7f97da4b72a3f49d2b6b3a04bd', view: [0.5, 0.4, 1] },
-  'e-trans': { f: 'tart/bladder-sieben.glb', name: 'Epithelium of the Bladder', ...SIEBEN, url: 'https://sketchfab.com/3d-models/epithelium-of-the-bladder-reduced-file-size-d7a4772c99334b88a86cc8862ba2c48d', view: [0.5, 0.35, 1] },
+  skin: SKIN,
+  hair: { ...SKIN, view: [0.9, 0.3, 0.6] },
+  glands: { ...SKIN, view: [1, 0.15, 0.25] },
+  epidermis: { f: 'tart/epidermis-sieben-full.glb', name: 'Epithelium of the skin: The Epidermis', ...SIEBEN, url: 'https://sketchfab.com/3d-models/epithelium-of-the-skin-the-epidermis-d3b554d33c3d4008a1fbbd12927fc2d1', view: [0.5, 0.35, 1] },
+  'e-sco': { f: 'tart/duodenum-sieben-full.glb', name: 'Epithelium of the Duodenum', ...SIEBEN, url: 'https://sketchfab.com/3d-models/epithelium-of-the-duodenum-9e24c98f1e924d40a274acb03428fab4', view: [-0.6, 0.5, 1] },
+  'e-gland': { f: 'tart/colon-sieben-full.glb', name: 'Epithelium of the Colon (goblet cells)', ...SIEBEN, url: 'https://sketchfab.com/3d-models/epithelium-of-the-colon-8973d00c48b848c08beb9d1ff01bdb0e', view: [-0.5, 0.4, -1] },
+  'e-pseudo': { f: 'tart/trachea-sieben-full.glb', name: 'Epithelium of the Trachea', by: 'Sieben Medical Art', lic: 'CC BY 4.0', licurl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://sketchfab.com/3d-models/epithelium-of-the-trachea-cb418d1b3f234f04bd3e17075970b222', view: [0.5, 0.4, 1] },
+  'e-trans': { f: 'tart/bladder-sieben-full.glb', name: 'Epithelium of the Bladder', ...SIEBEN, url: 'https://sketchfab.com/3d-models/epithelium-of-the-bladder-a5174dcebd2e478d88b65a85a500c344', view: [0.5, 0.35, 1] },
 };
