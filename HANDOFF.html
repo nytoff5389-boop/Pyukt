@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PayapA+ Handoff</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d1d1f;--mut:#5f6368;--line:#e3e3e0;--card:#fff;--ac:#b4441b;--code:#f3f2ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111113;--fg:#ececec;--mut:#a1a1a6;--line:#2c2c30;--card:#18181b;--ac:#ff8a5c;--code:#222226}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,"IBM Plex Sans Thai","Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:16px;margin:20px 0 6px}
+p,li{color:var(--fg)}.mut{color:var(--mut)}small{color:var(--mut)}
+code,pre{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border-radius:6px}
+code{padding:1px 5px}pre{padding:12px;overflow-x:auto;white-space:pre}
+table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{font-weight:600;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.warn{border-left:4px solid var(--ac)}
+a{color:var(--ac)}
+nav ol{columns:2;column-gap:28px;padding-left:20px}@media (max-width:640px){nav ol{columns:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>PayapA+ — Handoff สำหรับเซสชันใหม่</h1>
+<p class="mut">อัปเดต 2026-12-06 · สรุปทุกอย่างที่ต้องรู้เพื่อทำงานต่อ (ไม่มีรหัสผ่าน โทเคน หรือข้อมูลส่วนตัวในไฟล์นี้)</p>
+
+<div class="card warn">
+<b>อ่านก่อน</b>
+<ul>
+<li><b>ทำงานใน repo <code>nytoff5389-boop/Pyukt</code> เท่านั้น</b> — repo <code>px5</code> ปล่อยร้างแล้ว (Pages ปิดอยู่) ห้ามแก้</li>
+<li>เว็บ 3D อยู่ในโฟลเดอร์ <code>hn-1xvuc/</code> · เว็บจริง: <a href="https://nytoff5389-boop.github.io/Pyukt/hn-1xvuc/">nytoff5389-boop.github.io/Pyukt/hn-1xvuc/</a> · หน้าผิวหนัง/เนื้อเยื่อ: <a href="https://nytoff5389-boop.github.io/Pyukt/hn-1xvuc/skin.html">skin.html</a></li>
+<li>ผู้ใช้พูดว่า <b>“เมิจ / เมิจด้วย”</b> = สร้าง PR แล้ว merge เข้า <code>main</code> ทันที</li>
+<li>ตอบผู้ใช้เป็น<b>ภาษาไทย</b> คงศัพท์เทคนิคภาษาอังกฤษ งานค้นคว้าให้ใส่แหล่งอ้างอิง + URL</li>
+<li><b>ห้าม</b>ข้ามระบบล็อกในการทดสอบ (ห้ามตั้งค่า localStorage ปลดล็อก / ยิง event <code>hn-unlocked</code>) — ใช้การทดสอบเชิงฟังก์ชันแทน (ดูหัวข้อทดสอบ)</li>
+<li>รหัสปลดล็อกเก็บเป็น<b>แฮช</b>เท่านั้น (PBKDF2-SHA256) ห้ามเขียนรหัสจริงลงไฟล์ · รีเซ็ตล็อกทุกเครื่องเฉพาะเมื่อผู้ใช้สั่ง “รีเซ็ต” โดยเพิ่ม <code>epoch</code> ใน <code>hn-1xvuc/lock.json</code></li>
+</ul>
+</div>
+
+<nav><ol>
+<li><a href="#repo">โครงสร้าง repo</a></li><li><a href="#files">ไฟล์ใน hn-1xvuc</a></li>
+<li><a href="#deploy">ขั้นตอน commit → PR → merge</a></li><li><a href="#env">Environment / network / token</a></li>
+<li><a href="#features">ฟีเจอร์และกลไกสำคัญ</a></li><li><a href="#skin">หน้าผิวหนัง: 3 โหมดการแสดงผล</a></li>
+<li><a href="#credits">แหล่งที่มาโมเดลและรูป</a></li><li><a href="#test">วิธีทดสอบ</a></li>
+<li><a href="#todo">งานค้าง / ไอเดียต่อ</a></li><li><a href="#history">ประวัติงานล่าสุด</a></li>
+</ol></nav>
+
+<h2 id="repo">1. โครงสร้าง repo Pyukt</h2>
+<table>
+<tr><th>path</th><th>คืออะไร</th></tr>
+<tr><td><code>/index.html</code>, <code>app/</code>, <code>ui/</code></td><td>พอร์ทัลหลัก (ชื่อบนเว็บ PayapD+) แดชบอร์ด ชั้นหนังสือ ค้นหา · ลิงก์ไปเว็บ 3D อยู่ใน <code>app/main.js</code> (การ์ด “PayapA+ กายวิภาค 3D”)</td></tr>
+<tr><td><code>anatomy/ calc/ bio/ chem/</code></td><td>แอพรายวิชาอื่น (ไม่เกี่ยวกับงาน 3D)</td></tr>
+<tr><td><code>hn-1xvuc/</code></td><td><b>เว็บกายวิภาค 3D PayapA+</b> (กระดูก กล้ามเนื้อ ท่าทาง ผิวหนังและเนื้อเยื่อ)</td></tr>
+<tr><td><code>updates.json</code></td><td>รายการข่าวอัปเดต — เพิ่มรายการใหม่ (id ถัดไป) ไว้บนสุด → workflow <code>notify.yml</code> ส่งแจ้งเตือน ntfy</td></tr>
+<tr><td><code>bump.sh</code>, <code>version.json</code></td><td>อัปเลข <code>?v=</code> ของหน้าพอร์ทัล + version.json (ให้เบราว์เซอร์รู้ว่ามีเวอร์ชันใหม่)</td></tr>
+<tr><td><code>HANDOFF.html</code></td><td>ไฟล์นี้</td></tr>
+</table>
+
+<h2 id="files">2. ไฟล์ใน <code>hn-1xvuc/</code></h2>
+<table>
+<tr><th>ไฟล์</th><th>หน้าที่</th></tr>
+<tr><td><code>index.html</code> + <code>app.js</code></td><td>หน้ากระดูก/กล้ามเนื้อ/ท่าทาง (Three.js r160 จาก unpkg ผ่าน importmap, OrbitControls, วาดเฉพาะตอนมีการเปลี่ยนแปลง) · มีหน้าโหลด (splash) ที่โหลด <code>skeleton.glb</code> + <code>muscles.glb</code> ล่วงหน้า และหน้าล็อก</td></tr>
+<tr><td><code>pose.js</code></td><td>ระบบท่าทาง: <code>MOVES</code>, <code>MOVE_DEF</code>, <code>createPoser()</code> — หมุนกระดูกรอบจุดหมุนข้อต่อ + CPU skinning กล้ามเนื้อ (sparse weights), ROM ตามงานวิจัย, scapulohumeral rhythm, lumbopelvic rhythm, minimum-jerk easing, มาตรวัดองศา/ส่วนโค้ง/เส้นทางเคลื่อนที่</td></tr>
+<tr><td><code>data.js</code>, <code>data_m.js</code>, <code>landmarks.json</code>, <code>m_landmarks.json</code>, <code>bones_map.json</code></td><td>ข้อมูลกระดูก/กล้ามเนื้อ (ชื่อ คำอธิบาย ตำแหน่งหมุด)</td></tr>
+<tr><td><code>skin.html</code> + <code>skin.js</code></td><td>หน้าผิวหนังและเนื้อเยื่อ (บทที่ 2) · โมเดลจำลองมีป้ายชื่อ + โมเดลศิลปิน + ตัวดูรูป pinch-zoom</td></tr>
+<tr><td><code>skin_data.js</code></td><td><code>GROUPS</code>, <code>PARTS</code> (ชื่อ/คำอธิบาย/หน้าสไลด์ของแต่ละส่วน), <code>MODELS</code> (หัวข้อ: skin, epidermis, hair, nail, glands, e-ssq, e-scu, e-sco, e-pseudo, e-sqnk, e-sqk, e-scub, e-scol, e-trans, e-gland, c-loose, c-dirr, c-dreg, c-adipose)</td></tr>
+<tr><td><code>skin_models.js</code></td><td><code>buildModel(id)</code> สร้างโมเดลจำลองแบบ procedural (มี parts + pin ให้ป้ายชื่อ)</td></tr>
+<tr><td><code>skin_art.js</code> + <code>tart/*.glb</code></td><td>โมเดลศิลปินจาก Sketchfab (ดูหัวข้อ 7) — บีบอัด meshopt + webp</td></tr>
+<tr><td><code>skin_imgs.js</code> + <code>timg/*.jpg</code></td><td>รูปจริงจาก Wikimedia Commons สำหรับหัวข้อที่ไม่มีโมเดลศิลปิน (ไฟล์ <code>*-t.jpg</code> = thumbnail)</td></tr>
+<tr><td><code>kbook/k2-NNN.jpg</code>, <code>book/</code>, <code>mbook/</code>, <code>ibook/</code></td><td>หน้าสไลด์ประกอบ (บทที่ 2 = kbook หน้า 12–126)</td></tr>
+<tr><td><code>lock.json</code></td><td><code>{"epoch": N}</code> — เพิ่มเลขเพื่อบังคับทุกเครื่องใส่รหัสใหม่</td></tr>
+<tr><td><code>build.txt</code></td><td>เลข build ปัจจุบัน — หน้าเว็บเช็กไฟล์นี้แล้วรีโหลดเองเมื่อมีเวอร์ชันใหม่</td></tr>
+<tr><td><code>tools/stamp.sh</code></td><td>ใส่เลข <code>?v=</code> ใหม่ใน index.html app.js skin.html skin.js + build.txt — <b>รันทุกครั้งก่อน commit</b></td></tr>
+<tr><td><code>tools/build_glb.py</code>, <code>build_muscles.py</code>, <code>landmarks.py</code>, <code>build.sh</code></td><td>สคริปต์สร้าง skeleton.glb / muscles.glb / landmarks (งานเก่า)</td></tr>
+<tr><td><code>tools/dev/</code></td><td>สคริปต์ที่ใช้ในเซสชันนี้: ค้นรูป Commons (<code>wmsearch.py</code>, <code>wminfo.py</code>), ดาวน์โหลด (<code>commons_dl.py</code>), สร้าง timg + skin_imgs.js (<code>build_imgs.py</code>), ดาวน์โหลด Sketchfab (<code>sfget.py</code>), ทดสอบ (<code>arttest.js</code>, <code>sesstest.js</code>), พรีวิวโมเดล (<code>prev.html/js</code>), metadata (<code>commons_info.json</code>, <code>sketchfab_meta.json</code>) — path ในสคริปต์ชี้ scratchpad เดิม ต้องแก้ path ก่อนใช้</td></tr>
+</table>
+
+<h2 id="deploy">3. ขั้นตอน commit → PR → merge (“เมิจ”)</h2>
+<pre>cd Pyukt
+git checkout -b claude/&lt;ชื่อ-branch&gt;        # หรือ branch ที่ระบบกำหนดให้เซสชัน
+sh hn-1xvuc/tools/stamp.sh                   # อัปเลขเวอร์ชันเว็บ 3D
+sh bump.sh                                   # ถ้าแก้หน้าพอร์ทัล หรืออยากให้ version.json เปลี่ยน
+# (ถ้าเป็นข่าวที่ผู้ใช้ควรรู้) เพิ่มรายการบนสุดของ updates.json
+git add -A &amp;&amp; git commit -m "..." &amp;&amp; git push -u origin &lt;branch&gt;
+
+# สร้าง PR และ merge ผ่าน REST (gh porcelain ใช้ไม่ได้ ใช้ gh api เท่านั้น)
+gh api repos/nytoff5389-boop/Pyukt/pulls -f title="..." -f head=&lt;branch&gt; -f base=main -f body="..."
+gh api -X PUT repos/nytoff5389-boop/Pyukt/pulls/&lt;N&gt;/merge -f merge_method=merge -f sha=&lt;head sha&gt;
+#  ถ้าได้ 405 (ยังเช็ก mergeable ไม่เสร็จ) รอสักครู่แล้วลองใหม่
+gh api repos/nytoff5389-boop/Pyukt/actions/runs?per_page=3   # ดูว่า pages-build-deployment ผ่าน</pre>
+<ul>
+<li>Pyukt เป็น shallow clone — fetch ด้วย <code>git fetch --depth=5 origin main</code></li>
+<li>หลัง merge ให้ sync branch กับ main ก่อนเริ่มงานรอบใหม่ (fetch main แล้ว merge/reset branch)</li>
+<li>API ตั้งค่า Pages/Actions ถูก proxy บล็อก แต่ <code>actions/runs</code> อ่านได้</li>
+</ul>
+
+<h2 id="env">4. Environment / network / token</h2>
+<ul>
+<li>Cloud environment ชื่อ <b>“PayapA+ anatomy (px5 + Pyukt)”</b> — อนุญาต host: commons.wikimedia.org, upload.wikimedia.org, Hugging Face, dbarchive, Sketchfab (api.sketchfab.com, sketchfab.com, sketchfab-prod-media.s3.amazonaws.com) + package registries</li>
+<li><b>Sketchfab API token</b> เก็บเป็น network secret ของ environment (proxy ใส่ header <code>Authorization: Token …</code> ให้เอง) — ห้ามเขียนโทเคนลงไฟล์/โค้ด · ทดสอบด้วย <code>curl https://api.sketchfab.com/v3/me</code> (ได้ 200 = ใช้ได้) · ถ้า 401 ให้ขอผู้ใช้ใส่ใหม่ผ่านแบบฟอร์ม credential</li>
+<li>Sketchfab download API จำกัดความถี่ (“Too many requests”) — ขอทีละโมเดล เว้น 20–60 วินาที (<code>tools/dev/sfget.py</code>) · ลิงก์ดาวน์โหลดหมดอายุเร็ว ต้องโหลดทันที</li>
+<li><b>Wikimedia</b>: <code>upload.wikimedia.org</code> มักโดน 429 (Retry-After 600) จาก IP ของ proxy → ใช้ <code>https://commons.wikimedia.org/w/thumb.php?f=&lt;ชื่อไฟล์&gt;&amp;w=1800</code> แทน (ได้ไฟล์ภาพตรง ไม่ติด 429) · API ใส่ User-Agent <code>anatomy-study-site/1.0 (educational; contact via site)</code> · Python ใช้ <code>SSL_CERT_FILE=/root/.ccr/ca-bundle.crt</code></li>
+<li>ไม่ใส่ข้อมูลส่วนตัวผู้ใช้ (ชื่อ อีเมล) ใน request ไปบริการภายนอก</li>
+</ul>
+
+<h2 id="features">5. ฟีเจอร์และกลไกสำคัญ</h2>
+<h3>หน้าโหลด + จำหน้าที่ค้างไว้ (ล่าสุด)</h3>
+<ul>
+<li>สคริปต์บนสุดของ <code>&lt;head&gt;</code> ใน index.html และ skin.html ใช้ <code>sessionStorage['pa-seen']</code></li>
+<li><b>แท็บเดิมที่เคยโหลดเสร็จแล้ว</b> (รีเฟรช, iOS โหลดหน้าใหม่, สลับไปมาระหว่างหน้า, build ใหม่รีโหลดเอง) → ใส่ class <code>nosplash</code> ไม่แสดงหน้าโหลด และคง hash เดิม = กลับไปหน้าที่ค้างไว้ · โหมดกล้ามเนื้อจำใน <code>sessionStorage['pa-mode']</code> (ท่าทาง <code>#pose/…</code> จะเปิดในโหมดเดิม)</li>
+<li><b>แท็บใหม่ / ปัดปิดแอพแล้วเปิดใหม่</b> (sessionStorage ถูกล้าง) → แสดงหน้าโหลด และล้าง hash → เริ่มที่ <b>ท่ามาตรฐาน</b> (โครงกระดูกยืน <code>#sec/all</code>) · skin.html เริ่มที่หัวข้อผิวหนัง</li>
+<li>ตั้ง <code>pa-seen</code> เมื่อหน้าโหลดปิดสำเร็จ (โหลดครบ + ปลดล็อกแล้ว) · ถ้าโหลดล้มเหลวตอนไม่มีหน้าโหลด จะเอา class ออกให้เห็นข้อความ error</li>
+<li><code>window.HN_SPLASH</code> = { step, ready, error, check } · ฟัง event <code>hn-unlocked</code></li>
+</ul>
+<h3>ระบบท่าทาง (pose.js)</h3>
+<ul>
+<li>จุดหมุนข้อต่อคำนวณจาก geometry ของกระดูก · ลำดับ ops distal→proximal (ORDER) · CM map (ชื่อกระดูก → composite matrix)</li>
+<li>Scapulohumeral rhythm: u = max(0, E−30)×0.4; clavicle 0.4u, scapula 0.6u · Lumbopelvic rhythm (trF + plF) · คอแบ่ง C1/dens (hdF/hdR) และ C4 (nkF/nkR/nkL)</li>
+<li>Easing minimum-jerk <code>k³(10−15k+6k²)</code>, HOLD 0.35 s, BLEND 0.6 s, กลับท่ามาตรฐานด้วย <code>home()</code> · ความเร็ว 0.5×/1×</li>
+<li>กล้ามเนื้อ pec major/lat dorsi (TRUNKISH) ใช้ weight แบบ band + falloff แนวตั้ง กัน “ปีก” ตอนกางแขน · ประสิทธิภาพ ~12–14 ms/tick</li>
+<li>UI: มาตรวัดองศาสด, ส่วนโค้ง 3D + ตัวเลของศา, เส้นทางการเคลื่อนที่ (trail)</li>
+</ul>
+<h3>ล็อก</h3>
+<ul><li>PBKDF2 hash ใน index.html/skin.html · ปลดล็อกแล้วจำใน <code>localStorage['hn-unlock-v2']</code> = epoch · ไม่ต้องแก้นอกจากผู้ใช้สั่ง</li></ul>
+
+<h2 id="skin">6. หน้าผิวหนัง: 3 โหมดการแสดงผล</h2>
+<table>
+<tr><th>โหมด</th><th>หัวข้อ</th><th>พฤติกรรม</th></tr>
+<tr><td><b>โมเดลศิลปิน</b> (ค่าเริ่มต้นถ้ามีใน <code>ART</code>)</td><td>skin, epidermis, e-sco, e-gland, e-pseudo, e-trans</td><td>โหลด GLB (GLTFLoader + MeshoptDecoder) ปรับขนาด/ตำแหน่งให้ตรงกับโมเดลจำลอง · แสดงเครดิต <code>#artCap</code> · ไม่มีหมุด · ปุ่ม “แบบมีป้ายชื่อ” / dock <code>#tArt</code> สลับไปโมเดลจำลอง · แตะชื่อส่วนในแผง → สลับเป็นโมเดลมีป้ายและโฟกัสส่วนนั้น (<code>st.proc</code>)</td></tr>
+<tr><td><b>รูปจริง</b> (ถ้ามีใน <code>IMGS</code>)</td><td>nail, e-ssq, e-scu, e-sqnk, e-scub, e-scol, c-loose, c-dirr, c-dreg, c-adipose</td><td><code>#stage.imgmode</code> ซ่อน canvas · ตัวดูรูป <code>#iv</code>: สองนิ้ว pinch-zoom, ลากเลื่อน, แตะสองครั้งขยาย 2.5× / กลับพอดีจอ, ล้อเมาส์, ปุ่ม − + ⤢, thumbnail, คำบรรยาย+เครดิต · ปุ่ม “โมเดล 3D” (<code>st.v3d</code>) และ dock <code>#tImg</code> “รูปจริง” สลับกลับ</td></tr>
+<tr><td><b>โมเดลจำลองมีป้ายชื่อ</b></td><td>ทุกหัวข้อ (hair, glands, e-sco…, e-sqk ใช้โหมดนี้เป็นหลัก)</td><td>โมเดล procedural จาก <code>skin_models.js</code> พร้อมหมุดชื่อ แตะเลือกส่วน X-ray แอนิเมชันยืด–หด (transitional)</td></tr>
+</table>
+<p class="mut">แผงข้อมูลด้านขวา/ล่างแสดงเนื้อหาจากสไลด์บทที่ 2 + ปุ่มเปิดหน้าสไลด์ + หัวข้อ “ที่มาของโมเดล 3D” / “ที่มาของรูป”</p>
+
+<h2 id="credits">7. แหล่งที่มาโมเดลและรูป</h2>
+<h3>โมเดล 3D (Sketchfab)</h3>
+<table>
+<tr><th>หัวข้อ</th><th>ไฟล์</th><th>โมเดล / ผู้สร้าง</th><th>สัญญาอนุญาต</th></tr>
+<tr><td>skin</td><td>tart/skin-iqcenter.glb (2.7 MB)</td><td><a href="https://sketchfab.com/3d-models/anatomy-of-the-skin-bf864eec8ba4422c83817b12613a6e64">Anatomy of the Skin</a> — iqcenter</td><td>CC BY 4.0</td></tr>
+<tr><td>epidermis</td><td>tart/epidermis-sieben.glb (2.9 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-skin-reduced-file-size-3e37ced587c346a3b1e08c8e2586e1bf">Epithelium of the Skin (reduced)</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
+<tr><td>e-sco</td><td>tart/duodenum-sieben.glb (4.3 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-duodenum-reduced-file-size-5085c74a8ec74c5d911726a4f2247eaf">Epithelium of the Duodenum (reduced)</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
+<tr><td>e-gland</td><td>tart/colon-sieben.glb (3.6 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-colon-reduced-file-size-37437a8fe99f48eda1bc8dd26aa80e02">Epithelium of the Colon (reduced)</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
+<tr><td>e-pseudo</td><td>tart/trachea-sieben.glb (5.2 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-trachea-reduced-file-size-e6a90e7f97da4b72a3f49d2b6b3a04bd">Epithelium of the Trachea (reduced)</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
+<tr><td>e-trans</td><td>tart/bladder-sieben.glb (2.1 MB)</td><td><a href="https://sketchfab.com/3d-models/epithelium-of-the-bladder-reduced-file-size-d7a4772c99334b88a86cc8862ba2c48d">Epithelium of the Bladder (reduced)</a> — Sieben Medical Art</td><td>CC BY-NC-ND 4.0</td></tr>
+</table>
+<ul>
+<li>บีบอัดด้วย <code>gltf-transform optimize --compress meshopt --simplify false --texture-compress webp --texture-size 1024</code> (ไม่ลดรายละเอียด/ไม่แก้รูปทรง — โมเดล ND ใช้ตามต้นฉบับ, การบีบอัดเป็น technical modification ที่ CC 4.0 อนุญาต) · เว็บนี้ไม่แสวงกำไร (NC)</li>
+<li>ดูแล้วไม่ใช้ (หน้าตาการ์ตูนเกินไป): Adipose Fat Cell UGA, Melanocyte UGA, Single hair follicle (mixistudios), Fibroblast, Macrophage · ตัวเลือกอื่นที่เคยเจอ: Skin Cross Section Model (iqcenter, 1.6M faces), GLS Perivascular Adipose (CC BY, 24 MB), Sieben epidermis เวอร์ชันเต็ม (1.3M faces)</li>
+</ul>
+<h3>รูปจริง (Wikimedia Commons)</h3>
+<p>รายการเต็ม (ไฟล์ คำบรรยาย ผู้สร้าง สัญญาอนุญาต ลิงก์ต้นฉบับ) อยู่ใน <code>hn-1xvuc/skin_imgs.js</code> และแสดงในแผง “ที่มาของรูป” ของแต่ละหัวข้อ · แหล่งหลัก: Laboratoires Servier (Smart-Servier, CC BY-SA 3.0), BruceBlaus/Blausen (CC BY 3.0), OpenStax (CC BY 3.0), Berkshire Community College Bioscience Image Library (CC0), Echinaceapallida (CC BY-SA 4.0), Veeresh likhitha (CC BY-SA 4.0)</p>
+
+<h2 id="test">8. วิธีทดสอบ</h2>
+<ul>
+<li>เซิร์ฟเวอร์ local: <code>cd Pyukt &amp;&amp; python3 -m http.server 8767</code> แล้วเปิด <code>http://localhost:8767/hn-1xvuc/</code></li>
+<li>Playwright + Chromium (ติดตั้งในเครื่องแล้ว — ห้ามรัน playwright install) · launch args <code>--use-gl=swiftshader --enable-webgl --ignore-gpu-blocklist</code> · route <code>https://unpkg.com/**</code> ไปที่ <code>node_modules/three</code> ใน local (ติดตั้ง <code>three@0.160.0</code>) · บล็อก Google Fonts</li>
+<li><b>ไม่แตะระบบล็อก</b>: ทดสอบผ่าน <code>window.__skin</code> (open, st, cur, cam, ctl, art, iv) และ <code>window.__humnoi</code> ของหน้า index · ยิง PointerEvent สังเคราะห์ใส่ <code>#ivVp</code> เพื่อทดสอบ pinch/double-tap · ตั้ง <code>sessionStorage['pa-seen']</code> ได้ (ไม่ใช่ล็อก)</li>
+<li>สคริปต์ตัวอย่าง: <code>tools/dev/arttest.js</code>, <code>tools/dev/sesstest.js</code> · ทดสอบ iPad Pro 11 + iPhone 13</li>
+</ul>
+
+<h2 id="todo">9. งานค้าง / ไอเดียต่อ</h2>
+<ul>
+<li>หัวข้อที่ยังเป็นโมเดลจำลองอย่างเดียว: hair, glands, e-sqk (keratinized) — ค้นโมเดลศิลปิน (CC BY/BY-NC-ND) หรือรูป Commons เพิ่ม</li>
+<li>หัวข้อรูปจริงอาจหาโมเดลศิลปินมาแทนได้ภายหลัง (เช่น adipose ที่สวยกว่า, nail)</li>
+<li>โมเดลศิลปินยังไม่มีป้ายชื่อบนตัวโมเดล — ถ้าต้องการ อาจเพิ่มหมุดตำแหน่งเองแบบแยก layer (ห้ามแก้ไฟล์ ND)</li>
+<li>หน้า skin.html เปิดแท็บใหม่จะเริ่มที่หัวข้อผิวหนัง (ไม่ redirect ไปหน้ากระดูก) — ถ้าผู้ใช้อยากให้ไปหน้าแรกเสมอ แก้ที่สคริปต์ <code>pa-seen</code> ใน skin.html</li>
+</ul>
+
+<h2 id="history">10. ประวัติงานล่าสุด</h2>
+<ol>
+<li>ระบบท่าทาง + แอนิเมชันตาม ROM จากงานวิจัย, มาตรวัด/ส่วนโค้ง/trail</li>
+<li>เปลี่ยนชื่อเว็บ 3D เป็น PayapA+</li>
+<li>ย้ายมา repo Pyukt (<code>hn-1xvuc/</code>) — PR #1</li>
+<li>หน้าโหลด PayapA+ บน skin.html — PR #2</li>
+<li>โมเดลศิลปิน Sketchfab 6 หัวข้อ + รูปจริง Commons 10 หัวข้อ (pinch-zoom) + หน้าโหลดครั้งเดียวต่อแท็บ/กลับหน้าที่ค้าง + ไฟล์นี้ — PR #3</li>
+</ol>
+</main>
+</body>
+</html>

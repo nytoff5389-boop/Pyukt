@@ -7,8 +7,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#000000">
 <title>PayapA+</title>
+<script>/* หน้าโหลดแสดงครั้งเดียวต่อการเปิดแท็บ: โหลดเสร็จแล้ว รีเฟรช/สลับหน้า/แอปถูกโหลดใหม่ จะไม่ขึ้นหน้าโหลดอีก
+   และกลับไปหน้าที่ค้างไว้ (sessionStorage อยู่จนกว่าจะปัดปิดแท็บ) · เปิดแท็บใหม่ = เริ่มที่ท่ามาตรฐาน (หน้าแรก) */
+(function () { var S = null; try { S = window.sessionStorage; S.getItem('x'); } catch (e) { S = null; }
+  var seen = !!(S && S.getItem('pa-seen') === '1'); window.HN_FRESH = !seen;
+  if (seen) document.documentElement.classList.add('nosplash');
+  else { if (location.hash) history.replaceState(null, '', location.pathname + location.search); try { S && S.removeItem('pa-mode'); } catch (e) { } }
+  window.HN_SEEN = function () { try { S && S.setItem('pa-seen', '1'); } catch (e) { } };
+})();</script>
+<style>.nosplash #loading{display:none!important}</style>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796570910';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796572856';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -346,7 +355,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 /* หน้าดาวน์โหลด: เริ่มโหลดไฟล์โมเดลทันทีที่เปิดหน้า (ระหว่างกรอกรหัสก็โหลดอยู่เบื้องหลัง)
    แล้วส่งข้อมูลให้ app.js ใช้ต่อ ไม่ต้องโหลดซ้ำ */
 (function () {
-  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796570910', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796570910', sz: 2333912 }];
+  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796572856', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796572856', sz: 2333912 }];
   var $ = function (i) { return document.getElementById(i); }, got = {}, tot = 0, appReady = false, musOk = false, closed = false, t0 = Date.now();
   F.forEach(function (f) { tot += f.sz; got[f.k] = 0; });
   var mb = function (b) { return (b / 1048576).toFixed(1); };
@@ -372,7 +381,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
     }).then(function (b) { got[f.k] = f.sz; paint(); return b; });
   }
   function fail(e) {
-    var el = $('spErr'); el.hidden = false; el.innerHTML = 'โหลดโมเดลไม่สำเร็จ (' + (e && e.message || e) + ')<br>ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่<br><button type="button" onclick="location.reload()">ลองใหม่</button>';
+    document.documentElement.classList.remove('nosplash'); var el = $('spErr'); el.hidden = false; el.innerHTML = 'โหลดโมเดลไม่สำเร็จ (' + (e && e.message || e) + ')<br>ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่<br><button type="button" onclick="location.reload()">ลองใหม่</button>';
   }
   var skel = dl(F[0]);
   var mus = skel.then(function () { return dl(F[1]); }, function () { return null; });
@@ -381,7 +390,8 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
   function locked() { var l = $('lock'); return l && !l.hidden; }
   function check() {
     if (closed || !appReady || !musOk || locked()) return;
-    closed = true; $('spBar').firstChild.style.width = '100%'; $('spPct').textContent = '100%';
+    closed = true; window.HN_SEEN && window.HN_SEEN(); if (!window.HN_FRESH) { var s0 = $('loading'); if (s0) s0.remove(); return; }
+    $('spBar').firstChild.style.width = '100%'; $('spPct').textContent = '100%';
     setTimeout(function () { var s = $('loading'); s.classList.add('done'); setTimeout(function () { s.remove(); }, 480); }, Math.max(350, 900 - (Date.now() - t0)));
   }
   window.HN_PRE = { skel: skel, mus: mus, musDone: function () { return musOk; } };
@@ -470,6 +480,6 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="scrim"></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">สมุดสรุป Anatomy เล่ม 2</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="notebook.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสมุด"></div></div>
-<script type="module" src="app.js?v=1796570910"></script>
+<script type="module" src="app.js?v=1796572856"></script>
 </body>
 </html>
