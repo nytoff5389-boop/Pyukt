@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <title>PayapA+ · ผิวหนังและเนื้อเยื่อ</title>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796566661';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796570910';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -328,6 +328,35 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
     <p class="lk-note">เข้าได้ครั้งแรกแล้ว เครื่องนี้จะไม่ถามรหัสอีก</p>
   </form>
   </div>
+<div id="loading">
+  <div class="sp-in">
+    <div class="logo"><span class="l1">Payap</span><span class="l2">A+</span></div>
+    <p class="sp-sub">3D Anatomy · ผิวหนังและเนื้อเยื่อ</p>
+    <div class="sp-bar wait" id="spBar"><i></i></div>
+    <div class="sp-row"><b id="spPct"></b></div>
+    <div id="spErr" hidden></div>
+  </div>
+</div>
+<script>
+/* หน้าโหลด: แสดงจนกว่าโมเดลแรกจะสร้างและวาดเสร็จ (และปลดล็อคแล้ว) */
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, ready = false, closed = false, t0 = Date.now();
+  function set(p) { var b = $('spBar'); if (!b) return; b.classList.remove('wait'); b.firstChild.style.width = p + '%'; $('spPct').textContent = p + '%'; }
+  function locked() { var l = $('lock'); return l && !l.hidden; }
+  function check() {
+    if (closed || !ready || locked()) return;
+    closed = true; set(100);
+    setTimeout(function () { var s = $('loading'); s.classList.add('done'); setTimeout(function () { s.remove(); }, 480); }, Math.max(350, 900 - (Date.now() - t0)));
+  }
+  function fail(e) {
+    if (ready) return; var el = $('spErr'); if (!el) return; el.hidden = false;
+    el.innerHTML = 'โหลดไม่สำเร็จ' + (e ? ' (' + (e.message || e) + ')' : '') + '<br>ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่<br><button type="button" onclick="location.reload()">ลองใหม่</button>';
+  }
+  window.HN_SPLASH = { step: set, ready: function () { ready = true; check(); }, error: fail, check: check };
+  document.addEventListener('hn-unlocked', check);
+  setTimeout(function () { if (!ready) fail(); }, 30000);
+})();
+</script>
 <script>
 /* ล็อคหน้าเว็บ: เก็บเฉพาะค่าแฮช (PBKDF2-SHA256) ของรหัส ไม่เก็บรหัสจริง
    ปลดล็อคแล้วจำไว้ในเครื่อง จนกว่าจะรีเซ็ตทั้งหมด (เพิ่มเลข epoch ใน lock.json) */
@@ -403,6 +432,6 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="scrim"></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">บทที่ 2 เนื้อเยื่อ · ระบบปกคลุมร่างกาย</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="tissues.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสไลด์"></div></div>
-<script type="module" src="skin.js?v=1796566661"></script>
+<script type="module" src="skin.js?v=1796570910"></script>
 </body>
 </html>

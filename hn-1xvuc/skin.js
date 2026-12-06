@@ -1,8 +1,9 @@
 // PayapA+ · หน้าผิวหนังและเนื้อเยื่อ (บทที่ 2) — โมเดล 3D + หมุดชี้ + แผงข้อมูล + สไลด์
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796566661';
-import { buildModel } from './skin_models.js?v=1796566661';
+import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796570910';
+import { buildModel } from './skin_models.js?v=1796570910';
+if (window.HN_SPLASH) window.HN_SPLASH.step(60);   // โหลด three.js และข้อมูลเสร็จแล้ว
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -259,3 +260,5 @@ buildNav(); resize();
 const [k0, a0, b0] = location.hash.replace(/^#/, '').split('/');
 open(k0 === 'm' && MV(a0) ? a0 : 'skin', k0 === 'm' && b0 ? b0 : null, { nohist: true });
 window.__skin = { open, st, get cur() { return cur; }, cam, ctl };
+// ปิดหน้าโหลดหลังวาดโมเดลแรกเสร็จ
+if (window.HN_SPLASH) { window.HN_SPLASH.step(85); requestAnimationFrame(() => requestAnimationFrame(() => window.HN_SPLASH.ready())); }
