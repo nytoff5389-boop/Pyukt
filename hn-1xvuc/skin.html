@@ -20,7 +20,7 @@ try { if (localStorage.getItem('pa-bg') === 'dark') document.documentElement.cla
 })();</script>
 <style>.nosplash #loading{display:none!important}</style>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796573635';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796574092';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -200,12 +200,8 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #ivHint{position:absolute;left:50%;top:calc(var(--ivt,60px) + 6px);transform:translateX(-50%);background:rgba(13,13,15,.85);border:1px solid var(--line2);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--tx2);white-space:nowrap;pointer-events:none;transition:opacity .4s;z-index:5}
 #ivHint.off{opacity:0}
 #pbody .cred li{font-size:12.5px;color:var(--tx2)}#pbody .cred a{color:var(--tx2);text-decoration:underline}
-#artCap{position:absolute;left:12px;bottom:calc(64px + var(--sb));z-index:5;max-width:min(520px,calc(100% - 100px));display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:rgba(13,13,15,.88);border:1px solid var(--line2);border-radius:12px;padding:7px 8px 7px 12px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-#artCap b{font-size:13px;line-height:1.3;flex:1 1 auto}#artCap small{flex-basis:100%;order:3;font-size:11px;color:var(--tx3)}#artCap a{color:var(--tx2);text-decoration:underline}
-#artCap button{min-height:32px;padding:0 10px;border-radius:9px;background:#232328;border:1px solid var(--line2);font-size:12.5px;font-weight:600}
 #artLoad{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;background:rgba(13,13,15,.9);border:1px solid var(--line2);border-radius:12px;padding:10px 16px;font-size:13px;color:var(--tx2);pointer-events:none}
 #tArt{background:#1a1622;border-color:#342a45}
-@media (max-width:759px){#artCap{bottom:calc(30dvh + 60px);max-width:calc(100% - 90px)}}
 #tBg .bgi{fill:currentColor}
 .ivz .ivbg{font-size:17px}
 #tImg{background:#16191d;border-color:#26303b}
@@ -473,7 +469,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
     <div id="iv"><div id="ivVp" aria-label="ภาพประกอบ ซูมด้วยสองนิ้ว"><img id="ivImg" alt="" draggable="false"></div><div id="ivSpin">กำลังโหลดรูป…</div><div id="ivHint">ใช้สองนิ้วถ่างเพื่อซูม · ลากเพื่อเลื่อน · แตะสองครั้งเพื่อขยาย</div>
       <div id="ivBar"><div id="ivCap"></div><div class="ivrow"><div id="ivTh" class="scroll"></div><div class="ivz"><button id="ivOut" aria-label="ซูมออก">−</button><span class="ivp" id="ivPct">100%</span><button id="ivIn" aria-label="ซูมเข้า">+</button><button id="ivFit" aria-label="พอดีจอ">⤢</button><button id="ivBg" class="ivbg" aria-label="สลับพื้นหลัง มืด/สว่าง">◐</button><button class="iv3d" id="ivTo3d">โมเดล 3D</button></div></div></div>
     </div>
-    <div id="artCap" hidden></div><div id="artLoad" hidden></div>
+    <div id="artLoad" hidden></div>
     <div id="crumbs"></div>
     <div id="dock" aria-label="เครื่องมือ">
       <button class="dk-show press" id="dkShow" aria-label="แสดงเครื่องมือ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg><span>เครื่องมือ</span></button>
@@ -493,6 +489,6 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 </div>
 <div id="scrim"></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">บทที่ 2 เนื้อเยื่อ · ระบบปกคลุมร่างกาย</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="tissues.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสไลด์"></div></div>
-<script type="module" src="skin.js?v=1796573635"></script>
+<script type="module" src="skin.js?v=1796574092"></script>
 </body>
 </html>
