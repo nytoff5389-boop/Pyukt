@@ -29,12 +29,12 @@ export function openGallery(list, i = 0, title = '') {
   iv.list = list; iv.i = Math.max(0, Math.min(list.length - 1, i));
   $('#gTitle').textContent = title;
   $('#gTh').innerHTML = list.map((x, k) => `<button data-k="${k}"><img src="${x.th}" alt="" loading="lazy"></button>`).join('');
-  G.hidden = false; G.classList.remove('in'); void G.offsetWidth; G.classList.add('in');
+  G.hidden = false; G.style.display = 'flex'; G.classList.remove('in'); void G.offsetWidth; G.classList.add('in');
   $('#gHint').classList.remove('off'); setTimeout(() => $('#gHint').classList.add('off'), 3200);
   show();
 }
 export const galleryOpen = () => G && !G.hidden;
-function close() { G.classList.remove('in'); G.hidden = true; img.removeAttribute('src'); iv.w = 0; }
+function close() { G.classList.remove('in'); G.hidden = true; G.style.display = 'none'; img.removeAttribute('src'); iv.w = 0; }
 function go(d) { if (iv.list.length < 2) return; iv.i = (iv.i + d + iv.list.length) % iv.list.length; show(); }
 
 function show() {
