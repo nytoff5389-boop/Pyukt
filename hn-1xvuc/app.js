@@ -2,11 +2,11 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { DATA, SECS, LESSONS } from './data.js?v=1796620147';
-import { MDATA, MSECS, MLESSONS } from './data_m.js?v=1796620147';
-import { createPoser, MOVES, MOVE_DEF } from './pose.js?v=1796620147';
-import { BIMGS } from './img_data.js?v=1796620147';
-import { initGallery, openGallery, galleryStrip } from './gallery.js?v=1796620147';
+import { DATA, SECS, LESSONS } from './data.js?v=1796621557';
+import { MDATA, MSECS, MLESSONS } from './data_m.js?v=1796621557';
+import { createPoser, MOVES, MOVE_DEF, moveFull, moveName, moveSub } from './pose.js?v=1796621557';
+import { BIMGS } from './img_data.js?v=1796621557';
+import { initGallery, openGallery, galleryStrip } from './gallery.js?v=1796621557';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -95,7 +95,7 @@ const st = { pose: null, peel: false, peeled: new Set(), boneCtx: true, lstyle: 
 /* ---------- load ---------- */
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const PRE = window.HN_PRE, SPL = window.HN_SPLASH;
-Promise.all([fetch('landmarks.json?v=1796620147').then(r => r.json()).catch(() => LMJ), PRE ? PRE.skel.then(b => loader.parseAsync(b, '')) : loader.loadAsync('skeleton.glb?v=1796620147')]).then(([lm, g]) => {
+Promise.all([fetch('landmarks.json?v=1796621557').then(r => r.json()).catch(() => LMJ), PRE ? PRE.skel.then(b => loader.parseAsync(b, '')) : loader.loadAsync('skeleton.glb?v=1796621557')]).then(([lm, g]) => {
   LMJ = lm; root = g.scene; scene.add(root); root.updateMatrixWorld(true);
   root.traverse(o => prepMesh(o, meshes));
   boneMeshes = meshes.slice();
@@ -108,7 +108,7 @@ const musColor = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCode
 function loadMuscles() {
   if (musLoading) return musLoading;
   if (!(PRE && PRE.musDone())) toast('กำลังโหลดกล้ามเนื้อ…', 'ครั้งแรกใช้เวลาสักครู่');
-  musLoading = Promise.all([fetch('m_landmarks.json?v=1796620147').then(r => r.json()), (PRE ? PRE.mus.then(b => b ? loader.parseAsync(b, '') : loader.loadAsync('muscles.glb?v=1796620147')) : loader.loadAsync('muscles.glb?v=1796620147'))]).then(([lm, g]) => {
+  musLoading = Promise.all([fetch('m_landmarks.json?v=1796621557').then(r => r.json()), (PRE ? PRE.mus.then(b => b ? loader.parseAsync(b, '') : loader.loadAsync('muscles.glb?v=1796621557')) : loader.loadAsync('muscles.glb?v=1796621557'))]).then(([lm, g]) => {
     Object.assign(LMJ.landmarks, lm.landmarks); musRoot = g.scene; scene.add(musRoot); musRoot.updateMatrixWorld(true);
     musRoot.traverse(o => prepMesh(o, musMeshes)); musMeshes.forEach(m => { m.userData.mus = true; m.renderOrder = 1; });
   });
@@ -278,15 +278,17 @@ function posePanelHTML() {
   const mv = MOVES.find(m => m.id === st.pose), terms = [...new Set([...(mv.phase || []), ...(mv.frames || []).map(f => f[2]), mv.label || ''].filter(Boolean).map(t => t.replace(/ \(.*/, '')))];
   let h = `<header><div class="kicker">ท่าทาง · ${esc(mv.g)}</div><h2>${esc(mv.t)}</h2><p class="th">${esc(mv.th)}</p></header>${pgBtns(mv.pg, mv.t)}`;
   if (mv.frames || mv.fn) h += `<div class="pzlive"><div class="pzph" id="pzPhase">—</div><div class="pzctl"><button class="press" id="pzPlay"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>หยุดชั่วคราว</button><button class="press" id="pzSpd">${poser && poser.speed < 1 ? 'ความเร็ว 0.5×' : 'ความเร็ว 1×'}</button><button class="press" id="pzStop">ท่ามาตรฐาน</button></div>${gaugeHTML(mv)}</div>`;
-  if (terms.length) h += sec('คำศัพท์ในท่านี้', `<dl class="pzdl">${terms.map(t => `<dt data-term="${esc(t)}">${esc(t)}</dt><dd>${esc(MOVE_DEF[t] || '')}</dd>`).join('')}</dl>`);
+  if (mv.r0) h += sec('ในท่ามาตรฐาน (Anatomical position)', `<p class="pzr0">${esc(mv.r0)}</p>`);
+  if (mv.joints) h += sec('ข้อต่อแต่ละส่วนในท่ามาตรฐาน', `<div class="pzjt">${mv.joints.map(([a, b, c]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('')}</div><p class="pzsrc">ท่ามาตรฐานคือจุด 0° ที่ใช้เริ่มวัดมุมของทุกท่า และใช้อ้างอิงทิศทาง (anterior, medial, lateral ฯลฯ)</p>`);
+  if (terms.length) h += sec('คำศัพท์ในท่านี้', `<dl class="pzdl">${terms.map(t => `<dt data-term="${esc(t)}">${esc(moveFull(mv, t))}</dt><dd>${esc(MOVE_DEF[t] || '')}</dd>`).join('')}</dl>`);
   if (mv.extra) h += `<p class="hint">ท่าเสริม · ไม่มีในสไลด์สรุปบทที่ 1 (เพิ่มให้ครบตามหลักการเคลื่อนไหวของข้อต่อ)</p>`;
   if (mv.mp) h += `<p class="pzmp">ระนาบการเคลื่อนไหว: <b>${{ sagittal: 'Sagittal plane', frontal: 'Frontal (coronal) plane', transverse: 'Transverse plane' }[mv.mp]}</b></p>`;
-  if (mv.rom) h += sec('ช่วงการเคลื่อนไหวปกติ (normal ROM)', `<ul class="pzrom">${mv.rom.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="pzsrc">ค่ามาตรฐานผู้ใหญ่ตาม AAOS · CDC Normal Joint Study (Soucie et al., 2011)${/neck/.test(mv.id) ? ' · Youdas et al., 1992' : ''} — แต่ละคนต่างกันตามอายุและเพศ</p>`);
+  if (mv.rom) h += sec('ช่วงการเคลื่อนไหวปกติ (normal ROM)', `<ul class="pzrom">${mv.rom.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="pzsrc">${mv.src ? esc(mv.src) : `ค่ามาตรฐานผู้ใหญ่ตาม AAOS · CDC Normal Joint Study (Soucie et al., 2011)${/neck/.test(mv.id) ? ' · Youdas et al., 1992' : ''} — แต่ละคนต่างกันตามอายุและเพศ`}</p>`);
   if (mv.note) h += sec('หลักการเคลื่อนไหว', `<ul class="pzrom">${mv.note.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`);
   if (mv.def) h += sec(mv.plane ? 'ความหมาย' : 'ลักษณะ', `<ol>${mv.def.map(d => `<li>${esc(d)}</li>`).join('')}</ol>`);
   if (MODE === 'mus') h += `<p class="hint">โหมดกล้ามเนื้อ: กล้ามเนื้อที่ข้ามข้อต่อจะยืด/งอตามการเคลื่อนไหว (เป็นการจำลองแบบง่าย)</p>`;
   const grp = MOVES.filter(m => m.g === mv.g && m.id !== mv.id);
-  if (grp.length) h += sec('ท่าอื่นในกลุ่มนี้', `<div class="chips">${grp.map(m => `<button class="press" data-pz="${m.id}">${esc(m.t.replace(/^.*· /, ''))}</button>`).join('')}</div>`);
+  if (grp.length) h += sec('ท่าอื่นในกลุ่มนี้', `<div class="chips">${grp.map(m => `<button class="press" data-pz="${m.id}">${esc(moveName(m))}</button>`).join('')}</div>`);
   h += sec('ท่าทั้งหมด', `<div class="chips">${[...new Set(MOVES.map(m => m.g))].map(g => `<button class="press" data-pz="${MOVES.find(m => m.g === g).id}">${esc(g)}</button>`).join('')}</div>`);
   return h;
 }
@@ -301,7 +303,7 @@ function syncGauge() {
   const v = Math.round(g.val), key = v + '|' + (g.parts || []).map(p => Math.round(p[1])).join(','); if (key === gLast) return; gLast = key;
   const e = $('#pzDeg'); if (!e) return;
   const [lo, hi] = g.rom, P = x => Math.max(0, Math.min(100, (x - lo) / (hi - lo) * 100)), z = P(0), c = P(g.val);
-  e.textContent = Math.abs(v) + '°'; $('#pzDn').textContent = Math.abs(v) < 1 ? 'ท่ามาตรฐาน (0°)' : g.name;
+  e.textContent = Math.abs(v) + '°'; $('#pzDn').textContent = Math.abs(v) < 1 ? 'ท่ามาตรฐาน (0°)' : moveFull(mv, g.name);
   $('#pzCur').style.left = c + '%'; Object.assign($('#pzFill').style, { left: Math.min(z, c) + '%', width: Math.abs(c - z) + '%' });
   if (g.parts) $('#pzParts').innerHTML = g.parts.map(([t, d]) => `<span>${esc(t)} <b>${Math.round(d)}°</b></span>`).join('');
 }
@@ -350,7 +352,7 @@ function poseFx() {
 function fxOff() { if (pzFx) pzFx.g.visible = false; trail = []; trailMv = null; gLast = ''; }
 function syncPoseLabel() {
   const l = poser ? poser.label : ''; if (l === poseLabel) return; poseLabel = l;
-  const e = $('#pzPhase'); if (e) { e.innerHTML = l ? `<b>${esc(l)}</b><span>${esc(MOVE_DEF[l.replace(/ \(.*/, '')] || '')}</span>` : '<span>ท่ามาตรฐาน</span>'; }
+  const e = $('#pzPhase'); if (e) { const mv = MOVES.find(m => m.id === st.pose); e.innerHTML = l ? `<b>${esc(moveFull(mv, l))}</b><span>${esc(MOVE_DEF[l.replace(/ \(.*/, '')] || '')}</span>` : `<b class="r0">ท่ามาตรฐาน</b><span>${esc(mv && mv.r0 ? mv.r0.split(' — ')[0] : '')}</span>`; }
   $$('.pzdl dt').forEach(d => d.classList.toggle('on', !!l && l.startsWith(d.dataset.term)));
 }
 $('#pbody').addEventListener('click', e => {
@@ -972,7 +974,7 @@ function ddOpen(btn, kind) {
     html = `<div class="dh">บทเรียน${MODE === 'mus' ? 'ระบบกล้ามเนื้อ' : 'ระบบกระดูก'}</div>` + LESS.map(l => it('data-l', l.id, l.t, pgRef(l.pg[0]).lab, 0, st.lesson === l.id)).join('') +
       `<div class="dh">${MODE === 'mus' ? 'บทเรียนระบบกระดูก' : 'บทเรียนระบบกล้ามเนื้อ'}</div>` + (MODE === 'mus' ? LESSONS : MLESSONS).map(l => it('data-l', l.id, l.t, pgRef(l.pg[0]).lab)).join('');
   } else if (kind === 'pose') {
-    html = [...new Set(MOVES.map(m => m.g))].map(g => `<div class="dh">${esc(g)}</div>` + MOVES.filter(m => m.g === g).map(m => it('data-pz', m.id, m.t.replace(/^.*· /, '').replace(/ \/ /g, ' / '), m.th, 0, st.pose === m.id)).join('')).join('');
+    html = [...new Set(MOVES.map(m => m.g))].map(g => `<div class="dh">${esc(g)}</div>` + MOVES.filter(m => m.g === g).map(m => it('data-pz', m.id, moveName(m), moveSub(m), 0, st.pose === m.id)).join('')).join('');
   } else {
     const bt = bookTarget();
     html = `<div class="dh">เปิดหน้าที่เกี่ยวข้อง</div>` + (bt.pg ? it('data-b', bt.pg, bt.name || 'หน้านี้', pgRef(bt.pg).lab, 0, 1) : '') +
