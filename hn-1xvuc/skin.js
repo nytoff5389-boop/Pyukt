@@ -1,7 +1,7 @@
 // PayapA+ · หน้าผิวหนังและเนื้อเยื่อ (บทที่ 2) — รูปประกอบ (จากสไลด์ + Wikimedia Commons) ซูมด้วยสองนิ้ว + แผงข้อมูล + สไลด์
-import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796620147';
-import { IMGS } from './skin_imgs.js?v=1796620147';
-import { MOVES } from './pose.js?v=1796620147';
+import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796621557';
+import { IMGS } from './skin_imgs.js?v=1796621557';
+import { MOVES, moveName, moveSub } from './pose.js?v=1796621557';
 if (window.HN_SPLASH) window.HN_SPLASH.step(60);   // โหลดข้อมูลเสร็จแล้ว
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -113,7 +113,7 @@ function ddOpen(btn) {
   if (!dd.hidden && dd.dataset.k === btn.dataset.dd) { dd.hidden = true; return; }
   dd.dataset.k = btn.dataset.dd;
   // ท่าทาง: ไปหน้าโมเดล 3D ที่โหมดท่าทาง (index.html#pose/<id>)
-  if (btn.dataset.dd === 'pose') dd.innerHTML = [...new Set(MOVES.map(m => m.g))].map(g => `<div class="dh">${esc(g)}</div>` + MOVES.filter(m => m.g === g).map(m => `<button data-pz="${m.id}"><span>${esc(m.t.replace(/^.*· /, ''))}</span>${m.th ? `<small>${esc(m.th)}</small>` : ''}</button>`).join('')).join('');
+  if (btn.dataset.dd === 'pose') dd.innerHTML = [...new Set(MOVES.map(m => m.g))].map(g => `<div class="dh">${esc(g)}</div>` + MOVES.filter(m => m.g === g).map(m => `<button data-pz="${m.id}"><span>${esc(moveName(m))}</span><small>${esc(moveSub(m))}</small></button>`).join('')).join('');
   else dd.innerHTML = GROUPS.map(g => `<div class="dh">${esc(g.t)}</div>` + MODELS.filter(m => m.g === g.id).map(m => `<button data-m="${m.id}" class="${m.id === st.m ? 'cur' : ''}"><span>${esc(m.t)}</span><small>${esc(m.s)}</small></button>`).join('')).join('');
   dd.hidden = false; const r = btn.getBoundingClientRect(); dd.style.top = r.bottom + 'px'; dd.style.left = Math.max(8, Math.min(innerWidth - dd.offsetWidth - 8, r.left)) + 'px';
 }
