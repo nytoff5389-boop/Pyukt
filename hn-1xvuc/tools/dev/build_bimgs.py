@@ -1,7 +1,7 @@
 # สร้าง img_data.js (BIMGS) สำหรับหน้ากระดูก/กล้ามเนื้อ: รูปจากสไลด์/สมุด (map.json จาก mapimgs.py) + รูปจาก Commons (cfill.json จาก cfill.py)
 #   python3 build_bimgs.py <scratch_dir>   (ต้องมี bimg/, map.json, cfill.json, topics.json ใน scratch_dir)
 import json, sys, os, shutil, subprocess, time, urllib.parse
-from PIL import Image
+from PIL import Image, ImageSequence
 SP = sys.argv[1].rstrip('/') + '/'
 D = os.path.dirname(os.path.abspath(__file__)) + '/../../'
 OUT = D + 'bimg/'; os.makedirs(OUT, exist_ok=True)
@@ -22,11 +22,11 @@ def slide_item(it, t):
 
 
 def commons_item(tid, c, t):
-    fn = 'c-' + tid.replace('_', '-')
-    if not os.path.exists(OUT + fn + '.jpg'):
+    fn = 'c-' + tid.replace('_', '-'); gif = c['title'].lower().endswith('.gif'); ext = '.gif' if gif else '.jpg'
+    if not os.path.exists(OUT + fn + ('.webp' if gif else ext)):
         raw = SP + 'craw/' + fn; os.makedirs(SP + 'craw', exist_ok=True)
         if not os.path.exists(raw) or os.path.getsize(raw) < 5000:
-            u = 'https://commons.wikimedia.org/w/thumb.php?' + urllib.parse.urlencode({'f': c['title'].replace(' ', '_'), 'w': min(c['w'], 1600)})
+            u = 'https://commons.wikimedia.org/w/thumb.php?' + urllib.parse.urlencode({'f': c['title'].replace(' ', '_'), 'w': c['w'] if c['title'].lower().endswith('.gif') else min(c['w'], 1600)})
             for k in range(5):
                 r = subprocess.run(['curl', '-sS', '-A', UA, '-o', raw, '-w', '%{http_code} %{content_type}', u], capture_output=True, text=True)
                 if r.stdout.startswith('200') and 'image' in r.stdout: break
@@ -35,13 +35,22 @@ def commons_item(tid, c, t):
                 return None
             time.sleep(1)
         im = Image.open(raw)
-        if im.mode in ('RGBA', 'LA', 'P'):
+        if gif:   # ภาพหมุน 3D แบบเคลื่อนไหว: เก็บไฟล์ GIF เดิม ทำ thumbnail จากเฟรมแรก
+            frames, durs = [], []; n = getattr(im, 'n_frames', 1); stepf = max(1, n // 48)   # GIF ใหญ่มาก → แปลงเป็น animated WebP 520px ≤ ~60 เฟรม
+            for k, f in enumerate(ImageSequence.Iterator(im)):
+                if k % stepf: continue
+                fr = f.convert('RGBA'); bg = Image.new('RGB', fr.size, (255, 255, 255)); bg.paste(fr, mask=fr.split()[3]); bg.thumbnail((520, 520)); frames.append(bg); durs.append(max(40, f.info.get('duration', 80) * stepf))
+            frames[0].save(OUT + fn + '.webp', save_all=True, append_images=frames[1:], duration=durs, loop=0, quality=72, method=4)
+            im.seek(0); im = im.convert('RGBA'); bg = Image.new('RGB', im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[3])
+            bg.thumbnail((220, 220)); bg.save(OUT + fn + '-t.jpg', quality=74); im = None
+        elif im.mode in ('RGBA', 'LA', 'P'):
             im = im.convert('RGBA'); bg = Image.new('RGB', im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[3]); im = bg
-        else: im = im.convert('RGB')
-        im.thumbnail((1600, 1600)); im.save(OUT + fn + '.jpg', quality=84)
-        im.thumbnail((220, 220)); im.save(OUT + fn + '-t.jpg', quality=74)
+        elif True: im = im.convert('RGB')
+        if im is not None:
+          im.thumbnail((1600, 1600)); im.save(OUT + fn + '.jpg', quality=84)
+          im.thumbnail((220, 220)); im.save(OUT + fn + '-t.jpg', quality=74)
     title = c['title'].rsplit('.', 1)[0]
-    return {'src': 'bimg/%s.jpg' % fn, 'th': 'bimg/%s-t.jpg' % fn, 'cap': title + ' (ภาพจำลอง 3D ไฮไลต์ตำแหน่ง)' if 'anatomograph' in (c['artist'] + c['title']).lower() or 'bodyparts3d' in c['artist'].lower() or 'database' in c['artist'].lower() or 'life science' in c['artist'].lower() else title,
+    return {'src': 'bimg/%s%s' % (fn, '.webp' if gif else ext), 'th': 'bimg/%s-t.jpg' % fn, 'cap': ('ภาพหมุน 3D: ' if gif else '') + title + ' (ภาพจำลอง 3D ไฮไลต์ตำแหน่ง)' if 'anatomograph' in (c['artist'] + c['title']).lower() or 'bodyparts3d' in c['artist'].lower() or 'database' in c['artist'].lower() or 'life science' in c['artist'].lower() else title,
             'by': c['artist'] or 'Wikimedia Commons', 'lic': c['lic'], 'url': c['page'], 'from': 'Wikimedia Commons'}
 
 
