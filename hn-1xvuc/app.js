@@ -2,9 +2,11 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { DATA, SECS, LESSONS } from './data.js?v=1796613854';
-import { MDATA, MSECS, MLESSONS } from './data_m.js?v=1796613854';
-import { createPoser, MOVES, MOVE_DEF } from './pose.js?v=1796613854';
+import { DATA, SECS, LESSONS } from './data.js?v=1796617874';
+import { MDATA, MSECS, MLESSONS } from './data_m.js?v=1796617874';
+import { createPoser, MOVES, MOVE_DEF } from './pose.js?v=1796617874';
+import { BIMGS } from './img_data.js?v=1796617874';
+import { initGallery, openGallery, galleryStrip } from './gallery.js?v=1796617874';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -93,7 +95,7 @@ const st = { pose: null, peel: false, peeled: new Set(), boneCtx: true, lstyle: 
 /* ---------- load ---------- */
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const PRE = window.HN_PRE, SPL = window.HN_SPLASH;
-Promise.all([fetch('landmarks.json?v=1796613854').then(r => r.json()).catch(() => LMJ), PRE ? PRE.skel.then(b => loader.parseAsync(b, '')) : loader.loadAsync('skeleton.glb?v=1796613854')]).then(([lm, g]) => {
+Promise.all([fetch('landmarks.json?v=1796617874').then(r => r.json()).catch(() => LMJ), PRE ? PRE.skel.then(b => loader.parseAsync(b, '')) : loader.loadAsync('skeleton.glb?v=1796617874')]).then(([lm, g]) => {
   LMJ = lm; root = g.scene; scene.add(root); root.updateMatrixWorld(true);
   root.traverse(o => prepMesh(o, meshes));
   boneMeshes = meshes.slice();
@@ -106,7 +108,7 @@ const musColor = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCode
 function loadMuscles() {
   if (musLoading) return musLoading;
   if (!(PRE && PRE.musDone())) toast('กำลังโหลดกล้ามเนื้อ…', 'ครั้งแรกใช้เวลาสักครู่');
-  musLoading = Promise.all([fetch('m_landmarks.json?v=1796613854').then(r => r.json()), (PRE ? PRE.mus.then(b => b ? loader.parseAsync(b, '') : loader.loadAsync('muscles.glb?v=1796613854')) : loader.loadAsync('muscles.glb?v=1796613854'))]).then(([lm, g]) => {
+  musLoading = Promise.all([fetch('m_landmarks.json?v=1796617874').then(r => r.json()), (PRE ? PRE.mus.then(b => b ? loader.parseAsync(b, '') : loader.loadAsync('muscles.glb?v=1796617874')) : loader.loadAsync('muscles.glb?v=1796617874'))]).then(([lm, g]) => {
     Object.assign(LMJ.landmarks, lm.landmarks); musRoot = g.scene; scene.add(musRoot); musRoot.updateMatrixWorld(true);
     musRoot.traverse(o => prepMesh(o, musMeshes)); musMeshes.forEach(m => { m.userData.mus = true; m.renderOrder = 1; });
   });
@@ -739,6 +741,13 @@ function legendHTML() {
   const extra = multiT ? `<button data-part="Temporal bones"><i style="background:#e04a3f"></i>Temporal</button>` : '';
   if (!s.size && !extra) return sec('สี', sw); return sec('สี', sw + `<div class="legend">${extra}${[...s].sort((a, b) => a - b).map(i => `<button data-part="${esc(LMJ.regions[i][0])}"><i style="background:${LMJ.regions[i][1]}"></i>${esc(LMJ.regions[i][0])}</button>`).join('')}</div>`);
 }
+// ---------- รูปประกอบ (จากสไลด์/สมุด + Wikimedia Commons) ----------
+function galTarget() {
+  if (st.pose) return null;
+  const id = st.lesson || st.entry || st.scope, L = BIMGS[id]; if (!L || !L.length) return null;
+  const t = st.lesson ? LESS.find(x => x.id === st.lesson)?.t : st.entry ? D[st.entry]?.en : SEC[st.scope]?.t;
+  return { L, t: t || '' };
+}
 function renderPanel() {
   let h = '';
   if (st.pose) h = posePanelHTML();
@@ -787,6 +796,7 @@ function renderPanel() {
     if (['all', 'axial', 'appendicular'].includes(st.scope)) h += sec('วิธีใช้', '<ul><li>แตะส่วนใดของโครงกระดูก → เปิดหมวดนั้น · แตะอีกครั้ง → แยกชิ้นออกมาดู</li><li>ลาก 1 นิ้วหมุน · บีบซูม · 2 นิ้วเลื่อน</li><li>แตะป้ายชื่อเพื่อไฮไลต์ส่วนนั้น</li></ul>');
     h += legendHTML();
   }
+  const gt = galTarget(); if (gt) { const k = h.indexOf('</header>'); if (k >= 0) h = h.slice(0, k + 9) + galleryStrip(gt.L, gt.t) + h.slice(k + 9); }
   h += `<footer>โมเดล: BodyParts3D, © The Database Center for Life Science, CC BY 4.0 · เนื้อหา: ${MODE === 'mus' ? 'สไลด์บทที่ 4 ระบบกล้ามเนื้อ (EP.1–2)' : 'สมุดสรุป Anatomy เล่ม 2 บทที่ 3'}</footer>`;
   const pb = $('#pbody'); pb.innerHTML = h; pb.scrollTop = 0; pb.classList.remove('enter'); void pb.offsetWidth; pb.classList.add('enter');
   $('#pInterior')?.addEventListener('click', toggleInterior);
@@ -794,6 +804,7 @@ function renderPanel() {
   $('#pUnpeel')?.addEventListener('click', () => { st.peeled.clear(); render(); toast('คืนกล้ามเนื้อทุกมัดแล้ว'); });
 }
 $('#pbody').addEventListener('click', e => {
+  const gi = e.target.closest('[data-gi]'); if (gi) { e.preventDefault(); const gt = galTarget(); if (gt) openGallery(gt.L, +gi.dataset.gi, gt.t); return; }
   const t = e.target.closest('[data-go],[data-part],[data-pg],[data-side],[data-cmode]'); if (!t) return; e.preventDefault();
   if (t.dataset.cmode) return setColor(t.dataset.cmode);
   if (t.dataset.go) openEntry(t.dataset.go, null, {});
@@ -870,6 +881,7 @@ function syncDock() {
   set('#tInterior', st.interior, st.canInterior ? (st.interior ? 'เปิด' : 'ปิด') : 'กระดูกยาว');
   $('#tInterior').classList.toggle('na', !st.canInterior);
   const bt = bookTarget(); set('#tBook', false, bt.pg ? pgRef(bt.pg).lab : '—');
+  const gt = galTarget(); set('#tGal', false, gt ? gt.L.length + ' รูป' : '—'); $('#tGal').classList.toggle('na', !gt); $('#tGal').style.display = st.pose ? 'none' : '';
 }
 $('#tLabels').onclick = () => { st.labels = !st.labels; labelsDirty = true; frame(visibleList()); syncDock(); toast(st.labels ? 'เปิดป้ายชื่อ' : 'ปิดป้ายชื่อ', st.labels ? (st.lstyle === 'pin' ? 'แบบหมุด 3D' : 'แบบเส้นชี้') + ' · แตะชื่อเพื่อไฮไลต์' : 'ซ่อนป้ายชื่อทั้งหมด'); };
 $('#tStyle').onclick = () => {
@@ -884,6 +896,8 @@ $('#tGhost').onclick = () => {
   meshes.forEach(m => { if (m.userData.ghost) m.visible = ghostOn; }); ghostList = ghostOn ? meshes.filter(m => m.userData.ghost) : [];
   dirty = true; syncDock(); toast(ghostOn ? 'แสดงกระดูกส่วนอื่นแบบจาง ๆ' : 'ซ่อนกระดูกส่วนอื่น', ghostOn ? 'เห็นตำแหน่งในร่างกาย · แตะชิ้นจางเพื่อไปดู' : 'แสดงเฉพาะชิ้นที่เลือก');
 };
+$('#tGal').onclick = () => { const gt = galTarget(); if (gt) openGallery(gt.L, 0, gt.t); };
+initGallery(ref => openBook(ref, (galTarget() || {}).t));
 $('#tBook').onclick = () => { const bt = bookTarget(); if (!bt.pg) return; openBook(bt.pg, bt.name); };
 $('#tBones').onclick = () => { st.boneCtx = !st.boneCtx; boneMeshes.forEach(b => b.visible = st.boneCtx); dirty = true; occDirty = true; syncDock(); toast(st.boneCtx ? 'แสดงโครงกระดูก' : 'ซ่อนโครงกระดูก', st.boneCtx ? 'เห็นจุดเกาะบนกระดูก' : 'ดูเฉพาะกล้ามเนื้อ'); };
 $('#tPeel').onclick = () => { st.peel = !st.peel; syncDock(); toast(st.peel ? 'โหมดลอกชั้น: เปิด' : 'โหมดลอกชั้น: ปิด', st.peel ? 'แตะกล้ามเนื้อเพื่อลอกออก ดูชั้นที่อยู่ลึกกว่า' : (st.peeled.size ? 'กด "คืนทุกมัด" ในแผงข้อมูลเพื่อแสดงกลับ' : '')); };
@@ -1016,4 +1030,4 @@ R.setAnimationLoop(() => {
     if (k >= 1) pinTw = null; dirty = true; }
   labelItems.forEach(it => it.spr && sizeSprite(it)); R.render(scene, cam); adapt(performance.now());
 });
-window.__humnoi = { fx: () => pzFx, startPose, getPoser, poseTick: () => { syncPoseLabel(); syncGauge(); poseFx(); need(); }, setMode, get mode() { return MODE; }, musMeshes: () => musMeshes, R, st, meshes, byName, cam, ctl, openEntry, openScope, setFocus, frame, visibleList, DIRS, labelItems: () => labelItems };
+window.__humnoi = { galTarget, fx: () => pzFx, startPose, getPoser, poseTick: () => { syncPoseLabel(); syncGauge(); poseFx(); need(); }, setMode, get mode() { return MODE; }, musMeshes: () => musMeshes, R, st, meshes, byName, cam, ctl, openEntry, openScope, setFocus, frame, visibleList, DIRS, labelItems: () => labelItems };

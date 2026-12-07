@@ -24,7 +24,7 @@ nav ol{columns:2;column-gap:28px;padding-left:20px}@media (max-width:640px){nav 
 <body>
 <main>
 <h1>PayapA+ — Handoff สำหรับเซสชันใหม่</h1>
-<p class="mut">อัปเดต 2026-12-07 (รอบ 3: หน้าเนื้อเยื่อเปลี่ยนเป็นรูปทั้งหมด) · สรุปทุกอย่างที่ต้องรู้เพื่อทำงานต่อ (ไม่มีรหัสผ่าน โทเคน หรือข้อมูลส่วนตัวในไฟล์นี้)</p>
+<p class="mut">อัปเดต 2026-12-07 (รอบ 4: เพิ่มรูปประกอบทุกหัวข้อกระดูก/กล้ามเนื้อ · รอบ 3: หน้าเนื้อเยื่อเป็นรูปทั้งหมด) · สรุปทุกอย่างที่ต้องรู้เพื่อทำงานต่อ (ไม่มีรหัสผ่าน โทเคน หรือข้อมูลส่วนตัวในไฟล์นี้)</p>
 
 <div class="card warn">
 <b>อ่านก่อน</b>
@@ -61,6 +61,7 @@ nav ol{columns:2;column-gap:28px;padding-left:20px}@media (max-width:640px){nav 
 <table>
 <tr><th>ไฟล์</th><th>หน้าที่</th></tr>
 <tr><td><code>index.html</code> + <code>app.js</code></td><td>หน้ากระดูก/กล้ามเนื้อ/ท่าทาง (Three.js r160 จาก unpkg ผ่าน importmap, OrbitControls, วาดเฉพาะตอนมีการเปลี่ยนแปลง) · มีหน้าโหลด (splash) ที่โหลด <code>skeleton.glb</code> + <code>muscles.glb</code> ล่วงหน้า และหน้าล็อก</td></tr>
+<tr><td><code>gallery.js</code> + <code>img_data.js</code> + <code>bimg/*.jpg</code></td><td><b>รูปประกอบหน้ากระดูก/กล้ามเนื้อ</b> (ทุกหัวข้อ ยกเว้นท่าทาง): <code>BIMGS[id]</code> โดย id = id ของกระดูก/กล้ามเนื้อ/หมวด/บทเรียน · รูปจากสมุด (<code>bimg/nb-PP-K.jpg</code>, คำบรรยาย “จากรูป …” จากสมุด) และสไลด์กล้ามเนื้อ (<code>bimg/e1-NN.jpg</code>, <code>e2-NN.jpg</code>) มี <code>pg</code> ให้กดเปิดหน้านั้น · รูปเสริมจาก Wikimedia Commons (<code>bimg/c-&lt;id&gt;.jpg</code>, ส่วนใหญ่ BodyParts3D/Anatomography CC BY-SA 2.1 jp) มี <code>by/lic/url</code> · แผงข้อมูลแสดงแถบรูปย่อ “รูปประกอบ” ใต้หัวเรื่อง (<code>galleryStrip</code>) · แตะ = เปิดตัวดูเต็มจอ <code>#gal</code> (pinch-zoom, แตะสองครั้ง, ปัด/‹ › เปลี่ยนรูป, ปุ่ม “เปิดหน้านี้” → <code>openBook</code>) · ปุ่ม dock <code>#tGal</code> “รูป” (ซ่อนในโหมดท่าทาง) · <code>galTarget()</code> ใน app.js เลือกรายการตาม <code>st.lesson || st.entry || st.scope</code></td></tr>
 <tr><td><code>pose.js</code></td><td>ระบบท่าทาง: <code>MOVES</code>, <code>MOVE_DEF</code>, <code>createPoser()</code> — หมุนกระดูกรอบจุดหมุนข้อต่อ + CPU skinning กล้ามเนื้อ (sparse weights), ROM ตามงานวิจัย, scapulohumeral rhythm, lumbopelvic rhythm, minimum-jerk easing, มาตรวัดองศา/ส่วนโค้ง/เส้นทางเคลื่อนที่</td></tr>
 <tr><td><code>data.js</code>, <code>data_m.js</code>, <code>landmarks.json</code>, <code>m_landmarks.json</code>, <code>bones_map.json</code></td><td>ข้อมูลกระดูก/กล้ามเนื้อ (ชื่อ คำอธิบาย ตำแหน่งหมุด)</td></tr>
 <tr><td><code>skin.html</code> + <code>skin.js</code></td><td>หน้าผิวหนังและเนื้อเยื่อ (บทที่ 2) · <b>รูปอย่างเดียว ไม่มี 3D แล้ว</b> (ไม่โหลด three.js) — ตัวดูรูป pinch-zoom + แผงข้อมูล + ชิปส่วนประกอบ (<code>PARTS_OF</code>) + ค้นหา + สไลด์</td></tr>
@@ -72,7 +73,7 @@ nav ol{columns:2;column-gap:28px;padding-left:20px}@media (max-width:640px){nav 
 <tr><td><code>build.txt</code></td><td>เลข build ปัจจุบัน — หน้าเว็บเช็กไฟล์นี้แล้วรีโหลดเองเมื่อมีเวอร์ชันใหม่</td></tr>
 <tr><td><code>tools/stamp.sh</code></td><td>ใส่เลข <code>?v=</code> ใหม่ใน index.html app.js skin.html skin.js + build.txt — <b>รันทุกครั้งก่อน commit</b></td></tr>
 <tr><td><code>tools/build_glb.py</code>, <code>build_muscles.py</code>, <code>landmarks.py</code>, <code>build.sh</code></td><td>สคริปต์สร้าง skeleton.glb / muscles.glb / landmarks (งานเก่า)</td></tr>
-<tr><td><code>tools/dev/</code></td><td>สคริปต์ที่ใช้ในเซสชันนี้: ค้นรูป Commons (<code>wmsearch.py</code>, <code>wminfo.py</code>), ดาวน์โหลด (<code>commons_dl.py</code>), สร้าง timg + skin_imgs.js (<code>build_imgs.py</code>), ตัดรูปจากสไลด์ (<code>slidefig2.py</code>, <code>build_imgs2.py</code>), ทดสอบ (<code>imgtest.js</code>, <code>sesstest.js</code>, <code>bgtest.js</code>), พรีวิวโมเดลเก่า (<code>prev.html/js</code>), metadata (<code>commons_info.json</code>, <code>sketchfab_meta.json</code>) — path ในสคริปต์ชี้ scratchpad เดิม ต้องแก้ path ก่อนใช้</td></tr>
+<tr><td><code>tools/dev/</code></td><td>สคริปต์ที่ใช้ในเซสชันนี้: ค้นรูป Commons (<code>wmsearch.py</code>, <code>wminfo.py</code>), ดาวน์โหลด (<code>commons_dl.py</code>), สร้าง timg + skin_imgs.js (<code>build_imgs.py</code>), ตัดรูปจากสไลด์ (<code>slidefig2.py</code>, <code>build_imgs2.py</code> สำหรับเนื้อเยื่อ · <code>figx.py</code> → <code>mapimgs.py</code> → <code>cfill.py</code> (ค้น Commons) → <code>build_bimgs.py</code> สำหรับกระดูก/กล้ามเนื้อ), ทดสอบ (<code>imgtest.js</code>, <code>sesstest.js</code>, <code>bgtest.js</code>), พรีวิวโมเดลเก่า (<code>prev.html/js</code>), metadata (<code>commons_info.json</code>, <code>sketchfab_meta.json</code>) — path ในสคริปต์ชี้ scratchpad เดิม ต้องแก้ path ก่อนใช้</td></tr>
 </table>
 
 <h2 id="deploy">3. ขั้นตอน commit → PR → merge (“เมิจ”)</h2>
@@ -146,7 +147,7 @@ gh api repos/nytoff5389-boop/Pyukt/actions/runs?per_page=3   # ดูว่า p
 <li>เซิร์ฟเวอร์ local: <code>cd Pyukt &amp;&amp; python3 -m http.server 8767</code> แล้วเปิด <code>http://localhost:8767/hn-1xvuc/</code></li>
 <li>Playwright + Chromium (ติดตั้งในเครื่องแล้ว — ห้ามรัน playwright install) · หน้า skin.html ไม่ใช้ WebGL แล้ว · หน้า index ยังต้อง launch args <code>--use-gl=swiftshader --enable-webgl --ignore-gpu-blocklist</code> และ route <code>https://unpkg.com/**</code> ไป <code>node_modules/three</code> (three@0.160.0) · บล็อก Google Fonts</li>
 <li><b>ไม่แตะระบบล็อก</b>: ทดสอบผ่าน <code>window.__skin</code> (open, st, cur, iv, setBg, bgDark) และกดปุ่มด้วย <code>el.click()</code> ใน evaluate · ตรวจว่าปุ่มไม่ถูกบังด้วย <code>elementsFromPoint</code> โดยข้าม <code>#lock</code> ในการนับ และ <code>window.__humnoi</code> ของหน้า index · ยิง PointerEvent สังเคราะห์ใส่ <code>#ivVp</code> เพื่อทดสอบ pinch/double-tap · ตั้ง <code>sessionStorage['pa-seen']</code> ได้ (ไม่ใช่ล็อก)</li>
-<li>สคริปต์ตัวอย่าง: <code>tools/dev/imgtest.js</code> (ทุกหัวข้อมีรูป + ท่าทาง + ค้นหา + สไลด์), <code>tools/dev/sesstest.js</code> · ทดสอบ iPad Pro 11 + iPhone 13 (+ iPhone SE, Desktop)</li>
+<li>สคริปต์ตัวอย่าง: <code>tools/dev/galtest.js</code> (รูปประกอบหน้ากระดูก/กล้ามเนื้อ), <code>tools/dev/imgtest.js</code> (ทุกหัวข้อมีรูป + ท่าทาง + ค้นหา + สไลด์), <code>tools/dev/sesstest.js</code> · ทดสอบ iPad Pro 11 + iPhone 13 (+ iPhone SE, Desktop)</li>
 </ul>
 
 <h2 id="todo">9. งานค้าง / ไอเดียต่อ</h2>
@@ -154,6 +155,7 @@ gh api repos/nytoff5389-boop/Pyukt/actions/runs?per_page=3   # ดูว่า p
 <li>หัวข้อที่มีรูปน้อย: e-sqk (1 รูป), e-sco/e-pseudo/e-trans/e-gland (2 รูป) — หา Commons เพิ่มได้ (<code>wmsearch.py</code> → <code>commons_dl.py</code> → เพิ่มใน <code>build_imgs.py</code>/<code>oldimgs</code>)</li>
 <li>ยังไม่มีป้าย/หมุดชี้บนรูป — ถ้าต้องการ ทำ overlay ตำแหน่ง (x,y เป็น % ของรูป) ต่อรูปใน skin_imgs.js</li>
 <li>ลบ CSS ที่ไม่ใช้แล้ว (dock, viewbar, .lbl) ใน skin.html</li>
+<li>รูปประกอบกระดูก/กล้ามเนื้อจับคู่อัตโนมัติจาก <code>pg</code> ของหัวข้อ + คำในคำบรรยาย (<code>mapimgs.py</code>) — บางหัวข้อได้รูปภาพรวมของหน้า ถ้าต้องการแม่นขึ้น แก้รายการใน <code>img_data.js</code> ตรง ๆ ได้ · Commons API มักโดน 429 จาก IP proxy ให้รันช้า ๆ (cfill.py รอและทำต่อจากไฟล์เดิมได้)</li>
 </ul>
 
 <h2 id="history">10. ประวัติงานล่าสุด</h2>
@@ -167,6 +169,7 @@ gh api repos/nytoff5389-boop/Pyukt/actions/runs?per_page=3   # ดูว่า p
 <li>ระบบสลับฉากหลัง มืด (ดำ) / สว่าง (เทาอ่อน) ในหน้าผิวหนัง — รวมใน PR #4</li>
 <li>เอากล่องชื่อ/เครดิตบนโมเดลออก — PR #5</li>
 <li><b>หน้าเนื้อเยื่อเปลี่ยนเป็นรูปทั้งหมด 19 หัวข้อ</b> (รูปจากสไลด์บทที่ 2 + Commons) ลบโมเดลศิลปินและโมเดลจำลองทั้งหมด เพิ่มปัด/ปุ่มเปลี่ยนรูป — PR #6</li>
+<li><b>เพิ่มหมวดรูปประกอบทุกหัวข้อกระดูก/กล้ามเนื้อ</b> (ยกเว้นท่าทาง) จากสมุด/สไลด์ + Wikimedia Commons — รวมใน PR #6</li>
 </ol>
 </main>
 </body>

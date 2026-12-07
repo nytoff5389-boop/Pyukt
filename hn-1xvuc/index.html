@@ -17,7 +17,7 @@
 })();</script>
 <style>.nosplash #loading{display:none!important}</style>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796613854';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796617874';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -233,6 +233,35 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 .peelnote{display:flex;align-items:center;justify-content:space-between;gap:8px}.peelnote button{min-height:34px;padding:0 12px;border-radius:8px;background:var(--ac);color:#1a1006;font-weight:700}
 .facts .mu{color:#ff9b8c;border-color:rgba(255,107,90,.4)}h2 .sd{font-size:15px;color:var(--tx2);font-weight:500}
 /* ---------- notebook ---------- */
+/* ---------- รูปประกอบ (แถบในแผง + ตัวดูเต็มจอ) ---------- */
+.gsec h4 small{font-weight:400;color:var(--tx3);font-size:11.5px;margin-left:6px;text-transform:none;letter-spacing:0}
+.gstrip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;touch-action:pan-x;scrollbar-width:thin}
+.gstrip button{position:relative;flex:none;width:112px;height:84px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line2);padding:0}
+.gstrip img{width:100%;height:100%;object-fit:contain;display:block}
+.gstrip i{position:absolute;right:4px;bottom:4px;font:600 9px/1 var(--f);font-style:normal;background:rgba(0,0,0,.65);color:#fff;padding:3px 5px;border-radius:5px}
+#gal{position:fixed;inset:0;z-index:45;background:#0b0b0d;display:flex;flex-direction:column}
+#gal.in{animation:bin .25s cubic-bezier(.2,.8,.3,1) both}
+#gal .gbar{display:flex;align-items:center;gap:6px;padding:calc(8px + var(--st)) 10px 8px;background:var(--s1);border-bottom:1px solid var(--line)}
+#gTitle{margin-right:auto;font-weight:600;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gal .gbar button{min-width:42px;height:38px;border-radius:9px;color:var(--tx);font-size:20px;line-height:1}
+#gal .gbar button:active{background:var(--s3)}
+#gNo,#gPct{font-size:12px;color:var(--tx2);font-variant-numeric:tabular-nums;min-width:40px;text-align:center}
+#gClose{background:var(--s3)!important;font-size:15px!important;padding:0 12px}
+#gVp{position:relative;flex:1;overflow:hidden;touch-action:none;background:#f4f4f2;cursor:grab}
+#gImg{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;opacity:0;transition:opacity .2s}
+#gImg.ok{opacity:1}
+#gSpin{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);color:#555;font-size:13px;pointer-events:none}
+#gHint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:6px 12px;border-radius:20px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+#gHint.off{opacity:0}
+#gCap{padding:8px 12px 4px;background:var(--s1);border-top:1px solid var(--line);font-size:13px;line-height:1.45}
+#gCap b{display:block;font-weight:500}
+#gCap small{display:block;color:var(--tx3);font-size:11.5px;margin-top:2px}
+#gCap a,#gCap button{color:var(--ac);text-decoration:underline;font:inherit;padding:0;background:none;border:0}
+#gTh{display:flex;gap:6px;overflow-x:auto;padding:6px 10px calc(8px + var(--sb));background:var(--s1);touch-action:pan-x}
+#gTh button{flex:none;width:64px;height:48px;border-radius:7px;overflow:hidden;background:#fff;border:2px solid transparent;padding:0;opacity:.6}
+#gTh button.on{border-color:var(--ac);opacity:1}
+#gTh img{width:100%;height:100%;object-fit:contain}
+@media (max-width:759px){#gPct,#gFit{display:none}#gCap b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 #book{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.96);display:flex;flex-direction:column}
 #book.in{animation:bin .28s cubic-bezier(.2,.8,.3,1) both}#book.out{animation:bin .2s reverse both}
 @keyframes bin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -355,7 +384,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 /* หน้าดาวน์โหลด: เริ่มโหลดไฟล์โมเดลทันทีที่เปิดหน้า (ระหว่างกรอกรหัสก็โหลดอยู่เบื้องหลัง)
    แล้วส่งข้อมูลให้ app.js ใช้ต่อ ไม่ต้องโหลดซ้ำ */
 (function () {
-  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796613854', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796613854', sz: 2333912 }];
+  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796617874', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796617874', sz: 2333912 }];
   var $ = function (i) { return document.getElementById(i); }, got = {}, tot = 0, appReady = false, musOk = false, closed = false, t0 = Date.now();
   F.forEach(function (f) { tot += f.sz; got[f.k] = 0; });
   var mb = function (b) { return (b / 1048576).toFixed(1); };
@@ -471,6 +500,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
       <button class="dk" id="tBones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 4a2 2 0 1 0-3 2.6L15.4 17a2 2 0 1 0 2.6 3 2 2 0 1 0 1.4-2.6L9 7a2 2 0 0 0-1-3z"/></svg><span>กระดูก</span><small></small></button>
       <button class="dk" id="tPeel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4" stroke-opacity=".6"/><path d="M4 16l8 4 8-4" stroke-opacity=".35"/></svg><span>ลอกชั้น</span><small></small></button>
       <button class="dk" id="tInterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3c-2 0-3 2-2 4l1 2v6l-1 2c-1 2 0 4 2 4M16 3c2 0 3 2 2 4l-1 2v6l1 2c1 2 0 4-2 4"/><path d="M12 2v20" stroke-dasharray="2 2.5"/></svg><span>ภายใน</span><small></small></button>
+      <button class="dk" id="tGal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg><span>รูป</span><small></small></button>
       <button class="dk" id="tBook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>สมุด</span><small></small></button>
     </div>
     <div id="toast" role="status" aria-live="polite"></div>
@@ -479,7 +509,10 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
   <aside id="panel"><div id="grab"><i></i></div><div id="pbody" class="scroll"></div></aside>
 </div>
 <div id="scrim"></div>
+<div id="gal" hidden><div class="gbar"><span id="gTitle"></span><button id="gPrev" aria-label="รูปก่อนหน้า">‹</button><span id="gNo"></span><button id="gNext" aria-label="รูปถัดไป">›</button><button id="gOut" aria-label="ซูมออก">−</button><span id="gPct">100%</span><button id="gIn" aria-label="ซูมเข้า">+</button><button id="gFit" aria-label="พอดีจอ">⤢</button><button id="gClose">ปิด</button></div>
+<div id="gVp" class="scroll" aria-label="รูปประกอบ ซูมด้วยสองนิ้ว"><img id="gImg" alt="" draggable="false"><div id="gSpin"></div><div id="gHint">สองนิ้วถ่างเพื่อซูม · แตะสองครั้งขยาย · ปัดซ้าย/ขวาเปลี่ยนรูป</div></div>
+<div id="gCap"></div><div id="gTh" class="scroll"></div></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">สมุดสรุป Anatomy เล่ม 2</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="notebook.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสมุด"></div></div>
-<script type="module" src="app.js?v=1796613854"></script>
+<script type="module" src="app.js?v=1796617874"></script>
 </body>
 </html>
