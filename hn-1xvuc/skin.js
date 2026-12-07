@@ -1,6 +1,6 @@
 // PayapA+ · หน้าผิวหนังและเนื้อเยื่อ (บทที่ 2) — รูปประกอบ (จากสไลด์ + Wikimedia Commons) ซูมด้วยสองนิ้ว + แผงข้อมูล + สไลด์
-import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796619615';
-import { IMGS } from './skin_imgs.js?v=1796619615';
+import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796619845';
+import { IMGS } from './skin_imgs.js?v=1796619845';
 if (window.HN_SPLASH) window.HN_SPLASH.step(60);   // โหลดข้อมูลเสร็จแล้ว
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -152,7 +152,6 @@ function syncImg() {
 function ivShow() {
   const it = iv.list[iv.i];
   $$('#ivTh button').forEach((b, k) => b.classList.toggle('on', k === iv.i));
-  $('#ivCap').innerHTML = `<b>${esc(it.cap)}</b><small>${it.pg ? `${esc(it.by)} · <button class="ivpg" data-pg="${it.pg}">เปิดสไลด์หน้า ${it.pg}</button>` : `${esc(it.by)} · <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.lic)}</a> · Wikimedia Commons`}</small>`;
   $('#ivNo').textContent = `${iv.i + 1} / ${iv.list.length}`;
   const done = () => { iv.w = ivImg.naturalWidth; iv.h = ivImg.naturalHeight; ivImg.style.width = iv.w + 'px'; ivImg.style.height = iv.h + 'px'; ivLayout(true); ivImg.classList.add('ok'); $('#ivSpin').hidden = true; };
   if (ivImg.getAttribute('src') === it.src && ivImg.complete && ivImg.naturalWidth) return done();
@@ -160,7 +159,6 @@ function ivShow() {
   ivImg.onload = done; ivImg.onerror = () => { $('#ivSpin').textContent = 'โหลดรูปไม่สำเร็จ'; };
   ivImg.src = it.src; ivImg.alt = it.cap;
 }
-$('#ivCap').addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b) openBook(+b.dataset.pg, cur.mv.t); });
 const ivGo = d => { if (!iv.list || iv.list.length < 2) return; iv.i = (iv.i + d + iv.list.length) % iv.list.length; ivShow(); };
 $('#ivPrev').onclick = () => ivGo(-1); $('#ivNext').onclick = () => ivGo(1);
 function ivArea() { const r = ivVp.getBoundingClientRect(), bh = $('#ivBar').offsetHeight; return { l: r.left, t: r.top, w: r.width, h: r.height, ah: Math.max(120, r.height - bh - 14) }; }
