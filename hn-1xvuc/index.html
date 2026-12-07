@@ -12,12 +12,12 @@
 (function () { var S = null; try { S = window.sessionStorage; S.getItem('x'); } catch (e) { S = null; }
   var seen = !!(S && S.getItem('pa-seen') === '1'); window.HN_FRESH = !seen;
   if (seen) document.documentElement.classList.add('nosplash');
-  else { if (location.hash) history.replaceState(null, '', location.pathname + location.search); try { S && S.removeItem('pa-mode'); } catch (e) { } }
+  else { var go = null; try { go = S && S.getItem('pa-go'); S && S.removeItem('pa-go'); } catch (e) { } if (location.hash && location.hash !== go) history.replaceState(null, '', location.pathname + location.search); try { S && S.removeItem('pa-mode'); } catch (e) { } }
   window.HN_SEEN = function () { try { S && S.setItem('pa-seen', '1'); } catch (e) { } };
 })();</script>
 <style>.nosplash #loading{display:none!important}</style>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1796619845';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1796620147';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -385,7 +385,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 /* หน้าดาวน์โหลด: เริ่มโหลดไฟล์โมเดลทันทีที่เปิดหน้า (ระหว่างกรอกรหัสก็โหลดอยู่เบื้องหลัง)
    แล้วส่งข้อมูลให้ app.js ใช้ต่อ ไม่ต้องโหลดซ้ำ */
 (function () {
-  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796619845', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796619845', sz: 2333912 }];
+  var F = [{ k: 'skel', u: 'skeleton.glb?v=1796620147', sz: 4122980 }, { k: 'mus', u: 'muscles.glb?v=1796620147', sz: 2333912 }];
   var $ = function (i) { return document.getElementById(i); }, got = {}, tot = 0, appReady = false, musOk = false, closed = false, t0 = Date.now();
   F.forEach(function (f) { tot += f.sz; got[f.k] = 0; });
   var mb = function (b) { return (b / 1048576).toFixed(1); };
@@ -514,6 +514,6 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
 <div id="gVp" class="scroll" aria-label="รูปประกอบ ซูมด้วยสองนิ้ว"><img id="gImg" alt="" draggable="false"><div id="gSpin"></div><div id="gHint">สองนิ้วถ่างเพื่อซูม · แตะสองครั้งขยาย · ปัดซ้าย/ขวาเปลี่ยนรูป</div></div>
 <div id="gCap"></div><div id="gTh" class="scroll"></div></div>
 <div id="book" hidden><div class="bar"><div class="bt"><b id="btitle">สมุดสรุป Anatomy เล่ม 2</b><span id="bfor"></span></div><button class="tbtn" id="bprev" aria-label="หน้าก่อน">‹</button><span id="bnum"></span><button class="tbtn" id="bnext" aria-label="หน้าถัดไป">›</button><button class="tbtn" id="bzout" aria-label="ย่อ">−</button><button class="tbtn" id="bzin" aria-label="ขยาย">+</button><a class="tbtn" id="bpdf" href="notebook.pdf" target="_blank" rel="noopener">PDF</a><button class="tbtn close" id="bclose">ปิด ✕</button></div><div id="bscroll" class="scroll"><img id="bimg" alt="หน้าสมุด"></div></div>
-<script type="module" src="app.js?v=1796619845"></script>
+<script type="module" src="app.js?v=1796620147"></script>
 </body>
 </html>
