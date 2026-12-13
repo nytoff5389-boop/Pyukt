@@ -20,7 +20,7 @@ for g in d['segs']:
     W=im.width
     # ลบสัญลักษณ์หกเหลี่ยมเลขหน้าที่ขอบล่างกลางหน้า (ถ้าไม่มีข้อความทับ)
     pw,ph=P[g['p']]['w'],P[g['p']]['h']
-    hx0,hx1,hy0,hy1=pw/2-20,pw/2+20,ph-75,ph-30
+    hx0,hx1,hy0,hy1=pw/2-22,pw/2+22,ph-75,ph-18
     if not any(l['x']<hx1 and l['x2']>hx0 and l['y']<hy1 and l['y2']>hy0 for l in P[g['p']]['lines']):
         from PIL import ImageDraw
         ImageDraw.Draw(im).rectangle([hx0*k,hy0*k,hx1*k,hy1*k],fill=(255,255,255))

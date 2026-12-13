@@ -31,7 +31,7 @@ def content_top(i):
     t=75
     for l in P[i]['lines']:
         if l['y']<80 and HDR.search(l['t']): t=max(t,l['y2'])
-    return t+4
+    return max(t+3,83.5)
 events=[] # (page,y,kind,val)
 for i,y,nn in heads: events.append((i,y,'q',nn))
 for i in range(start,end):

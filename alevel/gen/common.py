@@ -9,7 +9,8 @@ def fmt(x,d=None):
 def mc(text,correct,wrongs,exp,seed,extra=None):
     """สร้างข้อปรนัย: สุ่มตำแหน่งคำตอบ"""
     r=random.Random(seed)
-    opts=[correct]+[w for w in wrongs if w!=correct][:4]
+    uw=[];[uw.append(w) for w in wrongs if w!=correct and w not in uw]
+    opts=[correct]+uw[:4]
     # unique
     seen=[];[seen.append(o) for o in opts if o not in seen];opts=seen
     import re
