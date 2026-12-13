@@ -53,3 +53,10 @@ for y in ('68','69'):
     cat[id]={'nq':len(qs),'sets':len(sets),'v':hashlib.md5(txt.encode()).hexdigest()[:8],'exp':sum(1 for q in qs if q.get('exp'))}
 json.dump(cat,open(os.path.join(D,'data/catalog.json'),'w'),ensure_ascii=False)
 for k,v in cat.items(): print(k,v)
+
+# โจทย์ + ตัวเลือกของชุดดัดแปลงเป็นรูป JPG พื้นขาว (แบบหน้ากระดาษ ทปอ.) แล้วอัปเดต hash ของ catalog
+import subprocess
+subprocess.run(['node', os.path.join(D, 'tools/render_jpg.js')], check=True)
+for k in cat:
+    cat[k]['v'] = hashlib.md5(open(os.path.join(D, f'data/{k}.json'), 'rb').read()).hexdigest()[:8]
+json.dump(cat, open(os.path.join(D, 'data/catalog.json'), 'w'), ensure_ascii=False)
