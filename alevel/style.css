@@ -216,3 +216,14 @@ html,body,.top,.paper,.tile,.exp,.btn.ghost,.card{transition:background-color .4
 .figslot{margin:12px 0 4px}
 .qfig{display:block;margin:0 auto;height:auto;color:inherit;overflow:visible}
 [data-theme=dark] .paper{--figbg:#151E2E;--figbox:#334155}
+/* v12: บทปูเนื้อหา */
+.learnbox{display:block;margin:12px 0 4px;padding:12px 14px}
+.sm{font-size:13px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.lcard{display:flex;flex-direction:column;gap:2px;position:relative;padding:12px 14px 12px 46px}
+.lcard .lno{position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-size:13px;font-weight:700}
+.lesson{font-size:19px;margin-top:12px}
+.lesson .lh{font-weight:700;border-bottom:1px solid #CBD5E1;padding-bottom:4px;margin-bottom:6px}
+.lesson ul{margin:0;padding-left:1.2em}.lesson li{margin:6px 0}
+.llist{padding-left:1.1em}.llist li{margin:8px 0}
+.good{color:var(--ok);font-weight:700}

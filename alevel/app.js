@@ -36,6 +36,31 @@ function getExam(id,cb){
   fetch('data/'+id+'.json?v='+((catalog&&catalog[id]&&catalog[id].v)||1)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){cache[id]=d;cb(d);})
   .catch(function(){$app.innerHTML='<div class="notice">โหลดข้อสอบไม่สำเร็จ ลองรีเฟรชอีกครั้ง</div><a class="btn ghost" href="#/">กลับหน้าแรก</a>';});
 }
+var lessons=null;
+function getLessons(cb){if(lessons)return cb(lessons);fetch('data/lessons.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){lessons=d;cb(d);}).catch(function(){lessons={};cb(lessons);});}
+/* ---------- บทปูเนื้อหา ---------- */
+function learnPage(s,cid){
+  stopTimer();if($pt)$pt.hidden=true;
+  getLessons(function(L){
+    var list=L[s]||[], sj=subj(s), h='';
+    var back=sessionStorage.getItem('alevel.learnback')||'#/';
+    if(!cid){
+      h+='<a class="mut" href="'+esc(back)+'">← กลับ</a><h1>📚 ปูเนื้อหา '+esc(sj.name)+'</h1><p class="mut">สรุปเนื้อหาที่ออกสอบตามโครงสร้างข้อสอบของ ทปอ. พร้อมลิงก์อ่านเพิ่มและคลิปสอน</p><div class="lgrid">';
+      list.forEach(function(c,i){h+='<a class="card lcard" href="#/learn/'+s+'/'+c.id+'"><span class="lno">'+(i+1)+'</span><b>'+esc(c.t)+'</b><span class="mut sm">'+esc(c.p)+'</span></a>';});
+      h+='</div>';
+    }else{
+      var i=list.map(function(c){return c.id;}).indexOf(cid), c=list[i];
+      if(!c){location.hash='#/learn/'+s;return;}
+      h+='<a class="mut" href="#/learn/'+s+'">← ทุกบทของ '+esc(sj.name)+'</a><h1>'+esc(c.t)+'</h1><div class="mut">'+esc(sj.name)+' · '+esc(c.p)+'</div>';
+      h+='<div class="paper lesson"><div class="lh">สรุปเนื้อหา (Claude เรียบเรียง)</div>'+c.b+'</div>';
+      h+='<h2>🎬 คลิปสอน</h2><ul class="llist">'+c.vids.map(function(v){return '<li><a href="'+esc(v.u)+'" target="_blank" rel="noopener">▶ '+esc(v.t.replace(/^\*+\s*/,''))+'</a>'+(v.draft?' <span class="good">(พี่คนนี้ของดี)</span>':'')+'</li>';}).join('')+'</ul>';
+      h+='<h2>🔗 อ่านเพิ่ม</h2><ul class="llist">'+c.links.map(function(v){return '<li><a href="'+esc(v.u)+'" target="_blank" rel="noopener">'+esc(v.t)+'</a></li>';}).join('')+'</ul>';
+      h+='<div class="actions">'+(i>0?'<a class="btn ghost" href="#/learn/'+s+'/'+list[i-1].id+'">← บทก่อน</a>':'')+(i<list.length-1?'<a class="btn" href="#/learn/'+s+'/'+list[i+1].id+'">บทถัดไป →</a>':'')+'</div>';
+    }
+    $app.innerHTML=h;window.scrollTo(0,0);
+    var el=$app.querySelector('.lesson');if(el)mathify(el,/^math/.test(s));
+  });
+}
 function stopTimer(){if(tick){clearInterval(tick);tick=null;}$timer.hidden=true;}
 function showPT(exam){
   if(exam&&exam.pt){$pt.hidden=false;$pt.onclick=function(){openModal('<h3 style="margin:0 0 8px">ตารางธาตุและค่าคงที่ (จากข้อสอบต้นฉบับ ปี '+esc(exam.y)+')</h3><img src="'+esc(exam.pt)+'" alt="ตารางธาตุ">');};}
@@ -75,6 +100,7 @@ function examPage(id){
     var h='<a href="#/y/'+ex.y+'" class="mut">← ทุกวิชา ปี 25'+esc(ex.y)+'</a><h1>'+sj.ic+' '+esc(sj.name)+' <span class="mut">A-Level 25'+esc(ex.y)+'</span></h1>';
     h+='<p class="mut">เวลาสอบจริง '+ex.time+' นาที · ที่มา: <a href="'+esc(ex.src.url)+'" target="_blank" rel="noopener">'+esc(ex.src.name)+'</a></p>';
     if(ex.note)h+='<div class="notice">'+ex.note+'</div>';
+    h+='<a class="card learnbox" href="#/learn/'+ex.s+'" onclick="sessionStorage.setItem(\'alevel.learnback\',location.hash)">📚 <b>ปูเนื้อหาก่อนทำข้อสอบ</b><span class="mut sm"> สรุปทุกบท + ลิงก์อ่านเพิ่ม + คลิปสอน</span></a>';
     h+='<label class="shuf"><input type="checkbox" id="shuf"'+(shufOn()?' checked':'')+'> 🔀 สุ่มสลับลำดับข้อและตัวเลือก (ไม่ซ้ำกับรอบก่อน)</label>';
     h+='<div class="sets">';
     ex.sets.forEach(function(set){
@@ -301,7 +327,7 @@ function qHTML(ex,set,q,run,reveal){
   if(reveal){
     h+='<div class="fb '+(isFree(q)?'free':(ok?'ok':'bad'))+'">'+(isFree(q)?'ℹ️ ข้อนี้ ทปอ. ให้คะแนนฟรี':(ok?'✅ ถูกต้อง!':'❌ ผิด'+(answered(q,a)?'':' (ไม่ได้ตอบ)')))+' <span class="k">เฉลย: '+keyText(q)+'</span></div>';
     var open=run.done||run.exp[q.n];
-    h+='<div class="exp"'+(open?'':' hidden')+' id="expbox"><h4>เฉลยละเอียด</h4>'+(q.exp?q.exp:'<p class="mut">คำอธิบายข้อนี้กำลังเพิ่มเติม</p>')+'</div>';
+    h+='<div class="exp"'+(open?'':' hidden')+' id="expbox"><h4>เฉลยละเอียด</h4>'+(q.exp?q.exp:'<p class="mut">คำอธิบายข้อนี้กำลังเพิ่มเติม</p>')+'<p class="sm"><a href="#/learn/'+ex.s+'" onclick="sessionStorage.setItem(\'alevel.learnback\',location.hash)">📚 ทบทวนเนื้อหาวิชานี้ (สรุป + คลิป)</a></p></div>';
   }
   return h;
 }
@@ -426,6 +452,7 @@ function route(){
   if(p[0]==='run')return runPage(p[1],p[2],p[3]==='practice'?'practice':'exam',p[4]!=null&&p[4]!==''?+p[4]:null,p[5]==='r');
   if(p[0]==='result')return resultPage();
   if(p[0]==='stats')return statsPage();
+  if(p[0]==='learn')return learnPage(p[1],p[2]);
   home();
 }
 window.addEventListener('hashchange',route);
