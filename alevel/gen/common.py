@@ -16,7 +16,7 @@ def mc(text,correct,wrongs,exp,seed,extra=None):
     import re
     m=re.match(r'^(-?\d+(?:\.\d+)?)(.*)$',correct)
     f=1.25
-    while len(opts)<5 and m:
+    while len(opts)<5 and m and f<6:
         num_s,rest=m.group(1),m.group(2);dec=len(num_s.split('.')[1]) if '.' in num_s else 0
         for fac in (f,1/f):
             cand=f"{float(num_s)*fac:.{dec}f}{rest}"
