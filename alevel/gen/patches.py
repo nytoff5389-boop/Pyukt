@@ -464,7 +464,13 @@ for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__fi
     for _r in _json.load(open(_f,encoding='utf-8')):
         _m=re.fullmatch(r'(\d\d-\w+)/S(\d)/Q(\d+)',_r['id'])
         if not _m: continue
-        EXEMPLAR[(_m.group(1),int(_m.group(2)),int(_m.group(3)))]=SOL(_r.get('giv',''),_r.get('find',''),_r.get('idea',''),[(st.get('label'),st['lines']) for st in _r['steps']],_r['ans'])
+        _fc=''
+        if _r.get('formula') and _r['formula'].get('lines'):
+            _F=_r['formula'];_T=_r.get('trick') or {}
+            _fc=('<div class="fcard"><div class="ft">สูตรที่ใช้: '+_F.get('name','')+'</div><div class="fbox">'+''.join('<div class="fl">'+x+'</div>' for x in _F['lines'])+'</div>'
+                 +(f'<div class="src">ที่มาสูตร: <a href="{_F["src"]}" target="_blank" rel="noopener">{_F["src"].split("/")[2]}</a></div>' if _F.get('src','').startswith('http') else '')
+                 +(f'<div class="trick"><b>ทริคทำข้อสอบไว</b> {_T["text"]}<div class="src">ที่มา: <a href="{_T["src"]}" target="_blank" rel="noopener">{_T["src"].split("/")[2]}</a></div></div>' if _T.get('text') and _T.get('src','').startswith('http') else '')+'</div>')
+        EXEMPLAR[(_m.group(1),int(_m.group(2)),int(_m.group(3)))]=_fc+SOL(_r.get('giv',''),_r.get('find',''),_r.get('idea',''),[(st.get('label'),st['lines']) for st in _r['steps']],_r['ans'])
 
 # ---------- ห้ามแสดง "/" และลูกศร (ผู้ใช้กำหนด) ----------
 UNITS=r'(?:km|cm|mm|nm|m|s|h|min|kg|g|mg|L|mL|mol|K|J|kJ|N|C|V|A|T|Pa|kPa|atm|mmHg|Hz|W|Ω|eV|°C|m²|m³|cm³|dm³)'
@@ -476,8 +482,9 @@ def noslash(s):
     if not s: return s
     s=re.sub(r'([\d.]+ × [\d.]+) / ([\d.]+)',r'(\1)/\2',s)
     # หน่วยแบบ a/b หรือ a/b² → a·b⁻¹
+    s=re.sub(r'(?<![A-Za-z])(m|km|cm|N)/(s|m)<sup>(\d)</sup>',lambda m:f'{m.group(1)}·{m.group(2)}<sup>–{m.group(3)}</sup>',s)
     s=s.replace('/(mol·K)','·mol<sup>–1</sup>·K<sup>–1</sup>').replace('/(kg·K)','·kg<sup>–1</sup>·K<sup>–1</sup>')
-    s=re.sub(rf'(?<![A-Za-z])({UNITS[3:-1]}|L·atm|J·mol|kJ·mol)/({UNITS[3:-1]})([²³])?(?![A-Za-z0-9<])',_unit,s)
+    s=re.sub(rf'(?<![A-Za-z])({UNITS[3:-1]}|L·atm|J·mol|kJ·mol)/({UNITS[3:-1]})([²³])?(?![A-Za-z0-9²³])(?!<sup>)',_unit,s)
     # คำไทย/คำ → ต่อ
     s=re.sub(r'([฀-๿])\s*/\s*(?=[฀-๿A-Za-z0-9])',r'\1ต่อ ',s)
     s=re.sub(r'(?<=[A-Za-z0-9])\s*/\s*(?=[฀-๿])',' ต่อ ',s)
@@ -502,4 +509,18 @@ def apply(pid,out):
             if q.get('ch'): q['ch']=[noslash(c) for c in q['ch']]
             if q.get('exp'): q['exp']=noarrow(noslash(q['exp']),chem).replace('<div class="ln ar">⇒ ','<div class="ln ar">จะได้ ').replace('<div class="ln ar"> จะได้ ','<div class="ln ar">จะได้ ')
     for k,v in list(out.get('exp',{}).items()): out['exp'][k]=noarrow(noslash(v),chem).replace('<div class="ln ar">⇒ ','<div class="ln ar">จะได้ ').replace('<div class="ln ar"> จะได้ ','<div class="ln ar">จะได้ ')
+    return out
+
+import topics as _TP
+_old_apply3=apply
+def apply(pid,out):
+    out=_old_apply3(pid,out)
+    m=_TP.MAP.get(pid,{})
+    for s in out['sets']:
+        for q in s['q']:
+            k=m.get(q.get('from',q['n']))
+            if k and q.get('exp') and 'class="fcard"' not in q['exp']: q['exp']=_TP.card(k)+q['exp']
+    for k,v in list(out.get('exp',{}).items()):
+        t=m.get(int(k))
+        if t and 'class="fcard"' not in v: out['exp'][k]=_TP.card(t)+v
     return out

@@ -163,3 +163,11 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .sol .ln.note{padding-left:1.2em;color:#64748B;font-size:.9em}
 .sol .ans{margin-top:10px;padding:6px 12px;border:2px solid #16A34A;border-radius:6px;display:inline-block;background:#F0FDF4}
 .sol .ans b{text-decoration:underline;margin-right:6px}
+/* v8: การ์ดสูตร (แบบชีตสรุปติวไทย) + ทริค */
+.fcard{margin:0 0 12px}
+.fcard .ft{font-weight:700;color:#1E3A8A;margin-bottom:4px}
+.fcard .fbox{background:#FEF3C7;border:3px solid #DC2626;border-radius:4px;padding:10px 16px;font-size:1.08em}
+.fcard .fl{padding:3px 0;line-height:2}
+.fcard .src{font-size:.78em;color:#64748B;margin-top:2px}.fcard .src a{color:#2563EB}
+.fcard .trick{margin-top:8px;background:#ECFEFF;border-left:5px solid #0891B2;padding:6px 10px;border-radius:4px}
+.fcard .trick b{color:#0E7490;margin-right:4px}

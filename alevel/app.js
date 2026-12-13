@@ -116,7 +116,7 @@ function htmlFrac(h){
     if(c==='<'){j=h.indexOf('>',i);if(j<0)j=h.length-1;U.push({g:1,s:h.slice(i,j+1)});i=j+1;}
     else if(c==='&'){j=h.indexOf(';',i);if(j>i&&j-i<9){U.push({g:0,s:h.slice(i,j+1)});i=j+1;}else{U.push({g:0,s:c});i++;}}
     else{U.push({g:0,s:c});i++;}}
-  var TOK=/^[0-9A-Za-z.%°πθλμΔωσαβρτφγεηνκ′₀₁₂₃₄₅₆₇₈₉²³⁴⁵⁶⁷⁸⁹⁰¹ⁿ฀-๿!]$/;
+  var TOK=/^[0-9A-Za-z.%°πθλμΔΦΩℰψωσαβρτφγεηνκ′₀₁₂₃₄₅₆₇₈₉²³⁴⁵⁶⁷⁸⁹⁰¹ⁿ฀-๿!]$/;
   function isTok(u){return u.g===2||(!u.g&&TOK.test(u.s));}
   function openOf(q){var d=0;for(var r=q;r>=0;r--){var u=U[r];if(u.g!==1)continue;if(/^<\/(sup|sub)/.test(u.s))d++;else if(/^<(sup|sub)/.test(u.s)){d--;if(!d)return r;}}return -1;}
   function closeOf(q){var d=0;for(var r=q;r<U.length;r++){var u=U[r];if(u.g!==1)continue;if(/^<(sup|sub)/.test(u.s))d++;else if(/^<\/(sup|sub)/.test(u.s)){d--;if(!d)return r;}}return -1;}
