@@ -130,3 +130,15 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .sqrt .rad{font-size:1.1em;margin-right:-1px}
 .sqrt .rc{border-top:.09em solid currentColor;padding:.05em .12em 0;margin-left:0;display:inline-block;line-height:1.15}
 .tiles .tx{word-break:keep-all}
+/* v4: ตัวเลือกแบบกระดาษ ทปอ. (ขาวดำ เรียงลงทีละบรรทัด) */
+.tiles{grid-template-columns:1fr;gap:8px}
+.tiles.five .tile:last-child{grid-column:auto}
+.tile,.tile.c0,.tile.c1,.tile.c2,.tile.c3,.tile.c4{background:#fff;color:#111;border:1.5px solid #CBD5E1;border-radius:8px;box-shadow:none;min-height:52px;padding:10px 14px}
+.tile:hover{border-color:#64748B}
+.tile:active{transform:none;box-shadow:none;background:#F1F5F9}
+.tile .sh{font-family:Sarabun,'Times New Roman',serif;font-size:20px;opacity:1;min-width:1.6em}
+.tile.num{font-family:Sarabun,'Times New Roman',serif;font-weight:400;font-size:22px;min-height:52px}
+.tiles.revealed .tile{opacity:.55}
+.tiles.revealed .tile.right{opacity:1;background:#DCFCE7;border-color:#16A34A;outline:none}
+.tiles.revealed .tile.wrong{opacity:1;background:#FEE2E2;border-color:#DC2626;outline:none}
+.tile.sel{outline:none;border-color:#0F172A;background:#F1F5F9}

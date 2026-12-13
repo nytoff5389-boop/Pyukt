@@ -81,7 +81,7 @@ function examPage(id){
       var best=tries.reduce(function(m,a){return Math.max(m,a.pct);},-1);
       h+='<div class="card set"><b>ชุดที่ '+set.n+'</b> '+(set.n===1?'<span class="pill">ต้นฉบับ</span>':'<span class="pill">ดัดแปลง</span>')+'<div class="mut">'+set.q.length+' ข้อ'+(set.desc?' · '+esc(set.desc):'')+'</div>'+
         (tries.length?'<div class="mut">ทำแล้ว '+tries.length+' ครั้ง · ดีที่สุด '+best+'%</div>':'')+
-        '<div class="row"><a class="btn" href="#/run/'+id+'/'+set.n+'/exam">⏱ สอบจับเวลา</a><a class="btn ghost" href="#/run/'+id+'/'+set.n+'/practice">📝 ฝึก (บอกถูก/ผิดทันที)</a></div></div>';
+        '<div class="row"><a class="btn" href="#/run/'+id+'/'+set.n+'/exam">⏱ สอบจับเวลา</a><a class="btn ghost" href="#/run/'+id+'/'+set.n+'/practice">📝 ฝึก</a></div></div>';
     });
     h+='</div>';
     $app.innerHTML=h;window.scrollTo(0,0);
@@ -200,7 +200,7 @@ function qHTML(ex,set,q,run,reveal){
     var opts=q.ch?q.ch:null, nopt=opts?opts.length:ex.nopt;
     h+='<div class="tiles'+(nopt%2?' five':'')+(reveal?' revealed':'')+'">';
     for(var i=0;i<nopt;i++){var k=String(i+1);
-      h+=opts?'<button class="tile c'+(i%5)+tcls(k)+'" data-a="'+k+'"'+(reveal?' disabled':'')+'><span class="sh">'+SHAPES[i%5]+'</span><span class="tx">'+opts[i]+'</span>'+mark(k)+'</button>'
+      h+=opts?'<button class="tile c'+(i%5)+tcls(k)+'" data-a="'+k+'"'+(reveal?' disabled':'')+'><span class="sh">'+k+')'+'</span><span class="tx">'+opts[i]+'</span>'+mark(k)+'</button>'
              :'<button class="tile num c'+(i%5)+tcls(k)+'" data-a="'+k+'"'+(reveal?' disabled':'')+'>'+k+mark(k)+'</button>';}
     h+='</div>';
   }else if(q.t==='num'){
