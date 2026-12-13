@@ -39,5 +39,7 @@ for si in range(4):
     for i,q in enumerate(qs): q['n']=i+1
     if qs: sets.append({'n':si+2,'desc':'ดัดแปลงจากชุดต้นฉบับ','q':qs})
 out={'exp':exp,'sets':sets}
+import patches; out=patches.apply(id,out)
+for l in patches.LOG: print("PATCHLOG",l)
 json.dump(out,open(f'/home/claude/pyukt/alevel/content/{id}.json','w'),ensure_ascii=False)
 print(id,'exp',len(exp),'sets',[len(s['q']) for s in sets])

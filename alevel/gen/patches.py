@@ -1,0 +1,348 @@
+"""Post-assembly fixes from external audits (technical audit, student-role review, user-supplied review).
+Applied by assemble.py to content/{id}.json. Each fix is idempotent."""
+import re, math
+from fractions import Fraction
+TH='฀-๿'
+LOG=[]
+def sup(n): return f'<sup>{n}</sup>'
+def enot(s):
+    def r(m):
+        e=int(m.group(3)); sign='–' if m.group(2)=='-' else ''
+        return f"{m.group(1)} × 10<sup>{sign}{e}</sup>"
+    return re.sub(r'(\d(?:\.\d+)?)e([+-])0*(\d+)',r,s)
+def minus(s):
+    s=re.sub(r'(^|[\s(\[{,=:;>|])-(?=[\d.]|∞|[a-zA-Zπ√])',lambda m:m.group(1)+'–',s)
+    s=s.replace('– –','+ ')
+    return s
+def generic(pid,q,set_n):
+    math_=pid.split('-')[1].startswith('math')
+    for f in ('text','exp'):
+        if f in q and isinstance(q[f],str): q[f]=minus(enot(q[f]))
+    if 'ch' in q: q['ch']=[minus(enot(c)) for c in q['ch']]
+    if 'text' in q:
+        t=q['text']
+        t=re.sub(rf'(?<=[\d)])(?=[{TH}])',' ',t)                 # 5เท่ากับ -> 5 เท่ากับ
+        t=re.sub(r'เขต([กขคง])(?![฀-๿])',r'เขต \1',t)
+        if math_:
+            t=re.sub(r'(^|[\s(=+–])1(?=[xi](?![a-zA-Z]))',r'\1',t)   # 1x, 1i
+            if 'f(x)' in t: t=re.sub(r' [+–] 0(x²|x)?(?=[\s)])','',t)
+        q['text']=t
+    if 'ch' in q:
+        out=[]
+        for c in q['ch']:
+            if c in ('–0','+0','-0'): c='0'
+            if math_:
+                c=re.sub(r'(^|[\s(=+–])1(?=[xi](?![a-zA-Z]))',r'\1',c)
+            m=re.fullmatch(r'(–?)(\d+)/(\d+)',c)
+            if m and int(m.group(3))!=0:
+                fr=Fraction(int(m.group(2)),int(m.group(3)))*(-1 if m.group(1) else 1)
+                if fr.denominator==1 or fr.numerator==0 or (fr.numerator,fr.denominator)!=(int(m.group(2)),int(m.group(3))):
+                    c=(('–' if fr<0 else '')+str(abs(fr.numerator))) if fr.denominator==1 else (('–' if fr<0 else '')+f'{abs(fr.numerator)}/{fr.denominator}')
+            out.append(c)
+        q['ch']=out
+    if q.get('t')=='num' and isinstance(q.get('key'),list):
+        seen=[];[seen.append(k) for k in q['key'] if k not in seen];q['key']=seen
+
+def R(q,f,old,new,cnt=1):
+    if f=='ch':
+        hit=[i for i,c in enumerate(q['ch']) if old in c]
+        if not hit: return False
+        for i in hit: q['ch'][i]=q['ch'][i].replace(old,new)
+        return True
+    if old not in q.get(f,''): return False
+    q[f]=q[f].replace(old,new); return True
+
+# ---- specific fixes: (pid, set, qn) -> function(q)
+S={}
+def fx(pid,s,n):
+    def deco(fn):
+        for ss in (s if isinstance(s,(list,tuple,range)) else [s]):
+            for nn in (n if isinstance(n,(list,tuple,range)) else [n]):
+                S.setdefault((pid,ss,nn),[]).append(fn)
+        return fn
+    return deco
+def setch(q,old,new):
+    i=q['ch'].index(old); q['ch'][i]=new
+def key_of(q,choice): q['key']=[str(q['ch'].index(choice)+1)]
+
+@fx('68-math1',2,9)
+def _(q):
+    key_of(q,'ข้อความ ก. และ ข. ถูกเพียงสองข้อ')
+    q['exp']='<ol><li>ก: สลับแถว 1 กับแถว 3 → det(B) = –det(A) ✔</li><li>ข: แถว 3 ของ C คือ c + 2a (บวกพหุคูณของแถวอื่น) → det(C) = det(A) ✔</li><li>ค: B + C มีแถว a + c, 2b, 3a + c → ดึง 2 จากแถวสอง แล้วนำแถว 3 – แถว 1 ได้ [a + c; b; 2a] = 2[c; b; a] หลังลบแถว → det(B + C) = 2 × 2 × det[c; b; a] = –4 det(A) ซึ่งไม่เป็นศูนย์เสมอ ✘</li><li>คำตอบ <b>ก. และ ข. ถูกเพียงสองข้อ</b></li></ol>'
+@fx('68-math1',2,18)
+def _(q): setch(q,'6(3/5)<sup>2</sup>(2/5)<sup>2</sup>','4(2/5)<sup>2</sup>(3/5)<sup>2</sup>')
+@fx('68-math1',4,17)
+def _(q): setch(q,'6×6! = 4320','6×7! = 30240')
+@fx('68-math1',5,17)
+def _(q): setch(q,'5×5! = 600','5×6! = 3600')
+@fx('68-math1',[2,3,4,5],20)
+def _(q):
+    q['text']=re.sub(r'มีเลขโดด(\S+?)และมีเลขโดด(\S+?) ?เท่ากับ',r'มีเลขโดด\1อย่างน้อยหนึ่งตัว และมีเลขโดด\2อย่างน้อยหนึ่งตัว (อาจเป็นตัวเดียวกันได้) เท่ากับ',q['text'])
+@fx('68-math1',[2,3,4,5],14)
+def _(q): R(q,'text','ที่ (0, a) และ (0, b) โดย a &gt; b ค่า a – b','ที่ (0, p) และ (0, q) โดย p &gt; q ค่า p – q')
+@fx('68-math2',2,11)
+def _(q):
+    if '-0' in q['ch']: setch(q,'-0','–3')
+@fx('68-math2',2,24)
+def _(q): R(q,'text','(ปัดขึ้นจากพิสัย/จำนวนชั้น)','(ปัดขึ้นจากพิสัย/จำนวนชั้น ถ้าหารลงตัวให้บวกเพิ่มอีก 1)')
+@fx('68-math2',[2,3,4,5],8)
+def _(q):
+    if q['text'].count('⌈')==1: R(q,'text',' และ ⌈x⌉ แทนจำนวนเต็มน้อยสุดที่ ≥ x','')
+@fx('68-math2',3,13)
+def _(q): q['text']+=f' (กำหนด (1.1)<sup>4</sup> = {1.1**4:.4f} และ (1.008)<sup>48</sup> ≈ {1.008**48:.4f})'
+@fx('68-math2',5,13)
+def _(q): q['text']+=f' (กำหนด (1.16)<sup>4</sup> ≈ {1.16**4:.4f} และ (1.0375)<sup>16</sup> ≈ {1.0375**16:.4f})'
+@fx('68-math2',5,20)
+def _(q):
+    if '16/14' in q['ch']: setch(q,'16/14','9/14')
+@fx('68-math2',5,26)
+def _(q): q['exp']='<ol><li>f(1) = –2(1) + 3 = 1</li><li>ดังนั้น f(f(1)) = f(1) = 1 (1 เป็นจุดตรึงของ f)</li><li>f(f(f(1))) = <b>1</b></li></ol>'
+@fx('68-math2',[2,3,4,5],range(1,31))
+def _(q):
+    t=q.get('text','')
+    if 'ความแปรปรวน' in t and 'ส่วนเบี่ยงเบนมาตรฐาน' in t and 'ประชากร' not in t: q['text']=t+' (ใช้ความแปรปรวนของประชากร คือหารด้วย N)'
+    if q.get('ch') and len(q['ch'])==4:
+        add={'2,000,000':None}
+        m=re.search(r'ร้อยละ (\d+)',q['ch'][0])
+        if m:
+            vals=[int(re.search(r'\d+(?:\.\d+)?',c).group()) if re.fullmatch(r'ร้อยละ \d+',c) else None for c in q['ch']]
+            for cand in (15,35,45,50,60,10):
+                if f'ร้อยละ {cand}' not in q['ch']: q['ch'].append(f'ร้อยละ {cand}');break
+        elif 'บาท' in q['ch'][0]:
+            m=re.search(r'\(([\d,]+)\)',q['ch'][0]); m2=re.search(r'<sup>(\d+)</sup>',q['ch'][0])
+            if m and m2:
+                F=int(m.group(1).replace(',','')); n=int(m2.group(1))
+                q['ch'].append(f'({m.group(1)})/{n} ≈ {F/n:,.2f} บาท')
+@fx('68-phy',3,8)
+def _(q):
+    key_of(q,'9')
+    q['exp']='<ol><li>d = 1/4000 cm = 2.5 × 10<sup>–6</sup> m = 2500 nm</li><li>d sinθ = nλ → sinθ = n(500)/2500 = n/5 ต้อง &lt; 1</li><li>n = 5 ให้ sinθ = 1 (θ = 90°) แสงขนานกับฉาก ไม่ปรากฏบนฉาก → n<sub>max</sub> = 4</li><li>รวม 2(4) + 1 = <b>9 แถบ</b></li></ol>'
+@fx('68-phy',5,7)
+def _(q):
+    R(q,'text','ทำมุม 90° (ตั้งฉาก) กับแนวรอยต่อ','ทำมุม 60° กับแนวรอยต่อ')
+    key_of(q,'40√3')
+    q['exp']='<ol><li>sinθ₁/sinθ₂ = λ₁/λ₂</li><li>λ₂ = 120 × sin30°/sin60° = 120 × (1/2)/(√3/2) = 120/√3</li><li>λ₂ = <b>40√3 m</b></li></ol>'
+@fx('68-phy',[2,4],27)
+def _(q): R(q,'text','ขณะเชือกอยู่ในแนวระดับ แรงตึงเชือก','เมื่อวัตถุเคลื่อนลงมาถึงตำแหน่งที่เชือกอยู่ในแนวระดับ แรงตึงเชือกขณะนั้น')
+@fx('68-phy',[3,5],27)
+def _(q): R(q,'text',' ที่ตำแหน่งต่ำสุด แรงตึงเชือกเป็น',' แรงตึงเชือกขณะวัตถุผ่านตำแหน่งต่ำสุดเป็น')
+@fx('68-phy',4,6)
+def _(q):
+    R(q,'ch','11.2 J','11.25 J'); R(q,'exp','11.2 J','11.25 J')
+@fx('68-phy',4,5)
+def _(q): q['exp']='<ol><li>สมดุลโมเมนต์รอบจุดหมุน 60 cm (ทวนเข็ม = ตามเข็ม)</li><li>ด้านซ้าย: น้ำหนักไม้ที่ 50 cm (แขน 10 cm) และ m′ ที่ 30 cm (แขน 30 cm); ด้านขวา: 0.20 kg ที่ 90 cm (แขน 30 cm)</li><li>0.30(10) + m′(30) = 0.20(30) → m′ = <b>0.10 kg</b></li></ol>'
+@fx('68-phy',5,23)
+def _(q):
+    if '√2λ' in q['ch']: setch(q,'√2λ','λ√2')
+@fx('68-phy',[2,3,4,5],range(1,31))
+def _(q):
+    t=q.get('text','')
+    if not t: return
+    if ('37°' in t or '53°' in t) and 'sin 37°' not in t and 'sin37°' not in t: t+=' (กำหนด sin 37° = cos 53° = 0.6 และ cos 37° = sin 53° = 0.8)'
+    t=t.replace('และขณะนั้นอัตราเร็ว','และเมื่อสิ้นสุดช่วงเวลานี้มีอัตราเร็ว')
+    if 'กัมมันตภาพ' in t and 'N<sub>A</sub>' not in t and '×10' in ''.join(q.get('ch') or []): t+=' (กำหนด N<sub>A</sub> = 6.02 × 10<sup>23</sup> mol<sup>–1</sup>)'
+    if 'ไปยังระดับ n = 2' in t:
+        t=t.replace('จากสถานะที่ n ไปยังระดับ n = 2','จากระดับ n<sub>i</sub> ลงมายังระดับ n = 2').replace(' n มีค่าเท่าใด',' n<sub>i</sub> มีค่าเท่าใด')
+    q['text']=t
+@fx('69-phy',[2,3,4,5],range(1,31))
+def _(q):
+    t=q.get('text','')
+    if not t: return
+    if ('37°' in t or '53°' in t) and 'sin 37°' not in t: t+=' (กำหนด sin 37° = cos 53° = 0.6 และ cos 37° = sin 53° = 0.8)'
+    if 'สนามไฟฟ้าสม่ำเสมอ' in t and 'แรง F ลากประจุ' in t and 'ไม่คิดแรงโน้มถ่วง' not in t:
+        t=t.replace('ซึ่งทิศทำมุม 0° กับแนวจาก A ไป B','ซึ่งมีทิศจาก A ไป B')+' (ไม่คิดแรงโน้มถ่วง)'
+    if 'ไปให้ความร้อน' in t and 'กฎข้อที่หนึ่ง' not in t:
+        t=t.replace(' แก๊สทำงานกี่จูล',' (กระบวนการหลังนี้ไม่ได้เกิดที่ความดันคงที่ ให้ใช้กฎข้อที่หนึ่งของอุณหพลศาสตร์) แก๊สทำงานกี่จูล')
+    q['text']=t
+@fx('69-phy',2,23)
+def _(q): setch(q,'0.979','1.96') if '0.979' in q['ch'] and q['key']!=[str(q['ch'].index('0.979')+1)] else None
+@fx('69-phy',[2,4,5],23)
+def _(q):
+    k=q['ch'][int(q['key'][0])-1]
+    for c in list(q['ch']):
+        if c!=k and abs(float(c)-float(k))<0.01: setch(q,c,f'{float(k)*2:.2f}' if f'{float(k)*2:.2f}' not in q['ch'] else f'{float(k)/2:.3f}')
+    for i,c in enumerate(q['ch']):
+        for j,d in enumerate(q['ch']):
+            if i<j and abs(float(c)-float(d))<0.01 and str(i+1)!=q['key'][0] and str(j+1)!=q['key'][0]: q['ch'][j]=f'{float(d)*1.5:.2f}'
+@fx('69-phy',4,3)
+def _(q): R(q,'ch','0.12','0.125') if '0.12' in q['ch'] else None; R(q,'exp','<b>0.12</b>','<b>0.125</b>')
+@fx('69-phy',5,2)
+def _(q):
+    for a,b in (('10.3923/g','6√3/g'),('20.7846/g','12√3/g')):
+        if a in q['ch']: setch(q,a,b)
+@fx('68-chem',[2,3,4,5],range(1,36))
+def _(q):
+    def eg(s):
+        def r(m):
+            g=float(m.group(1))*62/46; return f'เอทิลีนไกลคอล (M = 62) {g:.1f} g'
+        return re.sub(r'เอทานอล \(M = 46\) ([\d.]+) g',r,s)
+    for f in ('text','exp'):
+        if f in q: q[f]=eg(q[f])
+    if q.get('ch'): q['ch']=[eg(c) for c in q['ch']]
+    t=q.get('text','')
+    t=re.sub(r'ในสารละลายผสม (\S+) มีความเข้มข้นเท่าใด',r'ในสารละลายผสม สารละลาย \1 ที่ใช้ตอนเริ่มต้นมีความเข้มข้นเท่าใด',t)
+    chg={'Mg':'2+','Cu':'2+','Fe':'2+','Al':'3+','Ag':'+','Ni':'2+','Zn':'2+','Au':'3+','Pb':'2+','Mn':'2+','Co':'2+','Sn':'2+','Cr':'3+'}
+    for el,c in chg.items():
+        t=t.replace(f'{el}<sup>n+</sup>',f'{el}<sup>{c}</sup>')
+        if 'ch' in q: q['ch']=[x.replace(f'{el}<sup>n+</sup>',f'{el}<sup>{c}</sup>') for x in q['ch']]
+        if 'exp' in q: q['exp']=q['exp'].replace(f'{el}<sup>n+</sup>',f'{el}<sup>{c}</sup>')
+    if 'จุดเดือด' in t and 'K<sub>b</sub>' in t and 'น้ำเดือด' not in t:
+        t=t.replace('(K<sub>b</sub>','(น้ำเดือด 100.00 °C, ตัวถูกละลายไม่ระเหยและไม่แตกตัว, K<sub>b</sub>')
+    if 'ความหนาแน่นเท่าใด' in t and 'R =' not in t:
+        M={'He':'4.0','N<sub>2</sub>':'28.0','CO<sub>2</sub>':'44.0','Ne':'20.0','O<sub>2</sub>':'32.0','Ar':'40.0','CH<sub>4</sub>':'16.0'}
+        g=re.search(r'แก๊ส (\S+) ที่',t)
+        if g and g.group(1) in M: t+=f' (กำหนด R = 0.0821 L·atm·mol<sup>–1</sup>·K<sup>–1</sup> และมวลโมเลกุลของ {g.group(1)} = {M[g.group(1)]} g·mol<sup>–1</sup>)'
+    q['text']=t
+@fx('68-chem',2,4)
+def _(q):
+    if 'พีระมิดฐานสามเหลี่ยม, ประมาณ 107°' in q['ch']: setch(q,'พีระมิดฐานสามเหลี่ยม, ประมาณ 107°','พีระมิดฐานสามเหลี่ยม, น้อยกว่า 109.5°')
+@fx('68-chem',5,4)
+def _(q): q['text']='ถ้า X คือ Cl (เช่นใน BeCl<sub>2</sub> และ BCl<sub>3</sub>) สาร CX<sub>4</sub> ที่มีคาร์บอนเป็นอะตอมกลาง มีรูปร่างและมุมพันธะตามข้อใด'
+@fx('68-chem',3,26)
+def _(q): R(q,'text','100.25 °C','100.255 °C'); R(q,'exp','ΔT<sub>b</sub> = 0.26','ΔT<sub>b</sub> = 0.255')
+@fx('68-chem',4,13)
+def _(q): R(q,'text','ΔE = +0','ΔE = 0')
+@fx('68-chem',4,3)
+def _(q): R(q,'text','ก. ขนาดอะตอมลดลงจากซ้ายไปขวา','ก. ขนาดอะตอมลดลงจากซ้ายไปขวา (ไม่รวมแก๊สมีตระกูล)')
+@fx('69-chem',3,3)
+def _(q):
+    if '14.2 วัน' in q['ch']: setch(q,'14.2 วัน','14.25 วัน')
+    R(q,'exp','14.2 วัน','14.25 วัน')
+@fx('69-chem',4,3)
+def _(q): R(q,'text','สลายตัวให้รังสีบีตา','สลายตัวให้รังสีแอลฟา')
+EQ={'FeCl<sub>3</sub>':'FeCl<sub>3</sub> + NaOH → Fe(OH)<sub>3</sub> + NaCl','AgNO<sub>3</sub>':'AgNO<sub>3</sub> + CaCl<sub>2</sub> → AgCl + Ca(NO<sub>3</sub>)<sub>2</sub>',
+    'Pb(NO<sub>3</sub>)<sub>2</sub>':'Pb(NO<sub>3</sub>)<sub>2</sub> + KI → PbI<sub>2</sub> + KNO<sub>3</sub>','BaCl<sub>2</sub>':'BaCl<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub> → BaSO<sub>4</sub> + NaCl'}
+@fx('69-chem',[2,3,4,5],range(1,36))
+def _(q):
+    t=q.get('text','')
+    if not t: return
+    if 'ตามสมการ (ยังไม่ดุล) จะได้' in t:
+        for k,e in EQ.items():
+            if f'ที่มี {k}' in t: t=t.replace('ตามสมการ (ยังไม่ดุล) จะได้',f'ตามสมการ (ยังไม่ดุล) {e} จะได้');break
+    t=t.replace('ณ บนภูเขา','บนภูเขา').replace('ที่ที่อื่น','สถานที่อื่น')
+    if 'ถังแก๊สผสม' in t:
+        t=t.replace('ความดันบรรยากาศ ณ ถังแก๊สผสม เท่ากับ','แก๊สผสมในถังมีความดันรวม').replace('เก็บอากาศ','เก็บแก๊สจากถัง').replace('อากาศในกระป๋อง','แก๊สในกระป๋อง').replace('ความดันย่อยของแก๊สออกซิเจน ณ ถังแก๊สผสม','ความดันย่อยของแก๊สออกซิเจนในถัง')
+    t=t.replace('พลังงานพันธะ Br<sub>2</sub> = 224','พลังงานพันธะ Br<sub>2</sub>(g) = 224 (ไม่คิดพลังงานการกลายเป็นไอของ Br<sub>2</sub>)')
+    t=t.replace('โมเลกุลคู่ใดละลายน้ำได้และมีแรงยึดเหนี่ยวระหว่างโมเลกุลชนิดเดียวกัน','โมเลกุลคู่ใดละลายน้ำได้ทั้งคู่ และแรงยึดเหนี่ยวระหว่างโมเลกุลหลักของสารทั้งสองเป็นชนิดเดียวกัน')
+    if 'Y(NO<sub>3</sub>)<sub>3</sub>' in t and q.get('t')=='num' and 'ทศนิยม' not in t: t+=' (ตอบทศนิยม 2 ตำแหน่ง)'
+    q['text']=t
+@fx('69-chem',3,9)
+def _(q):
+    q['text']=q['text'].replace(' ทำปฏิกิริยากับสารอื่นที่มากเกินพอ',' ไปเผาจนสลายตัวหมด')
+    q['exp']='<ol><li>mol CaCO<sub>3</sub> = 50.0/100.1 = 0.4995 mol</li><li>ตามสมการได้ CaO = 0.4995 mol × 56.1 = 28.02 g (ผลได้ทางทฤษฎี)</li><li>ร้อยละผลได้ = 22.4/28.02 × 100 = <b>79.9</b></li></ol>'
+@fx('69-chem',5,9)
+def _(q): q['text']=q['text'].replace(' ทำปฏิกิริยากับสารอื่นที่มากเกินพอ',' ไปหมักจนหมด')
+@fx('69-chem',4,11)
+def _(q): R(q,'text','ข้อใดทำให้อัตราเร็วเริ่มต้นช้าที่สุด','ข้อใดไม่ทำให้อัตราเร็วเริ่มต้นของปฏิกิริยาเพิ่มขึ้น')
+@fx('69-chem',5,30)
+def _(q): R(q,'exp','10.7','10.67')
+@fx('69-math1',3,3)
+def _(q):
+    setch(q,'ผล p → ~r','ผล ~r')
+    q['exp']='<ol><li>เหตุจริงทั้งหมด: ~p จริง → p = F; p ∨ q จริง → q = T; q → r จริง → r = T</li><li>ตรวจผล: q ∧ r = T, r = T, ~p ∧ q = T, p ∨ r = T (สมเหตุสมผล)</li><li>แต่ ~r = F ทั้งที่เหตุจริงทุกข้อ → <b>ผล ~r</b> ทำให้ไม่สมเหตุสมผล</li></ol>'
+@fx('69-math1',3,7)
+def _(q): R(q,'text','5<sup>x²</sup>/50 = 50/4<sup>x</sup>','5<sup>x²</sup> · 4<sup>x</sup> = 2500')
+@fx('69-math1',5,7)
+def _(q): R(q,'text','7<sup>x²</sup>/10 = 10/8<sup>x</sup>','7<sup>x²</sup> · 8<sup>x</sup> = 100')
+@fx('69-math1',[2,3,4,5],25)
+def _(q): R(q,'text','ตั้งแต่ทำงานครบ 0 วันจนครบ','ตั้งแต่เริ่มงานจนครบ')
+@fx('69-math1',5,23)
+def _(q): R(q,'text','23.3333','70/3'); R(q,'exp','23.3333 × 3','(70/3) × 3')
+@fx('69-math1',4,13)
+def _(q): R(q,'text','2π/6','π/3'); R(q,'text','2π/6','π/3'); q['exp']=q['exp'].replace('2π/6','π/3')
+@fx('69-math1',[2,3,4,5],12)
+def _(q):
+    q['ch']=[c.replace('ครึ่งล่างของวงกลม','ครึ่งล่างของบริเวณภายในวงกลม').replace('ครึ่งบนของวงกลม','ครึ่งบนของบริเวณภายในวงกลม') for c in q['ch']]
+    if len(q['ch'])==4:
+        m=re.search(r'ศูนย์กลาง (\([^)]*\)) รัศมี (\d+)',q['ch'][int(q['key'][0])-1])
+        if m:
+            c,r=m.group(1),int(m.group(2))
+            q['ch'].append(f'ภายในวงกลมศูนย์กลาง {c} รัศมี {r} ทั้งวง')
+@fx('69-math1',[2,3,4,5],22)
+def _(q):
+    for i,c in enumerate(q['ch']):
+        if re.fullmatch(r'–0\.\d+',c):
+            v=f'{0.5-float(c[1:]):.4f}' if 0.5-float(c[1:])>0 else f'{1-float(c[1:]):.4f}'
+            if v in q['ch']: v=f'{float(c[1:])/2:.4f}'
+            q['ch'][i]=v
+@fx('69-math2',4,21)
+def _(q):
+    R(q,'text','5, 7, x, 12, 16, 21, 23','5, 7, x, 12, 16, 21, 25'); key_of(q,'12')
+    q['exp']='<ol><li>ข้อมูลเรียงแล้ว x อยู่ตำแหน่งที่ 3 (x ≤ 12) → มัธยฐาน = ตัวที่ 4 = 12</li><li>ค่าเฉลี่ย = 12 + 2 = 14 → ผลรวม = 7 × 14 = 98</li><li>86 + x = 98 → x = <b>12</b></li></ol>'
+@fx('69-math2',5,21)
+def _(q): R(q,'text','ข้อมูล 7 ตัวเรียงจากน้อยไปมาก: 1, 3, x, 8, 10, 15, 19','ข้อมูล 7 ตัว: x, 1, 3, 8, 10, 15, 19 โดย x &lt; 1')
+@fx('69-math2',[2,3,4,5],27)
+def _(q): R(q,'text',' (ถ้ามีหลายค่าให้ตอบค่าที่เป็นบวก)','')
+@fx('69-math2',[2,3,4,5],10)
+def _(q): R(q,'text','กำไรมากที่สุดที่เป็นไปได้','กำไรรวมมากที่สุดที่เป็นไปได้')
+@fx('69-math2',[2,3,4,5],19)
+def _(q):
+    t=q['text']; tab={}
+    for b,rest in re.findall(r'ยี่ห้อ (\w): ([^;]+?)(?=;| ข้อใด)',t):
+        tab[b]={r:int(v) for r,v in re.findall(r'(เหนือ|กลาง|ใต้) (\d+)',rest)}
+    def truth(c):
+        m=re.fullmatch(r'ยอดขายของยี่ห้อ (\w) สูงสุดในภาค(\S+)',c)
+        if m: return ('own',m.group(1),m.group(2))
+        m=re.fullmatch(r'ในภาค(\S+) ยี่ห้อ (\w) ขายได้มากที่สุด',c)
+        if m: return ('reg',m.group(2),m.group(1))
+    new=[]
+    for c in q['ch']:
+        tr=truth(c)
+        if tr and tr[0]=='own':
+            b,r=tr[1],tr[2]
+            own=max(tab[b],key=tab[b].get)==r; reg=max(tab,key=lambda x:tab[x][r])==b
+            if own and reg: c=f'ในภาค{r} ยี่ห้อ {b} ขายได้มากที่สุด และภาค{r}เป็นภาคที่ยี่ห้อ {b} ขายได้มากที่สุด'
+            elif own: c=f'ยี่ห้อ {b} ขายได้มากที่สุดในภาค{r} เมื่อเทียบกับภาคอื่นของยี่ห้อเดียวกัน'
+            else: c=f'ยี่ห้อ {b} ขายได้มากที่สุดในภาค{r} เมื่อเทียบกับภาคอื่นของยี่ห้อเดียวกัน'
+        new.append(c)
+    q['ch']=new
+    def ok(c):
+        m=re.fullmatch(r'ในภาค(\S+) ยี่ห้อ (\w) ขายได้มากที่สุด(?: และภาค\S+เป็นภาคที่ยี่ห้อ \w ขายได้มากที่สุด)?',c)
+        if m: return max(tab,key=lambda x:tab[x][m.group(1)])==m.group(2) and (('และ' not in c) or max(tab[m.group(2)],key=tab[m.group(2)].get)==m.group(1))
+        m=re.fullmatch(r'ยี่ห้อ (\w) ขายได้มากที่สุดในภาค(\S+) เมื่อเทียบกับภาคอื่นของยี่ห้อเดียวกัน',c)
+        if m: return max(tab[m.group(1)],key=tab[m.group(1)].get)==m.group(2)
+        return None
+    res=[ok(c) for c in q['ch']]
+    trues=[i for i,v in enumerate(res) if v]
+    if len(trues)!=1 or str(trues[0]+1)!=q['key'][0]:
+        # make distractors false: flip any extra true 'own' statement to a false region
+        for i in trues:
+            if str(i+1)==q['key'][0]: continue
+            m=re.fullmatch(r'ยี่ห้อ (\w) ขายได้มากที่สุดในภาค(\S+) เมื่อเทียบกับภาคอื่นของยี่ห้อเดียวกัน',q['ch'][i])
+            if m:
+                b=m.group(1); wrong=min(tab[b],key=tab[b].get)
+                q['ch'][i]=f'ยี่ห้อ {b} ขายได้มากที่สุดในภาค{wrong} เมื่อเทียบกับภาคอื่นของยี่ห้อเดียวกัน'
+            m=re.fullmatch(r'ในภาค(\S+) ยี่ห้อ (\w) ขายได้มากที่สุด',q['ch'][i])
+            if m:
+                r=m.group(1); wrong=min(tab,key=lambda x:tab[x][r]); q['ch'][i]=f'ในภาค{r} ยี่ห้อ {wrong} ขายได้มากที่สุด'
+        res=[ok(c) for c in q['ch']]; trues=[i for i,v in enumerate(res) if v]
+        LOG.append(('Q19 check',q['text'][:30],res,q['key']))
+@fx('69-sci',2,14)
+def _(q): R(q,'text','พร้อมรถ A หลังออกตัว 100 s','พร้อมรถ A เมื่อเวลาผ่านไป 100 s หลังจากรถ B ออกตัว')
+@fx('69-sci',[2,3],13)
+def _(q):
+    def m(c):
+        c=re.sub(r'M เหลือน้อยกว่า N (\d+) เท่า',r'จำนวนอะตอม M ที่เหลือเป็น 1/\1 เท่าของ N',c)
+        c=re.sub(r'M เหลือมากกว่า N (\d+) เท่า',r'จำนวนอะตอม M ที่เหลือเป็น \1 เท่าของ N',c)
+        return c.replace('M และ N เหลือเท่ากัน','จำนวนอะตอม M และ N ที่เหลือเท่ากัน')
+    q['ch']=[m(c) for c in q['ch']]; q['exp']=re.sub(r'M น้อยกว่า N (\d+) เท่า',r'M เหลือเป็น 1/\1 เท่าของ N',q['exp'])
+REL={'แม่เหล็กเคลื่อนเข้าหาขดลวด 3 cm/s ขดลวดอยู่นิ่ง':3,'ขดลวดและแม่เหล็กเคลื่อนที่ไปทางขวาด้วยอัตราเร็ว 4 cm/s เท่ากัน':0,'ขดลวดและแม่เหล็กเคลื่อนเข้าหากันด้วยอัตราเร็วอย่างละ 2 cm/s':4,
+ 'แม่เหล็กเคลื่อนออกจากขดลวด 5 cm/s ขดลวดอยู่นิ่ง':5,'แม่เหล็กเคลื่อนเข้าหาขดลวด 4 cm/s และขดลวดเคลื่อนออกห่างแม่เหล็ก 2 cm/s':2,
+ 'ขดลวดเคลื่อนเข้าหาแม่เหล็ก 3 cm/s และแม่เหล็กเคลื่อนเข้าหาขดลวด 4 cm/s':7,'แม่เหล็กเคลื่อนเข้าหาขดลวด 5 cm/s ขดลวดอยู่นิ่ง':5,'ขดลวดและแม่เหล็กเคลื่อนไปทางขวาด้วยอัตราเร็ว 6 cm/s เท่ากัน':0,
+ 'แม่เหล็กเคลื่อนเข้าหาขดลวด 6 cm/s และขดลวดเคลื่อนหนีแม่เหล็ก 2 cm/s':4,'ขดลวดเคลื่อนเข้าหาแม่เหล็ก 2 cm/s และแม่เหล็กเคลื่อนหนีขดลวด 1 cm/s':1}
+@fx('69-sci',[2,3],16)
+def _(q):
+    lst=', '.join(f'ข้อ {i+1} = {REL[c]}' for i,c in enumerate(q['ch']))
+    q['exp']=re.sub(r'<li>ความเร็วสัมพัทธ์:[^<]*</li>',f'<li>ความเร็วสัมพัทธ์ (cm/s): {lst}</li>',q['exp'])
+
+def apply(pid,out):
+    for si,s in enumerate(out['sets']):
+        for q in s['q']:
+            n=q['n']; sn=s['n']
+            for fn in S.get((pid,sn,n),[]): fn(q)
+            generic(pid,q,sn)
+            if q.get('ch'):
+                if len(set(q['ch']))!=len(q['ch']): LOG.append(('DUP',pid,sn,n,q['ch']))
+    for k,v in list(out.get('exp',{}).items()):
+        if isinstance(v,str): out['exp'][k]=minus(enot(v))
+    return out

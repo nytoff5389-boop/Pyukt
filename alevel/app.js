@@ -81,7 +81,7 @@ function examPage(id){
       var best=tries.reduce(function(m,a){return Math.max(m,a.pct);},-1);
       h+='<div class="card set"><b>ชุดที่ '+set.n+'</b> '+(set.n===1?'<span class="pill">ต้นฉบับ</span>':'<span class="pill">ดัดแปลง</span>')+'<div class="mut">'+set.q.length+' ข้อ'+(set.desc?' · '+esc(set.desc):'')+'</div>'+
         (tries.length?'<div class="mut">ทำแล้ว '+tries.length+' ครั้ง · ดีที่สุด '+best+'%</div>':'')+
-        '<div class="row"><a class="btn" href="#/run/'+id+'/'+set.n+'/exam">⏱ สอบจับเวลา</a><a class="btn ghost" href="#/run/'+id+'/'+set.n+'/practice">📝 ฝึก (บอกถูก/ผิดทันที)</a></div></div>';
+        '<div class="row"><a class="btn" href="#/run/'+id+'/'+set.n+'/exam">⏱ สอบจับเวลา</a><a class="btn ghost" href="#/run/'+id+'/'+set.n+'/practice">📝 ฝึก</a></div></div>';
     });
     h+='</div>';
     $app.innerHTML=h;window.scrollTo(0,0);
@@ -115,17 +115,38 @@ function mathify(root,isMath){
   while((n=walker.nextNode()))nodes.push(n);
   function e(x){return x.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function it(x){x=e(x);return isMath?x.replace(/(^|[^A-Za-z])([a-zA-Z])(?![A-Za-z])/g,function(m,p,v){return p+'<i class="v">'+v+'</i>';}):x;}
-  nodes.forEach(function(t){
-    var p=t.parentNode;if(!p||(p.closest&&p.closest('.frac,i.v,.qno')))return;
-    var s=t.nodeValue,out='',last=0,m;FRAC.lastIndex=0;
+  function nb(x){return x.replace(/ ([=≥≤<>|+×÷≠≈∈∉⊂∪∩→]|–(?= )) /g,'\u00a0$1\u00a0').replace(/\{ /g,'{\u00a0').replace(/ \}/g,'\u00a0}');}
+  function fr(s){
+    var out='',last=0,m;FRAC.lastIndex=0;
     while((m=FRAC.exec(s))){
       if(/^[a-z]$/.test(m[2])&&/^[a-z]$/.test(m[3]))continue;
       var st=m.index+m[1].length;
-      out+=it(s.slice(last,st))+'<span class="frac"><span>'+it(m[2].replace(/^\((.*)\)$/,'$1'))+'</span><span>'+it(m[3].replace(/^\((.*)\)$/,'$1'))+'</span></span>';
+      out+=it(s.slice(last,st))+'<span class="frac"><span>'+it(m[2])+'</span><span>'+it(m[3])+'</span></span>';
       last=m.index+m[0].length;
     }
-    out+=it(s.slice(last));
-    if(out===e(s))return;
+    return out+it(s.slice(last));
+  }
+  function conv(s){ /* √(...) และ √n → รากที่มีขีดคลุม */
+    var out='',i=0,j;
+    while((j=s.indexOf('√',i))>=0){
+      var inner=null,end=j+1;
+      if(s.charAt(j+1)==='('){
+        var d=0,k;for(k=j+1;k<s.length;k++){var c=s.charAt(k);if(c==='(')d++;else if(c===')'){d--;if(!d)break;}}
+        if(k<s.length){inner=s.slice(j+2,k);end=k+1;}
+      }else{
+        var mm=/^(\d+(?:\.\d+)?|[a-zA-Zπ])/.exec(s.slice(j+1));
+        if(mm){inner=mm[1];end=j+1+mm[1].length;}
+      }
+      if(inner===null){out+=fr(s.slice(i,j+1));i=j+1;continue;}
+      out+=fr(s.slice(i,j))+'<span class="sqrt"><svg class="rad" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 12.5 L3 11 L6 19.3 L10 0.6"/></svg><span class="rc">'+conv(inner)+'</span></span>';
+      i=end;
+    }
+    return out+fr(s.slice(i));
+  }
+  nodes.forEach(function(t){
+    var p=t.parentNode;if(!p||(p.closest&&p.closest('.frac,i.v,.qno,.sqrt')))return;
+    var s=nb(t.nodeValue),out=conv(s);
+    if(out===e(s)&&s===t.nodeValue)return;
     var span=document.createElement('span');span.innerHTML=out;
     while(span.firstChild)p.insertBefore(span.firstChild,t);p.removeChild(t);
   });
@@ -179,7 +200,7 @@ function qHTML(ex,set,q,run,reveal){
     var opts=q.ch?q.ch:null, nopt=opts?opts.length:ex.nopt;
     h+='<div class="tiles'+(nopt%2?' five':'')+(reveal?' revealed':'')+'">';
     for(var i=0;i<nopt;i++){var k=String(i+1);
-      h+=opts?'<button class="tile c'+(i%5)+tcls(k)+'" data-a="'+k+'"'+(reveal?' disabled':'')+'><span class="sh">'+SHAPES[i%5]+'</span><span class="tx">'+opts[i]+'</span>'+mark(k)+'</button>'
+      h+=opts?'<button class="tile c'+(i%5)+tcls(k)+'" data-a="'+k+'"'+(reveal?' disabled':'')+'><span class="sh">'+k+')'+'</span><span class="tx">'+opts[i]+'</span>'+mark(k)+'</button>'
              :'<button class="tile num c'+(i%5)+tcls(k)+'" data-a="'+k+'"'+(reveal?' disabled':'')+'>'+k+mark(k)+'</button>';}
     h+='</div>';
   }else if(q.t==='num'){
@@ -194,7 +215,7 @@ function qHTML(ex,set,q,run,reveal){
   if(reveal){
     h+='<div class="fb '+(isFree(q)?'free':(ok?'ok':'bad'))+'">'+(isFree(q)?'ℹ️ ข้อนี้ ทปอ. ให้คะแนนฟรี':(ok?'✅ ถูกต้อง!':'❌ ผิด'+(answered(q,a)?'':' (ไม่ได้ตอบ)')))+' <span class="k">เฉลย: '+keyText(q)+'</span></div>';
     var open=run.done||run.exp[q.n];
-    h+='<div class="exp"'+(open?'':' hidden')+' id="expbox"><h4>📘 เฉลยละเอียด</h4>'+(q.exp?q.exp:'<p class="mut">คำอธิบายข้อนี้กำลังเพิ่มเติม</p>')+'</div>';
+    h+='<div class="exp"'+(open?'':' hidden')+' id="expbox"><h4>เฉลยละเอียด</h4>'+(q.exp?q.exp:'<p class="mut">คำอธิบายข้อนี้กำลังเพิ่มเติม</p>')+'</div>';
   }
   return h;
 }
@@ -216,7 +237,7 @@ function renderRun(ex,set,run){
     h+='<div class="actions"><button class="btn" id="reveal">ดูเฉลย</button></div>';
   }
   $app.innerHTML=h;window.scrollTo(0,0);
-  $app.querySelectorAll('.paper,.tiles .tx,.exp,.fb .k').forEach(function(el){mathify(el,/^math/.test(ex.s)&&!el.classList.contains('exp'));});
+  $app.querySelectorAll('.paper,.tiles .tx,.exp,.fb .k').forEach(function(el){mathify(el,/^math/.test(ex.s));});
   function go(i){run.cur=i;setRun(run);if(run.done)location.hash='#/run/'+run.id+'/'+run.set+'/'+run.mode+'/'+i+'/r';else renderRun(ex,set,run);}
   function byId(i){return document.getElementById(i);}
   if(byId('prev'))byId('prev').onclick=function(){go(run.cur-1);};

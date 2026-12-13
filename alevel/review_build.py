@@ -27,9 +27,12 @@ e.g. <code>69-math1/S2/Q7 | key wrong | 3 | 2x+1=7 gives x=3, not 4</code></p>
 
 def keytxt(q):
     k = q['key']
+    if k == 'FREE' or k == ['FREE']: return 'FREE (ฟรีทุกคน)'
     if q['t'] == 'sub':
-        return ' / '.join(f"{i+1}) {'ใช่' if kk[0]=='1' else 'ไม่ใช่'}" if kk[0] != 'FREE' else f"{i+1}) FREE" for i, kk in enumerate(k))
-    return ' หรือ '.join(map(str, k))
+        return ' / '.join(f"{i+1}) {'ใช่' if kk[0]=='1' else 'ไม่ใช่'}" if kk != 'FREE' and kk[0] != 'FREE' else f"{i+1}) FREE" for i, kk in enumerate(k))
+    seen = []
+    [seen.append(x) for x in k if x not in seen]
+    return ' หรือ '.join(str(int(x)) if isinstance(x, float) and x == int(x) else str(x) for x in seen)
 
 def qblock(pid, s, q, groups):
     qid = f"{pid}/S{s['n']}/Q{q['n']}"
@@ -40,13 +43,13 @@ def qblock(pid, s, q, groups):
         for p in (g if isinstance(g, list) else [g]):
             h.append(f'<img loading="lazy" src="{BASE}{E(p)}" alt="passage {E(q["g"])}">' if str(p).startswith('img/') else f'<p>{E(str(p))}</p>')
     if q.get('text'):
-        h.append(f'<p><b>{q["n"]}.</b> {E(q["text"]).replace(chr(10), "<br>")}</p>')
+        h.append(f'<p><b>{q["n"]}.</b> {q["text"].replace(chr(10), "<br>")}</p>')
     for p in q.get('img', []):
         h.append(f'<p><a href="{BASE}{E(p)}">{BASE}{E(p)}</a><br><img loading="lazy" src="{BASE}{E(p)}" alt="question {q["n"]}"></p>')
     if q.get('imgsrc'):
         h.append(f'<div class="meta">image source: {E(q["imgsrc"])}</div>')
     if q.get('ch'):
-        h.append('<ol class="ch">' + ''.join(f'<li class="{"c" if str(i+1) in q["key"] else ""}">{E(c)}</li>' for i, c in enumerate(q['ch'])) + '</ol>')
+        h.append('<ol class="ch">' + ''.join(f'<li class="{"c" if str(i+1) in q["key"] else ""}">{c}</li>' for i, c in enumerate(q['ch'])) + '</ol>')
     h.append(f'<div>คำตอบ (key): <span class="key">{E(keytxt(q))}</span></div>')
     if q.get('exp'):
         h.append(f'<div class="exp"><b>เฉลยละเอียด:</b> {q["exp"]}</div>')
@@ -62,9 +65,9 @@ for f in sorted(glob.glob(os.path.join(D, 'data', '6*.json'))):
     pid = d['id']; nq = sum(len(s['q']) for s in d['sets'])
     body = [f'<p><a href="index.html">← รายการทั้งหมด</a></p><h1>ตรวจทาน: {E(d["name"])} A-Level 25{d["y"]} ({pid})</h1>',
             f'<p class="meta">แหล่งต้นฉบับ: <a href="{E(d["src"]["url"])}">{E(d["src"]["name"])}</a> · เวลา {d["time"]} นาที · {len(d["sets"])} ชุด · {nq} ข้อ · raw: <a href="../data/{pid}.json">data/{pid}.json</a></p>',
-            GUIDE, '<p>' + ' · '.join(f'<a href="#S{s["n"]}">ชุด {s["n"]} ({len(s["q"])} ข้อ)</a>' for s in d['sets']) + '</p>']
+            GUIDE, '<p>' + ' · '.join(f'<a href="#{pid}-S{s["n"]}">ชุด {s["n"]} ({len(s["q"])} ข้อ)</a>' for s in d['sets']) + '</p>']
     for s in d['sets']:
-        body.append(f'<h2 id="S{s["n"]}">ชุดที่ {s["n"]} — {E(s.get("desc", ""))}</h2>')
+        body.append(f'<h2 id="{pid}-S{s["n"]}">ชุดที่ {s["n"]} — {E(s.get("desc", ""))}</h2>')
         body += [qblock(pid, s, q, d['groups']) for q in s['q']]
     open(os.path.join(OUT, pid + '.html'), 'w', encoding='utf-8').write(page(f'Review {pid}', ''.join(body)))
     rows.append(f'<tr><td><a href="{pid}.html">{pid}</a></td><td>{E(d["name"])}</td><td>25{d["y"]}</td><td>{len(d["sets"])}</td><td>{nq}</td></tr>')

@@ -125,3 +125,29 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .rv .info{flex:1;min-width:0;font-size:14px}
 .subq .yn .tile{min-height:44px;padding:6px 16px;font-size:17px}
 @media (max-width:600px){.paper{padding:14px 14px;font-size:19px}.tile .tx{font-size:19px}.tiles{gap:8px}.tile{min-height:58px}}
+/* v3: รากที่สองแบบมีขีดคลุม + กันสูตรขาดบรรทัด */
+.sqrt{white-space:nowrap;display:inline-block}
+.sqrt .rad{font-size:1.1em;margin-right:-1px}
+.sqrt .rc{border-top:.09em solid currentColor;padding:.05em .12em 0;margin-left:0;display:inline-block;line-height:1.15}
+.tiles .tx{word-break:keep-all}
+/* v4: ตัวเลือกแบบกระดาษ ทปอ. (ขาวดำ เรียงลงทีละบรรทัด) */
+.tiles{grid-template-columns:1fr;gap:8px}
+.tiles.five .tile:last-child{grid-column:auto}
+.tile,.tile.c0,.tile.c1,.tile.c2,.tile.c3,.tile.c4{background:#fff;color:#111;border:1.5px solid #CBD5E1;border-radius:8px;box-shadow:none;min-height:52px;padding:10px 14px}
+.tile:hover{border-color:#64748B}
+.tile:active{transform:none;box-shadow:none;background:#F1F5F9}
+.tile .sh{font-family:Sarabun,'Times New Roman',serif;font-size:20px;opacity:1;min-width:1.6em}
+.tile.num{font-family:Sarabun,'Times New Roman',serif;font-weight:400;font-size:22px;min-height:52px}
+.tiles.revealed .tile{opacity:.55}
+.tiles.revealed .tile.right{opacity:1;background:#DCFCE7;border-color:#16A34A;outline:none}
+.tiles.revealed .tile.wrong{opacity:1;background:#FEE2E2;border-color:#DC2626;outline:none}
+.tile.sel{outline:none;border-color:#0F172A;background:#F1F5F9}
+/* v5: รากที่สองแบบเส้นต่อเนื่อง (SVG) */
+.sqrt{display:inline-flex;align-items:stretch;vertical-align:bottom;white-space:nowrap;margin:0 .05em}
+.sqrt .rad{width:.6em;height:auto;flex:none;fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke;overflow:visible}
+.sqrt .rc{border-top:1.3px solid currentColor;padding:.12em .1em 0 .08em;margin:0;line-height:1.2;display:inline-block}
+/* เฉลยแบบกระดาษ ทปอ. */
+.exp{background:#fff;color:#111;border:1px solid #CBD5E1;border-radius:6px;padding:14px 18px;font-family:Sarabun,'Times New Roman',serif;font-size:19px;line-height:1.75;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.exp ol{margin:0;padding-left:1.4em}.exp li{margin:.25em 0}
+@media (max-width:600px){.exp{font-size:17px;padding:12px 14px}}
+.exp h4{font-family:inherit;font-size:18px;border-bottom:1px solid #E2E8F0;padding-bottom:4px;margin:0 0 8px}
