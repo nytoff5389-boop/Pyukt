@@ -11,7 +11,7 @@ def enot(s):
         return f"{m.group(1)} × 10<sup>{sign}{e}</sup>"
     return re.sub(r'(\d(?:\.\d+)?)e([+-])0*(\d+)',r,s)
 def minus(s):
-    s=re.sub(r'(^|[\s(\[{,=:;>|])-(?=[\d.]|∞|[a-zA-Zπ√])',lambda m:m.group(1)+'–',s)
+    s=re.sub(r'(^|[\s(\[{,=:;>|/])-(?=[\d.]|∞|[a-zA-Zπ√])',lambda m:m.group(1)+'–',s)
     s=s.replace('– –','+ ')
     return s
 def generic(pid,q,set_n):
@@ -351,6 +351,12 @@ def apply(pid,out):
 def _lines(step):
     step=step.strip()
     parts=[p.strip() for p in re.split(r'\s*(?:→|⇒)\s*',step) if p.strip()]
+    pp=[]
+    for p in parts:
+        cs=re.split(r',\s+(?=[^,]*=)',p)
+        if len(cs)>1 and all('=' in c for c in cs): pp+=cs
+        else: pp.append(p)
+    parts=pp
     out=[]
     for j,p in enumerate(parts):
         segs=re.split(r'\s=\s',p)
@@ -372,7 +378,7 @@ def restructure(exp):
             h.append(f'<div class="ln {cls}">'+('⇒ ' if cls=='ar' else '')+l+'</div>')
         h.append('</div>')
     h.append(post)
-    if bolds: h.append(f'<div class="ans"><b>ตอบ</b> {re.sub("<[^>]+>","",bolds[-1])}</div>')
+    if bolds: h.append(f'<div class="ans"><b>ตอบ</b> {re.sub("</?b>","",bolds[-1])}</div>')
     h.append('</div>')
     return ''.join(h)
 _old_apply=apply
@@ -427,7 +433,7 @@ EXEMPLAR.update({
    ('ขั้นที่ 2 หาความเร่ง',['ΣF = ma','7.84 – 2.94 = (1.0)a','a = 4.90 m/s²']),
    ('ขั้นที่ 3 หาอัตราเร็ว',['v = u + at','= 0 + (4.90)(2.0)','= 9.80 m/s'])],
   '9.80 m/s'),
-('69-phy',2,29):SOL('แก๊สอุดมคติอะตอมเดี่ยว กระบวนการแรก: P = 1.0 × 10<sup>5</sup> Pa คงที่, V: 3.0 → 3.6 L, T: 300 → 360 K; กระบวนการหลัง: Q = 1000 J, T: 300 → 330 K','งาน W ที่แก๊สทำในกระบวนการหลัง',
+('69-phy',2,29):SOL('แก๊สอุดมคติอะตอมเดี่ยว กระบวนการแรก: P = 1.0 × 10<sup>5</sup> Pa คงที่ ปริมาตรเปลี่ยนจาก 3.0 L เป็น 3.6 L อุณหภูมิเปลี่ยนจาก 300 K เป็น 360 K; กระบวนการหลัง: Q = 1000 J อุณหภูมิเปลี่ยนจาก 300 K เป็น 330 K','งาน W ที่แก๊สทำในกระบวนการหลัง',
   'ใช้กระบวนการแรกหา nR แล้วใช้กฎข้อที่หนึ่ง Q = ΔU + W โดย ΔU = (3/2)nRΔT',
   [('ขั้นที่ 1 หา nR จากกระบวนการแรก',['PΔV = nRΔT','(1.0 × 10<sup>5</sup>)(0.6 × 10<sup>–3</sup>) = nR(60)','60 = 60nR','nR = 1.0 J/K']),
    ('ขั้นที่ 2 หา ΔU ของกระบวนการหลัง',['ΔU = (3/2)nRΔT','= (3/2)(1.0)(330 – 300)','= 45 J']),
@@ -459,3 +465,41 @@ for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__fi
         _m=re.fullmatch(r'(\d\d-\w+)/S(\d)/Q(\d+)',_r['id'])
         if not _m: continue
         EXEMPLAR[(_m.group(1),int(_m.group(2)),int(_m.group(3)))]=SOL(_r.get('giv',''),_r.get('find',''),_r.get('idea',''),[(st.get('label'),st['lines']) for st in _r['steps']],_r['ans'])
+
+# ---------- ห้ามแสดง "/" และลูกศร (ผู้ใช้กำหนด) ----------
+UNITS=r'(?:km|cm|mm|nm|m|s|h|min|kg|g|mg|L|mL|mol|K|J|kJ|N|C|V|A|T|Pa|kPa|atm|mmHg|Hz|W|Ω|eV|°C|m²|m³|cm³|dm³)'
+def _unit(m):
+    a,b,p=m.group(1),m.group(2),m.group(3) or ''
+    e={'':'1','²':'2','³':'3'}[p]
+    return f'{a}·{b}<sup>–{e}</sup>'
+def noslash(s):
+    if not s: return s
+    s=re.sub(r'([\d.]+ × [\d.]+) / ([\d.]+)',r'(\1)/\2',s)
+    # หน่วยแบบ a/b หรือ a/b² → a·b⁻¹
+    s=s.replace('/(mol·K)','·mol<sup>–1</sup>·K<sup>–1</sup>').replace('/(kg·K)','·kg<sup>–1</sup>·K<sup>–1</sup>')
+    s=re.sub(rf'(?<![A-Za-z])({UNITS[3:-1]}|L·atm|J·mol|kJ·mol)/({UNITS[3:-1]})([²³])?(?![A-Za-z0-9<])',_unit,s)
+    # คำไทย/คำ → ต่อ
+    s=re.sub(r'([฀-๿])\s*/\s*(?=[฀-๿A-Za-z0-9])',r'\1ต่อ ',s)
+    s=re.sub(r'(?<=[A-Za-z0-9])\s*/\s*(?=[฀-๿])',' ต่อ ',s)
+    return s
+CHEM=re.compile(r'<sub>|[A-Z][a-z]?\d|\(aq\)|\(g\)|\(s\)|\(l\)|[A-Z][a-z]? \+ [A-Z]')
+def noarrow(s,keep_chem):
+    if not s: return s
+    def ln(seg):
+        if keep_chem and CHEM.search(seg): return seg
+        seg=re.sub(r'\s*⇒\s*',' จะได้ ',seg)
+        seg=re.sub(r'(?<!lim<sub>)(?<![a-z])\s*→\s*(?![^<]*</sub>)',' จะได้ ',seg)
+        return seg
+    # ทำทีละบรรทัด/ทีละ li
+    return re.sub(r'(<div class="ln[^"]*">|<li>|<p>)(.*?)(</div>|</li>|</p>)',lambda m:m.group(1)+ln(m.group(2))+m.group(3),s,flags=re.S) if re.search(r'<div class="ln|<li>|<p>',s) else ln(s)
+_old_apply2=apply
+def apply(pid,out):
+    out=_old_apply2(pid,out)
+    chem=pid.split('-')[1] in ('chem','sci','bio')
+    for s in out['sets']:
+        for q in s['q']:
+            if 'text' in q: q['text']=noslash(q['text'])
+            if q.get('ch'): q['ch']=[noslash(c) for c in q['ch']]
+            if q.get('exp'): q['exp']=noarrow(noslash(q['exp']),chem).replace('<div class="ln ar">⇒ ','<div class="ln ar">จะได้ ').replace('<div class="ln ar"> จะได้ ','<div class="ln ar">จะได้ ')
+    for k,v in list(out.get('exp',{}).items()): out['exp'][k]=noarrow(noslash(v),chem).replace('<div class="ln ar">⇒ ','<div class="ln ar">จะได้ ').replace('<div class="ln ar"> จะได้ ','<div class="ln ar">จะได้ ')
+    return out

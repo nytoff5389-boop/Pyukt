@@ -107,10 +107,59 @@ function keyText(q){
   return '';
 }
 
+
+/* เศษส่วนซ้อนระดับ HTML: รองรับวงเล็บ/ยกกำลัง/ตัวห้อยที่ข้ามแท็ก */
+function htmlFrac(h){
+  if(h.indexOf('/')<0)return h;
+  var U=[],i=0,j;
+  while(i<h.length){var c=h.charAt(i);
+    if(c==='<'){j=h.indexOf('>',i);if(j<0)j=h.length-1;U.push({g:1,s:h.slice(i,j+1)});i=j+1;}
+    else if(c==='&'){j=h.indexOf(';',i);if(j>i&&j-i<9){U.push({g:0,s:h.slice(i,j+1)});i=j+1;}else{U.push({g:0,s:c});i++;}}
+    else{U.push({g:0,s:c});i++;}}
+  var TOK=/^[0-9A-Za-z.%°πθλμΔωσαβρτφγεηνκ′₀₁₂₃₄₅₆₇₈₉²³⁴⁵⁶⁷⁸⁹⁰¹ⁿ฀-๿!]$/;
+  function isTok(u){return u.g===2||(!u.g&&TOK.test(u.s));}
+  function openOf(q){var d=0;for(var r=q;r>=0;r--){var u=U[r];if(u.g!==1)continue;if(/^<\/(sup|sub)/.test(u.s))d++;else if(/^<(sup|sub)/.test(u.s)){d--;if(!d)return r;}}return -1;}
+  function closeOf(q){var d=0;for(var r=q;r<U.length;r++){var u=U[r];if(u.g!==1)continue;if(/^<(sup|sub)/.test(u.s))d++;else if(/^<\/(sup|sub)/.test(u.s)){d--;if(!d)return r;}}return -1;}
+  var PAIR={')':'(',']':'[','|':'|'},PAIRF={'(':')','[':']','|':'|'};
+  function backMatch(q){var cl=U[q].s,op=PAIR[cl],d=0;for(var r=q;r>=0;r--){var u=U[r];if(u.g)continue;if(op==='|'){if(r<q&&u.s==='|')return r;continue;}if(u.s===cl)d++;else if(u.s===op){d--;if(!d)return r;}}return -1;}
+  function fwdMatch(q){var op=U[q].s,cl=PAIRF[op],d=0;for(var r=q;r<U.length;r++){var u=U[r];if(u.g)continue;if(op==='|'){if(r>q&&u.s==='|')return r;continue;}if(u.s===op)d++;else if(u.s===cl){d--;if(!d)return r;}}return -1;}
+  function vis(a,b){var t='';for(var r=a;r<=b;r++)if(!U[r].g)t+=U[r].s;else if(U[r].g===2)t+='x';return t;}
+  function join(a,b){var t='';for(var r=a;r<=b;r++)t+=U[r].s;return t;}
+  function strip(a,b){ /* ตัดวงเล็บนอกสุดถ้าครอบทั้งก้อน */
+    if(!U[a].g&&(U[a].s==='('||U[a].s==='[')&&fwdMatch(a)===b)return join(a+1,b-1);return join(a,b);}
+  for(var k=0;k<U.length;k++){
+    if(U[k].g||U[k].s!=='/')continue;
+    var p=k-1,m;
+    while(p>=0){var u=U[p];
+      if(u.g===1&&/^<\/(sup|sub)/.test(u.s)){m=openOf(p);if(m<0)break;p=m-1;continue;}
+      if(!u.g&&PAIR[u.s]){m=backMatch(p);if(m<0)break;p=m-1;if(p>=0&&U[p].s==='√')p--;continue;}
+      if(isTok(u)){p--;continue;}
+      break;}
+    var L=p+1;
+    var r=k+1;if(r<U.length&&U[r].s==='–')r++;
+    while(r<U.length){var v=U[r];
+      if(!v.g&&v.s==='√'){r++;continue;}
+      if(v.g===1&&/^<(sup|sub)/.test(v.s)){m=closeOf(r);if(m<0)break;r=m+1;continue;}
+      if(!v.g&&PAIRF[v.s]){m=fwdMatch(r);if(m<0)break;r=m+1;continue;}
+      if(isTok(v)){r++;continue;}
+      break;}
+    var R=r-1;
+    if(L>k-1||R<k+1)continue;
+    var nv=vis(L,k-1),dv=vis(k+1,R);
+    if(!/[^\s]/.test(nv)||!/[^\s]/.test(dv))continue;
+    if(/^\d+(\.\d+)?$/.test(nv)&&/^[A-Za-z]{2,}$/.test(dv))continue;
+    var num=htmlFrac(strip(L,k-1)),den=htmlFrac(strip(k+1,R));
+    var fr={g:2,s:'<span class="frac"><span>'+num+'</span><span>'+den+'</span></span>'};
+    U.splice(L,R-L+1,fr);k=L;
+  }
+  return U.map(function(u){return u.s;}).join('');
+}
+
 /* ---------- จัดรูปคณิตแบบกระดาษ ทปอ. (เศษส่วนซ้อน / ตัวแปรเอียง) ---------- */
 var FRAC=/(^|[^\w.\/])(–?\d+(?:\.\d+)?|[a-z])\/(\d+(?:\.\d+)?|[a-z])(?![\w\/]|\.\d)/g;
 function mathify(root,isMath){
   if(!root)return;
+  if(root.innerHTML.indexOf('/')>=0){var nh=htmlFrac(root.innerHTML);if(nh!==root.innerHTML)root.innerHTML=nh;}
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),nodes=[],n;
   while((n=walker.nextNode()))nodes.push(n);
   function e(x){return x.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
@@ -155,7 +204,7 @@ function mathify(root,isMath){
     return out+fr(s.slice(i));
   }
   nodes.forEach(function(t){
-    var p=t.parentNode;if(!p||(p.closest&&p.closest('.frac,i.v,.qno,.sqrt')))return;
+    var p=t.parentNode;if(!p||(p.closest&&p.closest('i.v,.qno,.sqrt')))return;
     var s=nb(t.nodeValue),out=conv(s);
     if(out===e(s)&&s===t.nodeValue)return;
     var span=document.createElement('span');span.innerHTML=out;
@@ -163,6 +212,7 @@ function mathify(root,isMath){
   });
 }
 
+window.__mathify=mathify;
 /* ---------- ทำข้อสอบ ---------- */
 var SHAPES=['▲','◆','●','■','★'];
 function runPage(id,setN,mode,qi,review){
