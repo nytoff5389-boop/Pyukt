@@ -227,3 +227,6 @@ html,body,.top,.paper,.tile,.exp,.btn.ghost,.card{transition:background-color .4
 .lesson ul{margin:0;padding-left:1.2em}.lesson li{margin:6px 0}
 .llist{padding-left:1.1em}.llist li{margin:8px 0}
 .good{color:var(--ok);font-weight:700}
+/* v13 passage text */
+.ptext{white-space:normal;line-height:1.9;padding:14px 18px;margin:8px 0}
+.ptext p{margin:0 0 .6em}

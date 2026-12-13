@@ -296,6 +296,7 @@ function qHTML(ex,set,q,run,reveal){
   if(q.g&&ex.groups&&ex.groups[q.g]){
     h+='<details class="passage" open><summary>ข้อความ/สถานการณ์ที่ใช้ร่วมกัน</summary>'+ex.groups[q.g].map(function(src){return '<img class="qimg" loading="lazy" src="'+esc(src)+'" alt="">';}).join('')+'</details>';
   }
+  if(q.pass)h+='<details class="passage" open><summary>ข้อความ/สถานการณ์ที่ใช้ร่วมกัน</summary><div class="paper ptext">'+q.pass+'</div></details>';
   if(paper){
     h+='<div class="paper"><div class="qtext"><span class="qno">'+(q.dn||q.n)+'.</span>'+q.text+'</div>';
     if(q.fig)h+='<div class="figslot"></div>';
