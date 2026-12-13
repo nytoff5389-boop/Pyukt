@@ -3,6 +3,7 @@ from PIL import Image, ImageChops
 y,s,outdir=sys.argv[1],sys.argv[2],sys.argv[3]
 base=f'/home/claude/src{y}/{s}'
 d=json.load(open(base+'.seg.json'))
+P=json.load(open(base+'.lines.json'))
 DPI=144;k=DPI/72
 pages=sorted(set(g['p'] for g in d['segs']))
 tmp=f'/tmp/pg/{y}{s}';os.makedirs(tmp,exist_ok=True)
@@ -17,6 +18,12 @@ for g in d['segs']:
     o=g['o'];key=('q%d'%o[1]) if o[0]=='q' else ('g%d-%d'%tuple(o[1]))
     im=Image.open(f"{tmp}/p{g['p']}.png").convert('RGB')
     W=im.width
+    # ลบสัญลักษณ์หกเหลี่ยมเลขหน้าที่ขอบล่างกลางหน้า (ถ้าไม่มีข้อความทับ)
+    pw,ph=P[g['p']]['w'],P[g['p']]['h']
+    hx0,hx1,hy0,hy1=pw/2-20,pw/2+20,ph-75,ph-30
+    if not any(l['x']<hx1 and l['x2']>hx0 and l['y']<hy1 and l['y2']>hy0 for l in P[g['p']]['lines']):
+        from PIL import ImageDraw
+        ImageDraw.Draw(im).rectangle([hx0*k,hy0*k,hx1*k,hy1*k],fill=(255,255,255))
     box=(int(38*k),int(max(0,g['y0'])*k),W-int(28*k),int(g['y1']*k))
     if box[3]-box[1]<8: continue
     c=im.crop(box)

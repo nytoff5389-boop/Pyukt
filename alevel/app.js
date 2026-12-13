@@ -138,7 +138,7 @@ function qHTML(ex,set,q,run,reveal){
   if(q.g&&ex.groups&&ex.groups[q.g]){
     h+='<details class="passage" open><summary>ข้อความ/สถานการณ์ที่ใช้ร่วมกัน</summary>'+ex.groups[q.g].map(function(src){return '<img class="qimg" loading="lazy" src="'+esc(src)+'" alt="">';}).join('')+'</details>';
   }
-  if(q.img&&!q.text)h+=q.img.map(function(src){return '<img class="qimg" src="'+esc(src)+'" alt="โจทย์ข้อ '+q.n+'">';}).join('')+'<div class="zoomhint">🔍 แตะรูปเพื่อขยาย</div>';
+  if(q.img&&!q.text)h+=q.img.map(function(src){return '<img class="qimg" src="'+esc(src)+'" alt="โจทย์ข้อ '+q.n+'">';}).join('')+'<div class="zoomhint">🔍 แตะรูปเพื่อขยาย</div>'+(q.imgsrc?'<div class="src">โจทย์และรูปจาก: '+esc(q.imgsrc)+'</div>':'');
   if(q.text){
     h+='<div class="qtext">'+q.text+'</div>';
     if(q.img)h+=q.img.map(function(src){return '<img class="qimg" src="'+esc(src)+'" alt="">';}).join('');
@@ -174,7 +174,7 @@ function renderRun(ex,set,run){
   var reveal=run.done||(run.mode==='practice'&&run.checked[q.n]);
   var nAns=set.q.filter(function(x){return answered(x,run.ans[x.n]);}).length;
   var h='<div class="qhead"><div><a class="mut" href="#/e/'+ex.id+'">← '+esc(sj.name)+' 25'+esc(ex.y)+'</a><div><b>ชุดที่ '+set.n+'</b> · '+(run.mode==='exam'?'โหมดสอบ':'โหมดฝึก')+' · ตอบแล้ว '+nAns+'/'+set.q.length+'</div></div></div>';
-  h+='<h2 style="margin-top:0">ข้อ '+q.n+(q.part?' <span class="mut">'+esc(q.part)+'</span>':'')+'</h2>';
+  h+='<h2 style="margin-top:0">ข้อ '+q.n+(q.from?' <span class="mut" style="font-size:14px;font-weight:400">· แนวเดียวกับข้อ '+q.from+' ของต้นฉบับ</span>':'')+'</h2>';
   h+=qHTML(ex,set,q,run,reveal);
   if(run.mode==='practice'&&!reveal)h+='<div style="margin-top:10px"><button class="btn" id="chk"'+(answered(q,run.ans[q.n])||isFree(q)?'':' disabled')+'>ตรวจคำตอบ + ดูเฉลย</button></div>';
   h+='<div class="navgrid">'+set.q.map(function(x,i){var cls='';if(answered(x,run.ans[x.n]))cls='done';if(run.done||(run.mode==='practice'&&run.checked[x.n]))cls=isFree(x)?'free':(check(x,run.ans[x.n])?'right':'wrong');if(i===run.cur)cls+=' cur';return '<button class="'+cls+'" data-go="'+i+'">'+x.n+'</button>';}).join('')+'</div>';
