@@ -309,6 +309,11 @@ function renderRun(ex,set,run){
   var reveal=run.done||(run.mode==='practice'&&run.checked[q.n]);
   var nAns=set.q.filter(function(x){return answered(x,run.ans[x.n]);}).length;
   var h='<div class="qhead"><div><a class="mut" href="#/e/'+ex.id+'">← '+esc(sj.name)+' 25'+esc(ex.y)+'</a><div><b>ชุดที่ '+set.n+'</b> · '+(run.done?'ทบทวนเฉลย':(run.mode==='exam'?'โหมดสอบจับเวลา':'โหมดฝึก'))+' · ข้อ '+(run.cur+1)+'/'+set.q.length+'</div></div>'+(run.done?'<a class="btn ghost sm" href="#/result">สรุปผล</a>':'<button class="btn ghost sm" id="fin">ส่งข้อสอบ</button>')+'</div>';
+  if(!run.done){run.max=Math.max(run.max||0,run.cur);
+    var isDone=function(x){return answered(x,run.ans[x.n])||(run.mode==='practice'&&!!run.checked[x.n]);};
+    var skipped=set.q.filter(function(x,i){return i<run.max&&i!==run.cur&&!isDone(x);}).length;
+    h+='<div class="skipbar"><button class="btn ghost sm'+(skipped?' warn':'')+'" id="skipbtn">📋 ดูข้อที่ข้าม'+(skipped?' <span class="cnt">'+skipped+'</span>':'')+'</button></div>';
+    h+='<div class="skippanel" id="skippanel"'+(run.showSkip?'':' hidden')+'><div class="mut sm"><b style="color:var(--bad)">แดง</b> = ข้ามไปยังไม่ได้ทำ · เทา = ยังไม่ถึง · แตะเลขข้อเพื่อไปทำ</div><div class="skipgrid">'+set.q.map(function(x,i){var st=isDone(x)?'ok':(i<run.max&&i!==run.cur?'miss':'todo');return '<button data-go="'+i+'" class="'+st+(i===run.cur?' cur':'')+'">'+(x.dn||x.n)+'</button>';}).join('')+'</div></div>';}
   h+='<div class="progress"><i style="width:'+Math.round((run.done?run.cur+1:nAns)*100/set.q.length)+'%"></i></div>';
   if(q.from)h+='<div class="mut" style="margin-bottom:6px">แนวเดียวกับข้อ '+q.from+' ของต้นฉบับ</div>';
   h+=qHTML(ex,set,q,run,reveal);
@@ -325,6 +330,8 @@ function renderRun(ex,set,run){
   $app.querySelectorAll('.paper,.tiles .tx,.exp,.fb .k').forEach(function(el){mathify(el,/^math/.test(ex.s));});
   function go(i){run.cur=i;setRun(run);if(run.done)location.hash='#/run/'+run.id+'/'+run.set+'/'+run.mode+'/'+i+'/r';else renderRun(ex,set,run);}
   function byId(i){return document.getElementById(i);}
+  if(byId('skipbtn'))byId('skipbtn').onclick=function(){run.showSkip=!run.showSkip;setRun(run);byId('skippanel').hidden=!run.showSkip;};
+  $app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){run.showSkip=false;go(+b.dataset.go);};});
   if(byId('prev'))byId('prev').onclick=function(){go(run.cur-1);};
   if(byId('next'))byId('next').onclick=function(){go(run.cur+1);};
   if(byId('tgl'))byId('tgl').onclick=function(){run.exp[q.n]=!run.exp[q.n];setRun(run);byId('expbox').hidden=!run.exp[q.n];byId('tgl').textContent=run.exp[q.n]?'ซ่อนเฉลย':'📘 ดูเฉลยละเอียด';if(run.exp[q.n])byId('expbox').scrollIntoView({behavior:'smooth',block:'start'});};
