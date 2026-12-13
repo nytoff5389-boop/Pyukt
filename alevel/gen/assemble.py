@@ -41,5 +41,7 @@ for si in range(4):
 out={'exp':exp,'sets':sets}
 import patches; out=patches.apply(id,out)
 for l in patches.LOG: print("PATCHLOG",l)
+import figq; out=figq.apply(id,out)
+for l in figq.LOG: print('FIGLOG',l)
 json.dump(out,open(f'/home/claude/pyukt/alevel/content/{id}.json','w'),ensure_ascii=False)
 print(id,'exp',len(exp),'sets',[len(s['q']) for s in sets])

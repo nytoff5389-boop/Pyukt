@@ -198,3 +198,43 @@ html,body,.top,.paper,.tile,.exp,.btn.ghost,.card{transition:background-color .4
 [data-theme=dark] .fcard .src a{color:#60A5FA}
 [data-theme=dark] .fcard .trick{background:#0B2A33;border-color:#06B6D4}
 [data-theme=dark] .fcard .trick b{color:#67E8F9}
+/* v10: ปุ่มดูข้อที่ข้าม */
+.skipbar{display:flex;justify-content:flex-end;margin:-4px 0 6px}
+.btn.sm{padding:5px 10px;font-size:14px}
+.btn.warn{border-color:var(--bad);color:var(--bad)}
+.btn .cnt{background:var(--bad);color:#fff;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700}
+.skippanel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.skippanel .sm{font-size:13px;margin-bottom:6px}
+.skipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.skipgrid button{height:38px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.skipgrid button.miss{background:var(--bad2);border-color:var(--bad);color:var(--bad)}
+[data-theme=dark] .skipgrid button.miss{color:#FECACA}
+.skipgrid button.cur{outline:2px solid var(--pri);outline-offset:1px}
+.skipgrid button.todo{color:var(--mut);border-style:dashed}
+/* v11: รูปประกอบโจทย์ (SVG) */
+.paper{--figbg:#fff;--figbox:#E5E7EB}
+.figslot{margin:12px 0 4px}
+.qfig{display:block;margin:0 auto;height:auto;color:inherit;overflow:visible}
+[data-theme=dark] .paper{--figbg:#151E2E;--figbox:#334155}
+/* v12: บทปูเนื้อหา */
+.learnbox{display:block;margin:12px 0 4px;padding:12px 14px}
+.sm{font-size:13px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.lcard{display:flex;flex-direction:column;gap:2px;position:relative;padding:12px 14px 12px 46px}
+.lcard .lno{position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-size:13px;font-weight:700}
+.lesson{font-size:19px;margin-top:12px}
+.lesson .lh{font-weight:700;border-bottom:1px solid #CBD5E1;padding-bottom:4px;margin-bottom:6px}
+.lesson ul{margin:0;padding-left:1.2em}.lesson li{margin:6px 0}
+.llist{padding-left:1.1em}.llist li{margin:8px 0}
+.good{color:var(--ok);font-weight:700}
+/* v13 passage text */
+.ptext{white-space:normal;line-height:1.9;padding:14px 18px;margin:8px 0}
+.ptext p{margin:0 0 .6em}
+/* v14 related lesson in solution */
+.relles{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line,#CBD5E1)}
+.relles h4{margin:0 0 6px}
+.relles details{margin:6px 0}
+.relles summary{cursor:pointer;color:var(--pri,#2563EB)}
+.learnbox{margin-top:14px}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lchips .chip{border:1px solid var(--line,#CBD5E1);border-radius:999px;padding:4px 10px;font-size:.9em;text-decoration:none}

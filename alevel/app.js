@@ -36,6 +36,56 @@ function getExam(id,cb){
   fetch('data/'+id+'.json?v='+((catalog&&catalog[id]&&catalog[id].v)||1)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){cache[id]=d;cb(d);})
   .catch(function(){$app.innerHTML='<div class="notice">โหลดข้อสอบไม่สำเร็จ ลองรีเฟรชอีกครั้ง</div><a class="btn ghost" href="#/">กลับหน้าแรก</a>';});
 }
+var lessons=null;
+function getLessons(cb){if(lessons)return cb(lessons);fetch('data/lessons.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){lessons=d;cb(d);}).catch(function(){lessons={};cb(lessons);});}
+/* ---------- บทปูเนื้อหา ---------- */
+
+/* บทเรียนที่เกี่ยวข้องในหน้าเฉลย: จับคู่คำสำคัญของบทกับโจทย์และเฉลย */
+function pickChapter(cs,q){
+  var t=((q.pass||'')+' '+(q.text||'')+' '+(q.ch||[]).join(' ')+' '+(q.exp||'')).replace(/<[^>]+>/g,' ').toLowerCase();
+  var best=null,bs=0;
+  cs.forEach(function(c){var sc=0;(c.kw||[]).forEach(function(k){var i=-1,kk=k.toLowerCase();while((i=t.indexOf(kk,i+1))>=0)sc++;});if(sc>bs){bs=sc;best=c;}});
+  return best;
+}
+function fillLesson(el,ex,q){
+  getLessons(function(L){
+    var cs=(L&&L[ex.s])||[];if(!cs.length)return;
+    var c=pickChapter(cs,q),back=' onclick="sessionStorage.setItem(\'alevel.learnback\',location.hash)"';
+    var h='<div class="relles">';
+    if(c){
+      h+='<h4>📚 ปูเนื้อหาที่เกี่ยวข้อง: '+esc(c.t)+'</h4><details><summary>สรุปเนื้อหา (Claude เรียบเรียง)</summary><div class="lesson">'+c.b+'</div></details>';
+      h+='<div class="sm"><b>🎬 คลิปสอน</b><ul class="llist">'+c.vids.map(function(v){return '<li><a href="'+esc(v.u)+'" target="_blank" rel="noopener">▶ '+esc(v.t.replace(/^\*+\s*/,''))+'</a>'+(v.draft?' <span class="good">(พี่คนนี้ของดี)</span>':'')+'</li>';}).join('')+'</ul>';
+      h+='<b>🔗 อ่านเพิ่ม</b><ul class="llist">'+c.links.map(function(v){return '<li><a href="'+esc(v.u)+'" target="_blank" rel="noopener">'+esc(v.t)+'</a></li>';}).join('')+'</ul></div>';
+      h+='<p class="sm"><a href="#/learn/'+ex.s+'/'+c.id+'"'+back+'>เปิดบทนี้เต็มหน้า</a> · <a href="#/learn/'+ex.s+'"'+back+'>ดูทุกบทของวิชานี้</a></p>';
+    }else{
+      h+='<h4>📚 ปูเนื้อหา + คลิปของวิชานี้</h4><div class="sm">เลือกบทที่ตรงกับข้อนี้</div><div class="lchips">'+cs.map(function(c){return '<a class="chip" href="#/learn/'+ex.s+'/'+c.id+'"'+back+'>'+esc(c.t)+'</a>';}).join('')+'</div>';
+    }
+    el.innerHTML=h+'</div>';
+    el.querySelectorAll('.lesson').forEach(function(x){mathify(x,/^math/.test(ex.s));});
+  });
+}
+function learnPage(s,cid){
+  stopTimer();if($pt)$pt.hidden=true;
+  getLessons(function(L){
+    var list=L[s]||[], sj=subj(s), h='';
+    var back=sessionStorage.getItem('alevel.learnback')||'#/';
+    if(!cid){
+      h+='<a class="mut" href="'+esc(back)+'">← กลับ</a><h1>📚 ปูเนื้อหา '+esc(sj.name)+'</h1><p class="mut">สรุปเนื้อหาที่ออกสอบตามโครงสร้างข้อสอบของ ทปอ. พร้อมลิงก์อ่านเพิ่มและคลิปสอน</p><div class="lgrid">';
+      list.forEach(function(c,i){h+='<a class="card lcard" href="#/learn/'+s+'/'+c.id+'"><span class="lno">'+(i+1)+'</span><b>'+esc(c.t)+'</b><span class="mut sm">'+esc(c.p)+'</span></a>';});
+      h+='</div>';
+    }else{
+      var i=list.map(function(c){return c.id;}).indexOf(cid), c=list[i];
+      if(!c){location.hash='#/learn/'+s;return;}
+      h+='<a class="mut" href="#/learn/'+s+'">← ทุกบทของ '+esc(sj.name)+'</a><h1>'+esc(c.t)+'</h1><div class="mut">'+esc(sj.name)+' · '+esc(c.p)+'</div>';
+      h+='<div class="paper lesson"><div class="lh">สรุปเนื้อหา (Claude เรียบเรียง)</div>'+c.b+'</div>';
+      h+='<h2>🎬 คลิปสอน</h2><ul class="llist">'+c.vids.map(function(v){return '<li><a href="'+esc(v.u)+'" target="_blank" rel="noopener">▶ '+esc(v.t.replace(/^\*+\s*/,''))+'</a>'+(v.draft?' <span class="good">(พี่คนนี้ของดี)</span>':'')+'</li>';}).join('')+'</ul>';
+      h+='<h2>🔗 อ่านเพิ่ม</h2><ul class="llist">'+c.links.map(function(v){return '<li><a href="'+esc(v.u)+'" target="_blank" rel="noopener">'+esc(v.t)+'</a></li>';}).join('')+'</ul>';
+      h+='<div class="actions">'+(i>0?'<a class="btn ghost" href="#/learn/'+s+'/'+list[i-1].id+'">← บทก่อน</a>':'')+(i<list.length-1?'<a class="btn" href="#/learn/'+s+'/'+list[i+1].id+'">บทถัดไป →</a>':'')+'</div>';
+    }
+    $app.innerHTML=h;window.scrollTo(0,0);
+    var el=$app.querySelector('.lesson');if(el)mathify(el,/^math/.test(s));
+  });
+}
 function stopTimer(){if(tick){clearInterval(tick);tick=null;}$timer.hidden=true;}
 function showPT(exam){
   if(exam&&exam.pt){$pt.hidden=false;$pt.onclick=function(){openModal('<h3 style="margin:0 0 8px">ตารางธาตุและค่าคงที่ (จากข้อสอบต้นฉบับ ปี '+esc(exam.y)+')</h3><img src="'+esc(exam.pt)+'" alt="ตารางธาตุ">');};}
@@ -85,6 +135,7 @@ function examPage(id){
         '<div class="row"><a class="btn" href="#/run/'+id+'/'+set.n+'/exam">⏱ สอบจับเวลา</a><a class="btn ghost" href="#/run/'+id+'/'+set.n+'/practice">📝 ฝึก</a></div></div>';
     });
     h+='</div>';
+    h+='<a class="card learnbox" href="#/learn/'+ex.s+'" onclick="sessionStorage.setItem(\'alevel.learnback\',location.hash)">📚 <b>ปูเนื้อหาวิชานี้</b><span class="mut sm"> สรุปทุกบท + ลิงก์อ่านเพิ่ม + คลิปสอน</span></a>';
     $app.innerHTML=h;window.scrollTo(0,0);
     document.getElementById('shuf').onchange=function(){try{localStorage.setItem('alevel.shuffle',this.checked?'1':'0');}catch(e){}};
   });});
@@ -270,8 +321,10 @@ function qHTML(ex,set,q,run,reveal){
   if(q.g&&ex.groups&&ex.groups[q.g]){
     h+='<details class="passage" open><summary>ข้อความ/สถานการณ์ที่ใช้ร่วมกัน</summary>'+ex.groups[q.g].map(function(src){return '<img class="qimg" loading="lazy" src="'+esc(src)+'" alt="">';}).join('')+'</details>';
   }
+  if(q.pass)h+='<details class="passage" open><summary>ข้อความ/สถานการณ์ที่ใช้ร่วมกัน</summary><div class="paper ptext">'+q.pass+'</div></details>';
   if(paper){
     h+='<div class="paper"><div class="qtext"><span class="qno">'+(q.dn||q.n)+'.</span>'+q.text+'</div>';
+    if(q.fig)h+='<div class="figslot"></div>';
     if(q.img)h+=q.img.map(function(src){return '<img class="qimg" src="'+esc(src)+'" alt="">';}).join('');
     h+='</div>';
     if(q.imgsrc)h+='<div class="src">รูปประกอบจาก: '+esc(q.imgsrc)+'</div>';
@@ -300,7 +353,7 @@ function qHTML(ex,set,q,run,reveal){
   if(reveal){
     h+='<div class="fb '+(isFree(q)?'free':(ok?'ok':'bad'))+'">'+(isFree(q)?'ℹ️ ข้อนี้ ทปอ. ให้คะแนนฟรี':(ok?'✅ ถูกต้อง!':'❌ ผิด'+(answered(q,a)?'':' (ไม่ได้ตอบ)')))+' <span class="k">เฉลย: '+keyText(q)+'</span></div>';
     var open=run.done||run.exp[q.n];
-    h+='<div class="exp"'+(open?'':' hidden')+' id="expbox"><h4>เฉลยละเอียด</h4>'+(q.exp?q.exp:'<p class="mut">คำอธิบายข้อนี้กำลังเพิ่มเติม</p>')+'</div>';
+    h+='<div class="exp"'+(open?'':' hidden')+' id="expbox"><h4>เฉลยละเอียด</h4>'+(q.exp?q.exp:'<p class="mut">คำอธิบายข้อนี้กำลังเพิ่มเติม</p>')+'<div class="lessonslot"></div></div>';
   }
   return h;
 }
@@ -309,6 +362,11 @@ function renderRun(ex,set,run){
   var reveal=run.done||(run.mode==='practice'&&run.checked[q.n]);
   var nAns=set.q.filter(function(x){return answered(x,run.ans[x.n]);}).length;
   var h='<div class="qhead"><div><a class="mut" href="#/e/'+ex.id+'">← '+esc(sj.name)+' 25'+esc(ex.y)+'</a><div><b>ชุดที่ '+set.n+'</b> · '+(run.done?'ทบทวนเฉลย':(run.mode==='exam'?'โหมดสอบจับเวลา':'โหมดฝึก'))+' · ข้อ '+(run.cur+1)+'/'+set.q.length+'</div></div>'+(run.done?'<a class="btn ghost sm" href="#/result">สรุปผล</a>':'<button class="btn ghost sm" id="fin">ส่งข้อสอบ</button>')+'</div>';
+  if(!run.done){run.max=Math.max(run.max||0,run.cur);
+    var isDone=function(x){return answered(x,run.ans[x.n])||(run.mode==='practice'&&!!run.checked[x.n]);};
+    var skipped=set.q.filter(function(x,i){return i<run.max&&i!==run.cur&&!isDone(x);}).length;
+    h+='<div class="skipbar"><button class="btn ghost sm'+(skipped?' warn':'')+'" id="skipbtn">📋 ดูข้อที่ข้าม'+(skipped?' <span class="cnt">'+skipped+'</span>':'')+'</button></div>';
+    h+='<div class="skippanel" id="skippanel"'+(run.showSkip?'':' hidden')+'><div class="mut sm"><b style="color:var(--bad)">แดง</b> = ข้ามไปยังไม่ได้ทำ · เทา = ยังไม่ถึง · แตะเลขข้อเพื่อไปทำ</div><div class="skipgrid">'+set.q.map(function(x,i){var st=isDone(x)?'ok':(i<run.max&&i!==run.cur?'miss':'todo');return '<button data-go="'+i+'" class="'+st+(i===run.cur?' cur':'')+'">'+(x.dn||x.n)+'</button>';}).join('')+'</div></div>';}
   h+='<div class="progress"><i style="width:'+Math.round((run.done?run.cur+1:nAns)*100/set.q.length)+'%"></i></div>';
   if(q.from)h+='<div class="mut" style="margin-bottom:6px">แนวเดียวกับข้อ '+q.from+' ของต้นฉบับ</div>';
   h+=qHTML(ex,set,q,run,reveal);
@@ -323,8 +381,12 @@ function renderRun(ex,set,run){
   }
   $app.innerHTML=h;window.scrollTo(0,0);
   $app.querySelectorAll('.paper,.tiles .tx,.exp,.fb .k').forEach(function(el){mathify(el,/^math/.test(ex.s));});
+  var fs=$app.querySelector('.figslot');if(fs&&q.fig)fs.innerHTML=q.fig;
+  var ls=$app.querySelector('.lessonslot');if(ls)fillLesson(ls,ex,q);
   function go(i){run.cur=i;setRun(run);if(run.done)location.hash='#/run/'+run.id+'/'+run.set+'/'+run.mode+'/'+i+'/r';else renderRun(ex,set,run);}
   function byId(i){return document.getElementById(i);}
+  if(byId('skipbtn'))byId('skipbtn').onclick=function(){run.showSkip=!run.showSkip;setRun(run);byId('skippanel').hidden=!run.showSkip;};
+  $app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){run.showSkip=false;go(+b.dataset.go);};});
   if(byId('prev'))byId('prev').onclick=function(){go(run.cur-1);};
   if(byId('next'))byId('next').onclick=function(){go(run.cur+1);};
   if(byId('tgl'))byId('tgl').onclick=function(){run.exp[q.n]=!run.exp[q.n];setRun(run);byId('expbox').hidden=!run.exp[q.n];byId('tgl').textContent=run.exp[q.n]?'ซ่อนเฉลย':'📘 ดูเฉลยละเอียด';if(run.exp[q.n])byId('expbox').scrollIntoView({behavior:'smooth',block:'start'});};
@@ -417,6 +479,7 @@ function route(){
   if(p[0]==='run')return runPage(p[1],p[2],p[3]==='practice'?'practice':'exam',p[4]!=null&&p[4]!==''?+p[4]:null,p[5]==='r');
   if(p[0]==='result')return resultPage();
   if(p[0]==='stats')return statsPage();
+  if(p[0]==='learn')return learnPage(p[1],p[2]);
   home();
 }
 window.addEventListener('hashchange',route);
