@@ -211,3 +211,8 @@ html,body,.top,.paper,.tile,.exp,.btn.ghost,.card{transition:background-color .4
 [data-theme=dark] .skipgrid button.miss{color:#FECACA}
 .skipgrid button.cur{outline:2px solid var(--pri);outline-offset:1px}
 .skipgrid button.todo{color:var(--mut);border-style:dashed}
+/* v11: รูปประกอบโจทย์ (SVG) */
+.paper{--figbg:#fff;--figbox:#E5E7EB}
+.figslot{margin:12px 0 4px}
+.qfig{display:block;margin:0 auto;height:auto;color:inherit;overflow:visible}
+[data-theme=dark] .paper{--figbg:#151E2E;--figbox:#334155}

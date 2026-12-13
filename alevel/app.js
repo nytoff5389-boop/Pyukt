@@ -272,6 +272,7 @@ function qHTML(ex,set,q,run,reveal){
   }
   if(paper){
     h+='<div class="paper"><div class="qtext"><span class="qno">'+(q.dn||q.n)+'.</span>'+q.text+'</div>';
+    if(q.fig)h+='<div class="figslot"></div>';
     if(q.img)h+=q.img.map(function(src){return '<img class="qimg" src="'+esc(src)+'" alt="">';}).join('');
     h+='</div>';
     if(q.imgsrc)h+='<div class="src">รูปประกอบจาก: '+esc(q.imgsrc)+'</div>';
@@ -328,6 +329,7 @@ function renderRun(ex,set,run){
   }
   $app.innerHTML=h;window.scrollTo(0,0);
   $app.querySelectorAll('.paper,.tiles .tx,.exp,.fb .k').forEach(function(el){mathify(el,/^math/.test(ex.s));});
+  var fs=$app.querySelector('.figslot');if(fs&&q.fig)fs.innerHTML=q.fig;
   function go(i){run.cur=i;setRun(run);if(run.done)location.hash='#/run/'+run.id+'/'+run.set+'/'+run.mode+'/'+i+'/r';else renderRun(ex,set,run);}
   function byId(i){return document.getElementById(i);}
   if(byId('skipbtn'))byId('skipbtn').onclick=function(){run.showSkip=!run.showSkip;setRun(run);byId('skippanel').hidden=!run.showSkip;};

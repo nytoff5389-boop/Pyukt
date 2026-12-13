@@ -44,6 +44,8 @@ def qblock(pid, s, q, groups):
             h.append(f'<img loading="lazy" src="{BASE}{E(p)}" alt="passage {E(q["g"])}">' if str(p).startswith('img/') else f'<p>{E(str(p))}</p>')
     if q.get('text'):
         h.append(f'<p><b>{q["n"]}.</b> {q["text"].replace(chr(10), "<br>")}</p>')
+    if q.get('fig'):
+        h.append('<div class="fig">' + q['fig'] + '</div>')
     for p in q.get('img', []):
         h.append(f'<p><a href="{BASE}{E(p)}">{BASE}{E(p)}</a><br><img loading="lazy" src="{BASE}{E(p)}" alt="question {q["n"]}"></p>')
     if q.get('imgsrc'):
