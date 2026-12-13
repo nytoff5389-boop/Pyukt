@@ -125,3 +125,8 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .rv .info{flex:1;min-width:0;font-size:14px}
 .subq .yn .tile{min-height:44px;padding:6px 16px;font-size:17px}
 @media (max-width:600px){.paper{padding:14px 14px;font-size:19px}.tile .tx{font-size:19px}.tiles{gap:8px}.tile{min-height:58px}}
+/* v3: รากที่สองแบบมีขีดคลุม + กันสูตรขาดบรรทัด */
+.sqrt{white-space:nowrap;display:inline-block}
+.sqrt .rad{font-size:1.1em;margin-right:-1px}
+.sqrt .rc{border-top:.09em solid currentColor;padding:.05em .12em 0;margin-left:0;display:inline-block;line-height:1.15}
+.tiles .tx{word-break:keep-all}

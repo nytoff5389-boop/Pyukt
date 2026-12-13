@@ -115,17 +115,38 @@ function mathify(root,isMath){
   while((n=walker.nextNode()))nodes.push(n);
   function e(x){return x.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function it(x){x=e(x);return isMath?x.replace(/(^|[^A-Za-z])([a-zA-Z])(?![A-Za-z])/g,function(m,p,v){return p+'<i class="v">'+v+'</i>';}):x;}
-  nodes.forEach(function(t){
-    var p=t.parentNode;if(!p||(p.closest&&p.closest('.frac,i.v,.qno')))return;
-    var s=t.nodeValue,out='',last=0,m;FRAC.lastIndex=0;
+  function nb(x){return x.replace(/ ([=≥≤<>|+×÷≠≈∈∉⊂∪∩→]|–(?= )) /g,'\u00a0$1\u00a0').replace(/\{ /g,'{\u00a0').replace(/ \}/g,'\u00a0}');}
+  function fr(s){
+    var out='',last=0,m;FRAC.lastIndex=0;
     while((m=FRAC.exec(s))){
       if(/^[a-z]$/.test(m[2])&&/^[a-z]$/.test(m[3]))continue;
       var st=m.index+m[1].length;
-      out+=it(s.slice(last,st))+'<span class="frac"><span>'+it(m[2].replace(/^\((.*)\)$/,'$1'))+'</span><span>'+it(m[3].replace(/^\((.*)\)$/,'$1'))+'</span></span>';
+      out+=it(s.slice(last,st))+'<span class="frac"><span>'+it(m[2])+'</span><span>'+it(m[3])+'</span></span>';
       last=m.index+m[0].length;
     }
-    out+=it(s.slice(last));
-    if(out===e(s))return;
+    return out+it(s.slice(last));
+  }
+  function conv(s){ /* √(...) และ √n → รากที่มีขีดคลุม */
+    var out='',i=0,j;
+    while((j=s.indexOf('√',i))>=0){
+      var inner=null,end=j+1;
+      if(s.charAt(j+1)==='('){
+        var d=0,k;for(k=j+1;k<s.length;k++){var c=s.charAt(k);if(c==='(')d++;else if(c===')'){d--;if(!d)break;}}
+        if(k<s.length){inner=s.slice(j+2,k);end=k+1;}
+      }else{
+        var mm=/^(\d+(?:\.\d+)?|[a-zA-Zπ])/.exec(s.slice(j+1));
+        if(mm){inner=mm[1];end=j+1+mm[1].length;}
+      }
+      if(inner===null){out+=fr(s.slice(i,j+1));i=j+1;continue;}
+      out+=fr(s.slice(i,j))+'<span class="sqrt"><span class="rad">√</span><span class="rc">'+conv(inner)+'</span></span>';
+      i=end;
+    }
+    return out+fr(s.slice(i));
+  }
+  nodes.forEach(function(t){
+    var p=t.parentNode;if(!p||(p.closest&&p.closest('.frac,i.v,.qno,.sqrt')))return;
+    var s=nb(t.nodeValue),out=conv(s);
+    if(out===e(s)&&s===t.nodeValue)return;
     var span=document.createElement('span');span.innerHTML=out;
     while(span.firstChild)p.insertBefore(span.firstChild,t);p.removeChild(t);
   });
