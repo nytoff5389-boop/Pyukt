@@ -151,3 +151,23 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .exp ol{margin:0;padding-left:1.4em}.exp li{margin:.25em 0}
 @media (max-width:600px){.exp{font-size:17px;padding:12px 14px}}
 .exp h4{font-family:inherit;font-size:18px;border-bottom:1px solid #E2E8F0;padding-bottom:4px;margin:0 0 8px}
+/* v6: เฉลยแบบ "วิธีทำ" ของสื่อการสอนไทย */
+.sol .kv{margin:2px 0 6px}.sol .kv b{color:#1E3A8A;margin-right:4px}
+.sol .idea{background:#FEF9C3;border-left:4px solid #EAB308;padding:4px 10px;border-radius:4px}
+.sol .h{font-weight:700;font-size:1.05em;margin:10px 0 4px;text-decoration:underline;text-underline-offset:4px}
+.sol .stp{margin:6px 0 10px;padding-left:4px}
+.sol .stp .no{display:block;font-size:.85em;font-weight:700;color:#475569;margin-bottom:2px}
+.sol .ln{padding:3px 0 3px 1.2em;line-height:1.9}
+.sol .ln.eq{padding-left:3.2em}
+.sol .ln.ar{padding-left:2.2em}
+.sol .ln.note{padding-left:1.2em;color:#64748B;font-size:.9em}
+.sol .ans{margin-top:10px;padding:6px 12px;border:2px solid #16A34A;border-radius:6px;display:inline-block;background:#F0FDF4}
+.sol .ans b{text-decoration:underline;margin-right:6px}
+/* v8: การ์ดสูตร (แบบชีตสรุปติวไทย) + ทริค */
+.fcard{margin:0 0 12px}
+.fcard .ft{font-weight:700;color:#1E3A8A;margin-bottom:4px}
+.fcard .fbox{background:#FEF3C7;border:3px solid #DC2626;border-radius:4px;padding:10px 16px;font-size:1.08em}
+.fcard .fl{padding:3px 0;line-height:2}
+.fcard .src{font-size:.78em;color:#64748B;margin-top:2px}.fcard .src a{color:#2563EB}
+.fcard .trick{margin-top:8px;background:#ECFEFF;border-left:5px solid #0891B2;padding:6px 10px;border-radius:4px}
+.fcard .trick b{color:#0E7490;margin-right:4px}

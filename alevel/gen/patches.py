@@ -11,7 +11,7 @@ def enot(s):
         return f"{m.group(1)} × 10<sup>{sign}{e}</sup>"
     return re.sub(r'(\d(?:\.\d+)?)e([+-])0*(\d+)',r,s)
 def minus(s):
-    s=re.sub(r'(^|[\s(\[{,=:;>|])-(?=[\d.]|∞|[a-zA-Zπ√])',lambda m:m.group(1)+'–',s)
+    s=re.sub(r'(^|[\s(\[{,=:;>|/])-(?=[\d.]|∞|[a-zA-Zπ√])',lambda m:m.group(1)+'–',s)
     s=s.replace('– –','+ ')
     return s
 def generic(pid,q,set_n):
@@ -345,4 +345,182 @@ def apply(pid,out):
                 if len(set(q['ch']))!=len(q['ch']): LOG.append(('DUP',pid,sn,n,q['ch']))
     for k,v in list(out.get('exp',{}).items()):
         if isinstance(v,str): out['exp'][k]=minus(enot(v))
+    return out
+
+# ---------- เฉลยรูปแบบ "วิธีทำ" แบบสื่อการสอนไทย ----------
+def _lines(step):
+    step=step.strip()
+    parts=[p.strip() for p in re.split(r'\s*(?:→|⇒)\s*',step) if p.strip()]
+    pp=[]
+    for p in parts:
+        cs=re.split(r',\s+(?=[^,]*=)',p)
+        if len(cs)>1 and all('=' in c for c in cs): pp+=cs
+        else: pp.append(p)
+    parts=pp
+    out=[]
+    for j,p in enumerate(parts):
+        segs=re.split(r'\s=\s',p)
+        if len(segs)>=3 or (len(segs)==2 and len(p)>46):
+            out.append(('ar' if j else '',segs[0]+' = '+segs[1]))
+            for sgm in segs[2:]: out.append(('eq','= '+sgm))
+        else: out.append(('ar' if j else '',p))
+    return out
+def restructure(exp):
+    if not exp or 'class="sol"' in exp: return exp
+    items=re.findall(r'<li>(.*?)</li>',exp,re.S)
+    if not items: return exp
+    pre=exp.split('<ol>')[0]; post=exp.split('</ol>')[-1] if '</ol>' in exp else ''
+    bolds=re.findall(r'<b>(.*?)</b>',exp,re.S)
+    h=['<div class="sol">',pre,'<div class="h">วิธีทำ</div>']
+    for n,it in enumerate(items,1):
+        h.append(f'<div class="stp"><span class="no">ขั้นที่ {n}</span>')
+        for cls,l in _lines(it):
+            h.append(f'<div class="ln {cls}">'+('⇒ ' if cls=='ar' else '')+l+'</div>')
+        h.append('</div>')
+    h.append(post)
+    if bolds: h.append(f'<div class="ans"><b>ตอบ</b> {re.sub("</?b>","",bolds[-1])}</div>')
+    h.append('</div>')
+    return ''.join(h)
+_old_apply=apply
+def apply(pid,out):
+    out=_old_apply(pid,out)
+    if pid.split('-')[1] in ('math1','math2','phy','chem','sci'):
+        for s in out['sets']:
+            for q in s['q']:
+                q['exp']=re.sub(r'(^|[\s(=+–>])1(?=[xi](?![a-zA-Z]))',r'\1',q.get('exp',''))
+                q['exp']=restructure(EXEMPLAR.get((pid,s['n'],q['n']),q['exp']))
+        for k,v in list(out.get('exp',{}).items()): out['exp'][k]=restructure(EXEMPLAR.get((pid,1,int(k)),v))
+    return out
+EXEMPLAR={}
+def SOL(giv,find,idea,steps,ans):
+    """steps: list of (label or None, [lines]) ; line starting with '=' is a continuation line"""
+    h=['<div class="sol">']
+    if giv: h.append(f'<div class="kv"><b>โจทย์กำหนด</b> {giv}</div>')
+    if find: h.append(f'<div class="kv"><b>สิ่งที่ต้องหา</b> {find}</div>')
+    if idea: h.append(f'<div class="kv idea"><b>แนวคิด</b> {idea}</div>')
+    h.append('<div class="h">วิธีทำ</div>')
+    for i,(lab,ls) in enumerate(steps,1):
+        h.append(f'<div class="stp"><span class="no">{lab or "ขั้นที่ "+str(i)}</span>')
+        for l in ls:
+            cls='eq' if l.startswith('= ') else ('note' if l.startswith('(') and re.search('[\u0E00-\u0E7F]',l) else '')
+            h.append(f'<div class="ln {cls}">{l}</div>')
+        h.append('</div>')
+    h.append(f'<div class="ans"><b>ตอบ</b> {ans}</div></div>')
+    return ''.join(h)
+EXEMPLAR.update({
+('69-math1',2,1):SOL('ปกติวิ่ง 30 นาที ด้วยอัตรา x นาที/km; วันร้อนอัตรา x + 1 นาที/km ใน 30 นาทีได้ระยะน้อยลง 1.0 km',
+  'เวลาที่ต้องใช้เพิ่มเพื่อวิ่งระยะเท่าปกติในวันร้อน',
+  'ระยะทาง = เวลา ÷ อัตรา (นาทีต่อ km) ตั้งสมการจาก "ระยะลดลง 1 km"',
+  [('ขั้นที่ 1 ตั้งสมการ',['ระยะปกติ – ระยะวันร้อน = 1','30/x – 30/(x + 1) = 1']),
+   ('ขั้นที่ 2 คูณตลอดด้วย x(x + 1)',['30(x + 1) – 30x = x(x + 1)','30 = x² + x','x² + x – 30 = 0','(x + 6)(x – 5) = 0','x = 5 (อัตราต้องเป็นบวก ตัด x = –6)']),
+   ('ขั้นที่ 3 หาระยะปกติ',['ระยะปกติ = 30/5','= 6 km']),
+   ('ขั้นที่ 4 หาเวลาวันร้อน',['เวลา = ระยะ × อัตรา = 6 × (5 + 1)','= 36 นาที','เวลาเพิ่มขึ้น = 36 – 30','= 6 นาที'])],
+  '6 นาที'),
+('69-math2',2,27):SOL('ลำดับเรขาคณิต a<sub>1</sub> = 2 และ a<sub>3</sub> = 18','a<sub>5</sub>',
+  'ใช้สูตรพจน์ทั่วไป a<sub>n</sub> = a<sub>1</sub>r<sup>n–1</sup>',
+  [('ขั้นที่ 1 หา r²',['a<sub>3</sub> = a<sub>1</sub>r²','18 = 2r²','r² = 9']),
+   ('ขั้นที่ 2 หา a<sub>5</sub>',['a<sub>5</sub> = a<sub>1</sub>r⁴ = a<sub>1</sub>(r²)²','= 2(9)²','= 2(81)','= 162','(r = 3 หรือ r = –3 ก็ได้ค่าเดียวกัน เพราะใช้ r⁴)'])],
+  '162'),
+('68-phy',2,1):SOL('t = 8.0 s, s = 64.0 m, อัตราเร็วปลาย v = 4.0 m/s, เคลื่อนที่ช้าลงด้วยความเร่งคงตัว','ขนาดความเร่ง a',
+  'ไม่รู้ u จึงเลือกสูตรที่มี s, v, t, a: s = vt – ½at² (มองย้อนเวลาจากจุดปลาย)',
+  [('ขั้นที่ 1 เขียนสูตร',['s = vt – ½at²  (เมื่อ a คือขนาดความหน่วง)']),
+   ('ขั้นที่ 2 แทนค่า',['64.0 = (4.0)(8.0) – ½a(8.0)²','64.0 = 32.0 – 32a']),
+   ('ขั้นที่ 3 แก้สมการ',['32a = 32.0 – 64.0 = –32.0','a = –1.00 m/s²','(เครื่องหมายลบ = ความเร่งทิศตรงข้ามกับการเคลื่อนที่ จึงช้าลง)'])],
+  'ขนาดความเร่ง 1.00 m/s²'),
+('68-phy',2,3):SOL('m = 1.0 kg, พื้นเอียง θ = 53°, μ<sub>k</sub> = 0.50, เริ่มจากหยุดนิ่ง (u = 0), t = 2.0 s, g = 9.8 m/s²','อัตราเร็ว v หลัง 2.0 s',
+  'แตกแรงตามแนวพื้นเอียง แล้วใช้ ΣF = ma หา a จากนั้นใช้ v = u + at',
+  [('ขั้นที่ 1 แรงตามแนวพื้นเอียง',['แรงดึงลง = mg sin53° = (1.0)(9.8)(0.8) = 7.84 N','แรงปฏิกิริยา N = mg cos53° = (1.0)(9.8)(0.6) = 5.88 N','แรงเสียดทาน f = μN = (0.50)(5.88) = 2.94 N']),
+   ('ขั้นที่ 2 หาความเร่ง',['ΣF = ma','7.84 – 2.94 = (1.0)a','a = 4.90 m/s²']),
+   ('ขั้นที่ 3 หาอัตราเร็ว',['v = u + at','= 0 + (4.90)(2.0)','= 9.80 m/s'])],
+  '9.80 m/s'),
+('69-phy',2,29):SOL('แก๊สอุดมคติอะตอมเดี่ยว กระบวนการแรก: P = 1.0 × 10<sup>5</sup> Pa คงที่ ปริมาตรเปลี่ยนจาก 3.0 L เป็น 3.6 L อุณหภูมิเปลี่ยนจาก 300 K เป็น 360 K; กระบวนการหลัง: Q = 1000 J อุณหภูมิเปลี่ยนจาก 300 K เป็น 330 K','งาน W ที่แก๊สทำในกระบวนการหลัง',
+  'ใช้กระบวนการแรกหา nR แล้วใช้กฎข้อที่หนึ่ง Q = ΔU + W โดย ΔU = (3/2)nRΔT',
+  [('ขั้นที่ 1 หา nR จากกระบวนการแรก',['PΔV = nRΔT','(1.0 × 10<sup>5</sup>)(0.6 × 10<sup>–3</sup>) = nR(60)','60 = 60nR','nR = 1.0 J/K']),
+   ('ขั้นที่ 2 หา ΔU ของกระบวนการหลัง',['ΔU = (3/2)nRΔT','= (3/2)(1.0)(330 – 300)','= 45 J']),
+   ('ขั้นที่ 3 ใช้กฎข้อที่หนึ่ง',['Q = ΔU + W','1000 = 45 + W','W = 955 J'])],
+  '955 J'),
+('68-chem',2,6):SOL('แก๊ส He, T = 27.0 °C = 300 K, P = 0.82 atm, R = 0.0821 L·atm·mol<sup>–1</sup>·K<sup>–1</sup>, M = 4.0 g/mol','ความหนาแน่น d (g/L)',
+  'จาก PV = nRT และ n = m/M จะได้ d = m/V = PM/RT',
+  [('ขั้นที่ 1 เขียนสูตร',['d = PM/(RT)']),
+   ('ขั้นที่ 2 แทนค่า',['d = (0.82)(4.0)/((0.0821)(300))','= 3.28/24.63','= 0.133 g/L'])],
+  'ประมาณ 0.13 g·L<sup>–1</sup>'),
+('69-chem',2,12):SOL('FeCl<sub>3</sub> 1.0 mol ผสม NaOH 1.5 mol, มวลโมเลกุล Fe(OH)<sub>3</sub> = 106.8','มวลตะกอน Fe(OH)<sub>3</sub>',
+  'ดุลสมการก่อน แล้วหาสารกำหนดปริมาณ (limiting reagent)',
+  [('ขั้นที่ 1 ดุลสมการ',['FeCl<sub>3</sub> + 3NaOH → Fe(OH)<sub>3</sub> + 3NaCl']),
+   ('ขั้นที่ 2 หาสารกำหนดปริมาณ',['FeCl<sub>3</sub> 1.0 mol ต้องใช้ NaOH 3 × 1.0 = 3.0 mol','แต่มี NaOH เพียง 1.5 mol → NaOH เป็นสารกำหนดปริมาณ']),
+   ('ขั้นที่ 3 หา mol และมวลตะกอน',['mol Fe(OH)<sub>3</sub> = 1.5/3 = 0.50 mol','มวล = 0.50 × 106.8','= 53.4 g'])],
+  '53.4 g'),
+('69-chem',3,9):SOL('CaCO<sub>3</sub> 50.0 g (M = 100.1) เผาสลายตัว ได้ CaO จริง 22.4 g (M = 56.1)','ร้อยละผลได้',
+  'ร้อยละผลได้ = (ผลได้จริง ÷ ผลได้ทางทฤษฎี) × 100',
+  [('ขั้นที่ 1 หา mol สารตั้งต้น',['CaCO<sub>3</sub> → CaO + CO<sub>2</sub> (อัตราส่วน 1 : 1)','mol CaCO<sub>3</sub> = 50.0/100.1 = 0.4995 mol']),
+   ('ขั้นที่ 2 หาผลได้ทางทฤษฎี',['mol CaO = 0.4995 mol','มวล CaO = 0.4995 × 56.1 = 28.02 g']),
+   ('ขั้นที่ 3 หาร้อยละผลได้',['ร้อยละผลได้ = (22.4/28.02) × 100','= 79.9'])],
+  'ร้อยละ 79.9'),
+})
+
+# ---- นำเข้าเฉลยที่เขียนใหม่ (จากเอเจนต์ภายนอก) : gen/solutions/*.json ----
+import json as _json, glob as _glob, os as _os
+for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'solutions','*.json'))):
+    for _r in _json.load(open(_f,encoding='utf-8')):
+        _m=re.fullmatch(r'(\d\d-\w+)/S(\d)/Q(\d+)',_r['id'])
+        if not _m: continue
+        _fc=''
+        if _r.get('formula') and _r['formula'].get('lines'):
+            _F=_r['formula'];_T=_r.get('trick') or {}
+            _fc=('<div class="fcard"><div class="ft">สูตรที่ใช้: '+_F.get('name','')+'</div><div class="fbox">'+''.join('<div class="fl">'+x+'</div>' for x in _F['lines'])+'</div>'
+                 +(f'<div class="src">ที่มาสูตร: <a href="{_F["src"]}" target="_blank" rel="noopener">{_F["src"].split("/")[2]}</a></div>' if _F.get('src','').startswith('http') else '')
+                 +(f'<div class="trick"><b>ทริคทำข้อสอบไว</b> {_T["text"]}<div class="src">ที่มา: <a href="{_T["src"]}" target="_blank" rel="noopener">{_T["src"].split("/")[2]}</a></div></div>' if _T.get('text') and _T.get('src','').startswith('http') else '')+'</div>')
+        EXEMPLAR[(_m.group(1),int(_m.group(2)),int(_m.group(3)))]=_fc+SOL(_r.get('giv',''),_r.get('find',''),_r.get('idea',''),[(st.get('label'),st['lines']) for st in _r['steps']],_r['ans'])
+
+# ---------- ห้ามแสดง "/" และลูกศร (ผู้ใช้กำหนด) ----------
+UNITS=r'(?:km|cm|mm|nm|m|s|h|min|kg|g|mg|L|mL|mol|K|J|kJ|N|C|V|A|T|Pa|kPa|atm|mmHg|Hz|W|Ω|eV|°C|m²|m³|cm³|dm³)'
+def _unit(m):
+    a,b,p=m.group(1),m.group(2),m.group(3) or ''
+    e={'':'1','²':'2','³':'3'}[p]
+    return f'{a}·{b}<sup>–{e}</sup>'
+def noslash(s):
+    if not s: return s
+    s=re.sub(r'([\d.]+ × [\d.]+) / ([\d.]+)',r'(\1)/\2',s)
+    # หน่วยแบบ a/b หรือ a/b² → a·b⁻¹
+    s=re.sub(r'(?<![A-Za-z])(m|km|cm|N)/(s|m)<sup>(\d)</sup>',lambda m:f'{m.group(1)}·{m.group(2)}<sup>–{m.group(3)}</sup>',s)
+    s=s.replace('/(mol·K)','·mol<sup>–1</sup>·K<sup>–1</sup>').replace('/(kg·K)','·kg<sup>–1</sup>·K<sup>–1</sup>')
+    s=re.sub(rf'(?<![A-Za-z])({UNITS[3:-1]}|L·atm|J·mol|kJ·mol)/({UNITS[3:-1]})([²³])?(?![A-Za-z0-9²³])(?!<sup>)',_unit,s)
+    # คำไทย/คำ → ต่อ
+    s=re.sub(r'([฀-๿])\s*/\s*(?=[฀-๿A-Za-z0-9])',r'\1ต่อ ',s)
+    s=re.sub(r'(?<=[A-Za-z0-9])\s*/\s*(?=[฀-๿])',' ต่อ ',s)
+    return s
+CHEM=re.compile(r'<sub>|[A-Z][a-z]?\d|\(aq\)|\(g\)|\(s\)|\(l\)|[A-Z][a-z]? \+ [A-Z]')
+def noarrow(s,keep_chem):
+    if not s: return s
+    def ln(seg):
+        if keep_chem and CHEM.search(seg): return seg
+        seg=re.sub(r'\s*⇒\s*',' จะได้ ',seg)
+        seg=re.sub(r'(?<!lim<sub>)(?<![a-z])\s*→\s*(?![^<]*</sub>)',' จะได้ ',seg)
+        return seg
+    # ทำทีละบรรทัด/ทีละ li
+    return re.sub(r'(<div class="ln[^"]*">|<li>|<p>)(.*?)(</div>|</li>|</p>)',lambda m:m.group(1)+ln(m.group(2))+m.group(3),s,flags=re.S) if re.search(r'<div class="ln|<li>|<p>',s) else ln(s)
+_old_apply2=apply
+def apply(pid,out):
+    out=_old_apply2(pid,out)
+    chem=pid.split('-')[1] in ('chem','sci','bio')
+    for s in out['sets']:
+        for q in s['q']:
+            if 'text' in q: q['text']=noslash(q['text'])
+            if q.get('ch'): q['ch']=[noslash(c) for c in q['ch']]
+            if q.get('exp'): q['exp']=noarrow(noslash(q['exp']),chem).replace('<div class="ln ar">⇒ ','<div class="ln ar">จะได้ ').replace('<div class="ln ar"> จะได้ ','<div class="ln ar">จะได้ ')
+    for k,v in list(out.get('exp',{}).items()): out['exp'][k]=noarrow(noslash(v),chem).replace('<div class="ln ar">⇒ ','<div class="ln ar">จะได้ ').replace('<div class="ln ar"> จะได้ ','<div class="ln ar">จะได้ ')
+    return out
+
+import topics as _TP
+_old_apply3=apply
+def apply(pid,out):
+    out=_old_apply3(pid,out)
+    m=_TP.MAP.get(pid,{})
+    for s in out['sets']:
+        for q in s['q']:
+            k=m.get(q.get('from',q['n']))
+            if k and q.get('exp') and 'class="fcard"' not in q['exp']: q['exp']=_TP.card(k)+q['exp']
+    for k,v in list(out.get('exp',{}).items()):
+        t=m.get(int(k))
+        if t and 'class="fcard"' not in v: out['exp'][k]=_TP.card(t)+v
     return out

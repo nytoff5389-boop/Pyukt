@@ -57,7 +57,7 @@ def qblock(pid, s, q, groups):
     return ''.join(h)
 
 def page(title, body):
-    return f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title><link rel="stylesheet" href="../paper-fonts.css"><style>{CSS}</style></head><body>{body}</body></html>'
+    return f'<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title><link rel="stylesheet" href="../paper-fonts.css"><style>{CSS}</style><script>'+open(os.path.join(D,'mathify.js'),encoding='utf-8').read().replace('</','<\\/')+f'</script></head><body>{body}</body></html>'
 
 rows = []
 for f in sorted(glob.glob(os.path.join(D, 'data', '6*.json'))):
