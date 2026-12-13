@@ -230,3 +230,11 @@ html,body,.top,.paper,.tile,.exp,.btn.ghost,.card{transition:background-color .4
 /* v13 passage text */
 .ptext{white-space:normal;line-height:1.9;padding:14px 18px;margin:8px 0}
 .ptext p{margin:0 0 .6em}
+/* v14 related lesson in solution */
+.relles{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line,#CBD5E1)}
+.relles h4{margin:0 0 6px}
+.relles details{margin:6px 0}
+.relles summary{cursor:pointer;color:var(--pri,#2563EB)}
+.learnbox{margin-top:14px}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lchips .chip{border:1px solid var(--line,#CBD5E1);border-radius:999px;padding:4px 10px;font-size:.9em;text-decoration:none}
