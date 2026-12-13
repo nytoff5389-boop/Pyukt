@@ -346,3 +346,116 @@ def apply(pid,out):
     for k,v in list(out.get('exp',{}).items()):
         if isinstance(v,str): out['exp'][k]=minus(enot(v))
     return out
+
+# ---------- เฉลยรูปแบบ "วิธีทำ" แบบสื่อการสอนไทย ----------
+def _lines(step):
+    step=step.strip()
+    parts=[p.strip() for p in re.split(r'\s*(?:→|⇒)\s*',step) if p.strip()]
+    out=[]
+    for j,p in enumerate(parts):
+        segs=re.split(r'\s=\s',p)
+        if len(segs)>=3 or (len(segs)==2 and len(p)>46):
+            out.append(('ar' if j else '',segs[0]+' = '+segs[1]))
+            for sgm in segs[2:]: out.append(('eq','= '+sgm))
+        else: out.append(('ar' if j else '',p))
+    return out
+def restructure(exp):
+    if not exp or 'class="sol"' in exp: return exp
+    items=re.findall(r'<li>(.*?)</li>',exp,re.S)
+    if not items: return exp
+    pre=exp.split('<ol>')[0]; post=exp.split('</ol>')[-1] if '</ol>' in exp else ''
+    bolds=re.findall(r'<b>(.*?)</b>',exp,re.S)
+    h=['<div class="sol">',pre,'<div class="h">วิธีทำ</div>']
+    for n,it in enumerate(items,1):
+        h.append(f'<div class="stp"><span class="no">ขั้นที่ {n}</span>')
+        for cls,l in _lines(it):
+            h.append(f'<div class="ln {cls}">'+('⇒ ' if cls=='ar' else '')+l+'</div>')
+        h.append('</div>')
+    h.append(post)
+    if bolds: h.append(f'<div class="ans"><b>ตอบ</b> {re.sub("<[^>]+>","",bolds[-1])}</div>')
+    h.append('</div>')
+    return ''.join(h)
+_old_apply=apply
+def apply(pid,out):
+    out=_old_apply(pid,out)
+    if pid.split('-')[1] in ('math1','math2','phy','chem','sci'):
+        for s in out['sets']:
+            for q in s['q']:
+                q['exp']=re.sub(r'(^|[\s(=+–>])1(?=[xi](?![a-zA-Z]))',r'\1',q.get('exp',''))
+                q['exp']=restructure(EXEMPLAR.get((pid,s['n'],q['n']),q['exp']))
+        for k,v in list(out.get('exp',{}).items()): out['exp'][k]=restructure(EXEMPLAR.get((pid,1,int(k)),v))
+    return out
+EXEMPLAR={}
+def SOL(giv,find,idea,steps,ans):
+    """steps: list of (label or None, [lines]) ; line starting with '=' is a continuation line"""
+    h=['<div class="sol">']
+    if giv: h.append(f'<div class="kv"><b>โจทย์กำหนด</b> {giv}</div>')
+    if find: h.append(f'<div class="kv"><b>สิ่งที่ต้องหา</b> {find}</div>')
+    if idea: h.append(f'<div class="kv idea"><b>แนวคิด</b> {idea}</div>')
+    h.append('<div class="h">วิธีทำ</div>')
+    for i,(lab,ls) in enumerate(steps,1):
+        h.append(f'<div class="stp"><span class="no">{lab or "ขั้นที่ "+str(i)}</span>')
+        for l in ls:
+            cls='eq' if l.startswith('= ') else ('note' if l.startswith('(') and re.search('[\u0E00-\u0E7F]',l) else '')
+            h.append(f'<div class="ln {cls}">{l}</div>')
+        h.append('</div>')
+    h.append(f'<div class="ans"><b>ตอบ</b> {ans}</div></div>')
+    return ''.join(h)
+EXEMPLAR.update({
+('69-math1',2,1):SOL('ปกติวิ่ง 30 นาที ด้วยอัตรา x นาที/km; วันร้อนอัตรา x + 1 นาที/km ใน 30 นาทีได้ระยะน้อยลง 1.0 km',
+  'เวลาที่ต้องใช้เพิ่มเพื่อวิ่งระยะเท่าปกติในวันร้อน',
+  'ระยะทาง = เวลา ÷ อัตรา (นาทีต่อ km) ตั้งสมการจาก "ระยะลดลง 1 km"',
+  [('ขั้นที่ 1 ตั้งสมการ',['ระยะปกติ – ระยะวันร้อน = 1','30/x – 30/(x + 1) = 1']),
+   ('ขั้นที่ 2 คูณตลอดด้วย x(x + 1)',['30(x + 1) – 30x = x(x + 1)','30 = x² + x','x² + x – 30 = 0','(x + 6)(x – 5) = 0','x = 5 (อัตราต้องเป็นบวก ตัด x = –6)']),
+   ('ขั้นที่ 3 หาระยะปกติ',['ระยะปกติ = 30/5','= 6 km']),
+   ('ขั้นที่ 4 หาเวลาวันร้อน',['เวลา = ระยะ × อัตรา = 6 × (5 + 1)','= 36 นาที','เวลาเพิ่มขึ้น = 36 – 30','= 6 นาที'])],
+  '6 นาที'),
+('69-math2',2,27):SOL('ลำดับเรขาคณิต a<sub>1</sub> = 2 และ a<sub>3</sub> = 18','a<sub>5</sub>',
+  'ใช้สูตรพจน์ทั่วไป a<sub>n</sub> = a<sub>1</sub>r<sup>n–1</sup>',
+  [('ขั้นที่ 1 หา r²',['a<sub>3</sub> = a<sub>1</sub>r²','18 = 2r²','r² = 9']),
+   ('ขั้นที่ 2 หา a<sub>5</sub>',['a<sub>5</sub> = a<sub>1</sub>r⁴ = a<sub>1</sub>(r²)²','= 2(9)²','= 2(81)','= 162','(r = 3 หรือ r = –3 ก็ได้ค่าเดียวกัน เพราะใช้ r⁴)'])],
+  '162'),
+('68-phy',2,1):SOL('t = 8.0 s, s = 64.0 m, อัตราเร็วปลาย v = 4.0 m/s, เคลื่อนที่ช้าลงด้วยความเร่งคงตัว','ขนาดความเร่ง a',
+  'ไม่รู้ u จึงเลือกสูตรที่มี s, v, t, a: s = vt – ½at² (มองย้อนเวลาจากจุดปลาย)',
+  [('ขั้นที่ 1 เขียนสูตร',['s = vt – ½at²  (เมื่อ a คือขนาดความหน่วง)']),
+   ('ขั้นที่ 2 แทนค่า',['64.0 = (4.0)(8.0) – ½a(8.0)²','64.0 = 32.0 – 32a']),
+   ('ขั้นที่ 3 แก้สมการ',['32a = 32.0 – 64.0 = –32.0','a = –1.00 m/s²','(เครื่องหมายลบ = ความเร่งทิศตรงข้ามกับการเคลื่อนที่ จึงช้าลง)'])],
+  'ขนาดความเร่ง 1.00 m/s²'),
+('68-phy',2,3):SOL('m = 1.0 kg, พื้นเอียง θ = 53°, μ<sub>k</sub> = 0.50, เริ่มจากหยุดนิ่ง (u = 0), t = 2.0 s, g = 9.8 m/s²','อัตราเร็ว v หลัง 2.0 s',
+  'แตกแรงตามแนวพื้นเอียง แล้วใช้ ΣF = ma หา a จากนั้นใช้ v = u + at',
+  [('ขั้นที่ 1 แรงตามแนวพื้นเอียง',['แรงดึงลง = mg sin53° = (1.0)(9.8)(0.8) = 7.84 N','แรงปฏิกิริยา N = mg cos53° = (1.0)(9.8)(0.6) = 5.88 N','แรงเสียดทาน f = μN = (0.50)(5.88) = 2.94 N']),
+   ('ขั้นที่ 2 หาความเร่ง',['ΣF = ma','7.84 – 2.94 = (1.0)a','a = 4.90 m/s²']),
+   ('ขั้นที่ 3 หาอัตราเร็ว',['v = u + at','= 0 + (4.90)(2.0)','= 9.80 m/s'])],
+  '9.80 m/s'),
+('69-phy',2,29):SOL('แก๊สอุดมคติอะตอมเดี่ยว กระบวนการแรก: P = 1.0 × 10<sup>5</sup> Pa คงที่, V: 3.0 → 3.6 L, T: 300 → 360 K; กระบวนการหลัง: Q = 1000 J, T: 300 → 330 K','งาน W ที่แก๊สทำในกระบวนการหลัง',
+  'ใช้กระบวนการแรกหา nR แล้วใช้กฎข้อที่หนึ่ง Q = ΔU + W โดย ΔU = (3/2)nRΔT',
+  [('ขั้นที่ 1 หา nR จากกระบวนการแรก',['PΔV = nRΔT','(1.0 × 10<sup>5</sup>)(0.6 × 10<sup>–3</sup>) = nR(60)','60 = 60nR','nR = 1.0 J/K']),
+   ('ขั้นที่ 2 หา ΔU ของกระบวนการหลัง',['ΔU = (3/2)nRΔT','= (3/2)(1.0)(330 – 300)','= 45 J']),
+   ('ขั้นที่ 3 ใช้กฎข้อที่หนึ่ง',['Q = ΔU + W','1000 = 45 + W','W = 955 J'])],
+  '955 J'),
+('68-chem',2,6):SOL('แก๊ส He, T = 27.0 °C = 300 K, P = 0.82 atm, R = 0.0821 L·atm·mol<sup>–1</sup>·K<sup>–1</sup>, M = 4.0 g/mol','ความหนาแน่น d (g/L)',
+  'จาก PV = nRT และ n = m/M จะได้ d = m/V = PM/RT',
+  [('ขั้นที่ 1 เขียนสูตร',['d = PM/(RT)']),
+   ('ขั้นที่ 2 แทนค่า',['d = (0.82)(4.0)/((0.0821)(300))','= 3.28/24.63','= 0.133 g/L'])],
+  'ประมาณ 0.13 g·L<sup>–1</sup>'),
+('69-chem',2,12):SOL('FeCl<sub>3</sub> 1.0 mol ผสม NaOH 1.5 mol, มวลโมเลกุล Fe(OH)<sub>3</sub> = 106.8','มวลตะกอน Fe(OH)<sub>3</sub>',
+  'ดุลสมการก่อน แล้วหาสารกำหนดปริมาณ (limiting reagent)',
+  [('ขั้นที่ 1 ดุลสมการ',['FeCl<sub>3</sub> + 3NaOH → Fe(OH)<sub>3</sub> + 3NaCl']),
+   ('ขั้นที่ 2 หาสารกำหนดปริมาณ',['FeCl<sub>3</sub> 1.0 mol ต้องใช้ NaOH 3 × 1.0 = 3.0 mol','แต่มี NaOH เพียง 1.5 mol → NaOH เป็นสารกำหนดปริมาณ']),
+   ('ขั้นที่ 3 หา mol และมวลตะกอน',['mol Fe(OH)<sub>3</sub> = 1.5/3 = 0.50 mol','มวล = 0.50 × 106.8','= 53.4 g'])],
+  '53.4 g'),
+('69-chem',3,9):SOL('CaCO<sub>3</sub> 50.0 g (M = 100.1) เผาสลายตัว ได้ CaO จริง 22.4 g (M = 56.1)','ร้อยละผลได้',
+  'ร้อยละผลได้ = (ผลได้จริง ÷ ผลได้ทางทฤษฎี) × 100',
+  [('ขั้นที่ 1 หา mol สารตั้งต้น',['CaCO<sub>3</sub> → CaO + CO<sub>2</sub> (อัตราส่วน 1 : 1)','mol CaCO<sub>3</sub> = 50.0/100.1 = 0.4995 mol']),
+   ('ขั้นที่ 2 หาผลได้ทางทฤษฎี',['mol CaO = 0.4995 mol','มวล CaO = 0.4995 × 56.1 = 28.02 g']),
+   ('ขั้นที่ 3 หาร้อยละผลได้',['ร้อยละผลได้ = (22.4/28.02) × 100','= 79.9'])],
+  'ร้อยละ 79.9'),
+})
+
+# ---- นำเข้าเฉลยที่เขียนใหม่ (จากเอเจนต์ภายนอก) : gen/solutions/*.json ----
+import json as _json, glob as _glob, os as _os
+for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'solutions','*.json'))):
+    for _r in _json.load(open(_f,encoding='utf-8')):
+        _m=re.fullmatch(r'(\d\d-\w+)/S(\d)/Q(\d+)',_r['id'])
+        if not _m: continue
+        EXEMPLAR[(_m.group(1),int(_m.group(2)),int(_m.group(3)))]=SOL(_r.get('giv',''),_r.get('find',''),_r.get('idea',''),[(st.get('label'),st['lines']) for st in _r['steps']],_r['ans'])
