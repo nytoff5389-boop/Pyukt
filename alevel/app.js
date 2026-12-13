@@ -276,7 +276,7 @@ function rangeN(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a;}
 function mkOrder(key,n){var last=null;try{last=localStorage.getItem(key);}catch(e){}
   var o,t=0;do{o=shuffleArr(rangeN(n));t++;}while(t<50&&n>1&&(o.join(',')===last||o.join(',')===rangeN(n).join(',')));
   try{localStorage.setItem(key,o.join(','));}catch(e){}return o;}
-function canShufCh(q){return q.t==='mc'&&q.ch&&q.ch.length>1&&Array.isArray(q.key)&&q.key[0]!=='FREE'&&!/ข้อ\s*\d/.test(q.exp||'')&&!q.ch.some(function(c){return /ข้อ\s*\d|ทุกข้อ|ถูกทั้ง|ไม่มีข้อ/.test(c);});}
+function canShufCh(q){return !q.qimg&&q.t==='mc'&&q.ch&&q.ch.length>1&&Array.isArray(q.key)&&q.key[0]!=='FREE'&&!/ข้อ\s*\d/.test(q.exp||'')&&!q.ch.some(function(c){return /ข้อ\s*\d|ทุกข้อ|ถูกทั้ง|ไม่มีข้อ/.test(c);});}
 function newOrder(id,set){
   var r={order:mkOrder('alevel.lastorder.'+id+'.'+set.n,set.q.length),chp:{}};
   set.q.forEach(function(q){if(canShufCh(q))r.chp[q.n]=mkOrder('alevel.lastch.'+id+'.'+set.n+'.'+q.n,q.ch.length);});
@@ -321,8 +321,11 @@ function qHTML(ex,set,q,run,reveal){
   if(q.g&&ex.groups&&ex.groups[q.g]){
     h+='<details class="passage" open><summary>ข้อความ/สถานการณ์ที่ใช้ร่วมกัน</summary>'+ex.groups[q.g].map(function(src){return '<img class="qimg" loading="lazy" src="'+esc(src)+'" alt="">';}).join('')+'</details>';
   }
-  if(q.pass)h+='<details class="passage" open><summary>ข้อความ/สถานการณ์ที่ใช้ร่วมกัน</summary><div class="paper ptext">'+q.pass+'</div></details>';
-  if(paper){
+  if(q.passimg)h+='<details class="passage" open><summary>ข้อความ/สถานการณ์ที่ใช้ร่วมกัน</summary><div class="paper" style="padding:8px"><img class="qimg" src="'+esc(q.passimg)+'" alt="ข้อความที่ใช้ร่วมกัน"></div></details>';
+  else if(q.pass)h+='<details class="passage" open><summary>ข้อความ/สถานการณ์ที่ใช้ร่วมกัน</summary><div class="paper ptext">'+q.pass+'</div></details>';
+  if(q.qimg){
+    h+='<div class="paper" style="padding:8px"><img class="qimg" src="'+esc(q.qimg)+'" alt="โจทย์ข้อ '+(q.dn||q.n)+'">'+(q.img||[]).map(function(src){return '<img class="qimg" src="'+esc(src)+'" alt="">';}).join('')+'</div><div class="zoomhint">🔍 แตะรูปเพื่อขยาย</div>'+(q.imgsrc?'<div class="src">รูปประกอบจาก: '+esc(q.imgsrc)+'</div>':'');
+  }else if(paper){
     h+='<div class="paper"><div class="qtext"><span class="qno">'+(q.dn||q.n)+'.</span>'+q.text+'</div>';
     if(q.fig)h+='<div class="figslot"></div>';
     if(q.img)h+=q.img.map(function(src){return '<img class="qimg" src="'+esc(src)+'" alt="">';}).join('');
@@ -335,7 +338,7 @@ function qHTML(ex,set,q,run,reveal){
   function tcls(k){var c='';if(String(a)===k)c+=' sel';if(reveal&&!isFree(q)){if(q.key.indexOf(k)>=0)c+=' right';else if(String(a)===k)c+=' wrong';}return c;}
   function mark(k){if(!reveal||isFree(q))return '';if(q.key.indexOf(k)>=0)return '<span class="mark">✔</span>';if(String(a)===k)return '<span class="mark">✘</span>';return '';}
   if(q.t==='mc'){
-    var opts=q.ch?q.ch:null, nopt=opts?opts.length:ex.nopt;
+    var opts=(q.ch&&!q.qimg)?q.ch:null, nopt=q.ch?q.ch.length:ex.nopt;
     h+='<div class="tiles'+(nopt%2?' five':'')+(reveal?' revealed':'')+'">';
     for(var i=0;i<nopt;i++){var k=String(i+1);
       h+=opts?'<button class="tile c'+(i%5)+tcls(k)+'" data-a="'+k+'"'+(reveal?' disabled':'')+'><span class="sh">'+k+')'+'</span><span class="tx">'+opts[i]+'</span>'+mark(k)+'</button>'
