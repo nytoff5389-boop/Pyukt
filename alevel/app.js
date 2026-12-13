@@ -125,7 +125,6 @@ function examPage(id){
     var h='<a href="#/y/'+ex.y+'" class="mut">← ทุกวิชา ปี 25'+esc(ex.y)+'</a><h1>'+sj.ic+' '+esc(sj.name)+' <span class="mut">A-Level 25'+esc(ex.y)+'</span></h1>';
     h+='<p class="mut">เวลาสอบจริง '+ex.time+' นาที · ที่มา: <a href="'+esc(ex.src.url)+'" target="_blank" rel="noopener">'+esc(ex.src.name)+'</a></p>';
     if(ex.note)h+='<div class="notice">'+ex.note+'</div>';
-    h+='<label class="shuf"><input type="checkbox" id="shuf"'+(shufOn()?' checked':'')+'> 🔀 สุ่มสลับลำดับข้อและตัวเลือก (ไม่ซ้ำกับรอบก่อน)</label>';
     h+='<div class="sets">';
     ex.sets.forEach(function(set){
       var tries=st.attempts.filter(function(a){return a.id===id&&a.set===set.n;});
@@ -137,7 +136,6 @@ function examPage(id){
     h+='</div>';
     h+='<a class="card learnbox" href="#/learn/'+ex.s+'" onclick="sessionStorage.setItem(\'alevel.learnback\',location.hash)">📚 <b>ปูเนื้อหาวิชานี้</b><span class="mut sm"> สรุปทุกบท + ลิงก์อ่านเพิ่ม + คลิปสอน</span></a>';
     $app.innerHTML=h;window.scrollTo(0,0);
-    document.getElementById('shuf').onchange=function(){try{localStorage.setItem('alevel.shuffle',this.checked?'1':'0');}catch(e){}};
   });});
 }
 
@@ -270,7 +268,7 @@ window.__mathify=mathify;
 var SHAPES=['▲','◆','●','■','★'];
 
 /* ---------- สุ่มลำดับข้อ/ตัวเลือก (ไม่ซ้ำรอบก่อน) ---------- */
-function shufOn(){try{return localStorage.getItem('alevel.shuffle')!=='0';}catch(e){return true;}}
+function shufOn(){return false;} /* ผู้ใช้ขอให้ข้อสอบเรียงตามเลขข้อเสมอ (ไม่สุ่ม) */
 function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function rangeN(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a;}
 function mkOrder(key,n){var last=null;try{last=localStorage.getItem(key);}catch(e){}
@@ -282,7 +280,7 @@ function newOrder(id,set){
   set.q.forEach(function(q){if(canShufCh(q))r.chp[q.n]=mkOrder('alevel.lastch.'+id+'.'+set.n+'.'+q.n,q.ch.length);});
   return r;}
 function viewSet(set,run){
-  if(!run||!run.order||run.order.length!==set.q.length)return set;
+  return set; /* เรียงตามต้นฉบับเสมอ แม้รอบเก่าที่เคยสุ่มไว้ */
   return {n:set.n,desc:set.desc,q:run.order.map(function(i,pos){
     var q=JSON.parse(JSON.stringify(set.q[i]));q.dn=pos+1;var p=run.chp&&run.chp[q.n];
     if(p&&q.ch&&p.length===q.ch.length){var ch=p.map(function(k){return q.ch[k];});q.key=q.key.map(function(k){return String(p.indexOf(+k-1)+1);});q.ch=ch;}
