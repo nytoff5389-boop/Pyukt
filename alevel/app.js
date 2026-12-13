@@ -138,7 +138,7 @@ function mathify(root,isMath){
         if(mm){inner=mm[1];end=j+1+mm[1].length;}
       }
       if(inner===null){out+=fr(s.slice(i,j+1));i=j+1;continue;}
-      out+=fr(s.slice(i,j))+'<span class="sqrt"><span class="rad">√</span><span class="rc">'+conv(inner)+'</span></span>';
+      out+=fr(s.slice(i,j))+'<span class="sqrt"><svg class="rad" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 12.5 L3 11 L6 19.3 L10 0.6"/></svg><span class="rc">'+conv(inner)+'</span></span>';
       i=end;
     }
     return out+fr(s.slice(i));
@@ -215,7 +215,7 @@ function qHTML(ex,set,q,run,reveal){
   if(reveal){
     h+='<div class="fb '+(isFree(q)?'free':(ok?'ok':'bad'))+'">'+(isFree(q)?'ℹ️ ข้อนี้ ทปอ. ให้คะแนนฟรี':(ok?'✅ ถูกต้อง!':'❌ ผิด'+(answered(q,a)?'':' (ไม่ได้ตอบ)')))+' <span class="k">เฉลย: '+keyText(q)+'</span></div>';
     var open=run.done||run.exp[q.n];
-    h+='<div class="exp"'+(open?'':' hidden')+' id="expbox"><h4>📘 เฉลยละเอียด</h4>'+(q.exp?q.exp:'<p class="mut">คำอธิบายข้อนี้กำลังเพิ่มเติม</p>')+'</div>';
+    h+='<div class="exp"'+(open?'':' hidden')+' id="expbox"><h4>เฉลยละเอียด</h4>'+(q.exp?q.exp:'<p class="mut">คำอธิบายข้อนี้กำลังเพิ่มเติม</p>')+'</div>';
   }
   return h;
 }
@@ -237,7 +237,7 @@ function renderRun(ex,set,run){
     h+='<div class="actions"><button class="btn" id="reveal">ดูเฉลย</button></div>';
   }
   $app.innerHTML=h;window.scrollTo(0,0);
-  $app.querySelectorAll('.paper,.tiles .tx,.exp,.fb .k').forEach(function(el){mathify(el,/^math/.test(ex.s)&&!el.classList.contains('exp'));});
+  $app.querySelectorAll('.paper,.tiles .tx,.exp,.fb .k').forEach(function(el){mathify(el,/^math/.test(ex.s));});
   function go(i){run.cur=i;setRun(run);if(run.done)location.hash='#/run/'+run.id+'/'+run.set+'/'+run.mode+'/'+i+'/r';else renderRun(ex,set,run);}
   function byId(i){return document.getElementById(i);}
   if(byId('prev'))byId('prev').onclick=function(){go(run.cur-1);};

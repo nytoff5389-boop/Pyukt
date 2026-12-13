@@ -142,3 +142,12 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .tiles.revealed .tile.right{opacity:1;background:#DCFCE7;border-color:#16A34A;outline:none}
 .tiles.revealed .tile.wrong{opacity:1;background:#FEE2E2;border-color:#DC2626;outline:none}
 .tile.sel{outline:none;border-color:#0F172A;background:#F1F5F9}
+/* v5: รากที่สองแบบเส้นต่อเนื่อง (SVG) */
+.sqrt{display:inline-flex;align-items:stretch;vertical-align:bottom;white-space:nowrap;margin:0 .05em}
+.sqrt .rad{width:.6em;height:auto;flex:none;fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke;overflow:visible}
+.sqrt .rc{border-top:1.3px solid currentColor;padding:.12em .1em 0 .08em;margin:0;line-height:1.2;display:inline-block}
+/* เฉลยแบบกระดาษ ทปอ. */
+.exp{background:#fff;color:#111;border:1px solid #CBD5E1;border-radius:6px;padding:14px 18px;font-family:Sarabun,'Times New Roman',serif;font-size:19px;line-height:1.75;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.exp ol{margin:0;padding-left:1.4em}.exp li{margin:.25em 0}
+@media (max-width:600px){.exp{font-size:17px;padding:12px 14px}}
+.exp h4{font-family:inherit;font-size:18px;border-bottom:1px solid #E2E8F0;padding-bottom:4px;margin:0 0 8px}
