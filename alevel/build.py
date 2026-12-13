@@ -19,6 +19,7 @@ for y in ('68','69'):
     keys=K[id]
     cpath=os.path.join(D,f'content/{id}.json')
     C=json.load(open(cpath)) if os.path.exists(cpath) else {}
+    if y=='68': C['sets']=[]  # ผู้ใช้กำหนด: ปี 68 มีเฉพาะชุดที่ 1 (ต้นฉบับ)
     exp=C.get('exp',{})
     groups={};gmap={}
     for k,v in crops.items():
