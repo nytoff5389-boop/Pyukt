@@ -239,3 +239,4 @@ html,body,.top,.paper,.tile,.exp,.btn.ghost,.card{transition:background-color .4
 .lchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .lchips .chip{border:1px solid var(--line,#CBD5E1);border-radius:999px;padding:4px 10px;font-size:.9em;text-decoration:none}
 table.vt{border-collapse:collapse;margin:8px 0}table.vt td,table.vt th{border:1px solid #444;padding:4px 10px;text-align:left}
+.xlinks{margin-top:10px;display:flex;flex-direction:column;gap:4px;font-size:14px}.xlinks a{color:#1a56c4}
