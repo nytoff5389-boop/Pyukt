@@ -45,7 +45,8 @@ class Paper:
         if os.path.exists(fp):
             sets = [x for x in json.load(open(fp)).get('sets', []) if x['n'] != n]
         sets.append({'n': n, 'desc': desc, 'q': s.q}); sets.sort(key=lambda x: x['n'])
-        out = {'exp': {}, 'sets': sets}
+        old = json.load(open(fp)) if os.path.exists(fp) else {}
+        out = {'exp': old.get('exp', {}), 'sets': sets}
         import patches
         out = patches.apply(s.pid, out)
         json.dump(out, open(fp, 'w'), ensure_ascii=False)

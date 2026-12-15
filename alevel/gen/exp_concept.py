@@ -7,7 +7,10 @@ from urllib.parse import quote_plus
 
 def links(yt, rd):
     h = '<div class="xlinks">'
-    if rd:
+    if rd and rd.startswith('wikt:'):
+        w = rd[5:]
+        h += f'<a href="https://en.wiktionary.org/w/index.php?search={quote_plus(w)}" target="_blank" rel="noopener">🔗 พจนานุกรม: {w} (Wiktionary)</a>'
+    elif rd:
         lang = 'th' if re.search('[ก-๙]', rd) else 'en'
         h += f'<a href="https://{lang}.wikipedia.org/w/index.php?search={quote_plus(rd)}" target="_blank" rel="noopener">🔗 อ่านเพิ่ม: {rd}</a>'
     if yt:

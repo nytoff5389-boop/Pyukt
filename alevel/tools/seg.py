@@ -1,14 +1,19 @@
 import json,sys,re
 # seg.py lines.json -> prints segmentation json
 P=json.load(open(sys.argv[1]))
+# ภาษาจีนใช้จุดเต็มความกว้าง '．' และมีฉบับตัวเต็มต่อท้าย: argv[2] = หน้าที่เริ่มส่วนที่ไม่ใช้ (ไม่บังคับ)
+for _p in P:
+    for _l in _p['lines']: _l['t']=_l['t'].replace('．','. ')
+QEND=int(sys.argv[2]) if len(sys.argv)>2 else None
 HDR=re.compile(r'(รหัสวิชา|หน้าที|^วัน.*พ\.ศ|^เวลา\s*\d|^\d+\s*$)')
 QRE=re.compile(r'^(?:ข้\s*อ\s*ที\S?\s*(\d{1,2})\b|(\d{1,2})\s*\.(?!\d))')
-GRE=re.compile(r'(Items?\s*(\d+)\s*[-–]\s*(\d+)|ข้\s*อ\s*(?:ที\S?\s*)?(\d+)\s*[-–]\s*(\d+)|ข้\s*อ\s*(?:ที\S?\s*)?(\d+)\s*(?:และ|ถึง)\s*(?:ข้\s*อ\s*(?:ที\S?\s*)?)?(\d+))')
+GRE=re.compile(r'(^(\d+)\s*[-–]\s*(\d+)\.?(?:\s|$)|Items?\s*(\d+)\s*[-–]\s*(\d+)|ข้\s*อ\s*(?:ที\S?\s*)?(\d+)\s*[-–]\s*(\d+)|ข้\s*อ\s*(?:ที\S?\s*)?(\d+)\s*(?:และ|ถึง)\s*(?:ข้\s*อ\s*(?:ที\S?\s*)?)?(\d+))')
 # find answer page
 ans=None
 for i,p in enumerate(P):
     if any(re.match(r'^Problem(\s+Set.*)?$',l['t'].strip()) for l in p['lines']): ans=i;break
 end=ans if ans is not None else len(P)
+if QEND: end=min(end,QEND)
 start=0
 for i,p in enumerate(P[:end]):
     if any('รหัสวิชา' in l['t'] and l['y']<50 for l in p['lines']) and any(re.search(r'พ\.ศ',l['t']) and l['y']<75 for l in p['lines']): start=i;break
