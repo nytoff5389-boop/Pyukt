@@ -10,7 +10,8 @@ var SUBJ=[
   {s:'bio',name:'ชีววิทยา',ic:'🧬',code:'66'},
   {s:'soc',name:'สังคมศึกษา',ic:'🏛️',code:'70'},
   {s:'thai',name:'ภาษาไทย',ic:'📖',code:'81'},
-  {s:'eng',name:'ภาษาอังกฤษ',ic:'🔤',code:'82'}
+  {s:'eng',name:'ภาษาอังกฤษ',ic:'🔤',code:'82'},
+  {s:'chn',name:'ภาษาจีน',ic:'🀄',code:'87'}
 ];
 var YEARS=[{y:'69',label:'ปี 2569 (สอบ มี.ค. 2026)'},{y:'68',label:'ปี 2568 (สอบ มี.ค. 2025)'}];
 var LS='alevel.v1', RUN='alevel.run';

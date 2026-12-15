@@ -4,7 +4,7 @@
 import json,os,re,glob,hashlib
 D=os.path.dirname(os.path.abspath(__file__))
 K=json.load(open(os.path.join(D,'keys.json')))
-NAMES={'math1':'คณิตศาสตร์ประยุกต์ 1','math2':'คณิตศาสตร์ประยุกต์ 2','sci':'วิทยาศาสตร์ประยุกต์','phy':'ฟิสิกส์','chem':'เคมี','bio':'ชีววิทยา','soc':'สังคมศึกษา','thai':'ภาษาไทย','eng':'ภาษาอังกฤษ'}
+NAMES={'math1':'คณิตศาสตร์ประยุกต์ 1','math2':'คณิตศาสตร์ประยุกต์ 2','sci':'วิทยาศาสตร์ประยุกต์','phy':'ฟิสิกส์','chem':'เคมี','bio':'ชีววิทยา','soc':'สังคมศึกษา','thai':'ภาษาไทย','eng':'ภาษาอังกฤษ','chn':'ภาษาจีน'}
 def parse_key(v):
     v=v.strip()
     if v=='FREE': return None,'FREE'
@@ -46,7 +46,7 @@ for y in ('68','69'):
     for st in C.get('sets',[]): sets.append(st)
     src={'name':f'ข้อสอบ A-Level 25{y} วิชา{NAMES[s]} พร้อมเฉลย (ทปอ. / mytcas.com)',
          'url':f'https://assets.mytcas.com/69/answer/tcas69-{s}-a-level.pdf' if y=='69' else 'https://www.mytcas.com/'}
-    out={'id':id,'y':y,'s':s,'name':NAMES[s],'time':90,'nopt':4 if s=='eng' else 5,'src':src,'groups':groups,'sets':sets}
+    out={'id':id,'y':y,'s':s,'name':NAMES[s],'time':90,'nopt':4 if s in ('eng','chn') else 5,'src':src,'groups':groups,'sets':sets}
     if s=='chem': out['pt']=f'img/{y}/chem/periodic.webp'
     if C.get('note'): out['note']=C['note']
     txt=json.dumps(out,ensure_ascii=False,separators=(',',':'))
