@@ -1,7 +1,7 @@
 // PayapA+ · หน้าผิวหนังและเนื้อเยื่อ (บทที่ 2) — รูปประกอบ (จากสไลด์ + Wikimedia Commons) ซูมด้วยสองนิ้ว + แผงข้อมูล + สไลด์
-import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1796621557';
-import { IMGS } from './skin_imgs.js?v=1796621557';
-import { MOVES, moveName, moveSub } from './pose.js?v=1796621557';
+import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1797429567';
+import { IMGS } from './skin_imgs.js?v=1797429567';
+import { MOVES, moveName, moveSub } from './pose.js?v=1797429567';
 if (window.HN_SPLASH) window.HN_SPLASH.step(60);   // โหลดข้อมูลเสร็จแล้ว
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

@@ -1,0 +1,185 @@
+// PayapA+ · ข้อมูลหน้าสมอง (บทที่ 5 The Nervous I) — Brodmann areas, กลีบสมอง, คำศัพท์ชีทแล็บ
+// เนื้อหาหลักจากโน้ตในห้องเรียน (5.7 Functional areas) + ตำรามาตรฐาน (Purves Neuroscience, Kandel Principles of Neural Science)
+
+// key = ค่าใน meta.order ของภาพ label map (brain/meta.json)
+export const AREAS = {
+  '4': {
+    ba: '4', name: 'Primary motor cortex', th: 'เขตสั่งการหลัก (สั่งการกล้ามเนื้อ)', c: '#e5392f',
+    lobe: 'Frontal lobe', where: 'Precentral gyrus — อยู่หน้าร่อง central sulcus',
+    fn: ['สั่งการกล้ามเนื้อลาย (skeletal muscle) ของร่างกาย<b>ซีกตรงข้าม</b> (contralateral) เพราะใยประสาท corticospinal tract ไขว้ข้ามที่ pyramidal decussation ใน medulla oblongata',
+      'จัดเรียงตาม motor homunculus: เท้าและขาอยู่ด้านใน (medial, paracentral lobule) ส่วนมือ ใบหน้า และลิ้นอยู่ด้านข้าง (lateral) — มือ หน้า และลิ้นใช้พื้นที่มากเพราะต้องขยับละเอียด'],
+    ex: ['ตั้งใจหยิบปากกาด้วยมือขวา → BA4 ของซีก<b>ซ้าย</b>ส่งคำสั่งลงไปที่ไขสันหลังให้กล้ามเนื้อมือขวาหด'],
+    lesion: ['อัมพาตครึ่งซีก (hemiplegia) หรืออ่อนแรงครึ่งซีก (hemiparesis) ของ<b>ซีกตรงข้าม</b> เช่น สมองซีกขวาเสียหาย → แขนและขาซ้ายอ่อนแรง',
+      'ตัวอย่างจริง: stroke ที่ middle cerebral artery ซ้าย → แขนและหน้าขวาอ่อนแรงมากกว่าขา (เพราะบริเวณมือและหน้าอยู่ด้าน lateral)'],
+    exam: 'Primary motor cortex (area 4)',
+  },
+  '312': {
+    ba: '3, 1, 2', name: 'Primary somatosensory cortex', th: 'เขตรับความรู้สึกทั่วร่างกายหลัก', c: '#2f7de1',
+    lobe: 'Parietal lobe', where: 'Postcentral gyrus — อยู่หลังร่อง central sulcus',
+    fn: ['รับความรู้สึกทางกายของร่างกาย<b>ซีกตรงข้าม</b>: สัมผัส แรงกด ความเจ็บปวด ร้อน เย็น และตำแหน่งของข้อต่อ (proprioception)',
+      'สัญญาณผ่านมาทาง thalamus (VPL รับจากร่างกาย, VPM รับจากใบหน้า) แล้วจัดเรียงตาม sensory homunculus เหมือน BA4'],
+    ex: ['เข็มตำนิ้วมือซ้าย → BA3,1,2 ของซีก<b>ขวา</b>รับรู้ว่าเจ็บและเจ็บตรงไหน', 'หลับตาแล้วจับเหรียญในกระเป๋า ก็รู้ว่าเป็นเหรียญ (ร่วมกับ BA5, 7 ซึ่งเป็น association)'],
+    lesion: ['ชา (numbness) หรือสูญเสียความรู้สึกของร่างกายซีกตรงข้าม', 'บอกตำแหน่งที่ถูกสัมผัสไม่ได้ และหยิบของโดยไม่มองได้ลำบาก'],
+    exam: 'Primary somatosensory cortex (area 3, 1, 2)',
+  },
+  '41': {
+    ba: '41', name: 'Primary auditory cortex', th: 'เขตรับเสียงหลัก (การได้ยิน)', c: '#12b5c3', approx: 1,
+    lobe: 'Temporal lobe', where: "Transverse temporal gyrus (Heschl's gyrus) — ด้านบนของ superior temporal gyrus ซ่อนอยู่ในร่อง lateral fissure (อยู่ใต้ lateral fissure)",
+    fn: ['รับรู้เสียง (ความถี่ ความดัง) จากหู — สัญญาณผ่าน medial geniculate body ของ thalamus',
+      'จัดเรียงตามความถี่เสียง (tonotopic) และรับเสียงจาก<b>หูทั้งสองข้าง</b>'],
+    ex: ['ได้ยินว่ามีเสียง "ติ๊ง" ดังขึ้น (ยังไม่รู้ว่าเป็นเสียงอะไร ส่วนนี้เป็นงานของ 42 และ 22)'],
+    lesion: ['เสียหายข้างเดียว → ยังได้ยินอยู่ เพราะแต่ละข้างรับเสียงจากหูทั้งสองข้าง แต่บอกทิศทางของเสียงได้แย่ลง', 'เสียหายทั้งสองข้าง → cortical deafness (หูปกติแต่ไม่รับรู้เสียง)'],
+    exam: 'Primary auditory cortex (area 41)',
+  },
+  '42': {
+    ba: '42', name: 'Auditory association area', th: 'เขตแปลความหมายเสียง (ครูแยกไว้ ต่างจาก 41)', c: '#7cd4de', approx: 1,
+    lobe: 'Temporal lobe', where: 'ล้อมรอบ BA41 ทางด้านข้างและด้านหลัง บน superior temporal gyrus ส่วนใหญ่อยู่ในร่อง lateral fissure',
+    fn: ['Association area ช่วยแปลว่าเสียงที่ได้ยินคือเสียงอะไร (ส่วน Primary = รับรู้โดยตรง, Association = ช่วยแปลความ)'],
+    ex: ['ได้ยินเสียง "ติ๊ง" แล้วรู้ว่าเป็นเสียงแจ้งเตือน LINE ไม่ใช่เสียงไมโครเวฟ'],
+    lesion: ['ได้ยินแต่จำแนกเสียงไม่ได้ (auditory agnosia)'],
+    exam: 'Auditory association area (area 42)',
+  },
+  '17': {
+    ba: '17', name: 'Primary visual cortex', th: 'เขตรับภาพหลัก (การมองเห็น)', c: '#e84f9f',
+    lobe: 'Occipital lobe', where: 'สองฝั่งของร่อง calcarine sulcus ด้านใน (medial) ของ occipital lobe ส่วนใหญ่มองไม่เห็นจากด้านข้าง → ดูภาพด้าน medial',
+    fn: ['รับภาพจากตา ผ่าน lateral geniculate nucleus ของ thalamus (optic radiation)',
+      'ซีกหนึ่งรับ<b>ลานสายตาซีกตรงข้าม</b> เช่น BA17 ซ้ายรับภาพจากลานสายตาด้านขวาของตาทั้งสองข้าง'],
+    ex: ['มองเห็นรูปร่าง ขอบ และสีของวัตถุ เป็นภาพดิบ (แปลความหมายต่อที่ association areas 18, 19 และ Wernicke)'],
+    lesion: ['ลานสายตาฝั่งตรงข้ามหายไปครึ่งหนึ่ง (contralateral homonymous hemianopia) เช่น stroke ที่ posterior cerebral artery ขวา → มองไม่เห็นด้านซ้าย มักเหลือจุดกลาง (macular sparing)', 'เสียหายทั้งสองข้าง → cortical blindness'],
+    exam: 'Primary visual cortex (area 17)',
+  },
+  '22': {
+    ba: '22', name: "Wernicke's area", th: 'เขตเข้าใจความหมาย (sensory speech area)', c: '#2fae4e',
+    lobe: 'Temporal lobe', where: 'ส่วนหลังของ superior temporal gyrus ตรงปลายร่อง lateral fissure (ส่วนใหญ่อยู่ในซีกซ้าย)',
+    fn: ['แปลความหมายของข้อมูลจาก 41 (เสียง), 17 (ภาพ) และความรู้สึก (3,1,2) ทำให้เข้าใจภาษาและสิ่งที่รับรู้', 'ส่งใยประสาท (arcuate fasciculus) ไปที่ Broca\'s area เพื่อโต้ตอบ'],
+    ex: ['เห็นเพื่อนหน้าบึ้งหรือยิ้ม แล้วเข้าใจว่าโกรธหรือดีใจ', 'โดนตีแล้วรู้ว่าเจ็บ และรู้ว่าอะไรร้อน อะไรเย็น', 'ได้ยินคำว่า "แมว" แล้วเข้าใจว่าหมายถึงสัตว์ชนิดหนึ่ง'],
+    lesion: ["Wernicke's aphasia (receptive / fluent aphasia): พูดคล่องแต่ไม่มีความหมาย ใช้คำผิดหรือสร้างคำใหม่ และไม่เข้าใจคำพูดของคนอื่น"],
+    exam: "Wernicke's area (area 22) · ครูรวม 39, 40 ด้วย",
+  },
+  '39': {
+    ba: '39', name: "Angular gyrus (Wernicke's area ตามที่ครูรวม)", th: 'เชื่อมภาพกับภาษา (อ่าน–เขียน)', c: '#0f8f7a',
+    lobe: 'Parietal lobe', where: 'Angular gyrus — โค้งรอบปลายร่อง superior temporal sulcus ต่อจาก 40 ไปทางด้านหลัง',
+    fn: ['ส่วนหนึ่งของ Wernicke\'s area ตามโน้ตของครู ช่วยแปลงตัวอักษรที่เห็น (จาก 17) เป็นเสียงและความหมาย ใช้ในการอ่าน การเขียน และการคิดเลข'],
+    ex: ['อ่านคำว่า "หมา" แล้วนึกเสียงและภาพหมาออก'],
+    lesion: ['อ่านไม่ได้ (alexia) และเขียนไม่ได้ (agraphia)', 'Gerstmann syndrome (ซีกซ้าย): คิดเลขไม่ได้ เขียนไม่ได้ สับสนซ้าย–ขวา และบอกชื่อนิ้วไม่ได้'],
+    exam: 'Area 39 (angular gyrus) — ส่วนหนึ่งของ Wernicke\'s area',
+  },
+  '40': {
+    ba: '40', name: "Supramarginal gyrus (Wernicke's area ตามที่ครูรวม)", th: 'เชื่อมความรู้สึกกับภาษา', c: '#8bc53f',
+    lobe: 'Parietal lobe', where: 'Supramarginal gyrus — โค้งรอบปลายร่อง lateral fissure อยู่หลัง postcentral gyrus',
+    fn: ['ส่วนหนึ่งของ Wernicke\'s area ตามโน้ตของครู ช่วยตีความความรู้สึกทางกายร่วมกับภาษา เกี่ยวกับความจำเสียงของคำ (phonological) และการรับรู้ท่าทางของร่างกาย'],
+    ex: ['หลับตาแล้วมีคนเขียนตัวอักษรบนฝ่ามือ ก็บอกได้ว่าเป็นตัวอะไร'],
+    lesion: ['ทำท่าทางตามคำสั่งไม่ได้ทั้งที่กล้ามเนื้อปกติ (ideomotor apraxia)', 'ทวนคำพูดลำบาก (conduction aphasia) เมื่อเสียหายร่วมกับ arcuate fasciculus'],
+    exam: 'Area 40 (supramarginal gyrus) — ส่วนหนึ่งของ Wernicke\'s area',
+  },
+  '44': {
+    ba: '44', name: "Broca's area — pars opercularis", th: 'เขตสั่งการพูด (motor speech area)', c: '#f08a1c',
+    lobe: 'Frontal lobe', where: 'Pars opercularis ของ inferior frontal gyrus อยู่ใกล้ lateral fissure หน้าส่วนล่างของ BA4 (ส่วนใหญ่อยู่ในซีกซ้าย)',
+    fn: ['วางแผนการพูดและการสื่อสารออกไป สั่งงานผ่าน motor cortex (BA4) ไปที่ลิ้น เส้นเสียง และใบหน้า รวมถึงท่าทางประกอบ'],
+    ex: ['เข้าใจคำถามแล้ว (Wernicke) จึงส่งต่อให้ Broca เรียบเรียงคำตอบและสั่งปาก ลิ้น และกล่องเสียงให้พูดออกมา'],
+    lesion: ["Broca's aphasia (expressive / non-fluent aphasia): เข้าใจคำพูดดี แต่พูดไม่คล่อง พูดเป็นคำ ๆ (telegraphic speech)",
+      'กรณีศึกษาจริง: Paul Broca (ค.ศ. 1861) ศึกษาผู้ป่วยชื่อ Leborgne ที่พูดได้แค่คำว่า "tan" จึงได้ชื่อเล่นว่า "Tan" พอผ่าสมองพบรอยโรคที่ inferior frontal gyrus ซ้าย'],
+    exam: "Broca's area (area 44, 45)",
+  },
+  '45': {
+    ba: '45', name: "Broca's area — pars triangularis", th: 'เขตสั่งการพูด (motor speech area)', c: '#f5c518',
+    lobe: 'Frontal lobe', where: 'Pars triangularis ของ inferior frontal gyrus อยู่หน้า 44',
+    fn: ['ส่วนหน้าของ Broca\'s area เลือกคำและความหมายที่จะพูด (semantic) ส่วน 44 เน้นเรียงเสียงและไวยากรณ์'],
+    ex: ['นึกคำที่เหมาะสมก่อนพูด เช่น เลือกจะพูดว่า "รับประทาน" หรือ "กิน" ให้เหมาะกับคนฟัง'],
+    lesion: ["รวมอยู่ในกลุ่มอาการ Broca's aphasia (ดู 44)"],
+    exam: "Broca's area (area 44, 45)",
+  },
+  '43': {
+    ba: '43', name: 'Primary gustatory cortex', th: 'เขตรับรส', c: '#b5651d', approx: 1,
+    lobe: 'Insular lobe / operculum', where: 'ส่วนล่างสุดของ pre- และ postcentral gyrus ติด lateral fissure ต่อลึกเข้าไปถึง insula (insular lobe) อยู่ลึกใต้ Broca\'s area',
+    fn: ['รับรสชาติ (เปรี้ยว หวาน เค็ม ขม อูมามิ) ผ่าน VPM ของ thalamus', 'ส่วน<b>กลิ่น</b>อยู่ที่ temporal lobe (primary olfactory cortex บริเวณ uncus และ piriform cortex)'],
+    ex: ['กินมะนาวแล้วรู้ว่าเปรี้ยว', 'เป็นหวัดคัดจมูกแล้วกินอะไรก็จืด เพราะ "flavor" ที่รู้สึกได้เกิดจากรสรวมกับกลิ่น'],
+    lesion: ['รับรสได้ลดลง (hypogeusia) หรือรับรสผิดเพี้ยน'],
+    exam: 'Primary gustatory cortex (area 43)',
+  },
+  '9': {
+    ba: '9', name: 'Prefrontal cortex — dorsolateral', th: 'สมองส่วนหน้าสุด: วางแผน ตัดสินใจ', c: '#8e44ad',
+    lobe: 'Frontal lobe', where: 'ด้านบน–ข้างของกลีบหน้า (dorsolateral prefrontal cortex ร่วมกับ BA46)',
+    fn: ['Working memory, การวางแผน, การแก้ปัญหา, การคิดยืดหยุ่น (executive function)'],
+    ex: ['วางแผนอ่านหนังสือก่อนสอบ 5 วิชา ว่าจะอ่านวิชาไหนก่อน'],
+    lesion: ['วางแผนและจัดลำดับงานไม่ได้ ทำอะไรซ้ำ ๆ เปลี่ยนวิธีคิดไม่ได้ (perseveration)'],
+    exam: 'Prefrontal cortex (area 9, 10, 11)',
+  },
+  '10': {
+    ba: '10', name: 'Prefrontal cortex — frontopolar', th: 'ขั้วหน้าสุดของสมอง', c: '#b07cd8',
+    lobe: 'Frontal lobe', where: 'ขั้วหน้าสุดของกลีบหน้า (frontal pole) อยู่หลังหน้าผาก',
+    fn: ['คิดซับซ้อนหลายขั้น ทำหลายงานสลับกัน วางกลยุทธ์และเป้าหมายระยะยาว'],
+    ex: ['ทำการบ้านค้างไว้ไปรับโทรศัพท์ แล้วกลับมาทำต่อจากจุดเดิมได้'],
+    lesion: ['จัดการหลายงานพร้อมกันไม่ได้ ตั้งเป้าหมายระยะยาวลำบาก'],
+    exam: 'Prefrontal cortex (area 9, 10, 11)',
+  },
+  '11': {
+    ba: '11', name: 'Prefrontal cortex — orbitofrontal', th: 'สมองส่วนหน้าเหนือเบ้าตา: อารมณ์ การยับยั้ง', c: '#5b2c83',
+    lobe: 'Frontal lobe', where: 'ด้านล่างของกลีบหน้า เหนือเบ้าตา (orbitofrontal cortex) มองจากด้านข้างเห็นแค่ขอบล่าง',
+    fn: ['ควบคุมอารมณ์ ยับยั้งพฤติกรรม (inhibition) ตัดสินใจเรื่องรางวัลและความเสี่ยง และกำหนดบุคลิกภาพ'],
+    ex: ['อยากเล่นเกมต่อ แต่หยุดไว้ก่อนเพราะพรุ่งนี้มีสอบ'],
+    lesion: ['บุคลิกภาพเปลี่ยน ขาดการยับยั้ง หุนหันพลันแล่น',
+      'กรณีศึกษาจริง: Phineas Gage (ค.ศ. 1848) เหล็กยาวทะลุกลีบหน้าเหนือเบ้าตา รอดชีวิต แต่บุคลิกเปลี่ยนจากสุขุมเป็นหยาบคายและวางแผนไม่ได้ จนคนรอบตัวพูดว่า "no longer Gage"'],
+    exam: 'Prefrontal cortex (area 9, 10, 11)',
+  },
+};
+
+export const LOBES = {
+  frontal: { name: 'Frontal lobe', th: 'กลีบหน้า', c: '#3d7fe0', where: 'หน้าต่อ central sulcus และเหนือ lateral fissure', fn: ['สั่งการกล้ามเนื้อ (BA4)', 'พูด (Broca 44, 45)', 'คิด วางแผน ตัดสินใจ บุคลิกภาพ (prefrontal 9, 10, 11)'] },
+  parietal: { name: 'Parietal lobe', th: 'กลีบข้าง', c: '#f08f7c', where: 'หลัง central sulcus ไปจนถึง parieto-occipital sulcus', fn: ['รับความรู้สึกทางกาย (BA3,1,2)', 'รับรู้ตำแหน่งและพื้นที่ (spatial)', 'อ่าน–เขียน (39, 40)'] },
+  temporal: { name: 'Temporal lobe', th: 'กลีบขมับ', c: '#4fa35a', where: 'ใต้ lateral fissure', fn: ['การได้ยิน (41, 42)', 'เข้าใจภาษา (Wernicke 22)', 'ความจำ (hippocampus ด้านใน)', 'ดมกลิ่น (primary olfactory cortex)'] },
+  occipital: { name: 'Occipital lobe', th: 'กลีบท้ายทอย', c: '#9a6bb8', where: 'ด้านหลังสุด หลัง parieto-occipital sulcus', fn: ['การมองเห็น (primary visual 17 และ visual association 18, 19)'] },
+};
+
+// คำศัพท์จากชีทแล็บ (ภาพที่ 1–4)
+export const TERMS = [
+  ['ภาพที่ 1–2 · ด้าน lateral', [
+    ['Frontal lobe', 'กลีบหน้า', 'หน้าต่อ central sulcus: สั่งการ พูด คิด และวางแผน'],
+    ['Central sulcus', 'ร่องกลาง', 'แบ่ง frontal lobe ออกจาก parietal lobe: หน้าร่องคือ precentral gyrus (BA4) หลังร่องคือ postcentral gyrus (BA3,1,2)'],
+    ['Parietal lobe', 'กลีบข้าง', 'รับความรู้สึกทางกาย'],
+    ['Occipital lobe', 'กลีบท้ายทอย', 'การมองเห็น (BA17)'],
+    ['Cerebellum', 'สมองน้อย', 'ทรงตัวและประสานการเคลื่อนไหวให้ราบรื่น (coordination)'],
+    ['Temporal lobe', 'กลีบขมับ', 'การได้ยิน ภาษา ความจำ และกลิ่น'],
+    ['Lateral fissure (Sylvian fissure)', 'ร่องข้าง', 'แบ่ง temporal lobe ออกจาก frontal และ parietal lobe ถ่างร่องนี้ออกจะเห็น insula'],
+    ['Precentral gyrus', 'รอยนูนหน้าร่องกลาง', 'Primary motor cortex (BA4)'],
+    ['Postcentral gyrus', 'รอยนูนหลังร่องกลาง', 'Primary somatosensory cortex (BA3,1,2)'],
+    ['Olfactory bulb', 'ปุ่มรับกลิ่น', 'รับสัญญาณกลิ่นจาก olfactory nerve (CN I) อยู่ใต้กลีบหน้า'],
+  ]],
+  ['ภาพที่ 3 · ผ่าซีก (midsagittal)', [
+    ['Corpus callosum', 'คอร์ปัส แคลโลซัม', 'มัดใยประสาทขนาดใหญ่ที่เชื่อมสมองซีกซ้ายกับซีกขวา'],
+    ['Thalamus', 'ทาลามัส', 'สถานีถ่ายทอดสัญญาณรับความรู้สึกทุกชนิดไปยัง cortex (ยกเว้นกลิ่น)'],
+    ['Hypothalamus', 'ไฮโปทาลามัส', 'รักษาสมดุลของร่างกาย (homeostasis): อุณหภูมิ หิว กระหาย การนอน และควบคุมต่อมใต้สมอง (pituitary)'],
+    ['Midbrain', 'สมองส่วนกลาง', 'รีเฟล็กซ์ของตาต่อภาพและหูต่อเสียง การกลอกตา และมี substantia nigra'],
+    ['Fourth ventricle', 'โพรงสมองที่ 4', 'โพรงระหว่าง pons/medulla กับ cerebellum ส่ง CSF ต่อลงไปช่อง subarachnoid'],
+    ['Cerebellum', 'สมองน้อย', 'ด้านตัดเห็นลายกิ่งไม้ (arbor vitae)'],
+    ['Medulla oblongata', 'เมดัลลา ออบลองกาตา', 'ศูนย์ควบคุมการหายใจ การเต้นของหัวใจ ความดันเลือด กลืน ไอ และอาเจียน'],
+    ['Pons', 'พอนส์', 'สะพานส่งสัญญาณระหว่าง cerebrum กับ cerebellum และช่วยคุมจังหวะการหายใจ'],
+    ['Cerebral aqueduct', 'ท่อน้ำในสมองส่วนกลาง', 'ท่อใน midbrain เชื่อม third ventricle ไปยัง fourth ventricle (aqueduct of Sylvius) ถ้าตีบ → hydrocephalus'],
+  ]],
+  ['ภาพที่ 4 · ระบบโพรงสมอง', [
+    ['Lateral ventricle', 'โพรงสมองด้านข้าง', 'โพรงในสมองซีกละ 1 อัน มี choroid plexus สร้าง CSF'],
+    ['Corpus callosum', 'คอร์ปัส แคลโลซัม', 'เป็นหลังคาของ lateral ventricle'],
+    ['Fourth ventricle', 'โพรงสมองที่ 4', 'ทางไหลของ CSF: lateral ventricle → interventricular foramen → third ventricle → cerebral aqueduct → fourth ventricle → subarachnoid space'],
+  ]],
+];
+
+// หัวข้อ (สารบัญซ้าย) · areas = แอเรียที่ย้อมสี · gal = กลุ่มรูปใน brain/gal.json
+export const GROUPS = [
+  { id: 'ba', t: 'Brodmann areas', s: 'แผนที่หน้าที่ของเปลือกสมอง' },
+  { id: 'lb', t: 'กลีบสมอง & แล็บ', s: 'บทที่ 5 The Nervous I' },
+];
+export const TOPICS = [
+  { id: 'all', g: 'ba', t: 'ภาพรวม Brodmann areas', s: 'ย้อมสีครบทุกแอเรียที่ต้องรู้', areas: ['4', '312', '41', '42', '17', '22', '39', '40', '44', '45', '43', '9', '10', '11'], gal: ['map'] },
+  { id: 'motor', g: 'ba', t: 'Primary motor cortex', s: 'Area 4 · precentral gyrus', areas: ['4'], gal: ['4'] },
+  { id: 'soma', g: 'ba', t: 'Primary somatosensory cortex', s: 'Area 3, 1, 2 · postcentral gyrus', areas: ['312'], gal: ['312'] },
+  { id: 'aud', g: 'ba', t: 'Primary auditory cortex', s: 'Area 41 · ในร่อง lateral fissure', areas: ['41'], gal: ['41'] },
+  { id: 'aud2', g: 'ba', t: 'Auditory association area', s: 'Area 42 · ล้อมรอบ 41', areas: ['42'], gal: ['42'] },
+  { id: 'vis', g: 'ba', t: 'Primary visual cortex', s: 'Area 17 · occipital lobe', areas: ['17'], gal: ['17'] },
+  { id: 'wer', g: 'ba', t: "Wernicke's area", s: 'Area 22 (+39, 40) · sensory speech', areas: ['22', '39', '40'], gal: ['22', '39', '40'] },
+  { id: 'bro', g: 'ba', t: "Broca's area", s: 'Area 44, 45 · motor speech', areas: ['44', '45'], gal: ['44', '45'] },
+  { id: 'gus', g: 'ba', t: 'Primary gustatory cortex', s: 'Area 43 · insula / operculum', areas: ['43'], gal: ['43'] },
+  { id: 'pfc', g: 'ba', t: 'Prefrontal cortex', s: 'Area 9, 10, 11 · หน้าสุด', areas: ['9', '10', '11'], gal: ['9', '10', '11'] },
+  { id: 'lobes', g: 'lb', t: 'กลีบสมอง (Lobes)', s: 'Frontal · Parietal · Temporal · Occipital', lobes: 1, gal: ['frontal', 'parietal', 'temporal', 'occipital', 'limbic'] },
+  { id: 'lab', g: 'lb', t: 'ชีทแล็บบทที่ 5', s: 'ภาพที่ 1–4 · คำศัพท์ที่ต้องชี้ได้', gal: ['lab'] },
+  { id: 'map', g: 'lb', t: 'แผนที่ Brodmann (Gray)', s: 'ครบ 52 แอเรีย', gal: ['map'] },
+];
