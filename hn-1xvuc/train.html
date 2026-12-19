@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<title>PayapA+ · ฝึกจำกระดูก</title>
+<script>/* โทนฉากหลังของเวที: สว่าง (เทาอ่อน) หรือ มืด (ดำ) จำค่าไว้ในเครื่อง */
+try { if (localStorage.getItem('pa-bg') === 'dark') document.documentElement.classList.add('bg-dark'); } catch (e) { }</script>
+<style>:root{--stg:#d6d8db;--stg-tx:#4a4d52}html.bg-dark{--stg:#000;--stg-tx:#a1a1a6}</style>
+<script>/* หน้าโหลดแสดงครั้งเดียวต่อการเปิดแท็บ: โหลดเสร็จแล้ว รีเฟรช/สลับหน้า/แอปถูกโหลดใหม่ จะไม่ขึ้นหน้าโหลดอีก
+   และกลับไปหน้าที่ค้างไว้ (sessionStorage อยู่จนกว่าจะปัดปิดแท็บ) · เปิดแท็บใหม่ = เริ่มที่ท่ามาตรฐาน (หน้าแรก) */
+(function () { var S = null; try { S = window.sessionStorage; S.getItem('x'); } catch (e) { S = null; }
+  var seen = !!(S && S.getItem('pa-seen') === '1'); window.HN_FRESH = !seen;
+  if (seen) document.documentElement.classList.add('nosplash');
+  else { if (location.hash) history.replaceState(null, '', location.pathname + location.search); try { S && S.removeItem('pa-mode'); } catch (e) { } }
+  window.HN_SEEN = function () { try { S && S.setItem('pa-seen', '1'); } catch (e) { } };
+})();</script>
+<style>.nosplash #loading{display:none!important}</style>
+<script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
+window.HN_BUILD='1797699289';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--s1:#0d0d0f;--s2:#151518;--s3:#1d1d21;--line:#26262b;--line2:#34343a;
+  --tx:#ececee;--tx2:#a2a2aa;--tx3:#6e6e76;--ac:#ff9000;--ac2:rgba(255,144,0,.15);--ax:#4aa3ff;--ap:#ff6b6b;
+  --hd:130px;--nav:264px;--pn:372px;--r:10px;
+  --f:"Inter","IBM Plex Sans Thai",-apple-system,"Sukhumvit Set",system-ui,sans-serif;
+  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);
+}
+*{box-sizing:border-box}
+/* ---------- โลโก้ PayapA+ ---------- */
+.logo{display:inline-flex;align-items:center;gap:.1em;font:800 58px/1 Inter,sans-serif;letter-spacing:-.035em;white-space:nowrap}
+.logo .l1{color:#fff}.logo .l2{background:var(--ac);color:#000;border-radius:.13em;padding:.03em .15em .09em}
+/* ---------- หน้ารหัสผ่าน ---------- */
+#lock{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;padding:calc(9vh + var(--st)) 24px 24px;touch-action:none;overflow:auto}
+#lock[hidden]{display:none}
+#lock.out{animation:lkout .35s forwards}@keyframes lkout{to{opacity:0}}
+.lk-card{width:min(360px,100%);text-align:left}
+.lk-card .logo{font-size:22px;display:flex;justify-content:center;margin-bottom:22px}
+.lk-card h1{margin:0 0 30px;text-align:center;font:300 clamp(52px,12vw,68px)/1.05 Inter,sans-serif;letter-spacing:-.01em;color:#fff}
+.lk-f{display:block}
+.lk-f span{display:block;color:var(--ac);font-size:13px;font-weight:500;margin-bottom:4px}
+#lkIn{width:100%;height:42px;border:0;border-bottom:1.5px solid var(--line2);border-radius:0;background:transparent;color:#fff;font:700 22px/1 Inter,monospace;letter-spacing:.32em;outline:none;padding:0 2px;-webkit-user-select:text;user-select:text;transition:border-color .2s}
+#lkIn:focus{border-bottom:2px solid var(--ac)}
+#lkIn::placeholder{color:var(--tx3);font-weight:400;font-size:15px;letter-spacing:.02em}
+.lk-act{display:flex;justify-content:flex-end;margin-top:38px}
+#lkBtn{min-width:112px;height:42px;padding:0 24px;border-radius:3px;background:var(--ac);color:#fff;font:600 16px/1 Inter,sans-serif;letter-spacing:.05em;transition:transform .12s,filter .15s}
+#lkBtn:active{transform:scale(.97);filter:brightness(.92)}#lkBtn:disabled{opacity:.6}
+#lkMsg{min-height:20px;margin-top:14px;font-size:13px;color:#ff7a6b;text-align:right}
+.lk-note{margin:26px 0 0;color:var(--tx3);font-size:12.5px;text-align:center}
+.lk-card.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lk-bg{margin-top:auto;padding-top:28px;width:min(260px,100%);text-align:center;color:var(--tx3);font-size:12px}
+.lk-bg .sp-bar{height:3px;margin-bottom:8px}
+/* ---------- หน้าดาวน์โหลด (รอโหลดโมเดล) ---------- */
+#loading{position:fixed;inset:0;z-index:90;background:#000;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .45s;touch-action:none}
+#loading.done{opacity:0;pointer-events:none}
+.sp-in{width:min(340px,100%);text-align:center;animation:spin .6s ease-out both}@keyframes spin{from{opacity:0;transform:translateY(10px)}}
+.sp-in .logo{font-size:clamp(50px,14vw,66px)}
+.sp-sub{margin:14px 0 34px;color:var(--tx2);font-size:14px}
+.sp-bar{position:relative;height:5px;border-radius:9px;background:var(--s3);overflow:hidden}
+.sp-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:var(--ac);transition:width .25s}
+.sp-bar.wait i{width:30%!important;animation:spwait 1.1s ease-in-out infinite}@keyframes spwait{from{left:-30%}to{left:100%}}
+.sp-row{margin-top:12px;text-align:center;font-size:14px}.sp-row b{color:#fff;font-variant-numeric:tabular-nums}
+#spErr{margin-top:18px;color:#ff7a6b;font-size:13px}#spErr button{margin-top:10px;height:38px;padding:0 18px;border-radius:3px;background:var(--ac);color:#000;font-weight:600}
+
+html,body{margin:0;min-height:100%;background:#0b0b0e;color:var(--tx);font:14px/1.5 var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+body[data-scr="play"]{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
+#app{min-height:100dvh;display:flex;flex-direction:column}
+body[data-scr="play"] #app{position:fixed;inset:0;height:100dvh}
+#thd{flex:none;height:calc(52px + var(--st));padding:var(--st) calc(14px + var(--sr)) 0 calc(14px + var(--sl));display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#000;position:sticky;top:0;z-index:10}
+.tback{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 8px;border-radius:9px;background:var(--s2);border:1px solid var(--line2);font-weight:600;font-size:13px}
+.tback b{font-size:20px;line-height:1;margin-top:-2px}
+.ttl{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;justify-content:center}
+.ttl b{font:700 16px/1 Inter,"IBM Plex Sans Thai",sans-serif;color:var(--ac)}.ttl span{color:var(--tx2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#snd{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);font-size:12px;color:var(--tx2)}#snd.off{opacity:.6}
+.scroll{overflow-y:auto}
+.wrap{width:min(860px,100%);margin:0 auto;padding:28px calc(18px + var(--sr)) calc(40px + var(--sb)) calc(18px + var(--sl))}
+.kick{font-size:12px;letter-spacing:.06em;color:var(--tx3);text-transform:uppercase}
+.wrap h1{font:600 clamp(26px,5vw,40px)/1.18 Georgia,"Times New Roman","IBM Plex Sans Thai",serif;margin:8px 0 14px;letter-spacing:-.01em}
+.lead{color:var(--tx2);font-size:15px;max-width:640px}.rd{color:#ff5a48}
+.how{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.how li{padding:12px;border-radius:10px;background:var(--s2);border:1px solid var(--line)}.how b{display:block;font-size:13.5px}.how span{font-size:12.5px;color:var(--tx2)}
+@media (max-width:640px){.how{grid-template-columns:1fr}}
+.lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.lv{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 14px 12px;border-radius:12px;background:var(--s1);border:1px solid var(--line2);transition:transform .12s,border-color .15s}
+.lv:hover{border-color:var(--tx3)}.lv:active{transform:scale(.98)}.lv.cur{border-color:var(--ac)}
+.lvn{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--tx3)}
+.lv b{font-size:16px}.lv small{color:var(--tx2);font-size:12.5px}
+.lvf{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--tx3)}
+.st i{font-style:normal;color:#3a3a42;font-size:14px}.st i.on{color:#ff5a48}
+.lvs-t{font-size:12px;color:var(--tx3)}.lv.due .lvs-t{color:var(--ac);font-weight:600}.lv.ok .lvs-t{color:#6fcf97}
+.note{margin-top:22px;color:var(--tx3);font-size:12.5px}
+/* ---------- เล่น ---------- */
+#play{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+#view{position:relative;flex:1;min-height:150px;background:radial-gradient(ellipse at 50% 45%,#1a1a20,#0b0b0e 70%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.mcap{position:absolute;text-align:center;font-size:11px;color:var(--tx3);pointer-events:none}
+#vload{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--tx2);font-size:13px}
+#quit{position:absolute;right:calc(10px + var(--sr));bottom:10px;height:32px;padding:0 12px;border-radius:16px;background:rgba(20,20,24,.85);border:1px solid var(--line2);font-size:12.5px;color:var(--tx2)}
+#hud{flex:none;text-align:center;padding:8px 14px 4px}
+#rline{font-size:12px;color:var(--tx3);letter-spacing:.02em}#rline b{color:var(--tx2)}
+#word{min-height:1.2em;font:500 clamp(34px,8.5vw,60px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:.01em;margin:2px 0;white-space:nowrap;overflow:hidden;cursor:default}
+#word .t{color:#ff5a48}#word .g{color:#4a4a54}#word .g.nx{color:#8a8a96;text-decoration:underline;text-decoration-color:#ff5a48;text-underline-offset:6px}
+#word.done .t{color:#ff6b57;text-shadow:0 0 22px rgba(255,90,72,.35)}
+#word .car{display:inline-block;width:3px;height:.9em;margin-left:2px;vertical-align:-.08em;background:#ff5a48;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+#word.shake{animation:wsh .3s}@keyframes wsh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#sub{font-size:13px;color:var(--tx2);min-height:2.6em;max-width:640px;margin:0 auto}#sub b{color:var(--tx)}
+#kb{flex:none;width:min(680px,100%);margin:0 auto;padding:6px calc(6px + var(--sr)) calc(10px + var(--sb)) calc(6px + var(--sl));display:flex;flex-direction:column;gap:6px}
+.kr{display:flex;justify-content:center;gap:5px}
+#kb button{flex:1;max-width:58px;height:48px;border-radius:7px;background:#3b4150;color:#e9ecf2;font:500 18px/1 Inter,sans-serif;box-shadow:0 2px 0 #23262f;transition:background .12s}
+#kb button.w{max-width:none;flex:1.6;font-size:13.5px;font-family:"IBM Plex Sans Thai",Inter,sans-serif;background:#2b2f3a}
+#kb button.sp{max-width:none;flex:4;font-size:13px;color:#aab}
+#kb button.hint{color:var(--ac)}
+#kb button.nx{background:#4d5466;box-shadow:0 2px 0 #23262f,inset 0 0 0 2px rgba(255,90,72,.55)}
+#kb button.ok{animation:kok .35s}@keyframes kok{from{background:#e8d9a6;color:#111}}
+#kb button.ng{animation:kng .35s}@keyframes kng{from{background:#ff5a48;color:#fff}}
+@media (max-height:700px){#kb button{height:42px}#word{font-size:clamp(30px,7.5vw,46px)}}
+@media (min-width:900px){#kb button{height:52px}}
+#inter{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(5,5,7,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#inter[hidden]{display:none}
+#inter>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 30px;border-radius:16px;background:#141419;border:1px solid var(--line2);animation:pop .3s}@keyframes pop{from{opacity:0;transform:scale(.94)}}
+#inter span{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--tx3);letter-spacing:.08em}
+#inter b{font:600 30px/1.2 Georgia,serif,"IBM Plex Sans Thai";color:#ff5a48}#inter small{color:var(--tx2);font-size:13.5px}
+#go{margin-top:12px;height:40px;padding:0 26px;border-radius:20px;background:var(--ac);color:#000;font-weight:700}
+#toast{position:fixed;left:50%;top:calc(64px + var(--st));transform:translate(-50%,-8px);opacity:0;pointer-events:none;z-index:20;background:#1c1c20;border:1px solid var(--line2);border-left:3px solid var(--ac);border-radius:10px;padding:8px 14px;font-size:13px;transition:.2s;max-width:calc(100% - 24px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- สรุปผล ---------- */
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 14px}
+.stats small{display:block;font-size:12px;color:var(--tx3)}.stats b{font:500 clamp(30px,7vw,46px)/1.1 Georgia,serif;color:#fff}.stats b i{font-size:.45em;font-style:normal;color:var(--tx2)}
+.stars{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:6px}
+.stars li{color:var(--tx3)}.stars li i{font-style:normal;color:#3a3a42;margin-right:10px}.stars li.on{color:var(--tx)}.stars li.on i{color:#ff5a48}.stars small{color:var(--tx3)}
+.wrap h4{margin:26px 0 10px;font-size:12px;letter-spacing:.06em;color:var(--tx3);text-transform:uppercase;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.card{padding:10px 12px;border-radius:10px;background:var(--s1);border:1px solid var(--line2)}
+.card b{display:block;font:600 14px/1.3 ui-monospace,Menlo,monospace}.card span{display:block;font-size:12.5px;color:var(--tx2)}
+.card small{display:block;margin-top:4px;font:600 11.5px/1.3 ui-monospace,Menlo,monospace;color:#6fcf97}
+.card.fx small{color:#f2c14e}.card.ng{border-color:rgba(255,90,72,.5)}.card.ng small{color:#ff7a6b}
+.exam{padding-left:18px;margin:0;display:grid;gap:7px;color:var(--tx2);font-size:13.5px}.exam b{color:var(--tx)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
+.acts button{height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line2);font-weight:600}
+.acts .pri{background:var(--ac);border-color:var(--ac);color:#000}.acts .pri2{background:#2a2a31}
+
+</style>
+</head>
+<body>
+<div id="lock" hidden>
+  <form class="lk-card" id="lkForm" autocomplete="off">
+    <div class="logo"><span class="l1">Payap</span><span class="l2">A+</span></div>
+    <h1>Password</h1>
+    <label class="lk-f"><span>รหัสผ่าน</span><input id="lkIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="16" placeholder="รหัส 10 หลัก" aria-label="รหัสปลดล็อค" autocomplete="off"></label>
+    <div class="lk-act"><button id="lkBtn" type="submit">ENTER</button></div>
+    <div id="lkMsg" role="alert"></div>
+    <p class="lk-note">เข้าได้ครั้งแรกแล้ว เครื่องนี้จะไม่ถามรหัสอีก</p>
+  </form>
+  </div>
+<div id="loading">
+  <div class="sp-in">
+    <div class="logo"><span class="l1">Payap</span><span class="l2">A+</span></div>
+    <p class="sp-sub">Anatomy · ฝึกจำชื่อกระดูก</p>
+    <div class="sp-bar wait" id="spBar"><i></i></div>
+    <div class="sp-row"><b id="spPct"></b></div>
+    <div id="spErr" hidden></div>
+  </div>
+</div>
+<script>
+/* หน้าโหลด: แสดงจนกว่าหน้าแรกพร้อม (และปลดล็อคแล้ว) */
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, ready = false, closed = false, t0 = Date.now();
+  function set(p) { var b = $('spBar'); if (!b) return; b.classList.remove('wait'); b.firstChild.style.width = p + '%'; $('spPct').textContent = p + '%'; }
+  function locked() { var l = $('lock'); return l && !l.hidden; }
+  function check() {
+    if (closed || !ready || locked()) return;
+    closed = true; window.HN_SEEN && window.HN_SEEN(); if (!window.HN_FRESH) { var s0 = $('loading'); if (s0) s0.remove(); return; }
+    set(100);
+    setTimeout(function () { var s = $('loading'); s.classList.add('done'); setTimeout(function () { s.remove(); }, 480); }, Math.max(350, 900 - (Date.now() - t0)));
+  }
+  function fail(e) {
+    if (ready) return; document.documentElement.classList.remove('nosplash'); var el = $('spErr'); if (!el) return; el.hidden = false;
+    el.innerHTML = 'โหลดไม่สำเร็จ' + (e ? ' (' + (e.message || e) + ')' : '') + '<br>ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่<br><button type="button" onclick="location.reload()">ลองใหม่</button>';
+  }
+  window.HN_SPLASH = { step: set, ready: function () { ready = true; check(); }, error: fail, check: check };
+  document.addEventListener('hn-unlocked', check);
+  setTimeout(function () { if (!ready) fail(); }, 30000);
+})();
+</script>
+<script>
+/* ล็อคหน้าเว็บ: เก็บเฉพาะค่าแฮช (PBKDF2-SHA256) ของรหัส ไม่เก็บรหัสจริง
+   ปลดล็อคแล้วจำไว้ในเครื่อง จนกว่าจะรีเซ็ตทั้งหมด (เพิ่มเลข epoch ใน lock.json) */
+(function () {
+  var CFG = { salt: 'd12e4d83866924b28daffabfd6f0e007', it: 200000, h: ["b7be7edd723a266b0ad6cda1f8eb0911b39f13d248cb19cac4ada8b0490028a3"] }, EPOCH0 = 1, KEY = 'hn-unlock-v2';
+  var el = document.getElementById('lock'), get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  function check(epoch) { if (get() === String(epoch)) { el.hidden = true; document.dispatchEvent(new Event('hn-unlocked')); } else { el.hidden = false; setTimeout(function () { var i = document.getElementById('lkIn'); i && i.focus(); }, 50); } window.HN_EPOCH = epoch; }
+  check(EPOCH0);
+  fetch('lock.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.epoch) check(j.epoch); }).catch(function () { });
+  function hex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  async function derive(code) {
+    var k = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+    var salt = new Uint8Array(CFG.salt.match(/../g).map(function (x) { return parseInt(x, 16); }));
+    return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: CFG.it }, k, 256));
+  }
+  var fails = 0;
+  document.getElementById('lkForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var inp = document.getElementById('lkIn'), btn = document.getElementById('lkBtn'), msg = document.getElementById('lkMsg'), card = this;
+    var code = inp.value.replace(/\D/g, ''); if (!code) { msg.textContent = 'กรุณากรอกรหัส'; return; }
+    btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ…'; msg.textContent = '';
+    var ok = false; try { ok = CFG.h.indexOf(await derive(code)) >= 0; } catch (err) { msg.textContent = 'เบราว์เซอร์นี้ตรวจรหัสไม่ได้'; }
+    if (ok) {
+      try { localStorage.setItem(KEY, String(window.HN_EPOCH || EPOCH0)); } catch (err) { }
+      el.classList.add('out'); setTimeout(function () { el.hidden = true; el.classList.remove('out'); document.dispatchEvent(new Event('hn-unlocked')); }, 350);
+    } else {
+      fails++; card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      if (!msg.textContent) msg.textContent = 'รหัสไม่ถูกต้อง';
+      await new Promise(function (r) { setTimeout(r, Math.min(fails * 400, 3000)); });
+    }
+    btn.disabled = false; btn.textContent = 'ENTER'; if (!ok) { inp.select(); }
+  });
+})();
+</script>
+<div id="app">
+  <header id="thd"><a class="tback" id="back" href="./#sec/all"><b>‹</b><span>กระดูก</span></a><div class="ttl"><b>ฝึกจำ</b><span id="tsub">ชื่อกระดูก</span></div><button id="snd">เสียง: เปิด</button></header>
+  <section id="home" class="scr"></section>
+  <section id="play" class="scr" hidden>
+    <div id="view"><canvas id="cv"></canvas><div class="mcap" id="mc1"></div><div class="mcap" id="mc2"></div><div id="vload">กำลังโหลดโมเดลโครงกระดูก…</div><button id="quit">✕ ออก</button></div>
+    <div id="hud"><div id="rline"></div><div id="word"></div><div id="sub"></div></div>
+    <div id="kb"></div>
+    <div id="inter" hidden></div>
+  </section>
+  <section id="res" class="scr" hidden></section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="train.js?v=1797699289"></script>
+</body>
+</html>
