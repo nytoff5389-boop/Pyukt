@@ -80,7 +80,7 @@ export const BONES = {
     exam: 'เป็นที่เกาะของ Achilles tendon · หักเมื่อตกจากที่สูงแล้วเท้าลงพื้น' },
 };
 
-// แต่ละเลเวลเล่น 3 รอบ: พิมพ์ตาม → เติมคำ → จำเอง (เลเวลสุดท้ายรอบเดียว ไม่มีคำใบ้)
+// ทุกหมวดเล่นแบบจำเองอย่างเดียว (ไม่มีรอบพิมพ์ตาม/เติมคำ)
 // BONES: mv = มุมเล็ก 2 มุมที่กำหนดเอง (เห็นชิ้นสีแดงชัด) · nr = near เฉพาะชิ้น (ชิ้นเล็กมาก)
 // show = RegExp ของ mesh ที่ให้เห็นเป็นภาพจาง (ไม่ระบุ = ทั้งตัว) · near = ขนาดกรอบภาพขั้นต่ำ (สัดส่วนของความสูงโครงกระดูก)
 const SKULL = /^(frontal|parietal|temporal|occipital|sphenoid|ethmoid|nasal|maxilla|zygomatic|mandible|lacrimal|palatine|vomer|concha|hyoid)(_[LR])?$|^vert_C[1-3]$/;
@@ -91,6 +91,5 @@ export const LEVELS = [
   { id: 'spine', t: 'กระดูกสันหลัง', s: 'Atlas, axis ไปจนถึง sacrum', bones: ['atlas', 'axis', 'cervical', 'thoracic', 'lumbar', 'sacrum'], near: .2 },
   { id: 'upper', t: 'ทรวงอก ไหล่ และแขน', s: 'Thorax + shoulder girdle + arm', bones: ['sternum', 'rib', 'clavicle', 'scapula', 'humerus', 'radius', 'ulna'], near: .2 },
   { id: 'lower', t: 'เชิงกรานและขา', s: 'Pelvis + leg + calcaneus', bones: ['hip', 'ilium', 'ischium', 'pubis', 'femur', 'patella', 'tibia', 'fibula', 'calcaneus'], near: .18 },
-  { id: 'all', t: 'ทั้งตัว · ทวนรวดเดียว', s: 'ทุกชิ้น ไม่มีคำใบ้ รอบเดียว', bones: null, near: .16, speed: 1 },
+  { id: 'all', t: 'ทั้งตัว', s: 'ทุกชิ้นรวมกัน', bones: null, near: .16 },
 ];
-export const ROUNDS = [null, { t: 'พิมพ์ตาม', s: 'เห็นชื่อเต็ม พิมพ์ตามให้ครบ' }, { t: 'เติมคำ', s: 'เห็นแค่ตัวอักษรแรก ๆ และจำนวนตัวอักษร' }, { t: 'จำเอง', s: 'ไม่มีคำใบ้ ต้องจำชื่อเอง' }];
