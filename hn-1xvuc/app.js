@@ -2,11 +2,11 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { DATA, SECS, LESSONS } from './data.js?v=1797701951';
-import { MDATA, MSECS, MLESSONS } from './data_m.js?v=1797701951';
-import { createPoser, MOVES, MOVE_DEF, moveFull, moveName, moveSub } from './pose.js?v=1797701951';
-import { BIMGS } from './img_data.js?v=1797701951';
-import { initGallery, openGallery, galleryStrip } from './gallery.js?v=1797701951';
+import { DATA, SECS, LESSONS } from './data.js?v=1797702615';
+import { MDATA, MSECS, MLESSONS } from './data_m.js?v=1797702615';
+import { createPoser, MOVES, MOVE_DEF, moveFull, moveName, moveSub } from './pose.js?v=1797702615';
+import { BIMGS } from './img_data.js?v=1797702615';
+import { initGallery, openGallery, galleryStrip } from './gallery.js?v=1797702615';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -95,7 +95,7 @@ const st = { pose: null, peel: false, peeled: new Set(), boneCtx: true, lstyle: 
 /* ---------- load ---------- */
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const PRE = window.HN_PRE, SPL = window.HN_SPLASH;
-Promise.all([fetch('landmarks.json?v=1797701951').then(r => r.json()).catch(() => LMJ), PRE ? PRE.skel.then(b => loader.parseAsync(b, '')) : loader.loadAsync('skeleton.glb?v=1797701951')]).then(([lm, g]) => {
+Promise.all([fetch('landmarks.json?v=1797702615').then(r => r.json()).catch(() => LMJ), PRE ? PRE.skel.then(b => loader.parseAsync(b, '')) : loader.loadAsync('skeleton.glb?v=1797702615')]).then(([lm, g]) => {
   LMJ = lm; root = g.scene; scene.add(root); root.updateMatrixWorld(true);
   root.traverse(o => prepMesh(o, meshes));
   boneMeshes = meshes.slice();
@@ -108,7 +108,7 @@ const musColor = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCode
 function loadMuscles() {
   if (musLoading) return musLoading;
   if (!(PRE && PRE.musDone())) toast('กำลังโหลดกล้ามเนื้อ…', 'ครั้งแรกใช้เวลาสักครู่');
-  musLoading = Promise.all([fetch('m_landmarks.json?v=1797701951').then(r => r.json()), (PRE ? PRE.mus.then(b => b ? loader.parseAsync(b, '') : loader.loadAsync('muscles.glb?v=1797701951')) : loader.loadAsync('muscles.glb?v=1797701951'))]).then(([lm, g]) => {
+  musLoading = Promise.all([fetch('m_landmarks.json?v=1797702615').then(r => r.json()), (PRE ? PRE.mus.then(b => b ? loader.parseAsync(b, '') : loader.loadAsync('muscles.glb?v=1797702615')) : loader.loadAsync('muscles.glb?v=1797702615'))]).then(([lm, g]) => {
     Object.assign(LMJ.landmarks, lm.landmarks); musRoot = g.scene; scene.add(musRoot); musRoot.updateMatrixWorld(true);
     musRoot.traverse(o => prepMesh(o, musMeshes)); musMeshes.forEach(m => { m.userData.mus = true; m.renderOrder = 1; });
   });
@@ -203,7 +203,9 @@ let rectC = null, freeC = null;
 function stageRect() { return rectC || (rectC = stage.getBoundingClientRect()); }
 function freeRect() {
   if (freeC) return freeC;
-  const r = stageRect(); let b = r.height;
+  const r = stageRect();
+  if (document.body.classList.contains('fullv')) return (freeC = { w: r.width, h: r.height, t: 0, b: r.height, r: r.width });   // เต็มจอ: ใช้ทั้งพื้นที่
+  let b = r.height;
   if (innerWidth < 760) { const s = $('#panel').getBoundingClientRect(); b = Math.min(b, s.top - r.top - 8); }
   const tb = $('#viewbar').getBoundingClientRect(); b = Math.min(b, tb.top - r.top - 6);
   const t = $('#crumbs').getBoundingClientRect().bottom - r.top + 6;
@@ -925,16 +927,17 @@ function setVB(h, quiet) { vb.classList.toggle('hid', h); LS('hn-vbhide', h ? '1
 if (LS('hn-vbhide') === '1') vb.classList.add('hid');
 $('#vbHide').onclick = e => { e.stopPropagation(); setVB(true); };
 $('#vbShow').onclick = e => { e.stopPropagation(); setVB(false); };
-// โหมดเต็มจอ: ซ่อนสารบัญ + เครื่องมือ + มุมมอง ในครั้งเดียว
-function syncFocusBtn() { const all = vb.classList.contains('hid') && dock.classList.contains('hid') && (document.body.classList.contains('navhide') || innerWidth < 1100); $('#focusBtn').classList.toggle('on', all); }
-$('#focusBtn').onclick = () => {
-  const on = !$('#focusBtn').classList.contains('on');
-  document.body.classList.toggle('navhide', on && innerWidth >= 1100); document.body.classList.remove('navopen'); LS('hn-navhide', on ? '1' : '0');
-  dock.classList.toggle('hid', on); LS('hn-dockhide', on ? '1' : '0'); setVB(on, true);
-  setTimeout(() => { placeDock(dock.offsetTop); syncFocusBtn(); }, 30);
-  toast(on ? 'โหมดเต็มจอ' : 'แสดงแถบทั้งหมด', on ? 'ซ่อนสารบัญ เครื่องมือ และมุมมอง · กดปุ่มเดิมเพื่อแสดงกลับ' : '');
-};
-setInterval(syncFocusBtn, 800);
+// โหมดเต็มจอ (fullv.js): เหลือแค่โมเดล 3 มิติ + ปุ่มออก · กดปุ่มเต็มจอซ้ำ / ปุ่มออก / Esc เพื่อกลับ
+// ย้ายจากโหมดเต็มจอแบบเก่า (ซ่อนสารบัญ+เครื่องมือ+มุมมองค้างไว้ในเครื่อง) → แสดงกลับครั้งเดียว
+if (LS('hn-fv-mig') !== '1') {
+  if (LS('hn-navhide') === '1' && LS('hn-dockhide') === '1' && LS('hn-vbhide') === '1') {
+    LS('hn-navhide', '0'); LS('hn-dockhide', '0'); LS('hn-vbhide', '0');
+    document.body.classList.remove('navhide'); dock.classList.remove('hid'); vb.classList.remove('hid');
+  }
+  LS('hn-fv-mig', '1');
+}
+$('#focusBtn').onclick = () => window.paFull && paFull.toggle();
+addEventListener('pa-fullv', () => { invalidate(); setTimeout(() => { resize(); frame(visibleList()); }, 40); });
 let toastT = 0;
 function toast(t, sub = '') { const e = $('#toast'); e.innerHTML = `<b>${esc(t)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}`; e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 2200); }
 // ripple ตอนกดปุ่ม

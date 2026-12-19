@@ -20,7 +20,7 @@ try { if (localStorage.getItem('pa-bg') === 'dark') document.documentElement.cla
 })();</script>
 <style>.nosplash #loading{display:none!important}</style>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1797701951';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1797702615';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -476,7 +476,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
       <button id="menu" aria-label="แสดง/ซ่อนสารบัญ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <button class="brand" id="brand" aria-label="หน้าแรก"><span class="l1">Payap</span><span class="l2">A+</span></button>
       <form class="search" id="sform" onsubmit="return false"><input id="q" placeholder="ค้นหา เช่น 44, Broca, motor, การได้ยิน" autocomplete="off" enterkeyhint="search"><button type="submit" class="sbtn" aria-label="ค้นหา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></button><div id="res" class="scroll" hidden></div></form>
-      <button id="focusBtn" class="hbtn press" title="ซ่อนแถบทั้งหมด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tx">เต็มจอ</span></button>
+      <button id="focusBtn" class="hbtn press" title="เต็มจอ (เหลือแค่โมเดล/รูป)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tx">เต็มจอ</span></button>
     </div>
     <div class="hd-nav scroll" id="modeSeg" aria-label="เลือกเนื้อหา">
       <a class="navlink" href="./#sec/all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4a2 2 0 1 0-3 2.6L15.4 17a2 2 0 1 0 2.6 3 2 2 0 1 0 1.4-2.6L9 7a2 2 0 0 0-1-3z"/></svg><span>กระดูก</span></a>
@@ -500,6 +500,7 @@ body.mode-mus #tInterior{display:none}body:not(.mode-mus) #tBones,body:not(.mode
   <aside id="panel"><div id="grab"><i></i></div><div id="pbody" class="scroll"></div></aside>
 </div>
 <div id="scrim"></div>
-<script type="module" src="brain.js?v=1797701951"></script>
+<script src="fullv.js?v=1797702615"></script>
+<script type="module" src="brain.js?v=1797702615"></script>
 </body>
 </html>

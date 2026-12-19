@@ -1,9 +1,9 @@
 // PayapA+ · หน้าสมอง (บทที่ 5 The Nervous I) — ย้อมสี Brodmann areas บนภาพสมอง 3 มิติ (Anatomography) + แตะเพื่อดูชื่อ + ทดสอบตัวเอง
 // ภาพฐานและ label map สร้างด้วย tools/dev/brain_masks.py · แกลเลอรีสร้างด้วย tools/dev/build_brain_gal.py
-import { AREAS, LOBES, TERMS, GROUPS, TOPICS } from './brain_data.js?v=1797701951';
-import { MOVES, moveName, moveSub } from './pose.js?v=1797701951';
+import { AREAS, LOBES, TERMS, GROUPS, TOPICS } from './brain_data.js?v=1797702615';
+import { MOVES, moveName, moveSub } from './pose.js?v=1797702615';
 if (window.HN_SPLASH) window.HN_SPLASH.step(40);
-const [META, GAL] = await Promise.all(['brain/meta.json', 'brain/gal.json'].map(u => fetch(u + '?v=1797701951').then(r => r.json())));
+const [META, GAL] = await Promise.all(['brain/meta.json', 'brain/gal.json'].map(u => fetch(u + '?v=1797702615').then(r => r.json())));
 if (window.HN_SPLASH) window.HN_SPLASH.step(60);
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -25,7 +25,7 @@ const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload
 async function view(v) {
   if (V[v]) return V[v];
   const m = META[v], order = v === 'lob' ? META.lobes : META.order;
-  const [img, li] = await Promise.all([loadImg(`brain/${v}.webp?v=1797701951`), loadImg(`brain/${v}-lab.png?v=1797701951`)]);
+  const [img, li] = await Promise.all([loadImg(`brain/${v}.webp?v=1797702615`), loadImg(`brain/${v}-lab.png?v=1797702615`)]);
   const c = document.createElement('canvas'); c.width = m.w; c.height = m.h; const x = c.getContext('2d', { willReadFrequently: true });
   x.drawImage(li, 0, 0); const d = x.getImageData(0, 0, m.w, m.h).data, n = m.w * m.h, lab = new Uint8Array(n), edge = new Uint8Array(n);
   for (let i = 0; i < n; i++) lab[i] = Math.round(d[i * 4] / 16);
@@ -85,8 +85,8 @@ const lightC = h => { const [r, g, b] = rgb(h); return r * .299 + g * .587 + b *
 // ---------- รายการภาพของหัวข้อ ----------
 function slidesOf(t) {
   const L = [];
-  if (t.areas) for (const v of ['lat', 'med']) if (t.areas.some(k => META[v].cen[k])) L.push({ dye: v, th: `brain/${v}-t.jpg?v=1797701951`, cap: 'ย้อมสี · ' + VIEWS[v] });
-  if (t.lobes) L.push({ dye: 'lob', th: 'brain/lob-t.jpg?v=1797701951', cap: 'ย้อมสี · ' + VIEWS.lob });
+  if (t.areas) for (const v of ['lat', 'med']) if (t.areas.some(k => META[v].cen[k])) L.push({ dye: v, th: `brain/${v}-t.jpg?v=1797702615`, cap: 'ย้อมสี · ' + VIEWS[v] });
+  if (t.lobes) L.push({ dye: 'lob', th: 'brain/lob-t.jpg?v=1797702615', cap: 'ย้อมสี · ' + VIEWS.lob });
   if (t.id === 'vis') L.reverse();   // BA17 อยู่ด้าน medial เป็นหลัก
   for (const g of t.gal || []) for (const x of GAL[g] || []) if (!L.some(y => y.f === x.f)) L.push({ ...x, src: 'brain/g/' + x.f, th: 'brain/g/' + x.f });
   return L;
@@ -220,7 +220,9 @@ const relayout = ms => setTimeout(() => ivLayout(), ms);
 $('#menu').onclick = () => { if (innerWidth < 1100) document.body.classList.toggle('navopen'); else { document.body.classList.toggle('navhide'); relayout(260); } };
 $('#scrim').onclick = () => document.body.classList.remove('navopen');
 $('#brand').onclick = () => open('all');
-$('#focusBtn').onclick = () => { const on = !$('#focusBtn').classList.contains('on'); $('#focusBtn').classList.toggle('on', on); if (innerWidth >= 1100) document.body.classList.toggle('navhide', on); relayout(280); };
+// โหมดเต็มจอ (fullv.js): เหลือแค่รูป + ปุ่มออก
+$('#focusBtn').onclick = () => window.paFull && paFull.toggle();
+addEventListener('pa-fullv', () => setTimeout(() => cur && ivLayout(true), 40));
 
 // ---------- ฉากหลัง 2 โทน ----------
 let bgDark = document.documentElement.classList.contains('bg-dark');
@@ -294,9 +296,9 @@ const ivGo = d => { if (!iv.list || iv.list.length < 2) return; iv.i = (iv.i + d
 $('#ivPrev').onclick = () => ivGo(-1); $('#ivNext').onclick = () => ivGo(1);
 function ivArea() { const r = ivVp.getBoundingClientRect(), bh = $('#ivBar').offsetHeight; return { l: r.left, t: r.top, w: r.width, h: r.height, ah: Math.max(120, r.height - bh - 14) }; }
 function ivLayout(reset) {
-  const s = stage.getBoundingClientRect(), cr = $('#crumbs').getBoundingClientRect();
-  stage.style.setProperty('--ivt', Math.max(0, Math.round(cr.bottom - s.top + 6)) + 'px');
-  stage.style.setProperty('--ivb', (innerWidth < 760 ? Math.max(0, Math.round(s.bottom - $('#panel').getBoundingClientRect().top)) : 0) + 'px');
+  const s = stage.getBoundingClientRect(), cr = $('#crumbs').getBoundingClientRect(), fv = document.body.classList.contains('fullv');
+  stage.style.setProperty('--ivt', (fv ? 0 : Math.max(0, Math.round(cr.bottom - s.top + 6))) + 'px');
+  stage.style.setProperty('--ivb', (!fv && innerWidth < 760 ? Math.max(0, Math.round(s.bottom - $('#panel').getBoundingClientRect().top)) : 0) + 'px');
   if (!iv.w) return;
   const a = ivArea(), old = iv.fit; iv.fit = Math.min((a.w - 20) / iv.w, (a.ah - 8) / iv.h);
   if (reset || iv.s <= old * 1.02) { iv.s = iv.fit; iv.x = (a.w - iv.w * iv.s) / 2; iv.y = (a.ah - iv.h * iv.s) / 2 + 4; }
