@@ -20,7 +20,7 @@ try { if (localStorage.getItem('pa-bg') === 'dark') document.documentElement.cla
 })();</script>
 <style>.nosplash #loading{display:none!important}</style>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1797699289';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1797700640';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -77,7 +77,8 @@ body[data-scr="play"] #app{position:fixed;inset:0;height:100dvh}
 .tback{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 8px;border-radius:9px;background:var(--s2);border:1px solid var(--line2);font-weight:600;font-size:13px}
 .tback b{font-size:20px;line-height:1;margin-top:-2px}
 .ttl{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;justify-content:center}
-.ttl b{font:700 16px/1 Inter,"IBM Plex Sans Thai",sans-serif;color:var(--ac)}.ttl span{color:var(--tx2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr[hidden]{display:none!important}
+.ttl b{flex:none;white-space:nowrap;font:700 16px/1 Inter,"IBM Plex Sans Thai",sans-serif;color:var(--ac)}.ttl span{color:var(--tx2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #snd{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);font-size:12px;color:var(--tx2)}#snd.off{opacity:.6}
 .scroll{overflow-y:auto}
 .wrap{width:min(860px,100%);margin:0 auto;padding:28px calc(18px + var(--sr)) calc(40px + var(--sb)) calc(18px + var(--sl))}
@@ -122,6 +123,14 @@ body[data-scr="play"] #app{position:fixed;inset:0;height:100dvh}
 #kb button.ng{animation:kng .35s}@keyframes kng{from{background:#ff5a48;color:#fff}}
 @media (max-height:700px){#kb button{height:42px}#word{font-size:clamp(30px,7.5vw,46px)}}
 @media (min-width:900px){#kb button{height:52px}}
+@media (orientation:landscape) and (max-height:500px){
+ #thd{height:calc(40px + var(--st))}
+ #play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr}
+ #view{grid-row:1/3;min-height:0}
+ #hud{padding:4px 8px 0}#sub{font-size:11.5px;min-height:0}#word{font-size:28px}
+ #kb{width:100%;align-self:end;gap:4px;padding-bottom:calc(6px + var(--sb))}
+ #kb button{height:34px;font-size:15px}
+}
 #inter{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(5,5,7,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #inter[hidden]{display:none}
 #inter>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 30px;border-radius:16px;background:#141419;border:1px solid var(--line2);animation:pop .3s}@keyframes pop{from{opacity:0;transform:scale(.94)}}
@@ -236,6 +245,6 @@ body[data-scr="play"] #app{position:fixed;inset:0;height:100dvh}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="train.js?v=1797699289"></script>
+<script type="module" src="train.js?v=1797700640"></script>
 </body>
 </html>
