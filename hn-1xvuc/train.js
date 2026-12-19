@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { BONES, LEVELS, SKULL } from './train_data.js?v=1797701561';
+import { BONES, LEVELS, SKULL } from './train_data.js?v=1797701951';
 if (window.HN_SPLASH) window.HN_SPLASH.step(50);
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -60,7 +60,7 @@ const regMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .
 let M = null;   // { meshes, H, skull: Sphere, regions }
 const loadModel = (async () => {
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-  const [lm, g] = await Promise.all([fetch('landmarks.json?v=1797701561').then(r => r.json()), loader.loadAsync('skeleton.glb?v=1797701561')]);
+  const [lm, g] = await Promise.all([fetch('landmarks.json?v=1797701951').then(r => r.json()), loader.loadAsync('skeleton.glb?v=1797701951')]);
   scene.add(g.scene); g.scene.updateMatrixWorld(true);
   const meshes = []; g.scene.traverse(o => { if (!o.isMesh) return; if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.geometry.computeBoundingBox(); meshes.push(o); });
   const all = new THREE.Box3(); meshes.forEach(m => all.expandByObject(m));
