@@ -1,7 +1,7 @@
 // PayapA+ · หน้าผิวหนังและเนื้อเยื่อ (บทที่ 2) — รูปประกอบ (จากสไลด์ + Wikimedia Commons) ซูมด้วยสองนิ้ว + แผงข้อมูล + สไลด์
-import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1797701951';
-import { IMGS } from './skin_imgs.js?v=1797701951';
-import { MOVES, moveName, moveSub } from './pose.js?v=1797701951';
+import { GROUPS, PARTS, MODELS } from './skin_data.js?v=1797702615';
+import { IMGS } from './skin_imgs.js?v=1797702615';
+import { MOVES, moveName, moveSub } from './pose.js?v=1797702615';
 if (window.HN_SPLASH) window.HN_SPLASH.step(60);   // โหลดข้อมูลเสร็จแล้ว
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -84,7 +84,9 @@ const relayout = ms => setTimeout(() => ivLayout(), ms);
 $('#menu').onclick = () => { if (innerWidth < 1100) document.body.classList.toggle('navopen'); else { document.body.classList.toggle('navhide'); relayout(260); } };
 $('#scrim').onclick = () => document.body.classList.remove('navopen');
 $('#brand').onclick = () => open('skin');
-$('#focusBtn').onclick = () => { const on = !$('#focusBtn').classList.contains('on'); $('#focusBtn').classList.toggle('on', on); if (innerWidth >= 1100) document.body.classList.toggle('navhide', on); relayout(280); };
+// โหมดเต็มจอ (fullv.js): เหลือแค่รูป + ปุ่มออก
+$('#focusBtn').onclick = () => window.paFull && paFull.toggle();
+addEventListener('pa-fullv', () => setTimeout(() => cur && ivLayout(true), 40));
 
 // ---------- ฉากหลัง 2 โทน: สว่าง = เทาอ่อน · มืด = ดำ (จำค่าไว้ในเครื่อง) ----------
 let bgDark = document.documentElement.classList.contains('bg-dark');
@@ -167,9 +169,9 @@ const ivGo = d => { if (!iv.list || iv.list.length < 2) return; iv.i = (iv.i + d
 $('#ivPrev').onclick = () => ivGo(-1); $('#ivNext').onclick = () => ivGo(1);
 function ivArea() { const r = ivVp.getBoundingClientRect(), bh = $('#ivBar').offsetHeight; return { l: r.left, t: r.top, w: r.width, h: r.height, ah: Math.max(120, r.height - bh - 14) }; }
 function ivLayout(reset) {
-  const s = stage.getBoundingClientRect(), cr = $('#crumbs').getBoundingClientRect();
-  stage.style.setProperty('--ivt', Math.max(0, Math.round(cr.bottom - s.top + 6)) + 'px');
-  stage.style.setProperty('--ivb', (innerWidth < 760 ? Math.max(0, Math.round(s.bottom - $('#panel').getBoundingClientRect().top)) : 0) + 'px');
+  const s = stage.getBoundingClientRect(), cr = $('#crumbs').getBoundingClientRect(), fv = document.body.classList.contains('fullv');
+  stage.style.setProperty('--ivt', (fv ? 0 : Math.max(0, Math.round(cr.bottom - s.top + 6))) + 'px');
+  stage.style.setProperty('--ivb', (!fv && innerWidth < 760 ? Math.max(0, Math.round(s.bottom - $('#panel').getBoundingClientRect().top)) : 0) + 'px');
   if (!iv.w) return;
   const a = ivArea(), old = iv.fit; iv.fit = Math.min((a.w - 20) / iv.w, (a.ah - 8) / iv.h);
   if (reset || iv.s <= old * 1.02) { iv.s = iv.fit; iv.x = (a.w - iv.w * iv.s) / 2; iv.y = (a.ah - iv.h * iv.s) / 2 + 4; }
