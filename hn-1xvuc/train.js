@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { BONES, LEVELS, ROUNDS, SKULL } from './train_data.js?v=1797700640';
+import { BONES, LEVELS, SKULL } from './train_data.js?v=1797701561';
 if (window.HN_SPLASH) window.HN_SPLASH.step(50);
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -60,7 +60,7 @@ const regMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .
 let M = null;   // { meshes, H, skull: Sphere, regions }
 const loadModel = (async () => {
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-  const [lm, g] = await Promise.all([fetch('landmarks.json?v=1797700640').then(r => r.json()), loader.loadAsync('skeleton.glb?v=1797700640')]);
+  const [lm, g] = await Promise.all([fetch('landmarks.json?v=1797701561').then(r => r.json()), loader.loadAsync('skeleton.glb?v=1797701561')]);
   scene.add(g.scene); g.scene.updateMatrixWorld(true);
   const meshes = []; g.scene.traverse(o => { if (!o.isMesh) return; if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.geometry.computeBoundingBox(); meshes.push(o); });
   const all = new THREE.Box3(); meshes.forEach(m => all.expandByObject(m));
@@ -85,7 +85,7 @@ function paintRegion(m, name) {
   col.needsUpdate = true;
 }
 const C = { c: V3(), r: 1, dir: V3(0, 0, 1), tc: V3(), tr: 1, tdir: V3(0, 0, 1), minis: ['R', 'B'], yaw: 0, pitch: 0, drag: 0 };
-// ชิ้นของกะโหลก (รวม hyoid) ใช้กรอบภาพแบบกะโหลกเสมอ แม้อยู่ในเลเวล 'ทั้งตัว'
+// ชิ้นของกะโหลก (รวม hyoid) ใช้กรอบภาพแบบกะโหลกเสมอ แม้อยู่ในหมวด 'ทั้งตัว'
 const SKULL_IDS = new Set(LEVELS.filter(l => l.near === 'skull').flatMap(l => l.bones));
 function show3d(id, lv) {
   const b = BONES[id], box = new THREE.Box3(), sk = lv.near === 'skull' || SKULL_IDS.has(id), show = sk ? SKULL : lv.show;
@@ -147,12 +147,11 @@ function levelState(lv) {
 }
 const starHTML = n => [0, 1, 2].map(i => `<i class="${n & (1 << i) ? 'on' : ''}">★</i>`).join('');
 function levelCards(cur) {
-  return `<div class="lvs">${LEVELS.map((lv, i) => { const s = levelState(lv); return `<button class="lv ${s.cls}${cur === lv.id ? ' cur' : ''}" data-lv="${lv.id}"><span class="lvn">LEVEL ${i + 1}</span><b>${esc(lv.t)}</b><small>${esc(lv.s)}</small><span class="lvf"><span>${idsOf(lv).length} ชื่อ · ${lv.speed ? 'รอบเดียว' : '3 รอบ'}</span><span class="st">${starHTML(s.stars)}</span></span><span class="lvs-t">${esc(s.txt)}</span></button>`; }).join('')}</div>`;
+  return `<div class="lvs">${LEVELS.map((lv, i) => { const s = levelState(lv); return `<button class="lv ${s.cls}${cur === lv.id ? ' cur' : ''}" data-lv="${lv.id}"><b>${esc(lv.t)}</b><small>${esc(lv.s)}</small><span class="lvf"><span>${idsOf(lv).length} ชื่อ</span><span class="st">${starHTML(s.stars)}</span></span><span class="lvs-t">${esc(s.txt)}</span></button>`; }).join('')}</div>`;
 }
 function renderHome() {
   $('#home').innerHTML = `<div class="wrap"><div class="kick">ระบบกระดูกโครงร่าง · บทที่ 3</div><h1>ฝึกจำชื่อกระดูก</h1>
-  <p class="lead">กระดูกชิ้นที่ต้องจำจะเป็น<b class="rd">สีแดง</b>บนโครงกระดูก 3 มิติ ทั้งมุมหลักและอีก 2 มุมเล็ก ให้พิมพ์ชื่อภาษาอังกฤษให้ถูก</p>
-  <ol class="how"><li><b>รอบ 1 · พิมพ์ตาม</b><span>เห็นชื่อเต็ม พิมพ์ตาม</span></li><li><b>รอบ 2 · เติมคำ</b><span>เห็นแค่ตัวแรก ๆ กับจำนวนตัวอักษร</span></li><li><b>รอบ 3 · จำเอง</b><span>ไม่มีคำใบ้ ติดตรงไหนกด "ใบ้"</span></li></ol>
+  <p class="lead">กระดูกชิ้นที่ต้องจำจะเป็น<b class="rd">สีแดง</b>บนโครงกระดูก 3 มิติ ทั้งมุมหลักและอีก 2 มุมเล็ก ให้พิมพ์ชื่อภาษาอังกฤษจากความจำ ติดตรงไหนกด <b>ใบ้</b> · เลือกหมวดด้านล่างเพื่อเริ่ม</p>
   ${levelCards()}<p class="note">ไม่รวมกระดูกมือและเท้า (ยกเว้น calcaneus) · ความคืบหน้าและวันทวนเก็บไว้ในเครื่องนี้</p></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b) startLevel(b.dataset.lv); });
@@ -162,18 +161,15 @@ let G = null;
 async function startLevel(id) {
   const lv = LEVELS.find(l => l.id === id); if (!lv) return;
   if (G) clearTimeout(G.tm);
-  const g = G = { lv, rounds: lv.speed ? [3] : [1, 2, 3], ri: 0, ids: idsOf(lv), miss: {}, keys: 0, ok: 0, chars: 0, ms: 0, busy: true };
+  const g = G = { lv, rounds: [3], ri: 0, ids: idsOf(lv), miss: {}, keys: 0, ok: 0, chars: 0, ms: 0, busy: true };
   screen('play'); $('#tsub').textContent = lv.t; $('#word').innerHTML = ''; $('#sub').textContent = ''; $('#rline').textContent = '';
   try { await loadModel; } catch (e) { return; }
-  if (G !== g) return;   // ออก/เปลี่ยนเลเวลระหว่างโหลดโมเดล
+  if (G !== g) return;   // ออก/เปลี่ยนหมวดระหว่างโหลดโมเดล
   startRound();
 }
 function startRound() {
   G.round = G.rounds[G.ri]; G.order = shuffle(G.ids); G.i = 0; G.busy = true; G.done = false;
-  const R0 = ROUNDS[G.round], it = $('#inter');
-  it.innerHTML = `<div><span>${G.lv.speed ? 'ทวนรวดเดียว' : `รอบ ${G.round} / 3`}</span><b>${esc(R0.t)}</b><small>${esc(R0.s)}</small><button id="go">เริ่ม</button></div>`;
-  it.hidden = false; const g = G, go = () => { if (G !== g || it.hidden) return; it.hidden = true; ask(); };
-  $('#go').onclick = go; clearTimeout(G.tm); G.tm = setTimeout(go, 1800);
+  $('#inter').hidden = true; clearTimeout(G.tm); ask();   // ไม่มีหน้าคั่นรอบ เริ่มจำเองทันที
 }
 function ask() {
   G.cur = G.order[G.i]; G.typed = ''; G.wrong = 0; G.wOk = 0; G.qt = performance.now(); G.busy = false; G.done = false;
@@ -184,7 +180,7 @@ const ansOf = id => BONES[id].ans;
 const lettersOf = id => ansOf(id).toLowerCase().replace(/[^a-z]/g, '');
 function renderHud() {
   const id = G.cur, b = BONES[id], a = ansOf(id), L = lettersOf(id), n = G.typed.length, r = G.round, hintN = Math.max(1, Math.ceil(L.length / 3));
-  $('#rline').innerHTML = `${G.lv.speed ? 'ทวนรวดเดียว' : `รอบ ${r} · ${esc(ROUNDS[r].t)}`} · <b>${G.i + 1} / ${G.order.length}</b>`;
+  $('#rline').innerHTML = `${esc(G.lv.t)} · จำเอง · <b>${G.i + 1} / ${G.order.length}</b>`;
   let h = '', li = 0;
   for (let i = 0; i < a.length; i++) {
     const isL = /[a-z]/i.test(a[i]), ch = a[i] === ' ' ? '&nbsp;' : esc(a[i]), k = li;   // k = ลำดับตัวอักษรของตำแหน่งนี้
@@ -246,7 +242,7 @@ addEventListener('keydown', e => {
   if (e.key.length === 1) { e.preventDefault(); key(k); }
 });
 $('#word').addEventListener('click', () => { if (G && G.done) { clearTimeout(G.tm); next(); } });
-$('#quit').onclick = () => { if (G && confirm('ออกจากเลเวลนี้? ความคืบหน้ารอบนี้จะไม่ถูกบันทึก')) { clearTimeout(G.tm); G = null; renderHome(); screen('home'); $('#tsub').textContent = 'ชื่อกระดูก'; } };
+$('#quit').onclick = () => { if (G && confirm('ออกจากหมวดนี้? ความคืบหน้าครั้งนี้จะไม่ถูกบันทึก')) { clearTimeout(G.tm); G = null; renderHome(); screen('home'); $('#tsub').textContent = 'ชื่อกระดูก'; } };
 
 // ---------- สรุปผล ----------
 function finish() {
@@ -260,16 +256,16 @@ function finish() {
   const runStars = 1 | (clean === ids.length ? 2 : 0) | (reviewed ? 4 : 0);
   const stars = runStars | (prev ? prev.stars & 6 : 0);
   SAVE[lv.id] = { n, last: now, due, stars, best: { recall: Math.max(recall, prev?.best?.recall || 0), wpm: Math.max(wpm, prev?.best?.wpm || 0) } }; persist();
-  const st = id => { const m = G.miss[id]; if (!m || !m.size) return ['ครั้งแรก', 'ok']; if (m.has(last)) return [`ยังผิดในรอบ${lv.speed ? 'นี้' : 'สุดท้าย'} · ทวนอีกครั้ง`, 'ng']; return [`ผิดรอบ ${[...m].sort().join(', ')} · แก้ได้รอบ 3`, 'fx']; };
+  const st = id => { const m = G.miss[id]; if (!m || !m.size) return ['ครั้งแรก', 'ok']; if (m.has(last)) return ['ผิด / ใช้ใบ้ · ทวนอีกครั้ง', 'ng']; return [`ผิดรอบ ${[...m].sort().join(', ')} · แก้ได้รอบ 3`, 'fx']; };
   const date = new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }), i = LEVELS.indexOf(lv), nx = LEVELS[i + 1];
-  $('#res').innerHTML = `<div class="wrap"><div class="kick">${esc(lv.t)} · ผ่านแล้ว · ${date}</div>
+  $('#res').innerHTML = `<div class="wrap"><div class="kick">${esc(lv.t)} · ทำครบแล้ว · ${date}</div>
   <h1>ตอนนี้คุณบอกชื่อกระดูก${lv.near === 'skull' ? 'ของกะโหลก' : ''}ได้ ${ids.length} ชื่อ จากหลายมุมมอง</h1>
-  <div class="stats"><div><small>จำได้ถูกใน${lv.speed ? 'รอบนี้' : 'รอบสุดท้าย'}</small><b>${recall}%</b></div><div><small>ทวนครั้งถัดไป</small><b>${dueTxt(due)}</b></div><div><small>ความเร็ว · ความแม่น</small><b>${wpm} <i>wpm</i> · ${acc}%</b></div></div>
-  <ul class="stars"><li class="on"><i>★</i>ผ่านเลเวล</li><li class="${runStars & 2 ? 'on' : ''}"><i>★</i>${lv.speed ? 'ไม่ผิดเลยสักชิ้น' : 'รอบ 3 ไม่ผิดเลย'}</li><li class="${stars & 4 ? 'on' : ''}"><i>★</i>กลับมาทวนอีกวัน <small>(ทวนครั้งถัดไป${dueTxt(due)})</small></li></ul>
+  <div class="stats"><div><small>จำได้ถูกเอง</small><b>${recall}%</b></div><div><small>ทวนครั้งถัดไป</small><b>${dueTxt(due)}</b></div><div><small>ความเร็ว · ความแม่น</small><b>${wpm} <i>wpm</i> · ${acc}%</b></div></div>
+  <ul class="stars"><li class="on"><i>★</i>ทำครบ</li><li class="${runStars & 2 ? 'on' : ''}"><i>★</i>ไม่ผิดเลยสักชิ้น</li><li class="${stars & 4 ? 'on' : ''}"><i>★</i>กลับมาทวนอีกวัน <small>(ทวนครั้งถัดไป${dueTxt(due)})</small></li></ul>
   <h4>ชื่อที่ทำได้</h4><div class="cards">${ids.map(id => { const b = BONES[id], [t, c] = st(id); return `<div class="card ${c}"><b>${esc(b.ans)}</b><span>${esc(b.th)}</span><small>${esc(t)}</small></div>`; }).join('')}</div>
   <h4>มุมข้อสอบ</h4><ul class="exam">${ids.map(id => `<li><b>${esc(cap(BONES[id].ans))}:</b> ${esc(BONES[id].exam)}</li>`).join('')}</ul>
-  <div class="acts"><button class="pri" data-lv="${lv.id}">เล่นอีกครั้ง</button>${nx ? `<button class="pri2" data-lv="${nx.id}">เลเวลถัดไป →</button>` : ''}<button id="toHome">เลือกเลเวล</button></div>
-  <h4>ทุกเลเวล</h4>${levelCards(lv.id)}</div>`;
+  <div class="acts"><button class="pri" data-lv="${lv.id}">เล่นอีกครั้ง</button>${nx ? `<button class="pri2" data-lv="${nx.id}">หมวดถัดไป →</button>` : ''}<button id="toHome">เลือกหมวด</button></div>
+  <h4>ทุกหมวด</h4>${levelCards(lv.id)}</div>`;
   $('#toHome').onclick = () => { renderHome(); screen('home'); };
   G = null; screen('res'); $('#tsub').textContent = 'สรุปผล';
 }
