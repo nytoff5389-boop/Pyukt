@@ -1,9 +1,9 @@
 // PayapA+ · หน้าสมอง (บทที่ 5 The Nervous I) — ย้อมสี Brodmann areas บนภาพสมอง 3 มิติ (Anatomography) + แตะเพื่อดูชื่อ + ทดสอบตัวเอง
 // ภาพฐานและ label map สร้างด้วย tools/dev/brain_masks.py · แกลเลอรีสร้างด้วย tools/dev/build_brain_gal.py
-import { AREAS, LOBES, TERMS, GROUPS, TOPICS } from './brain_data.js?v=1797702615';
-import { MOVES, moveName, moveSub } from './pose.js?v=1797702615';
+import { AREAS, LOBES, TERMS, GROUPS, TOPICS } from './brain_data.js?v=1797749009';
+import { MOVES, moveName, moveSub } from './pose.js?v=1797749009';
 if (window.HN_SPLASH) window.HN_SPLASH.step(40);
-const [META, GAL] = await Promise.all(['brain/meta.json', 'brain/gal.json'].map(u => fetch(u + '?v=1797702615').then(r => r.json())));
+const [META, GAL] = await Promise.all(['brain/meta.json', 'brain/gal.json'].map(u => fetch(u + '?v=1797749009').then(r => r.json())));
 if (window.HN_SPLASH) window.HN_SPLASH.step(60);
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -25,7 +25,7 @@ const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload
 async function view(v) {
   if (V[v]) return V[v];
   const m = META[v], order = v === 'lob' ? META.lobes : META.order;
-  const [img, li] = await Promise.all([loadImg(`brain/${v}.webp?v=1797702615`), loadImg(`brain/${v}-lab.png?v=1797702615`)]);
+  const [img, li] = await Promise.all([loadImg(`brain/${v}.webp?v=1797749009`), loadImg(`brain/${v}-lab.png?v=1797749009`)]);
   const c = document.createElement('canvas'); c.width = m.w; c.height = m.h; const x = c.getContext('2d', { willReadFrequently: true });
   x.drawImage(li, 0, 0); const d = x.getImageData(0, 0, m.w, m.h).data, n = m.w * m.h, lab = new Uint8Array(n), edge = new Uint8Array(n);
   for (let i = 0; i < n; i++) lab[i] = Math.round(d[i * 4] / 16);
@@ -85,8 +85,8 @@ const lightC = h => { const [r, g, b] = rgb(h); return r * .299 + g * .587 + b *
 // ---------- รายการภาพของหัวข้อ ----------
 function slidesOf(t) {
   const L = [];
-  if (t.areas) for (const v of ['lat', 'med']) if (t.areas.some(k => META[v].cen[k])) L.push({ dye: v, th: `brain/${v}-t.jpg?v=1797702615`, cap: 'ย้อมสี · ' + VIEWS[v] });
-  if (t.lobes) L.push({ dye: 'lob', th: 'brain/lob-t.jpg?v=1797702615', cap: 'ย้อมสี · ' + VIEWS.lob });
+  if (t.areas) for (const v of ['lat', 'med']) if (t.areas.some(k => META[v].cen[k])) L.push({ dye: v, th: `brain/${v}-t.jpg?v=1797749009`, cap: 'ย้อมสี · ' + VIEWS[v] });
+  if (t.lobes) L.push({ dye: 'lob', th: 'brain/lob-t.jpg?v=1797749009', cap: 'ย้อมสี · ' + VIEWS.lob });
   if (t.id === 'vis') L.reverse();   // BA17 อยู่ด้าน medial เป็นหลัก
   for (const g of t.gal || []) for (const x of GAL[g] || []) if (!L.some(y => y.f === x.f)) L.push({ ...x, src: 'brain/g/' + x.f, th: 'brain/g/' + x.f });
   return L;
