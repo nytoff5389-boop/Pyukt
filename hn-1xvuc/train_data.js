@@ -2,35 +2,35 @@
 // m = RegExp ชื่อ mesh ใน skeleton.glb · reg = ชื่อ region ใน landmarks.json (ส่วนของ hip bone)
 // v = มุมมองหลัก (F หน้า · B หลัง · R ข้างขวา · L ข้างซ้าย · T บน · U ล่าง · FR/FL หน้าเฉียง · BR หลังเฉียง)
 export const BONES = {
-  frontal: { ans: 'frontal bone', th: 'กระดูกหน้าผาก', hint: 'หน้าผากและหลังคาเบ้าตา (frons = หน้าผาก)', m: /^frontal$/, v: 'FR',
+  frontal: { ans: 'frontal', b: 1, th: 'กระดูกหน้าผาก', hint: 'หน้าผากและหลังคาเบ้าตา (frons = หน้าผาก)', m: /^frontal$/, v: 'FR',
     exam: 'มี frontal sinus อยู่ภายใน · supraorbital foramen/notch ให้เส้นประสาท supraorbital ผ่าน' },
-  parietal: { ans: 'parietal bone', th: 'กระดูกข้างกระหม่อม', hint: 'หลังคาและผนังด้านข้างของกะโหลก มี 2 ชิ้น (paries = ผนัง)', m: /^parietal_[LR]$/, v: 'FR',
+  parietal: { ans: 'parietal', b: 1, th: 'กระดูกข้างกระหม่อม', hint: 'หลังคาและผนังด้านข้างของกะโหลก มี 2 ชิ้น (paries = ผนัง)', m: /^parietal_[LR]$/, v: 'FR',
     exam: 'Pterion = จุดที่ frontal, parietal, temporal, sphenoid มาบรรจบ เป็นจุดที่บางของกะโหลกด้านข้าง ใต้มี middle meningeal artery ถ้าแตก → epidural hematoma' },
-  temporal: { ans: 'temporal bone', th: 'กระดูกขมับ', hint: 'ข้างศีรษะรอบหู มี 2 ชิ้น (tempus = เวลา เชื่อกันว่าผมขาวขึ้นที่ขมับก่อน)', m: /^temporal_[LR]$/, v: 'R',
+  temporal: { ans: 'temporal', b: 1, th: 'กระดูกขมับ', hint: 'ข้างศีรษะรอบหู มี 2 ชิ้น (tempus = เวลา เชื่อกันว่าผมขาวขึ้นที่ขมับก่อน)', m: /^temporal_[LR]$/, v: 'R',
     exam: 'Petrous part บรรจุหูชั้นกลางและหูชั้นใน · mastoid process คลำได้หลังใบหู' },
-  occipital: { ans: 'occipital bone', th: 'กระดูกท้ายทอย', hint: 'ด้านหลังและฐานของกะโหลก', m: /^occipital$/, v: 'BR',
+  occipital: { ans: 'occipital', b: 1, th: 'กระดูกท้ายทอย', hint: 'ด้านหลังและฐานของกะโหลก', m: /^occipital$/, v: 'BR',
     exam: 'Foramen magnum เป็นจุดที่ medulla oblongata ต่อเป็น spinal cord และ vertebral arteries ผ่าน · occipital condyles ต่อกับ atlas' },
-  nasal: { mv: ['F', 'R'], ans: 'nasal bone', th: 'กระดูกจมูก', hint: 'สันจมูกส่วนบน แผ่นเล็ก 2 ชิ้น', m: /^nasal_[LR]$/, v: 'FR',
+  nasal: { mv: ['F', 'R'], ans: 'nasal', b: 1, th: 'กระดูกจมูก', hint: 'สันจมูกส่วนบน แผ่นเล็ก 2 ชิ้น', m: /^nasal_[LR]$/, v: 'FR',
     exam: 'เป็นกระดูกใบหน้าที่หักบ่อยที่สุด' },
-  zygomatic: { mv: ['F', 'R'], ans: 'zygomatic bone', th: 'กระดูกโหนกแก้ม', hint: 'โหนกแก้ม 2 ชิ้น (zygon = แอก เชื่อมหน้ากับขมับ)', m: /^zygomatic_[LR]$/, v: 'FR',
+  zygomatic: { mv: ['F', 'R'], ans: 'zygomatic', b: 1, th: 'กระดูกโหนกแก้ม', hint: 'โหนกแก้ม 2 ชิ้น (zygon = แอก เชื่อมหน้ากับขมับ)', m: /^zygomatic_[LR]$/, v: 'FR',
     exam: 'กระแทกที่แก้ม → zygomatic แยกจาก frontal, maxilla และ temporal ที่รอยต่อ 3 จุด (tripod fracture)' },
   maxilla: { mv: ['R', 'U'], ans: 'maxilla', th: 'กระดูกขากรรไกรบน', hint: 'ขากรรไกรบน ยึดฟันบน มี 2 ชิ้นเชื่อมกันตรงกลาง', m: /^maxilla_[LR]$/, v: 'F',
     exam: 'มี maxillary sinus ซึ่งเป็น paranasal sinus ที่ใหญ่ที่สุด · กระดูกหักกลางใบหน้าแบ่งเป็น Le Fort I–III' },
   mandible: { mv: ['F', 'R'], ans: 'mandible', th: 'กระดูกขากรรไกรล่าง', hint: 'ขากรรไกรล่าง (mandere = เคี้ยว) ชิ้นเดียวในกะโหลกที่ขยับได้', m: /^mandible$/, v: 'FR',
     exam: 'ขยับได้ที่ข้อต่อ TMJ · เป็นวงแหวนร่วมกับฐานกะโหลก จึงมักหัก 2 ตำแหน่ง' },
-  sphenoid: { ans: 'sphenoid bone', th: 'กระดูกรูปผีเสื้อ', hint: 'อยู่กลางฐานกะโหลก รูปผีเสื้อ เห็นได้ที่ขมับ (sphen = ลิ่ม)', m: /^sphenoid$/, v: 'R',
+  sphenoid: { ans: 'sphenoid', b: 1, th: 'กระดูกรูปผีเสื้อ', hint: 'อยู่กลางฐานกะโหลก รูปผีเสื้อ เห็นได้ที่ขมับ (sphen = ลิ่ม)', m: /^sphenoid$/, v: 'R',
     exam: 'Sella turcica (อานม้า) เป็นที่อยู่ของต่อมใต้สมอง (pituitary gland)' },
-  ethmoid: { mv: ['F', 'R'], ans: 'ethmoid bone', th: 'กระดูกเอทมอยด์', hint: 'อยู่ระหว่างเบ้าตาสองข้าง หลังจมูก (ethmos = ตะแกรง)', m: /^ethmoid$/, v: 'FR',
+  ethmoid: { mv: ['F', 'R'], ans: 'ethmoid', b: 1, th: 'กระดูกเอทมอยด์', hint: 'อยู่ระหว่างเบ้าตาสองข้าง หลังจมูก (ethmos = ตะแกรง)', m: /^ethmoid$/, v: 'FR',
     exam: 'Cribriform plate มีรูให้ olfactory nerve ผ่าน · หักแล้วอาจมีน้ำไขสันหลังไหลออกทางจมูก (CSF rhinorrhea)' },
-  lacrimal: { mv: ['F', 'R'], ans: 'lacrimal bone', th: 'กระดูกน้ำตา', hint: 'แผ่นเล็กที่ผนังด้านในของเบ้าตา (lacrima = น้ำตา)', m: /^lacrimal_[LR]$/, v: 'FR',
+  lacrimal: { mv: ['F', 'R'], ans: 'lacrimal', b: 1, th: 'กระดูกน้ำตา', hint: 'แผ่นเล็กที่ผนังด้านในของเบ้าตา (lacrima = น้ำตา)', m: /^lacrimal_[LR]$/, v: 'FR',
     exam: 'เล็กและบางที่สุดในกระดูกใบหน้า · มีแอ่งรองรับถุงน้ำตา (lacrimal sac) ที่ต่อลงเป็น nasolacrimal duct' },
-  palatine: { ans: 'palatine bone', th: 'กระดูกเพดานปาก', hint: 'เพดานแข็งส่วนหลัง รูปตัว L 2 ชิ้น', m: /^palatine_[LR]$/, v: 'U',
+  palatine: { ans: 'palatine', b: 1, th: 'กระดูกเพดานปาก', hint: 'เพดานแข็งส่วนหลัง รูปตัว L 2 ชิ้น', m: /^palatine_[LR]$/, v: 'U',
     exam: 'เพดานแข็ง: 2/3 หน้าเป็น maxilla, 1/3 หลังเป็น palatine' },
   vomer: { mv: ['R', 'F'], ans: 'vomer', th: 'กระดูกโวเมอร์', hint: 'แผ่นกั้นกลางโพรงจมูกส่วนล่าง (vomer = ผาลไถ)', m: /^vomer$/, v: 'U',
     exam: 'ร่วมกับ perpendicular plate ของ ethmoid เป็น nasal septum ส่วนกระดูก' },
   concha: { mv: ['R', 'U'], ans: 'inferior nasal concha', th: 'กระดูกเทอร์บิเนตล่าง', hint: 'แผ่นกระดูกม้วนที่ผนังด้านข้างโพรงจมูก ชิ้นล่างสุด มี 2 ชิ้น', m: /^concha_[LR]$/, v: 'F',
     exam: 'Inferior concha เป็นกระดูกแยกชิ้น ส่วน superior และ middle concha เป็นส่วนของ ethmoid' },
-  hyoid: { mv: ['F', 'R'], ans: 'hyoid bone', th: 'กระดูกโคนลิ้น', hint: 'รูปตัว U ที่คอ ใต้ขากรรไกรล่าง', m: /^hyoid$/, v: 'FR',
+  hyoid: { mv: ['F', 'R'], ans: 'hyoid', b: 1, th: 'กระดูกโคนลิ้น', hint: 'รูปตัว U ที่คอ ใต้ขากรรไกรล่าง', m: /^hyoid$/, v: 'FR',
     exam: 'ชิ้นเดียวในร่างกายที่ไม่มีข้อต่อกับกระดูกอื่น · หักได้จากการรัดคอ (strangulation)' },
 
   atlas: { nr: .07, ans: 'atlas', th: 'กระดูกสันหลังส่วนคอชิ้นที่ 1 (C1)', hint: 'C1 รูปวงแหวน รองรับกะโหลก (Atlas แบกโลก)', m: /^vert_C1$/, v: 'BR',
@@ -60,7 +60,7 @@ export const BONES = {
   ulna: { ans: 'ulna', th: 'กระดูกปลายแขนด้านนิ้วก้อย', hint: 'ปลายแขนด้านนิ้วก้อย (medial)', m: /^ulna_[LR]$/, v: 'F',
     exam: 'Olecranon = ปุ่มกระดูกศอกที่คลำได้ · ulnar nerve วิ่งหลัง medial epicondyle ของ humerus ("funny bone")' },
 
-  hip: { ans: 'hip bone', th: 'กระดูกสะโพก (coxal bone)', hint: 'ilium + ischium + pubis เชื่อมเป็นชิ้นเดียว · 2 ข้างร่วมกับ sacrum และ coccyx เป็นเชิงกราน', m: /^hip_[LR]$/, v: 'F',
+  hip: { ans: 'hip', b: 1, th: 'กระดูกสะโพก (coxal bone)', hint: 'ilium + ischium + pubis เชื่อมเป็นชิ้นเดียว · 2 ข้างร่วมกับ sacrum และ coccyx เป็นเชิงกราน', m: /^hip_[LR]$/, v: 'F',
     exam: 'ilium, ischium และ pubis เชื่อมกันที่ acetabulum (เบ้าข้อสะโพก)' },
   ilium: { ans: 'ilium', th: 'กระดูกปีกสะโพก', hint: 'ส่วนบนที่แผ่เป็นปีกของ hip bone', m: /^hip_[LR]$/, reg: 'Ilium', v: 'FR',
     exam: 'Iliac crest คลำได้ที่เอว ใช้เจาะไขกระดูก · ASIS ใช้หา McBurney\'s point (ไส้ติ่ง)' },
@@ -81,7 +81,7 @@ export const BONES = {
 };
 
 // ทุกหมวดเล่นแบบจำเองอย่างเดียว (ไม่มีรอบพิมพ์ตาม/เติมคำ)
-// BONES: mv = มุมเล็ก 2 มุมที่กำหนดเอง (เห็นชิ้นสีแดงชัด) · nr = near เฉพาะชิ้น (ชิ้นเล็กมาก)
+// BONES: b = ชื่อเต็มมีคำว่า bone ต่อท้าย (ในเกมไม่ต้องพิมพ์ แต่ขึ้น Tip ว่าเวลาสอบต้องเติม b. / bone) · mv = มุมเล็ก 2 มุมที่กำหนดเอง (เห็นชิ้นสีแดงชัด) · nr = near เฉพาะชิ้น (ชิ้นเล็กมาก)
 // show = RegExp ของ mesh ที่ให้เห็นเป็นภาพจาง (ไม่ระบุ = ทั้งตัว) · near = ขนาดกรอบภาพขั้นต่ำ (สัดส่วนของความสูงโครงกระดูก)
 const SKULL = /^(frontal|parietal|temporal|occipital|sphenoid|ethmoid|nasal|maxilla|zygomatic|mandible|lacrimal|palatine|vomer|concha|hyoid)(_[LR])?$|^vert_C[1-3]$/;
 export { SKULL };

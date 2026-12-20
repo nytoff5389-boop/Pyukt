@@ -20,7 +20,7 @@ try { if (localStorage.getItem('pa-bg') === 'dark') document.documentElement.cla
 })();</script>
 <style>.nosplash #loading{display:none!important}</style>
 <script>/* อัปเดตอัตโนมัติ: ถ้ามีเวอร์ชันใหม่บนเว็บ ให้โหลดหน้าใหม่ทันที (กัน Safari จำหน้าเก่า) */
-window.HN_BUILD='1797749009';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
+window.HN_BUILD='1797755056';fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(t&&t!==window.HN_BUILD){var u=new URL(location.href);if(u.searchParams.get('v')!==t){u.searchParams.set('v',t);location.replace(u.toString())}}}).catch(function(){});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -112,6 +112,9 @@ body[data-scr="play"] #app{position:fixed;inset:0;height:100dvh}
 #word .car{display:inline-block;width:3px;height:.9em;margin-left:2px;vertical-align:-.08em;background:#ff5a48;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 #word.shake{animation:wsh .3s}@keyframes wsh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 #sub{font-size:13px;color:var(--tx2);min-height:2.6em;max-width:640px;margin:0 auto}#sub b{color:var(--tx)}
+#sub .tip{display:block;margin-top:3px;color:var(--ac)}#sub .tip b{color:var(--ac)}
+.card .bs{font-style:normal;color:var(--ac);font-size:12px}
+.note.tipn{color:var(--ac)}.note.tipn b{color:var(--ac)}
 #kb{flex:none;width:min(680px,100%);margin:0 auto;padding:6px calc(6px + var(--sr)) calc(10px + var(--sb)) calc(6px + var(--sl));display:flex;flex-direction:column;gap:6px}
 .kr{display:flex;justify-content:center;gap:5px}
 #kb button{flex:1;max-width:58px;height:48px;border-radius:7px;background:#3b4150;color:#e9ecf2;font:500 18px/1 Inter,sans-serif;box-shadow:0 2px 0 #23262f;transition:background .12s}
@@ -245,6 +248,6 @@ body[data-scr="play"] #app{position:fixed;inset:0;height:100dvh}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="train.js?v=1797749009"></script>
+<script type="module" src="train.js?v=1797755056"></script>
 </body>
 </html>

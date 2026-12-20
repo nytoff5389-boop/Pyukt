@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { BONES, LEVELS, SKULL } from './train_data.js?v=1797749009';
+import { BONES, LEVELS, SKULL } from './train_data.js?v=1797755056';
 if (window.HN_SPLASH) window.HN_SPLASH.step(50);
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -60,7 +60,7 @@ const regMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .
 let M = null;   // { meshes, H, skull: Sphere, regions }
 const loadModel = (async () => {
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-  const [lm, g] = await Promise.all([fetch('landmarks.json?v=1797749009').then(r => r.json()), loader.loadAsync('skeleton.glb?v=1797749009')]);
+  const [lm, g] = await Promise.all([fetch('landmarks.json?v=1797755056').then(r => r.json()), loader.loadAsync('skeleton.glb?v=1797755056')]);
   scene.add(g.scene); g.scene.updateMatrixWorld(true);
   const meshes = []; g.scene.traverse(o => { if (!o.isMesh) return; if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.geometry.computeBoundingBox(); meshes.push(o); });
   const all = new THREE.Box3(); meshes.forEach(m => all.expandByObject(m));
@@ -152,7 +152,7 @@ function levelCards(cur) {
 function renderHome() {
   $('#home').innerHTML = `<div class="wrap"><div class="kick">ระบบกระดูกโครงร่าง · บทที่ 3</div><h1>ฝึกจำชื่อกระดูก</h1>
   <p class="lead">กระดูกชิ้นที่ต้องจำจะเป็น<b class="rd">สีแดง</b>บนโครงกระดูก 3 มิติ ทั้งมุมหลักและอีก 2 มุมเล็ก ให้พิมพ์ชื่อภาษาอังกฤษจากความจำ ติดตรงไหนกด <b>ใบ้</b> · เลือกหมวดด้านล่างเพื่อเริ่ม</p>
-  ${levelCards()}<p class="note">ไม่รวมกระดูกมือและเท้า (ยกเว้น calcaneus) · ความคืบหน้าและวันทวนเก็บไว้ในเครื่องนี้</p></div>`;
+  ${levelCards()}<p class="note tipn">💡 Tip: ชื่อที่มีป้าย <b>b.</b> เช่น frontal, nasal, hip ในเกมพิมพ์แค่คำแรกก็พอ แต่<b>เวลาสอบต้องเติม b. หรือ bone ด้วย</b> (เช่น frontal bone)</p><p class="note">ไม่รวมกระดูกมือและเท้า (ยกเว้น calcaneus) · ความคืบหน้าและวันทวนเก็บไว้ในเครื่องนี้</p></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b) startLevel(b.dataset.lv); });
 
@@ -176,6 +176,9 @@ function ask() {
   show3d(G.cur, G.lv); renderHud();
 }
 const ansOf = id => BONES[id].ans;
+// ชื่อที่ต้องมีคำว่า bone ต่อท้ายเวลาสอบ (ในเกมพิมพ์แค่คำแรกพอ)
+const tipHTML = a => `<span class="tip">💡 Tip: เวลาสอบต้องเติม <b>b.</b> หรือ <b>bone</b> → ${esc(a)} bone</span>`;
+const fullName = id => BONES[id].ans + (BONES[id].b ? ' bone' : '');
 // ตรวจคำตอบเฉพาะตัวอักษร a–z ตามลำดับ: ไม่สนพิมพ์เล็ก/ใหญ่ ช่องว่าง หรือเครื่องหมายอื่น ๆ
 const lettersOf = id => ansOf(id).toLowerCase().replace(/[^a-z]/g, '');
 function renderHud() {
@@ -192,7 +195,7 @@ function renderHud() {
   if (r === 3 && !G.done) h += '<span class="car"></span>';
   $('#word').innerHTML = h;
   $('#word').classList.toggle('done', G.done);
-  $('#sub').innerHTML = r === 3 && !G.done ? 'พิมพ์ชื่อภาษาอังกฤษของกระดูก<b class="rd">สีแดง</b> · ติดตรงไหนกด <b>ใบ้</b>' : `<b>${esc(b.th)}</b> · ${esc(b.hint)}`;
+  $('#sub').innerHTML = r === 3 && !G.done ? 'พิมพ์ชื่อภาษาอังกฤษของกระดูก<b class="rd">สีแดง</b> · ติดตรงไหนกด <b>ใบ้</b>' : `<b>${esc(b.th)}</b> · ${esc(b.hint)}${b.b ? tipHTML(a) : ''}`;
   $$('#kb [data-k]').forEach(k => k.classList.toggle('nx', r === 1 && !G.done && k.dataset.k === L[n]));
 }
 function flashKey(ch, cls) { const k = $(`#kb [data-k="${ch}"]`); if (!k) return; k.classList.remove('ok', 'ng'); void k.offsetWidth; k.classList.add(cls); }
@@ -262,8 +265,8 @@ function finish() {
   <h1>ตอนนี้คุณบอกชื่อกระดูก${lv.near === 'skull' ? 'ของกะโหลก' : ''}ได้ ${ids.length} ชื่อ จากหลายมุมมอง</h1>
   <div class="stats"><div><small>จำได้ถูกเอง</small><b>${recall}%</b></div><div><small>ทวนครั้งถัดไป</small><b>${dueTxt(due)}</b></div><div><small>ความเร็ว · ความแม่น</small><b>${wpm} <i>wpm</i> · ${acc}%</b></div></div>
   <ul class="stars"><li class="on"><i>★</i>ทำครบ</li><li class="${runStars & 2 ? 'on' : ''}"><i>★</i>ไม่ผิดเลยสักชิ้น</li><li class="${stars & 4 ? 'on' : ''}"><i>★</i>กลับมาทวนอีกวัน <small>(ทวนครั้งถัดไป${dueTxt(due)})</small></li></ul>
-  <h4>ชื่อที่ทำได้</h4><div class="cards">${ids.map(id => { const b = BONES[id], [t, c] = st(id); return `<div class="card ${c}"><b>${esc(b.ans)}</b><span>${esc(b.th)}</span><small>${esc(t)}</small></div>`; }).join('')}</div>
-  <h4>มุมข้อสอบ</h4><ul class="exam">${ids.map(id => `<li><b>${esc(cap(BONES[id].ans))}:</b> ${esc(BONES[id].exam)}</li>`).join('')}</ul>
+  <h4>ชื่อที่ทำได้</h4><div class="cards">${ids.map(id => { const b = BONES[id], [t, c] = st(id); return `<div class="card ${c}"><b>${esc(b.ans)}${b.b ? ' <i class="bs">b.</i>' : ''}</b><span>${esc(b.th)}</span><small>${esc(t)}</small></div>`; }).join('')}</div>
+  <h4>มุมข้อสอบ</h4><ul class="exam">${ids.map(id => `<li><b>${esc(cap(fullName(id)))}:</b> ${esc(BONES[id].exam)}</li>`).join('')}</ul>
   <div class="acts"><button class="pri" data-lv="${lv.id}">เล่นอีกครั้ง</button>${nx ? `<button class="pri2" data-lv="${nx.id}">หมวดถัดไป →</button>` : ''}<button id="toHome">เลือกหมวด</button></div>
   <h4>ทุกหมวด</h4>${levelCards(lv.id)}</div>`;
   $('#toHome').onclick = () => { renderHome(); screen('home'); };
