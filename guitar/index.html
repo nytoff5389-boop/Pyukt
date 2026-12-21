@@ -1,0 +1,77 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pyukt Guitar · 30 วันสู่มือโปร</title>
+<meta name="description" content="คอร์สกีตาร์โปร่ง 30 วัน คลังคอร์ด 2,000+ ตำแหน่ง จูนเสียง เมโทรนอม และจับเวลาเปลี่ยนคอร์ด">
+<meta name="theme-color" content="#03070d"><link rel="icon" href="../ui/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ui/fonts.css"><link rel="stylesheet" href="style.css?v=1">
+</head><body>
+<div id="boot"><div class="boot-core"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="boot-pct" id="bootPct">0%</div><div class="boot-log" id="bootLog"></div></div><button class="boot-skip" id="bootSkip">ข้าม ›</button></div>
+<canvas id="bg3d"></canvas><div class="scan"></div><div class="vign"></div>
+
+<header><div class="logo">PYUKT<i>//</i>GUITAR</div>
+<nav class="tabs" id="tabs"></nav><div class="hud-clock" id="clock"></div></header>
+
+<main>
+<section class="view on" id="v-home">
+  <div class="hero"><div class="hero-in" id="hero"></div></div>
+  <div class="rows" id="rows"></div>
+</section>
+
+<section class="view" id="v-chords"><div class="sec">
+  <div class="kicker">Chord Database · 12 คีย์ · 2,069 ตำแหน่ง</div><h2>คลังคอร์ด</h2>
+  <p class="lead">แตะคอร์ดเพื่อฟังเสียง ดูแบบ 3D หมุนได้ ดูตำแหน่งอื่นบนคอ และเปิดคลิปสอนภาษาไทย จุดสีแดงคือโน้ตราก (root) ตัวเลขในจุดคือนิ้วที่ใช้กด (1 ชี้, 2 กลาง, 3 นาง, 4 ก้อย)</p>
+  <div class="chips" id="modeChips"></div>
+  <div id="chordArea"></div>
+</div></section>
+
+<section class="view" id="v-tuner"><div class="sec">
+  <div class="kicker">Reference Tones</div><h2>ตั้งสายด้วยหู</h2>
+  <p class="lead">กดปุ่มสายเพื่อฟังเสียงที่ถูกต้อง แล้วหมุนลูกบิดจนเสียงกีตาร์ของคุณ "กลืน" เป็นเสียงเดียว ถ้าได้ยินเสียงสั่น วาว-วาว แปลว่ายังไม่ตรง ยิ่งสั่นช้าแปลว่ายิ่งใกล้</p>
+  <div class="ctl"><span class="lbl" style="margin:0">จูนแบบ</span><select id="tuneSel"></select>
+  <label class="chip"><input type="checkbox" id="loopT"> เล่นวนซ้ำ</label><button class="btn sm" id="strumAll">ดีดทุกสาย</button></div>
+  <div class="strings" id="strViz"></div>
+  <div class="tuner" id="pegs"></div>
+  <div class="frame pad" id="tuneTips"></div>
+</div></section>
+
+<section class="view" id="v-metro"><div class="sec">
+  <div class="kicker">Tempo Engine</div><h2>เมโทรนอม</h2>
+  <div class="metro"><div class="frame pad">
+    <div class="bpm" id="bpmV">80</div><div style="text-align:center;font:12px var(--mono);color:var(--muted)">BPM</div>
+    <div class="beats" id="beats"></div>
+    <input type="range" id="bpmR" min="30" max="220" value="80">
+    <div class="ctl" style="justify-content:center"><button class="btn sm" data-d="-5">−5</button><button class="btn sm" data-d="-1">−1</button><button class="btn pri" id="mPlay">▶ เริ่ม</button><button class="btn sm" data-d="1">+1</button><button class="btn sm" data-d="5">+5</button></div>
+    <div class="ctl" style="justify-content:center"><button class="btn sm amber" id="tap">TAP</button></div>
+  </div><div class="frame pad">
+    <div class="lbl">จังหวะต่อห้อง</div><div class="chips" id="sigChips"></div>
+    <div class="lbl">เสียงย่อย</div><div class="chips" id="subChips"></div>
+    <div class="lbl">โหมดโปร</div>
+    <label class="chip"><input type="checkbox" id="backbeat"> คลิกเฉพาะจังหวะ 2 และ 4</label>
+    <label class="chip"><input type="checkbox" id="gap"> ปิดเสียง 1 ห้องทุก 2 ห้อง (เช็กว่าจังหวะในหัวนิ่งไหม)</label>
+    <div class="lbl">Speed trainer</div>
+    <label class="chip"><input type="checkbox" id="ramp"> เพิ่ม BPM อัตโนมัติ +</label> <input type="number" id="rampN" value="2" min="1" max="10" style="width:60px"> ทุก <input type="number" id="rampBars" value="8" min="1" max="64" style="width:60px"> ห้อง
+  </div></div>
+</div></section>
+
+<section class="view" id="v-timer"><div class="sec">
+  <div class="kicker">1-Minute Changes</div><h2>จับเวลาเปลี่ยนคอร์ด</h2>
+  <p class="lead">เลือกคู่คอร์ด กดเริ่ม เปลี่ยนไปมาตีลงคอร์ดละ 1 ครั้ง นับจำนวนครั้งใน 60 วินาที แล้วบันทึกไว้ดูพัฒนาการ</p>
+  <div class="metro"><div class="frame pad">
+    <div class="ctl"><select id="cA"></select><span>↔</span><select id="cB"></select></div>
+    <div class="grid" id="pairDia" style="grid-template-columns:1fr 1fr;max-width:300px;margin:auto"></div>
+    <div class="ring-t" id="tRing"></div>
+    <div class="ctl" style="justify-content:center"><button class="btn pri" id="tGo">▶ เริ่ม 60 วินาที</button></div>
+    <div class="ctl" style="justify-content:center">ทำได้ <input type="number" id="tCnt" min="0" max="200" style="width:80px"> ครั้ง <button class="btn sm" id="tSave">บันทึก</button></div>
+  </div><div class="frame pad"><div class="lbl">สถิติ</div><div id="tLog"></div></div></div>
+</div></section>
+</main>
+
+<nav class="bnav" id="bnav"></nav>
+<div class="modal" id="modal"><div class="sheet frame" id="sheet"></div></div>
+<div id="player"></div><div class="toast" id="toast"></div>
+<div class="foot">Pyukt Guitar · ใช้ส่วนตัว ไม่ใช่เชิงพาณิชย์ · ข้อมูลตำแหน่งคอร์ดจาก <a href="https://github.com/tombatossals/chords-db" target="_blank" rel="noopener">chords-db</a> (MIT, ดู <a href="LICENSE-chords-db.txt">LICENSE</a>) · เสียงกีตาร์สังเคราะห์ในเบราว์เซอร์ (Karplus–Strong) · 3D ด้วย three.js · ลิงก์คลิปเปิดผลค้นหา YouTube ภาษาไทย</div>
+<script src="data.js?v=1"></script><script src="chords-db.js?v=1"></script><script src="app.js?v=1"></script>
+<script type="module" src="hud3d.js?v=1"></script>
+</body></html>
