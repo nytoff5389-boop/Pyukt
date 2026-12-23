@@ -1410,9 +1410,9 @@ const pmRead=()=>{ const R=ST.pm||{}; return PRIME_L.filter(x=>R[x.id]).length; 
 /* ===================== ทำข้อสอบ ===================== */
 const ansTxt=q=>q.fields.map(f=>(q.fields.length>1&&f.lab?esc(f.lab)+' ':'')+(q.plain?esc(f.show):showAns(f.show))+(f.unit?' '+f.unit:'')).join('<br>');
 const F1={tx:esc,topic:q=>QT[q.t].n,lv:q=>LVN[q.lv]||'คละ',back:'./?tab=quiz',
-  opt:(q,k)=>q.as==='mc'?(q.plain?esc(q.opts[k]):showAns(q.opts[k])):k===q.ans?ansTxt(q):esc((q.raw||[]).filter(Boolean).join(' และ ')),
-  key:q=>q.as==='mc'?'ABCD'[q.ans]:q.fields.length>1?'<br>'+ansTxt(q):ansTxt(q),
-  body:q=>`${q.src?`<p class="qmeta">${esc(q.src)}${q.no?' '+esc(q.no):''}</p>`:''}<p class="stem">${esc(q.stem)}</p>${!q.fig&&!q.wp&&(q.bigHTML||q.big)?`<div class="big">${q.bigHTML||esc(q.big)}</div>`:''}${fig(q)?`<div class="qfig">${fig(q)}</div>`:''}`,
+  opt:(q,k)=>q.as==='mc'?(q.plain?esc(q.opts[k]):showAns(/^\d{4,}$/.test(q.opts[k])&&q.opts.some(x=>/^\d+,\d{3}/.test(x))?(+q.opts[k]).toLocaleString('en-US'):q.opts[k])):k===q.ans?ansTxt(q):esc((q.raw||[]).filter(Boolean).join(' และ ')),
+  key:q=>q.as==='mc'?String(q.ans+1):q.fields.length>1?'<br>'+ansTxt(q):ansTxt(q),
+  body:q=>`${q.src?`<p><small>${esc(q.src)}${q.no?' '+esc(q.no):''}</small></p>`:''}<p class="l">${esc(q.stem)}</p>${!q.fig&&!q.wp&&(q.bigHTML||q.big)?`<div class="bg">${q.bigHTML||esc(q.big)}</div>`:''}${fig(q)?`<div class="fg">${fig(q)}</div>`:''}`,
   exp:q=>`<ol>${q.exp.map(s=>`<li>${s}</li>`).join('')}</ol><button class="lk" type="button" data-act="bk" data-v="${q.pg||QT[q.t].pg}">เปิดหนังสือหน้า ${q.pg||QT[q.t].pg}</button>`,
   input:(q,lock)=>{ if(q.as==='mc') return ''; const rom=/^r/.test(q.fields[0].kind)&&q.fields[0].kind!=='range';
     return `<div class="flds">${q.fields.map((f,i)=>{ const ok=lock&&chkField(f,(q.raw||[])[i]||''); return `<div class="fld ${lock?ok?'ok':'no':''}"><label for="qi${i}">${esc(f.lab||'คำตอบ')}</label><div class="iw"><input class="inp qin" id="qi${i}" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="${rom?'text':'decimal'}" value="${esc((q.raw||[])[i]||'')}" ${lock?'disabled':''}>${f.unit?`<span>${f.unit}</span>`:''}</div>${lock?`<p class="rs">${ok?'ถูก':'ผิด คำตอบคือ '+showAns(f.show)}</p>`:''}</div>`; }).join('')}</div>
@@ -1459,10 +1459,11 @@ function vQuiz(v){
     more:[{v:'wrong',t:'ทบทวนข้อที่เคยผิด',d:w?'มี '+w+' ข้อในบทนี้':'ยังไม่มีข้อที่ผิดในบทนี้',off:!w},{act:'bd',t:'เลือกหลายบทหรือหลายหัวข้อ',d:'จัดชุดเองได้'}]});
   if(WP){ WP=false; const e=$('#wp'); if(e) scrollTo(0,e.getBoundingClientRect().top+scrollY-12); }
 }
+const pmQ=s=>{ const L=shuf(s.qz[1].map((o,j)=>[o,j])); return `<fieldset class="fs" data-pmq="${s.id}"><legend>ลองตอบ</legend>${PX.paper({stem:s.qz[0],opts:L.map(x=>x[0])},'',{tx:esc,opt:(q,k)=>esc(q.opts[k])})}<div class="seg nm">${L.map((x,i)=>`<button type="button" data-act="pmo" data-v="${x[1]}" aria-label="ตอบข้อ ${i+1}">${i+1}</button>`).join('')}</div><div aria-live="polite"></div></fieldset>`; };
 function vPrime(v){ const R=ST.pm||{}, n=pmRead();
   document.title='สรุปกฎก่อนสอบ | PayapD+';
   v.innerHTML=PX.band({crumbs:PX.crumbs('calc'),here:'สรุปกฎก่อนสอบ',title:'สรุปกฎก่อนสอบ บทที่ 1',sub:'เลขโรมันและเลขนัยสำคัญ อ่านแล้ว '+n+' จาก '+PRIME_L.length+' เรื่อง',tabs:TABS,cur:'prime'})+`<main id="main" class="wrap pg"><div class="art" style="max-width:820px">${PRIME.map((s,i)=>`<section class="pm" id="pm-${s.id}"><h2>${i+1}. ${s.t}</h2><div class="pm-b">${s.b}</div>
-    ${s.qz?`<fieldset class="fs" data-pmq="${s.id}"><legend>ลองตอบ: ${esc(s.qz[0])}</legend><div class="seg">${shuf(s.qz[1].map((o,j)=>[o,j])).map(x=>`<button type="button" data-act="pmo" data-v="${x[1]}">${esc(x[0])}</button>`).join('')}</div><div aria-live="polite"></div></fieldset>`:''}
+    ${s.qz?pmQ(s):''}
     ${s.tp?`<div class="bts"><button class="btn" type="button" data-act="start" data-v="tp:${s.tp}">ทำข้อสอบเรื่องนี้</button><button class="btn sec" type="button" data-act="bk" data-v="${s.pg}">เปิดหนังสือหน้า ${s.pg}</button><button class="btn sec" type="button" data-act="pmr" data-v="${s.id}" aria-pressed="${!!R[s.id]}">${R[s.id]?'อ่านจบแล้ว':'ทำเครื่องหมายว่าอ่านจบ'}</button></div>`:''}</section>`).join('')}</div></main>`; }
 function vBook(v){ const m=document.createElement('main'); m.id='main'; v.replaceChildren(m); document.title='หนังสือคำนวณเภสัชกรรม | PayapD+'; PX.last('calc','read','calc/?tab=book','การคำนวณทางเภสัชกรรม');
   const chAt=p=>{ let c=1; S.ch.forEach((x,i)=>{ if(CHAPTERS[i].p<=p) c=x.id; }); return c; };
@@ -1479,7 +1480,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); i
   else if(a==='bd'){ const sv=Z.bd||{}; PKBuilder.open({eyebrow:'การคำนวณทางเภสัชกรรม PHT111',chapters:S.ch.map(c=>({id:c.id,n:c.t})),topics:Object.keys(QT).map(k=>({id:k,ch:qch(k),n:QT[k].n})),ch:sv.ch||[CH],tp:sv.tp||[],lv:Z[dk()]||'mix',onSave:s=>{ Z.bd={ch:s.ch.slice(),tp:s.tp.slice()}; Z[dk()]=s.lv; save(); },onStart:o=>startQuiz('gen',{tps:o.tps,diff:o.lv,title:o.title})}); }
   else if(a==='pmr'){ ST.pm=ST.pm||{}; if(ST.pm[val]) delete ST.pm[val]; else ST.pm[val]=1; save(); again(); }
   else if(a==='pmo'){ const f=b.closest('[data-pmq]'), s=PRIME.find(x=>x.id===f.dataset.pmq), ok=val==='0'; f.querySelectorAll('[data-act]').forEach(x=>{ x.disabled=true; if(x.dataset.v==='0') x.setAttribute('aria-pressed','true'); });
-    f.lastElementChild.innerHTML=`<div class="exp ${ok?'good':'bad'}" style="margin-top:12px"><h3>${ok?'ถูกต้อง':'ยังไม่ถูก คำตอบคือ '+esc(s.qz[1][0])}</h3><p>${esc(s.qz[2])}</p></div>`; if(ok){ ST.pm=ST.pm||{}; ST.pm[s.id]=1; save(); } }
+    f.lastElementChild.innerHTML=`<div class="exp pp ${ok?'good':'bad'}" style="margin-top:12px"><h3>${ok?'ถูกต้อง':'ยังไม่ถูก คำตอบคือ ข้อ '+([...f.querySelectorAll('[data-act]')].findIndex(x=>x.dataset.v==='0')+1)+': '+esc(s.qz[1][0])}</h3><p>${esc(s.qz[2])}</p></div>`; if(ok){ ST.pm=ST.pm||{}; ST.pm[s.id]=1; save(); } }
 });
 const PL=PX.player({id:'calc',key:'payap.calc.qz',name:'คำนวณเภสัชกรรม',el:'#app',f:F1,crumbs:PX.crumbs('calc').concat([['ข้อสอบ','calc/?tab=quiz&ch='+CH]]),focus:TAB==='book',page:v=>({quiz:vQuiz,prime:vPrime,book:vBook}[TAB])(v),record,
   more:Q=>{ let a=genList(shuf(Q.endless.tps),5,Q.endless.diff); const f=a.filter(q=>!Q.qs.some(x=>x.id===q.id)); if(f.length) a=f; return prep(a,Q.qs.length); },
