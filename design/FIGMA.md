@@ -1,5 +1,7 @@
 # PayapD+ · Figma
 
+> ไฟล์นี้เป็นดีไซน์รุ่นก่อน (ถึง 2026-12-22) ดีไซน์ปัจจุบันดูที่ `ui/site.css`
+
 ไฟล์ดีไซน์: https://www.figma.com/design/VHqSOyOGt3obrgpi5qVAUQ
 
 - **Foundations**: ตัวแปรสี (Color) และ Spacing & Radius ตรงกับ `ui/base.css` เช่น `brand/primary` = `--pri-d` #0284C7, `brand/soft` = `--pri-s` #F0F9FF, `bg/page` #F8FAFC, `border/default` #E2E8F0, radius 16/10/9999
