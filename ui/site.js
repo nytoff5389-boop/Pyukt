@@ -117,7 +117,9 @@ const seg=(label,items,cur,attr)=>`<fieldset class="fs"><legend>${esc(label)}</l
 /* ---------- ข้อสอบปรนัยและผลสอบ ใช้ร่วมกันใน เคมีฟิสิกส์ และ Biochem ----------
    f={tx(ข้อความ),opt(q,k),topic(q),lv(q),exp(q),fig(q)} */
 const pct=(a,b)=>b?Math.round(a/b*100):0, p2=n=>String(n).padStart(2,'0'), clock=s=>p2(Math.floor(s/60))+':'+p2(Math.floor(s%60));
-const KL='ABCDE';
+/* โจทย์ + ตัวเลือก เป็นรูปเดียว (ui/qjpg.js) */
+const paper=(q,no,f)=>`<q-jpg no="${no||''}"><div class="s">${f.body?f.body(q):`<p class="l">${f.tx(q.stem)}</p>${q.fig?`<div class="fg">${q.fig}</div>`:''}`}</div>${q.opts?`<ol class="c">${q.opts.map((o,k)=>`<li><span class="k">${k+1}.</span><span class="x">${q.optFig?q.optFig[k]:f.opt(q,k)}</span></li>`).join('')}</ol>`:''}</q-jpg>`;
+const ansNo=(q,k,f)=>'ข้อ '+(k+1)+': '+(q.optFig?f.tx(q.opts[k]):f.opt(q,k));
 function quiz(Q,f){ const n=Q.qs.length, q=Q.qs[Q.i], inst=Q.mode==='instant', lock=inst&&q.pick!=null, done=Q.qs.filter(x=>x.pick!=null).length, last=!Q.inf&&Q.i===n-1, ok=Q.qs.filter(x=>x.pick!=null&&x.pick===x.ans).length;
   const cls=k=>lock?(k===q.ans?'ok':k===q.pick?'no':''):(k===q.pick?'sel':'');
   const mk=k=>!lock?'':k===q.ans?ic('check')+'ถูก':k===q.pick?ic('x')+'ผิด':'';
@@ -126,9 +128,9 @@ function quiz(Q,f){ const n=Q.qs.length, q=Q.qs[Q.i], inst=Q.mode==='instant', l
      ${inst?`<span class="tm num" aria-label="ตอบถูก ${ok} จาก ${done} ข้อ">ถูก ${ok}/${done}</span>`:`<span class="tm num" id="tm" aria-label="เวลาที่ใช้">${clock(Q.el)}</span>`}</div>
      ${Q.inf?'':`<div class="pb"><i style="width:${pct(done,n)}%"></i></div>`}</div>
    <div class="bd"><p class="qmeta">${esc(f.topic(q))} ระดับ${esc(f.lv(q))}</p>
-     ${f.body?f.body(q):`<p class="stem">${f.tx(q.stem)}</p>${q.fig?`<div class="fig">${q.fig}</div>`:''}`}
-     ${f.input&&f.input(q,lock)||`<div class="opts" role="group" aria-label="ตัวเลือก">${q.opts.map((o,k)=>`<button type="button" class="opt ${cls(k)}" aria-pressed="${k===q.pick}" data-act="pick" data-v="${k}" ${lock?'disabled':''}><span class="k">${KL[k]}</span><span class="ot">${f.opt(q,k)}</span><span class="mk">${mk(k)}</span></button>`).join('')}</div>`}
-     ${lock?`<section class="exp ${q.pick===q.ans?'good':'bad'}" aria-live="polite"><h3>${q.pick===q.ans?'ถูกต้อง':'ยังไม่ถูก คำตอบคือ '+(f.key?f.key(q):KL[q.ans])}</h3>${f.exp(q)}</section>`:''}
+     ${paper(q,Q.i+1,f)}
+     ${f.input&&f.input(q,lock)||`<div class="opts nm" role="group" aria-label="เลือกคำตอบ">${q.opts.map((o,k)=>`<button type="button" class="opt ${cls(k)}" aria-pressed="${k===q.pick}" data-act="pick" data-v="${k}" ${lock?'disabled':''}>${k+1}<span class="mk">${mk(k)}</span></button>`).join('')}</div>`}
+     ${lock?`<section class="exp pp ${q.pick===q.ans?'good':'bad'}" aria-live="polite"><h3>${q.pick===q.ans?'ถูกต้อง':'ยังไม่ถูก คำตอบคือ '+(q.opts?ansNo(q,q.ans,f):f.key(q))}</h3>${f.exp(q)}</section>`:''}
      ${inst?'':`<details class="more"><summary>ดูทุกข้อ ตอบแล้ว ${done} จาก ${n}</summary><div><div class="qg">${Q.qs.map((x,i)=>`<button type="button" data-act="jump" data-v="${i}" class="${x.pick!=null?'d':''} ${x.flag?'f':''}" ${i===Q.i?'aria-current="true"':''} aria-label="ข้อ ${i+1}${x.pick!=null?' ตอบแล้ว':' ยังไม่ตอบ'}${x.flag?' ติดธง':''}">${i+1}</button>`).join('')}</div><div class="bts"><button class="btn sec" type="button" data-act="flag" aria-pressed="${!!q.flag}">${q.flag?'เอาธงข้อนี้ออก':'ติดธงข้อนี้ไว้ดูอีกที'}</button><button class="btn" type="button" data-act="submit">ส่งข้อสอบ</button></div></div></details>`}</div>
    <div class="ft"><div class="r"><button class="btn sec" type="button" data-act="prev" ${Q.i?'':'disabled'}>ก่อนหน้า</button><span class="sp"></span><button class="btn go" type="button" data-act="${last?'submit':'next'}">${last?(inst?'จบและดูผล':'ส่งข้อสอบ'):inst&&!lock?'ข้ามข้อนี้':'ข้อต่อไป'}</button></div></div></main>`; }
 const when=t=>new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -143,9 +145,9 @@ function result(R,f,RF){ const by={}; R.qs.forEach(q=>{ const t=f.topic(q), b=by
    ${L.length?L.map(([q,i])=>review(q,i+1,f)).join(''):'<p class="empty">ไม่มีข้อในกลุ่มนี้</p>'}</section>`; }
 function review(q,no,f,o){ o=o||{}; const ok=q.pick===q.ans;
   return `<article class="rv"><div class="top">${no?`<span class="num">ข้อ ${no}</span>`:''}<span>${esc(f.topic(q))}</span>${o.saved?'':`<span class="tag ${ok?'ok':'no'}">${ic(ok?'check':'x')}${ok?'ถูก':q.pick==null?'ไม่ได้ตอบ':'ผิด'}</span>`}${q.flag?'<span class="tag wn">ติดธง</span>':''}<span class="sp"></span>${f.mark?f.mark(q):''}</div>
-    ${f.body?f.body(q):`<p class="stem">${f.tx(q.stem)}</p>${q.fig?`<div class="fig">${q.fig}</div>`:''}`}<div class="ans">${o.saved||ok?'':`<div class="no"><small>คำตอบของคุณ</small>${q.pick==null?'ไม่ได้ตอบ':f.opt(q,q.pick)}</div>`}<div class="ok"><small>คำตอบที่ถูก</small>${f.opt(q,q.ans)}</div></div>
-    <details><summary>ดูวิธีทำ</summary><div class="exp" style="margin-top:0">${f.exp(q)}</div></details></article>`; }
-/* ปุ่มลัดบนแป้นพิมพ์ตอนทำข้อสอบ: A ถึง E หรือ 1 ถึง 5 ลูกศรซ้ายขวา */
+    ${paper(q,no,f)}<div class="ans">${o.saved||ok?'':`<div class="no"><small>คำตอบของคุณ</small>${q.pick==null?'ไม่ได้ตอบ':q.opts?ansNo(q,q.pick,f):f.opt(q,q.pick)}</div>`}<div class="ok"><small>คำตอบที่ถูก</small>${q.opts?ansNo(q,q.ans,f):f.opt(q,q.ans)}</div></div>
+    <details><summary>ดูวิธีทำ</summary><div class="exp pp" style="margin-top:0">${f.exp(q)}</div></details></article>`; }
+/* ปุ่มลัดบนแป้นพิมพ์ตอนทำข้อสอบ: 1 ถึง 5 หรือ A ถึง E ลูกศรซ้ายขวา */
 function quizKeys(e,Q){ if(e.metaKey||e.ctrlKey||e.altKey||document.querySelector('.dlg,#pk-bd,#px-dl')) return; const k=e.key.toLowerCase(), n=k.length!==1?-1:'12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
   const c=s=>{ const x=$(s); if(x&&!x.disabled) x.click(); };
   if(n>=0) c(`[data-act="pick"][data-v="${n}"]`); else if(e.key==='ArrowRight') c('.ft [data-act="next"]'); else if(e.key==='ArrowLeft') c('.ft [data-act="prev"]'); }
@@ -200,5 +202,5 @@ function player(o){
   addEventListener('hashchange',draw); return {begin,draw,mark,get Q(){ return Q; }};
 }
 
-const PX=window.PX={player,showExp,exam,pickRow,stT,quiz,result,review,quizKeys,scoreHTML,when,pct,clock,last,ROOT,APP,SUBJ,ORDER,u,esc,mount,setActive,setTheme,band,tabs,crumbs,reader,page,toast,confirm:confirmDlg,LV,seg};
+const PX=window.PX={paper,player,showExp,exam,pickRow,stT,quiz,result,review,quizKeys,scoreHTML,when,pct,clock,last,ROOT,APP,SUBJ,ORDER,u,esc,mount,setActive,setTheme,band,tabs,crumbs,reader,page,toast,confirm:confirmDlg,LV,seg};
 })();

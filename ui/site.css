@@ -63,8 +63,8 @@ img,svg{max-width:100%}img{display:block}
 .try{position:relative;overflow:hidden;background:var(--panel);color:#fff;border-radius:28px;padding:30px 32px 32px;min-height:396px;display:flex;flex-direction:column;isolation:isolate}
 .try::before{content:"";position:absolute;z-index:-1;width:420px;height:420px;border-radius:46% 54% 60% 40%/52% 44% 56% 48%;background:var(--panel-2);right:-170px;top:-190px}
 .try h2{font-size:27px}.try .q{font:500 19px/1.6 var(--fh);margin-top:8px;flex:1}
-.try .os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-.try .os button{min-height:54px;border-radius:var(--r);background:#fff;color:#14202E;padding:8px 14px;font:600 17px/1.4 var(--fh);display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+.try q-jpg{flex:1;color:#fff}.try .qj-b{border:0;border-radius:var(--r)}.try .os{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.try .os button{min-height:54px;border-radius:var(--r);background:#fff;color:#14202E;padding:8px 14px;font:600 17px/1.4 var(--fh);display:flex;align-items:center;justify-content:center;gap:6px}
 .try .os button:hover:not(:disabled){background:#DDEEFC}.try .os svg{width:22px;height:22px;flex:none}
 .try .os button.ok{background:#D6F2DF;color:#0E5229}.try .os button.no{background:#FBDDDA;color:#8C1A13}.try .os button.dim{background:#CFE2F3;color:#2C3E50}
 .try .re{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;min-height:46px}.try .re p{flex:1 1 180px;font-size:16px}
@@ -193,6 +193,22 @@ details.more>div{padding:4px 18px 18px}
 .qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:10px}
 .qg button{height:46px;border:1px solid var(--line-2);border-radius:var(--r);text-align:center;font-variant-numeric:tabular-nums}
 .qg .d{background:var(--pri-s);border-color:var(--pri)}.qg .f{border:3px double var(--wn)}.qg [aria-current]{background:var(--pri);color:var(--on-pri);font-weight:600}
+/* โจทย์เป็นรูป JPG แบบกระดาษ A-Level */
+q-jpg{display:block;margin-top:10px;min-height:60px}q-jpg:not(.done):not(.txt)>*{visibility:hidden}
+.qj-b{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in}.qj-b img{width:100%;height:auto}
+:root[data-theme="dark"] .qj-b img{filter:brightness(.92)}
+q-jpg.txt .c{padding-left:1.8em;margin-top:8px}
+.qj-p{--ink:#000;--ink-2:#222;--muted:#333;--line:#999;--line-2:#666;--pri:#000;--link:#000;--ok:#000;--no:#000;--c:#000;--cs:#eee;--surface:#fff;--surface-2:#fff;--bg:#fff;--pri-s:#eee;--brand:#000;--brand-soft:#eee;
+  position:fixed;left:-10000px;top:0;display:flex;align-items:flex-start;padding:14px 18px 16px;background:#fff;color:#000;font:400 21px/1.75 Sarabun,Thonburi,serif;overflow-wrap:break-word;white-space:normal;text-align:left;z-index:-1}
+.qj-p .n{flex:none;margin-right:.35em}.qj-p .b{flex:1;min-width:0}.qj-p *{font-family:inherit}
+.qj-p .s>*+*{margin-top:6px}.qj-p .s .l{white-space:pre-line}.qj-p .s .bg{font-size:25px;font-weight:700}.qj-p small{font-size:.85em}
+.qj-p .c{list-style:none;padding:0;margin:6px 0 0 1.1em}.qj-p .c li{display:flex;gap:.7em;margin:2px 0}.qj-p .c .k{flex:0 0 1.4em}.qj-p .c .x{flex:1;min-width:0}
+.qj-p svg{display:block;max-width:100%;height:auto}.qj-p .fg{padding:8px 0;text-align:center}.qj-p .fg svg{margin:0 auto}
+.qj-p sub,.qj-p sup{font-size:.72em;line-height:0}
+.opts.nm .opt{justify-content:center;position:relative;min-height:54px;font:400 22px/1.4 Sarabun,var(--f)}.opts.nm .mk{position:absolute;right:16px;font:600 15px/1.4 var(--f)}
+.exp.pp{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:4px;font-family:Sarabun,var(--f);font-size:19px;line-height:1.75}.exp.pp.good{border-left-color:var(--ok)}.exp.pp.bad{border-left-color:var(--no)}
+.exp.pp .btn,.exp.pp .lk,.exp.pp h3{font-family:var(--fh)}
+.seg.nm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.seg.nm button{min-height:54px;font:400 22px/1.4 Sarabun,var(--f)}
 body.focus .sh,body.focus .sf{display:none}
 
 /* ---------- ผลสอบ ---------- */

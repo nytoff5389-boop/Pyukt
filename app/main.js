@@ -76,8 +76,8 @@ function contHTML(){ const l=DB.last; if(!l) return ''; let t,d,h;
 let TRY=null, HS='';
 const ONE=()=>{ for(let i=0;i<80;i++){ const q=genSet('all','easy',1)[0]; if(q&&q.stem.length<=110&&!/\n/.test(q.stem)&&q.opts.length===4&&q.opts.every(o=>String(o).length<=20&&!/</.test(o))) return {q,s:null}; } return null; };
 function tryHTML(){ const T=TRY=TRY||ONE(); if(!T) return ''; const q=T.q, d=T.s!=null;
-  return `<h2>ลองทำสักข้อ</h2><p class="q">${esc(q.stem)}</p><div class="os">${q.opts.map((o,i)=>`<button type="button" data-act="try" data-v="${i}" ${d?'disabled':''} class="${!d?'':i===q.ans?'ok':i===T.s?'no':'dim'}"><span>${esc(o)}</span>${d&&i===q.ans?ic('check'):d&&i===T.s?ic('x'):''}</button>`).join('')}</div>
-   <div class="re" aria-live="polite">${d?`<p>${T.s===q.ans?'ถูกต้อง':'ยังไม่ถูก คำตอบคือ '+esc(q.opts[q.ans])}</p><button class="btn gh" type="button" data-act="trynext">อีกข้อ</button><a class="btn" href="#/exams">ทำเป็นชุด</a>`:`<p>จากวิชาเคมีฟิสิกส์ แตะคำตอบเพื่อดูเฉลย</p>`}</div>`; }
+  return `<h2>ลองทำสักข้อ</h2>${PX.paper(q,'',F)}<div class="os">${q.opts.map((o,i)=>`<button type="button" data-act="try" data-v="${i}" aria-label="ตอบข้อ ${i+1}" ${d?'disabled':''} class="${!d?'':i===q.ans?'ok':i===T.s?'no':'dim'}">${i+1}${d&&i===q.ans?ic('check'):d&&i===T.s?ic('x'):''}</button>`).join('')}</div>
+   <div class="re" aria-live="polite">${d?`<p>${T.s===q.ans?'ถูกต้อง':'ยังไม่ถูก คำตอบคือข้อ '+(q.ans+1)}</p><button class="btn gh" type="button" data-act="trynext">อีกข้อ</button><a class="btn" href="#/exams">ทำเป็นชุด</a>`:`<p>จากวิชาเคมีฟิสิกส์ เลือกหมายเลขเพื่อดูเฉลย</p>`}</div>`; }
 const QK=[['อ่านบทเรียน','#/subject/','<path class="x" d="M12 7v13M3 5h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5v13h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z"/><path class="y" d="M15 9h3.5v5H15z"/>'],
  ['ดาวน์โหลด PDF','#/pdf','<path class="x" d="M14 3H6v18h12V7z"/><path class="y" d="M14 3v4h4z"/><path class="x" d="M12 10.5v6m-2.5-2.3 2.5 2.4 2.5-2.4"/>'],
  ['กายวิภาค 3 มิติ','hn-1xvuc/','<path class="x" d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path class="y" d="m12 12 8-4.5v9L12 21z"/><path class="x" d="m4 7.5 8 4.5"/>'],
