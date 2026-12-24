@@ -101,12 +101,10 @@ function route(first) { let h = location.hash.slice(1); try { h = decodeURICompo
 let playing = true; const IC = { p: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>', s: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>' };
 function setPlay(v) { playing = v; if (st) st.play(v); $('#play').innerHTML = v ? IC.s : IC.p; } setPlay(true); $('#play').onclick = () => setPlay(!playing);
 const setSp = v => { if (st) st.setSpeed(v); $('#speed').value = v; $('#spv').textContent = +v.toFixed(2) + 'x'; }; $('#speed').oninput = e => setSp(+e.target.value);
-// ถอด/ใส่หน้ากาก (จำค่าที่เลือกไว้ในเครื่อง)
-let mk = true; try { mk = localStorage.getItem('gym-mask') !== '0'; } catch {} const setMk = () => { const b = $('#maskBtn'), t = mk ? 'ถอดหน้ากาก' : 'ใส่หน้ากาก'; b.setAttribute('aria-pressed', mk); b.setAttribute('aria-label', t); b.title = t; st?.mask(mk); }; $('#maskBtn').onclick = () => { mk = !mk; try { localStorage.setItem('gym-mask', mk ? '1' : '0'); } catch {} setMk(); };
 const AG = [['เริ่มต้น'], ['หน้า', 0], ['ข้าง', 90], ['หลัง', 180]]; let ag = 0; const setAg = n => { ag = n; $('#ang').textContent = 'มุม: ' + AG[n][0]; }; $('#ang').onclick = () => { if (!st) return; setAg((ag + 1) % 4); ag ? st.view({ ...(st.spec?.view || {}), yaw: AG[ag][1] }) : st.resetView(); };
 $('#focusBtn').onclick = () => window.paFull?.toggle(); addEventListener('keydown', e => { if (/INPUT|SELECT|BUTTON|SUMMARY|^A$/.test(e.target.tagName) || isP(tab)) return; if (e.code === 'Space') { e.preventDefault(); setPlay(!playing); } });
 route(true);
 try {
-  const { createStage } = await import('./engine.js' + Q); st = await createStage($('#cv'), { onProgress: p => { $('#load .bar i').style.width = p * 100 + '%'; } }); window.gym = st; setMk();
+  const { createStage } = await import('./engine.js' + Q); st = await createStage($('#cv'), { onProgress: p => { $('#load .bar i').style.width = p * 100 + '%'; } }); window.gym = st;
   st.on(ph => { live(ph); }); setSp(+$('#speed').value); if (cur) { const e = BY[cur], x = (await det(e.slug)).ex[cur], s = AN[cur](); s.tempo ||= x.tempo; st.set(s, x.mus); } st.play(!isP(tab) && playing); $('#load').classList.add('off');
 } catch (e) { console.error(e); $('#load p').innerHTML = 'โหลดโมเดล 3 มิติไม่สำเร็จ เช็กอินเทอร์เน็ตแล้ว<button onclick="location.reload()" style="color:var(--ac);font-weight:600">ลองใหม่</button>'; }
