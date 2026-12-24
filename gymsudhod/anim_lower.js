@@ -44,7 +44,7 @@ const on = (k, seg, x, y, z, s) => O(s, at(k, seg, [x * SG[s], y, z])), dr = (k,
 const KBf = (s = 'RL', a = 40) => [...s].map(q => ({ t: 'kb', s: q, tilt: q === 'R' ? -a : a })), KBs = s => [...s].map(q => ({ t: 'kb', s: q, tilt: q === 'R' ? 90 : -90 })); // เบลพิงแขน / เบลพุ่งตามปลายแขน
 const LD = {
   back: (o = {}) => ({ props: o.bar === 0 ? [] : [{ t: 'bar', on: 'traps', ...o.bar }], arm: k => both(s => ({ h: on(k, 'chest', o.g || .34, 1.388, -.105, s), th: PRO, el: dr(k, 'chest', [.9, -1, 0], s) })) }),
-  low: (o = {}) => ({ props: o.bar === 0 ? [] : [{ t: 'bar', on: 'rearDelt', ...o.bar }], arm: k => both(s => ({ h: on(k, 'chest', o.g || .36, 1.345, -.12, s), th: PRO, el: dr(k, 'chest', [1.2, -1, -.1], s) })) }),
+  low: (o = {}) => ({ props: o.bar === 0 ? [] : [{ t: 'bar', on: 'rearDelt', ...o.bar }], arm: k => both(s => ({ h: on(k, 'chest', o.g || .335, 1.345, -.12, s), th: PRO, el: dr(k, 'chest', [1.2, -.7, .4], s) })) }),
   front: (o = {}) => ({ props: o.bar === 0 ? [] : [{ t: 'bar', on: 'x:bar', ...o.bar }], arm: k => ({ x: { bar: at(k, 'chest', [0, 1.352, .098]) }, ...both(s => o.clean ? { h: on(k, 'chest', .21, 1.352, .098, s), th: PRO, fd: dr(k, 'chest', [0, .8, -.7], s), el: dr(k, 'chest', [.3, -1, .4], s), g: 1 } : { u: dr(k, 'chest', [.05, .1, 1], s), f: dr(k, 'chest', [-.86, s === 'R' ? .24 : .1, -.48], s), th: dr(k, 'chest', [-.45, -.1, -1], s), g: .55 }) }) }),
   zercher: () => ({ props: [{ t: 'bar', on: 'x:bar' }], arm: k => { const u = dirOf(k, 'chest', [.05, -.85, .5]), e = add(shoulder(k), u, .285), f = dirOf(k, 'chest', [-.35, .62, .6]); return { x: { bar: [0, e[1] + .055, e[2] + .02] }, a: { u, f, th: [.1, .7, -.6] } }; } }),
   over: (o = {}) => ({ props: o.props || [{ t: 'bar' }], arm: k => { const s = shoulder(k), g = o.g || .48, z = o.z ?? -.0, r = .57; return { a: { h: [g, s[1] + Math.sqrt(r * r - (g - .155) ** 2 - (z - s[2]) ** 2), z], th: o.th || PRO, el: [1, -.2, -.4] } }; } }),
@@ -549,4 +549,6 @@ const olyClean = ({ hang: hg }) => { const F = ft(.12, -.03, 10), top = hipY(.05
   return mk({ n: 0, first: 'con', view: V(50, .85, 4.8), S, fix: k => { const m = clamp(k.m, 0, 4.999), i = Math.floor(m), u = m - i, e = j => E[j] || rk(k); k.a = { h: L(H[i](k), H[i + 1](k), u), th: PRO, fd: i === 3 ? (u < .5 ? slerp(FD[3], [0, .5, .85], u * 2) : slerp([0, .5, .85], FD[4], u * 2 - 1)) : slerp(FD[i], FD[i + 1], u), sh: [4, m > 3 ? L(0, 8, Math.min(1, m - 3)) : 0], g: 1, el: i === 3 ? (u < .5 ? slerp(e(3), [1, -.4, .3], u * 2) : slerp([1, -.4, .3], e(4), u * 2 - 1)) : slerp(e(i), e(i + 1), u) }; k.l = F; delete k.m; }, props: [{ t: 'bar' }] }); };
 const ALL = [squats,lunges,hinges,glutes1,floor1,core1,legs1,glutecalf,back1];
 export const A = Object.assign({}, ...ALL);
+// องศาข้อมือสูงสุดของท่าที่จับของอิสระ (ด้ามเอียงในมือได้)
+for (const [i, w] of Object.entries({'f-back-extension-45': 38, 'm-45-glute-back-extension': 38, 'f-glute-ham-raise': 38, 'f-sissy-squat': 38})) { const f = A[i]; A[i] = () => ({ ...f(), wm: w }); }
 export const specs = ids => Object.fromEntries((ids || Object.keys(A)).filter(i => A[i]).map(i => [i, A[i]()]));
