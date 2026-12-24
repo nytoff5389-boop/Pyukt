@@ -3,7 +3,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createProps } from './props.js?v=1798130966';
+import { createProps } from './props.js?v=1798131262';
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D2R = Math.PI / 180, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 const qa = (a, d) => new T.Quaternion().setFromAxisAngle(a, d * D2R);
@@ -118,7 +118,7 @@ export function createRig(meta, bones) {
     if (/^knee[RL]$/.test(n)) return { p: at('shank' + s, J[s].K), q: Q['shank' + s] }; if (/^elbow[RL]$/.test(n)) return { p: at('fore' + s, J[s].E), q: Q['fore' + s] };
     if (n === 'traps') return { p: at('chest', V(0, 1.388, -.105)), q: Q.chest }; if (n === 'rearDelt') return { p: at('chest', V(0, 1.345, -.12)), q: Q.chest }; if (n === 'front') return { p: at('chest', V(0, 1.34, .085)), q: Q.chest };
     if (n === 'hips') return { p: at('pelvis', V(0, .80, .125)), q: Q.pelvis }; return { p: at(n, P[n]), q: Q[n] }; };
-  return { solve, write, anchor, P, J, W, Q };
+  return { solve, write, anchor, at, P, J, W, Q };
 }
 
 // ---- เวที ----
@@ -146,7 +146,7 @@ export async function createStage(el, { base = './', pixelRatio = Math.min(2, de
   function pose(t, lv = 1) { const n = F.length, o = sample(F, t * (n - 1)); info = rig.solve(o); rig.write(); g.scene.updateMatrixWorld(true); props.update(o, t);
     for (let i = 0; i < N; i++) { const a = (weights[i] || 0) * lv; act[i] += (a - act[i]) * .25; aT.image.data[i * 4] = window.__shot ? a : act[i]; } aT.needsUpdate = true; return info; }
   function set(sp, m) { spec = sp; mus = m || {}; F = normFrames(sp); if (sp.mode === 'cycle' && F.length > 1) F.push(F[0]); weights = new Float32Array(N); const only = sp.side; // กล้ามเนื้อข้างเดียว
-    meta.names.forEach((nm, i) => { const w = mus[pre[i]] ?? mus[pre[i].split('__')[0]] ?? 0; weights[i] = only && nm.endsWith('_' + (only === 'R' ? 'L' : 'R')) && !(sp.both || []).some(b => pre[i].startsWith(b)) ? w * .15 : w; }); props.build(sp.props || []); clock = 0; pose(0); view(sp.view); }
+    meta.names.forEach((nm, i) => { const w = mus[pre[i]] ?? mus[pre[i].split('__')[0]] ?? 0; weights[i] = only && nm.endsWith('_' + (only === 'R' ? 'L' : 'R')) && !(sp.both || []).some(b => pre[i].startsWith(b)) ? w * .15 : w; }); props.build(sp.props || []); if ((sp.props || []).some(x => x.t === 'band')) for (let i = 0; i <= 10; i++) { rig.solve(sample(F, i / 10 * (F.length - 1))); props.measure(); } clock = 0; pose(0); view(sp.view); }
   function view(vw = {}) { const y = (vw.yaw ?? 35) * D2R, p = (vw.pitch ?? 8) * D2R, c = V(...(vw.at || [0, .85, 0])), asp = cam.aspect || 1, d = (vw.d ?? 4) * (asp < .8 ? Math.min(1.7, .8 / asp) : 1); ctl.target.copy(c); cam.position.set(c.x + Math.sin(y) * Math.cos(p) * d, c.y + Math.sin(p) * d, c.z + Math.cos(y) * Math.cos(p) * d); ctl.update(); }
   function size() { const w = el.clientWidth || 1, h = el.clientHeight || 1; R.setSize(w, h, false); R.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none'; cam.aspect = w / h; cam.updateProjectionMatrix(); }
   new ResizeObserver(size).observe(el); size(); const cb = new Set();
