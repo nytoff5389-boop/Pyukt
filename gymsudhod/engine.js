@@ -3,7 +3,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createProps } from './props.js?v=1798130394';
+import { createProps } from './props.js?v=1798130966';
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D2R = Math.PI / 180, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 const qa = (a, d) => new T.Quaternion().setFromAxisAngle(a, d * D2R);
