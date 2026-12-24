@@ -3,7 +3,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createProps } from './props.js?v=1798131262';
+import { createProps } from './props.js?v=1798131990';
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D2R = Math.PI / 180, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 const qa = (a, d) => new T.Quaternion().setFromAxisAngle(a, d * D2R);
@@ -152,5 +152,5 @@ export async function createStage(el, { base = './', pixelRatio = Math.min(2, de
   new ResizeObserver(size).observe(el); size(); const cb = new Set();
   function tick(now) { requestAnimationFrame(tick); if (document.hidden || window.__shot) return; const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; ctl.update(); if (spec) { if (playing) clock += dt * speed; const ph = phase(clock); pose(ph.t, playing || ph.name !== 'rest' ? LV[ph.name](ph.f) : .5); cb.forEach(f => f(ph)); } R.render(scene, cam); }
   requestAnimationFrame(tick);
-  return { set, view, pose, phase, rig, scene, cam, ctl, R, sk, meta, names: pre, get spec() { return spec; }, get info() { return info; }, play(v = true) { playing = v; }, get playing() { return playing; }, setSpeed(v) { speed = v; }, get speed() { return speed; }, seek(f) { const tot = phase(0).tot; clock = f * tot * .9999; }, on(f) { cb.add(f); return () => cb.delete(f); }, bones(v) { sk.bones.visible = v; }, resetView() { view(spec?.view); }, shot(t, lv, vw) { pose(t, lv); if (vw) view(vw); R.render(scene, cam); return R.domElement.toDataURL('image/png'); }, warnings: () => [...info.warn] };
+  return { set, view, pose, phase, rig, scene, cam, ctl, R, sk, meta, names: pre, get spec() { return spec; }, get info() { return info; }, play(v = true) { playing = v; }, get playing() { return playing; }, setSpeed(v) { speed = v; }, get speed() { return speed; }, seek(f) { const tot = phase(0).tot; clock = f * tot * .9999; }, on(f) { cb.add(f); return () => cb.delete(f); }, bones(v) { sk.bones.visible = v; }, resetView() { view(spec?.view); }, shot(t, lv, vw) { pose(t, lv); if (vw) view(vw); R.render(scene, cam); return R.domElement.toDataURL('image/png'); }, bands: () => props.root.children.filter(o => o.pts), warnings: () => [...info.warn] };
 }
