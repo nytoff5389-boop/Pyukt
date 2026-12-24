@@ -3,7 +3,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-const VQ = window.GYM_V ? '?v=' + window.GYM_V : '', { createMats } = await import('./mats.js' + VQ);
+const VQ = window.GYM_V ? '?v=' + window.GYM_V : '', [{ createMats }, { createMask }] = await Promise.all([import('./mats.js' + VQ), import('./mask.js' + VQ)]);
 import { createProps } from './props.js?v=1798134030';
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D2R = Math.PI / 180, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
@@ -166,13 +166,14 @@ export async function createStage(el, { base = './', pixelRatio = Math.min(2, de
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vA; varying vec3 vAx;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(.10,.0,.0) * vA * vA;'); });
   const bm = new T.MeshStandardMaterial({ color: 0xd3c4a2, roughness: .6 }); bm.envMapIntensity = .75; bm.userData.unit = unit(sk.bones); sk.muscles.material = mm; sk.bones.material = MT.wrap(bm, 'bone'); for (const m of Object.values(sk)) { m.castShadow = true; m.receiveShadow = true; } scene.add(g.scene);
   const rig = createRig(meta, bones), props = createProps(T, scene, rig), pre = meta.names.map(n => n.replace(/_[LR]$/, ''));
+  const mask = createMask(T, MT); scene.add(mask); // หน้ากากตามกระดูกศีรษะ
   let spec = null, F = null, weights = act, playing = true, speed = 1, clock = 0, info = null, last = 0, mus = {};
   // จังหวะ: tempo [ผ่อนลง, ค้าง, ออกแรง, ค้าง] / first 'con' = เฟรมแรกไปเฟรมท้ายคือช่วงออกแรง
   const segs = () => { const [e, p1, c, p2] = spec.tempo || [2, .5, 1, .5]; if (spec.mode === 'cycle') return [[spec.dur || 2.4, 0, 1, 'con']]; if (spec.mode === 'hold') return [[3, 0, 1, 'hold'], [3, 1, 0, 'hold']]; return spec.first === 'ecc' ? [[p2, 0, 0, 'rest'], [e, 0, 1, 'ecc'], [p1, 1, 1, 'str'], [c, 1, 0, 'con']] : [[p1, 0, 0, 'rest'], [c, 0, 1, 'con'], [p2, 1, 1, 'peak'], [e, 1, 0, 'ecc']]; };
   const ease = f => f * f * f * (f * (6 * f - 15) + 10), smooth = f => (f + ease(f)) / 2;
   function phase(t) { const S = segs().map(s => [Math.max(.12, s[0]), s[1], s[2], s[3]]), tot = S.reduce((a, s) => a + s[0], 0); let q = ((t % tot) + tot) % tot; for (const s of S) { if (q <= s[0]) { const f = q / s[0]; return { t: spec.mode === 'cycle' ? f : s[1] + (s[2] - s[1]) * smooth(f), name: s[3], f, tot, sec: q }; } q -= s[0]; } return { t: 0, name: 'rest', f: 0, tot }; }
   const LV = { con: f => .62 + .38 * Math.sin(Math.PI * Math.min(1, f * 1.15 + .12)), ecc: f => .78 - .3 * f, peak: () => .95, str: () => .5, rest: () => .3, hold: () => .92 };
-  function pose(t, lv = 1) { const n = F.length, o = sample(F, t * (n - 1)); info = rig.solve(o); rig.write(); g.scene.updateMatrixWorld(true); props.update(o, t);
+  function pose(t, lv = 1) { const n = F.length, o = sample(F, t * (n - 1)); info = rig.solve(o); rig.write(); g.scene.updateMatrixWorld(true); mask.quaternion.copy(rig.Q.head); mask.position.copy(rig.P.head).negate().applyQuaternion(rig.Q.head).add(rig.W.head); props.update(o, t);
     for (let i = 0; i < N; i++) { const a = (weights[i] || 0) * lv; act[i] += (a - act[i]) * .25; aT.image.data[i * 4] = window.__shot ? a : act[i]; } aT.needsUpdate = true; return info; }
   function set(sp, m) { spec = sp; mus = m || {}; F = normFrames(sp); if (sp.mode === 'cycle' && F.length > 1) F.push(F[0]); weights = new Float32Array(N); const only = sp.side; // กล้ามเนื้อข้างเดียว
     meta.names.forEach((nm, i) => { const w = mus[pre[i]] ?? mus[pre[i].split('__')[0]] ?? 0; weights[i] = only && nm.endsWith('_' + (only === 'R' ? 'L' : 'R')) && !(sp.both || []).some(b => pre[i].startsWith(b)) ? w * .15 : w; }); props.build(sp.props || []); if ((sp.props || []).some(x => x.t === 'band')) for (let i = 0; i <= 10; i++) { rig.solve(sample(F, i / 10 * (F.length - 1))); props.measure(); } clock = 0; pose(0); view(sp.view); }
