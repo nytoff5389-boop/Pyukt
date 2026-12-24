@@ -13,14 +13,12 @@ const TABS = [['m', CAT.m], ['d', CAT.d], ['f', CAT.f], ['plan', 'ตารา�
 $('#tabs').innerHTML = TABS.map(([k, n]) => `<button data-t="${k}">${n}</button>`).join('');
 
 // ---- รายการท่า ----
-const nb = e => `<button class="nb${cur === e.id ? ' on' : ''}" data-id="${e.id}">${esc(e.th)}</button>`, full = new Set();
-const inSub = (e, S) => S[0] === 'ez' ? EZ.has(e.id) : e.g.some(g => S[2].includes(g));
+const nb = e => `<button class="nb${cur === e.id ? ' on' : ''}" data-id="${e.id}">${esc(e.th)}</button>`;
+const inSub = (e, S) => S[0] === 'ez' ? EZ.has(e.id) : S[2].includes(e.g[0]);
 function drawList() {
   const E = EX.filter(e => e.c === tab), S = SUB.find(s => s[0] === sub), ez = sub === 'ez'; let h = '';
   $('#subs').innerHTML = SUB.filter(s => s[0] === 'ez' || E.some(e => s[2].includes(e.g[0]))).map(s => `<button data-s="${s[0]}" class="${s[0]}${s[0] === sub ? ' on' : ''}">${s[1]}</button>`).join('');
-  const block = (key, name, l, n) => { if (!l.length) return; const all = full.has(tab + key) || l.length <= n + 2; h += `<div class="nt">${name}</div>` + (all ? l : l.filter((e, i) => i < n || e.id === cur)).map(nb).join('') + (all ? '' : `<button class="all" data-all="${tab + key}">ดูทั้งหมด ${l.length} ท่า</button>`); };
-  for (const g of S[2]) block(g, GT[g], E.filter(e => e.g[0] === g && (!ez || EZ.has(e.id))).sort((a, b) => EZ.has(b.id) - EZ.has(a.id) || a.lv - b.lv), ez ? 9 : 6);
-  if (!ez) block(sub + '+', `ท่าอื่นที่โดน${S[1]}ด้วย`, E.filter(e => !S[2].includes(e.g[0]) && inSub(e, S)), 0);
+  for (const g of S[2]) { const l = E.filter(e => e.g[0] === g && (!ez || EZ.has(e.id))).sort((a, b) => EZ.has(b.id) - EZ.has(a.id) || a.lv - b.lv); if (l.length) h += `<div class="nt">${GT[g]}</div>` + l.map(nb).join(''); }
   $('#list').innerHTML = h;
 }
 const mark = () => { const L = $('#list'); L.querySelectorAll('.nb').forEach(b => { const on = b.dataset.id === cur; b.classList.toggle('on', on); if (on && (b.offsetTop < L.scrollTop || b.offsetTop + b.offsetHeight > L.scrollTop + L.clientHeight)) L.scrollTop = b.offsetTop - L.clientHeight / 2; }); };
@@ -83,7 +81,7 @@ function go(t, push = true) { document.body.classList.remove('navopen'); tab = t
     if (!e) return; open(e.id, push); } else { mark(); document.title = BY[cur].en + ' · GYMsudHOD'; if (push) nav(cur); } }
 
 // ---- เหตุการณ์ ----
-$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) { const t = b.dataset.t; go(t); if (CAT[t] && small()) document.body.classList.add('navopen'); } }; $('#subs').onclick = e => { const b = e.target.closest('button'); if (b) { sub = b.dataset.s; drawList(); $('#list').scrollTop = 0; } }; $('#list').onclick = e => { const a = e.target.closest('.all'); if (a) { full.add(a.dataset.all); drawList(); return; } const b = e.target.closest('.nb'); if (b) open(b.dataset.id); };
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) { const t = b.dataset.t; go(t); if (CAT[t] && small()) document.body.classList.add('navopen'); } }; $('#subs').onclick = e => { const b = e.target.closest('button'); if (b) { sub = b.dataset.s; drawList(); $('#list').scrollTop = 0; } }; $('#list').onclick = e => { const b = e.target.closest('.nb'); if (b) open(b.dataset.id); };
 $('#page').addEventListener('click', e => { const d = e.target.closest('.dx'); if (d) return open(d.dataset.id); const kt = e.target.closest('[data-kt]'); if (kt) { (kt.dataset.kt === 'eq' ? eqPage : knowPage)().catch(fail); return; } const k = e.target.closest('[data-k]'); if (k) { ek = k.dataset.k; eqPage().catch(fail); } const r = e.target.closest('[data-r]'); if (r) { e.preventDefault(); document.getElementById('ref-' + r.dataset.r).scrollIntoView({ block: 'center' }); } });
 $('#menu').onclick = () => document.body.classList.toggle('navopen'); $('#scrim').onclick = () => document.body.classList.remove('navopen');
 const find = () => { const v = nrm($('#q').value), R = $('#res'); if (!v) { R.hidden = true; return; } const w = v.split(' '), at = (s, x) => (' ' + s).includes(' ' + x), rk = e => w.reduce((n, x) => n + (at(e.nm, x) ? 0 : at(e.k, x) ? 1 : 3), 0), G = e => SUB.slice(1).some(s => s[1] === v && s[2].includes(e.g[0])) ? 0 : 1; // คำที่ขึ้นต้นตรงมาก่อน: "อก" ไม่ให้ "ศอก" ขึ้นนำ
