@@ -1,0 +1,125 @@
+# ภาพประกอบจาก RepDB (repdb.co, ใช้ในแอปได้โดยใส่เครดิต) : id ของท่า (~ = ท่าใกล้เคียง)
+dumbbell-deadlift: d-deadlift
+suitcase-carry: d-suitcase-carry f-suitcase-carry ~f-suitcase-barbell-hold
+dumbbell-farmers-walk: ~f-barbell-static-hold
+db-goblet-squat: d-goblet-squat ~m-cable-goblet-squat ~d-heel-elevated-goblet-squat
+dumbbell-hip-thrust: d-hip-thrust
+single-leg-hip-thrust: f-single-leg-hip-thrust ~d-single-leg-hip-thrust
+db-kickstand-deadlift: d-b-stance-rdl
+dumbbell-romanian-deadlift: d-romanian-deadlift
+dumbbell-front-squat: d-front-squat
+dumbbell-split-squat: d-split-squat ~d-front-foot-elevated-split-squat
+dumbbell-snatch: d-snatch
+one-arm-dumbbell-swing: d-swing
+dumbbell-windmill: d-windmill
+dumbbell-clean-and-press: d-clean-and-press
+dumbbell-push-press: d-push-press
+db-overhead-carry: d-overhead-carry
+dumbbell-reverse-fly: d-bent-over-reverse-fly ~b-band-bent-over-reverse-fly
+chest-supported-dumbbell-shrug: d-incline-prone-shrug
+single-leg-romanian-deadlift: ~d-single-leg-rdl ~f-single-leg-romanian-deadlift ~m-cable-single-leg-romanian-deadlift
+deficit-push-ups: d-deficit-push-up
+side-lying-lateral-raise: d-side-lying-lateral-raise
+single-leg-box-squat: d-single-leg-box-squat
+sit-ups: ~d-sit-up
+v-ups: ~d-v-up
+lying-leg-raise: b-lying-leg-raise ~d-leg-raise
+flutter-kicks: b-flutter-kick
+superman: f-superman ~b-prone-lat-pull
+knee-push-ups: f-knee-push-up
+fire-hydrant: f-fire-hydrant ~d-fire-hydrant
+side-lying-hip-abduction: f-side-lying-hip-abduction ~d-side-lying-hip-abduction
+clamshells: f-clamshell ~d-side-lying-clamshell
+side-plank-leg-lift: f-side-plank-hip-abduction
+cossack-squat: f-cossack-squat ~d-cossack-squat
+side-lying-hip-adduction: f-side-lying-hip-adduction ~d-side-lying-hip-adduction
+copenhagen-plank: ~f-copenhagen-long
+bent-knee-copenhagen-raises: f-copenhagen-plank
+kettlebell-tibialis-raise: ~d-tibialis-raise ~f-tibialis-raise
+kettlebell-halo: f-kettlebell-halo ~d-half-kneeling-halo
+bird-dog: f-bird-dog
+hollow-body-hold: f-hollow-hold
+barbell-bulgarian-split-squat: f-barbell-bulgarian-split-squat
+wall-sit: f-wall-sit
+reverse-nordic-curl: f-reverse-nordic
+shrimp-squat: f-shrimp-squat ~d-skater-squat
+pike-push-ups: f-pike-push-up ~f-elevated-pike-push-up
+handstand-hold: ~f-wall-handstand-hold
+standing-hip-abduction: f-standing-hip-abduction
+side-lunge: b-lateral-lunge ~d-lateral-lunge ~f-barbell-lateral-lunge
+trx-y-fly: ~f-prone-y-raise ~d-incline-y-raise
+nordic-hamstring-curl: f-nordic-hamstring-curl m-nordic-bench-curl
+kettlebell-swing: f-kettlebell-swing
+kettlebell-sumo-deadlift: f-kettlebell-sumo-deadlift
+barbell-reverse-lunge: f-barbell-reverse-lunge
+split-squat: b-split-squat ~f-barbell-split-squat
+pause-squat: f-pause-back-squat
+pendlay-row: f-pendlay-row
+neutral-grip-pull-ups: f-neutral-grip-pull-up
+wide-grip-pull-ups: f-wide-grip-pull-up
+pistol-squat: f-pistol-squat
+barbell-front-raise: f-barbell-front-raise
+one-arm-landmine-press: f-landmine-standing-one-arm-press ~f-landmine-half-kneeling-press
+landmine-press: f-landmine-chest-press
+heel-elevated-squat: f-plate-heel-elevated-squat
+ez-bar-overhead-extension: ~f-seated-ez-overhead-extension ~f-plate-overhead-triceps-extension
+cable-bent-over-row: m-cable-bent-over-row
+machine-back-extension: m-seated-back-extension
+chest-supported-machine-row: m-chest-supported-machine-row
+wide-grip-seated-cable-row: m-seated-cable-row-wide
+smith-machine-reverse-grip-bent-over-row: m-smith-underhand-row
+one-arm-lat-pulldown: ~m-half-kneeling-single-arm-pulldown ~b-band-half-kneeling-pulldown
+lat-pulldown: m-lat-pulldown-shoulder-pronated ~b-band-overhead-pulldown
+assisted-pull-ups: m-assisted-pull-up
+assisted-dips: m-assisted-chest-dip m-assisted-dip-triceps
+seated-dip-machine: m-machine-seated-dip
+machine-seated-crunch: m-machine-seated-ab-crunch
+isometric-neck-side: ~m-machine-neck-lateral-flexion ~m-cable-neck-lateral-flexion
+smith-machine-hip-thrust: m-smith-hip-thrust
+plate-loaded-glute-drive: m-hip-thrust-machine
+smith-machine-reverse-lunge: m-smith-reverse-lunge
+hack-squat-calf-raise: m-hack-squat-calf-raise
+high-foot-leg-press: ~m-leg-press-high-wide
+single-leg-press: m-leg-press-45-single
+horizontal-leg-press: m-leg-press-horizontal
+close-stance-leg-press: ~m-leg-press-45-low-stance
+smith-machine-rdl: m-smith-romanian-deadlift
+smith-machine-front-squat: m-smith-front-squat
+smith-machine-split-squat: m-smith-split-squat
+smith-machine-shrug: m-smith-shrug
+smith-machine-squat: ~m-smith-sumo-squat ~m-smith-hack-squat
+plate-loaded-lateral-raise: m-machine-lateral-raise
+cable-tricep-kickback: m-cable-triceps-kickback
+captains-chair-leg-raise: m-captains-chair-leg-raise
+straight-bar-cable-front-raise: m-cable-front-raise
+cable-chest-press: m-cable-standing-press
+cable-fly: m-cable-crossover-mid
+cable-hammer-curl: ~b-band-cross-body-curl
+bodyweight-good-morning: b-good-morning
+lunge: b-forward-lunge
+bodyweight-reverse-lunge: b-reverse-lunge
+db-sumo-squat: ~b-sumo-squat
+bodyweight-calf-raise: b-calf-raise
+single-leg-calf-raise: b-single-leg-calf-raise f-single-leg-calf-raise ~d-single-leg-calf-raise
+banded-clamshell: b-band-clamshell
+banded-fire-hydrant: b-band-fire-hydrant
+banded-standing-hip-abduction: b-band-standing-abduction ~m-cable-hip-abduction
+banded-glute-bridge: b-band-glute-bridge
+banded-lateral-walk: b-band-lateral-walk
+banded-pallof-press: b-band-pallof-press
+banded-push-up: b-band-push-up
+banded-romanian-deadlift: b-band-romanian-deadlift
+banded-standing-row: b-band-standing-row
+banded-overhead-press: b-band-shoulder-press
+air-bike: c-air-bike
+ski-erg: c-ski-erg
+incline-treadmill-walk: c-incline-walk
+burpees: ~c-burpee
+jumping-jacks: c-jumping-jack
+high-knees: c-high-knees
+heel-flicks: c-butt-kicks
+inchworm: c-inchworm
+step-ups: c-step-up
+dumbbell-calf-raise: ~d-bent-knee-calf-raise
+plate-loaded-shrug: ~f-trap-bar-shrug
+squat-pulse: ~c-squat-jack

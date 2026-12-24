@@ -1,0 +1,433 @@
+# รูปจาก free-exercise-db (Unlicense) : id ของท่า (~ = ท่าใกล้เคียง ไม่ใช่อุปกรณ์/มุมเดียวกันเป๊ะ)
+One-Arm_Dumbbell_Row: d-one-arm-row
+Bent_Over_Two-Dumbbell_Row: d-bent-over-row
+Bent_Over_Two-Dumbbell_Row_With_Palms_In: ~d-gorilla-row
+Dumbbell_Incline_Row: d-chest-supported-row
+Alternating_Renegade_Row: d-renegade-row
+Dumbbell_Shrug: d-shrug ~d-seated-shrug
+Stiff-Legged_Dumbbell_Deadlift: d-stiff-leg-deadlift ~d-romanian-deadlift
+Seated_Dumbbell_Curl: d-seated-curl
+Dumbbell_Bicep_Curl: d-standing-supinating-curl
+Incline_Dumbbell_Curl: d-incline-curl
+Concentration_Curls: d-concentration-curl
+One_Arm_Dumbbell_Preacher_Curl: d-incline-bench-preacher-curl
+Dumbbell_Prone_Incline_Curl: d-spider-curl
+Lying_Supine_Dumbbell_Curl: d-lying-supine-curl
+Standing_Inner-Biceps_Curl: d-wide-curl
+Hammer_Curls: d-hammer-curl
+Cross_Body_Hammer_Curl: d-cross-body-hammer-curl
+Incline_Hammer_Curls: d-incline-hammer-curl
+Preacher_Hammer_Dumbbell_Curl: d-preacher-hammer-curl
+Zottman_Curl: d-zottman-curl
+Standing_Dumbbell_Reverse_Curl: d-reverse-curl
+Seated_Dumbbell_Palms-Up_Wrist_Curl: d-wrist-curl
+Seated_Dumbbell_Palms-Down_Wrist_Curl: d-reverse-wrist-curl
+Dumbbell_Lying_Pronation: ~d-pronation
+Dumbbell_Lying_Supination: ~d-supination
+Dumbbell_Bench_Press: d-flat-bench-press
+Incline_Dumbbell_Press: d-incline-bench-press
+Decline_Dumbbell_Bench_Press: d-decline-bench-press
+Dumbbell_Floor_Press: d-floor-press
+Dumbbell_Bench_Press_with_Neutral_Grip: d-neutral-grip-bench-press
+One_Arm_Dumbbell_Bench_Press: d-single-arm-bench-press
+Close-Grip_Dumbbell_Press: d-squeeze-press
+Dumbbell_Flyes: d-flat-fly
+Incline_Dumbbell_Flyes: d-incline-fly
+Decline_Dumbbell_Flyes: d-decline-fly
+Bent-Arm_Dumbbell_Pullover: d-pullover
+Weighted_Crunches: d-weighted-crunch
+Russian_Twist: d-russian-twist b-russian-twist
+Dumbbell_Side_Bend: d-side-bend
+Side_Bridge: f-side-plank
+Farmers_Walk: d-farmers-carry
+Dumbbell_Clean: ~d-clean-and-press
+Plie_Dumbbell_Squat: d-sumo-squat
+Dumbbell_Rear_Lunge: d-reverse-lunge
+Dumbbell_Lunges: d-forward-lunge
+Split_Squat_with_Dumbbells: d-bulgarian-split-squat ~d-bulgarian-split-squat-glute
+Dumbbell_Step_Ups: d-step-up
+Standing_Dumbbell_Calf_Raise: d-standing-calf-raise
+Dumbbell_Seated_One-Leg_Calf_Raise: d-single-leg-seated-calf-raise ~d-seated-calf-raise
+Goblet_Squat: f-kettlebell-goblet-squat ~d-goblet-squat
+Dumbbell_Squat: d-squat
+Dumbbell_Squat_To_A_Bench: d-box-squat
+Seated_Dumbbell_Press: d-seated-shoulder-press
+Standing_Dumbbell_Press: d-standing-shoulder-press
+Standing_Palms-In_Dumbbell_Press: d-neutral-grip-shoulder-press
+Arnold_Dumbbell_Press: d-arnold-press
+Dumbbell_One-Arm_Shoulder_Press: d-one-arm-shoulder-press
+Side_Lateral_Raise: d-lateral-raise
+Seated_Side_Lateral_Raise: d-seated-lateral-raise
+One-Arm_Incline_Lateral_Raise: d-incline-side-lying-lateral-raise
+Lying_One-Arm_Lateral_Raise: ~d-side-lying-lateral-raise
+Standing_Dumbbell_Upright_Row: d-upright-row
+Front_Two-Dumbbell_Raise: d-front-raise
+Front_Incline_Dumbbell_Raise: d-incline-front-raise
+Dumbbell_Scaption: d-scaption-raise
+Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench: ~d-bent-over-reverse-fly
+Seated_Bent-Over_Rear_Delt_Raise: d-seated-bent-over-rear-raise
+Reverse_Flyes: d-chest-supported-reverse-fly
+Dumbbell_Lying_One-Arm_Rear_Lateral_Raise: ~d-side-lying-rear-delt-raise
+External_Rotation: d-side-lying-external-rotation
+Cuban_Press: ~d-cuban-press
+Lying_Dumbbell_Tricep_Extension: d-lying-triceps-extension
+Decline_Dumbbell_Triceps_Extension: d-decline-lying-triceps-extension
+One_Arm_Pronated_Dumbbell_Triceps_Extension: d-cross-body-lying-triceps-extension
+Seated_Triceps_Press: d-seated-overhead-triceps-extension
+Standing_Dumbbell_Triceps_Extension: d-standing-overhead-triceps-extension
+Standing_One-Arm_Dumbbell_Triceps_Extension: d-single-arm-overhead-triceps-extension
+Tricep_Dumbbell_Kickback: d-one-arm-triceps-kickback
+Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension: d-bent-over-two-arm-kickback
+Tate_Press: d-tate-press
+Finger_Curls: f-barbell-finger-curl
+Bench_Dips: f-bench-dip ~f-bench-dip-straight-leg
+Incline_Push-Up_Close-Grip: f-incline-close-grip-push-up
+Barbell_Deadlift: f-conventional-deadlift
+Sumo_Deadlift: f-sumo-deadlift
+Trap_Bar_Deadlift: f-trap-bar-deadlift
+Rack_Pulls: f-rack-pull
+Deficit_Deadlift: f-deficit-deadlift
+Snatch_Deadlift: f-snatch-grip-deadlift
+Bent_Over_Barbell_Row: f-barbell-row ~f-pendlay-row
+Reverse_Grip_Bent-Over_Rows: f-underhand-barbell-row
+Bent_Over_Two-Arm_Long_Bar_Row: f-t-bar-row
+Bent_Over_One-Arm_Long_Bar_Row: ~f-meadows-row
+Lying_Cambered_Barbell_Row: f-seal-row
+Pullups: f-pull-up f-wide-grip-pull-up
+Chin-Up: f-chin-up
+V-Bar_Pullup: ~f-neutral-grip-pull-up
+Scapular_Pull-Up: f-scapular-pull-up
+Inverted_Row: f-inverted-row ~f-underhand-inverted-row ~f-inverted-row-high-elbow
+Barbell_Curl: f-barbell-curl ~f-strict-curl ~f-thick-bar-curl
+EZ-Bar_Curl: f-ez-bar-curl
+Wide-Grip_Standing_Barbell_Curl: f-wide-grip-barbell-curl
+Close-Grip_EZ_Bar_Curl: f-close-grip-ez-curl
+Drag_Curl: f-drag-curl
+Seated_Close-Grip_Concentration_Barbell_Curl: ~f-seated-barbell-curl
+Preacher_Curl: f-preacher-curl
+Spider_Curl: f-spider-curl
+Reverse_Barbell_Curl: f-reverse-curl
+Reverse_Barbell_Preacher_Curls: f-reverse-preacher-curl
+Reverse_Plate_Curls: ~f-plate-curl
+Seated_Palm-Up_Barbell_Wrist_Curl: f-barbell-wrist-curl
+Seated_Palms-Down_Barbell_Wrist_Curl: f-barbell-reverse-wrist-curl
+Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl: f-behind-back-wrist-curl
+Wrist_Roller: f-wrist-roller-flexion f-wrist-roller-extension ~m-wrist-roller-station
+Plate_Pinch: f-plate-pinch
+Barbell_Bench_Press_-_Medium_Grip: f-barbell-bench-press
+Barbell_Incline_Bench_Press_-_Medium_Grip: f-incline-barbell-bench-press
+Decline_Barbell_Bench_Press: f-decline-barbell-bench-press
+Wide-Grip_Barbell_Bench_Press: f-wide-grip-bench-press
+Reverse_Triceps_Bench_Press: f-reverse-grip-bench-press
+Floor_Press: f-barbell-floor-press
+Close-Grip_Barbell_Bench_Press: f-close-grip-bench-press
+JM_Press: f-jm-press
+Pushups: f-push-up
+Incline_Push-Up: f-incline-push-up
+Decline_Push-Up: f-decline-push-up
+Push-Up_Wide: f-wide-push-up
+Push-Ups_-_Close_Triceps_Position: f-diamond-push-up
+Dips_-_Chest_Version: f-chest-dip
+Dips_-_Triceps_Version: f-triceps-dip
+EZ-Bar_Skullcrusher: f-ez-bar-skull-crusher
+Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head: ~f-ez-bar-behind-head-extension
+Incline_Barbell_Triceps_Extension: f-incline-ez-triceps-extension
+Decline_EZ_Bar_Triceps_Extension: f-decline-ez-triceps-extension
+Standing_Overhead_Barbell_Triceps_Extension: f-standing-barbell-overhead-extension ~f-seated-ez-overhead-extension
+Body_Tricep_Press: f-bodyweight-triceps-extension
+Svend_Press: f-svend-press
+Landmine_Linear_Jammer: ~f-landmine-chest-press
+Bent-Arm_Barbell_Pullover: f-barbell-pullover
+Barbell_Hip_Thrust: f-barbell-hip-thrust
+Butt_Lift_Bridge: f-glute-bridge
+Barbell_Glute_Bridge: f-barbell-glute-bridge
+Single_Leg_Glute_Bridge: f-single-leg-glute-bridge
+Glute_Kickback: f-quadruped-hip-extension
+Reverse_Hyperextension: ~f-reverse-hyperextension-bench m-reverse-hyper
+Hyperextensions_Back_Extensions: f-back-extension-45 m-45-back-extension
+Romanian_Deadlift: f-barbell-romanian-deadlift
+Stiff-Legged_Barbell_Deadlift: f-barbell-stiff-leg-deadlift
+Kettlebell_One-Legged_Deadlift: ~f-single-leg-romanian-deadlift ~d-single-leg-rdl
+Good_Morning: f-barbell-good-morning
+Wide_Stance_Barbell_Squat: ~f-barbell-sumo-squat
+Natural_Glute_Ham_Raise: ~f-nordic-hamstring-curl
+Glute_Ham_Raise: f-glute-ham-raise m-glute-ham-raise
+Platform_Hamstring_Slides: ~f-sliding-leg-curl ~d-slider-leg-curl
+Standing_Barbell_Calf_Raise: f-standing-barbell-calf-raise
+Barbell_Seated_Calf_Raise: f-seated-barbell-calf-raise
+Donkey_Calf_Raises: f-donkey-calf-raise m-donkey-calf-raise
+One-Arm_Kettlebell_Swings: f-one-arm-kettlebell-swing ~f-kettlebell-swing
+One-Arm_Kettlebell_Clean: f-kettlebell-clean
+Two-Arm_Kettlebell_Military_Press: ~f-kettlebell-press
+One-Arm_Kettlebell_Snatch: f-kettlebell-snatch
+Kettlebell_Sumo_High_Pull: f-kettlebell-high-pull
+Front_Squats_With_Two_Kettlebells: f-kettlebell-front-rack-squat
+Kettlebell_Halo: f-kettlebell-halo
+Kettlebell_Windmill: f-kettlebell-windmill
+Kettlebell_Turkish_Get-Up_Lunge_style: f-kettlebell-turkish-get-up ~d-turkish-get-up
+Plank: f-plank
+Crunches: f-crunch
+Air_Bike: f-bicycle-crunch
+Reverse_Crunch: f-reverse-crunch
+Hanging_Leg_Raise: f-hanging-leg-raise
+Ab_Roller: f-ab-wheel-rollout
+Plate_Twist: f-plate-russian-twist
+Dead_Bug: f-dead-bug
+Landmine_180s: f-landmine-rotation
+Barbell_Full_Squat: f-high-bar-back-squat
+Barbell_Squat: f-low-bar-back-squat ~f-pause-back-squat
+Front_Barbell_Squat: f-front-squat
+Barbell_Squat_To_A_Bench: f-box-squat
+Zercher_Squats: f-zercher-squat
+Overhead_Squat: f-overhead-squat
+Barbell_Lunge: f-barbell-forward-lunge
+Barbell_Walking_Lunge: f-barbell-walking-lunge
+Barbell_Step_Ups: f-barbell-step-up
+Barbell_Hack_Squat: f-barbell-hack-squat
+Power_Clean: f-power-clean
+Hang_Clean: ~f-hang-squat-clean
+Squat_with_Plate_Movers: ~f-plate-heel-elevated-squat
+Bodyweight_Squat: f-bodyweight-squat
+Freehand_Jump_Squat: f-jump-squat c-jump-squat
+Weighted_Sissy_Squat: ~f-sissy-squat
+Kettlebell_Pistol_Squat: ~f-pistol-squat
+Standing_Military_Press: f-barbell-overhead-press
+Seated_Barbell_Military_Press: f-barbell-seated-overhead-press
+Push_Press: f-barbell-push-press
+Upright_Barbell_Row: f-barbell-upright-row
+Front_Plate_Raise: f-plate-front-raise
+Car_Drivers: f-plate-steering-wheel
+Barbell_Rear_Delt_Row: f-barbell-rear-delt-row
+Handstand_Push-Ups: f-wall-handstand-push-up
+Barbell_Shrug: f-barbell-shrug
+Barbell_Shrug_Behind_The_Back: f-behind-back-barbell-shrug
+Barbell_Incline_Shoulder_Raise: ~f-incline-barbell-shrug
+Seated_Cable_Rows: m-seated-cable-row-close
+Seated_One-arm_Cable_Pulley_Rows: m-single-arm-seated-cable-row
+Lying_T-Bar_Row: m-t-bar-row-chest-supported
+Leverage_Iso_Row: m-plate-loaded-iso-row ~m-chest-supported-machine-row
+Leverage_High_Row: m-plate-loaded-high-row
+Smith_Machine_Bent_Over_Row: m-smith-bent-over-row
+Wide-Grip_Lat_Pulldown: m-lat-pulldown-wide-pronated
+Full_Range-Of-Motion_Lat_Pulldown: ~m-lat-pulldown-dual-handle
+Underhand_Cable_Pulldowns: m-lat-pulldown-supinated
+V-Bar_Pulldown: m-lat-pulldown-close-neutral
+One_Arm_Lat_Pulldown: m-single-arm-pulldown-seated
+Kneeling_Single-Arm_High_Pulley_Row: ~m-half-kneeling-single-arm-pulldown
+Kneeling_High_Pulley_Row: ~m-kneeling-dual-cable-pulldown
+Straight-Arm_Pulldown: m-straight-arm-pulldown-bar
+Rope_Straight-Arm_Pulldown: m-straight-arm-pulldown-rope
+Standing_Biceps_Cable_Curl: m-cable-curl-straight-bar ~m-cable-curl-ez-bar
+Cable_Hammer_Curls_-_Rope_Attachment: m-cable-rope-hammer-curl
+Standing_One-Arm_Cable_Curl: m-one-arm-cable-curl
+High_Cable_Curls: ~m-seated-high-pulley-curl
+Overhead_Cable_Curl: m-high-cable-curl
+Lying_Close-Grip_Bar_Curl_On_High_Pulley: m-lying-high-cable-curl
+Lying_Cable_Curl: m-lying-low-cable-curl
+Cable_Preacher_Curl: m-cable-preacher-curl
+Machine_Preacher_Curls: m-preacher-curl-machine
+Machine_Bicep_Curl: m-seated-curl-machine-high-pad
+Reverse_Cable_Curl: m-cable-reverse-curl
+Cable_Wrist_Curl: m-cable-wrist-curl
+Machine_Bench_Press: m-seated-chest-press
+Leverage_Chest_Press: ~m-wide-chest-press
+Leverage_Incline_Chest_Press: m-incline-machine-press
+Leverage_Decline_Chest_Press: m-decline-machine-press
+Butterfly: m-pec-deck
+Cable_Crossover: m-cable-crossover-high
+Low_Cable_Crossover: m-cable-fly-low-to-high
+Single-Arm_Cable_Crossover: m-cable-single-arm-fly
+Standing_Cable_Chest_Press: ~m-cable-standing-press
+Flat_Bench_Cable_Flyes: m-cable-lying-fly
+Incline_Cable_Flye: m-cable-incline-fly
+Incline_Cable_Chest_Press: ~m-cable-incline-press
+Smith_Machine_Bench_Press: m-smith-flat-bench-press
+Smith_Machine_Incline_Bench_Press: m-smith-incline-bench-press
+Smith_Machine_Decline_Press: m-smith-decline-bench-press
+Cable_Crunch: m-cable-kneeling-crunch
+Standing_Rope_Crunch: m-cable-standing-crunch
+Cable_Seated_Crunch: m-cable-seated-crunch
+Ab_Crunch_Machine: m-machine-seated-ab-crunch
+Decline_Crunch: f-decline-bench-crunch
+Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists: m-cable-kneeling-oblique-crunch
+Standing_Cable_Wood_Chop: m-cable-woodchop-high-to-low
+Standing_Cable_Lift: m-cable-woodchop-low-to-high
+Pallof_Press: m-cable-pallof-press
+One-Arm_High-Pulley_Cable_Side_Bends: ~m-cable-side-bend
+Knee_Hip_Raise_On_Parallel_Bars: m-captains-chair-knee-raise
+Cable_Reverse_Crunch: m-cable-reverse-crunch
+One-Legged_Cable_Kickback: m-cable-glute-kickback
+Pull_Through: m-cable-pull-through
+Thigh_Abductor: m-seated-hip-abduction ~m-seated-hip-abduction-lean
+Thigh_Adductor: m-seated-hip-adduction
+Cable_Hip_Adduction: m-cable-hip-adduction
+Lying_Leg_Curls: m-lying-leg-curl
+Seated_Leg_Curl: m-seated-leg-curl
+Standing_Leg_Curl: m-standing-leg-curl
+Smith_Machine_Stiff-Legged_Deadlift: m-smith-stiff-leg-deadlift ~m-smith-romanian-deadlift
+Standing_Calf_Raises: m-standing-calf-raise
+Seated_Calf_Raise: m-seated-calf-raise
+Calf_Press_On_The_Leg_Press_Machine: m-leg-press-calf-raise
+Calf_Press: m-horizontal-calf-press
+Smith_Machine_Calf_Raise: m-smith-standing-calf-raise
+Leg_Press: m-leg-press-45
+Narrow_Stance_Leg_Press: ~m-leg-press-45-low-stance
+Hack_Squat: m-hack-squat
+Leg_Extensions: m-leg-extension
+Single-Leg_Leg_Extension: m-leg-extension-single
+Smith_Machine_Squat: m-smith-squat
+Smith_Single-Leg_Split_Squat: m-smith-bulgarian-split-squat
+Machine_Shoulder_Military_Press: m-machine-shoulder-press
+Leverage_Shoulder_Press: ~m-machine-shoulder-press-neutral
+Smith_Machine_Overhead_Shoulder_Press: m-smith-seated-shoulder-press
+Cable_Shoulder_Press: m-cable-shoulder-press
+Standing_Low-Pulley_Deltoid_Raise: m-cable-lateral-raise
+Front_Cable_Raise: m-cable-single-arm-front-raise ~m-cable-front-raise
+Reverse_Machine_Flyes: m-reverse-pec-deck
+Cable_Rear_Delt_Fly: m-cable-reverse-fly
+Face_Pull: m-cable-face-pull
+Cable_Rope_Rear-Delt_Rows: m-cable-rear-delt-row
+Upright_Cable_Row: m-cable-upright-row
+Smith_Machine_Upright_Row: m-smith-upright-row
+Smith_Machine_Behind_the_Back_Shrug: m-smith-behind-back-shrug
+Cable_Shrugs: m-cable-shrug
+Leverage_Shrug: m-machine-shrug
+External_Rotation_with_Cable: m-cable-external-rotation
+Cable_Internal_Rotation: m-cable-internal-rotation
+Triceps_Pushdown: m-cable-pushdown-straight-bar
+Triceps_Pushdown_-_V-Bar_Attachment: m-cable-pushdown-v-bar
+Triceps_Pushdown_-_Rope_Attachment: m-cable-pushdown-rope
+Reverse_Grip_Triceps_Pushdown: m-cable-pushdown-reverse-grip
+Cable_One_Arm_Tricep_Extension: m-cable-pushdown-single-arm
+Triceps_Overhead_Extension_with_Rope: m-cable-overhead-rope-extension ~m-cable-overhead-extension-high-pulley
+Standing_Low-Pulley_One-Arm_Triceps_Extension: m-cable-overhead-extension-single-arm
+Kneeling_Cable_Triceps_Extension: m-cable-overhead-extension-kneeling-bench
+Cable_Lying_Triceps_Extension: m-cable-lying-extension
+Machine_Triceps_Extension: m-machine-triceps-extension
+Dip_Machine: m-machine-seated-dip
+Smith_Machine_Close-Grip_Bench_Press: m-smith-close-grip-bench-press
+Shoulder_Press_-_With_Bands: b-band-shoulder-press
+Lateral_Raise_-_With_Bands: b-band-lateral-raise
+Upright_Row_-_With_Bands: b-band-upright-row
+Back_Flyes_-_With_Bands: ~b-band-bent-over-reverse-fly
+External_Rotation_with_Band: b-band-external-rotation
+Internal_Rotation_with_Band: b-band-internal-rotation
+Band_Pull_Apart: b-band-pull-apart
+Cross_Over_-_With_Bands: b-band-chest-fly
+Band_Good_Morning: b-band-good-morning
+Band_Good_Morning_Pull_Through: b-band-pull-through
+Squats_-_With_Bands: b-band-squat
+Monster_Walk: ~b-band-lateral-walk
+Sit-Up: b-sit-up
+Jackknife_Sit-Up: b-v-up
+Flat_Bench_Lying_Leg_Raise: ~b-lying-leg-raise
+Mountain_Climbers: b-mountain-climber c-mountain-climber
+Bodyweight_Walking_Lunge: b-walking-lunge ~b-forward-lunge
+Isometric_Neck_Exercise_-_Front_And_Back: b-neck-front-hold b-neck-back-hold
+Isometric_Neck_Exercise_-_Sides: b-neck-side-hold
+Lying_Face_Up_Plate_Neck_Resistance: ~m-machine-neck-flexion
+Seated_Head_Harness_Neck_Resistance: ~m-machine-neck-extension
+Walking_Treadmill: c-treadmill-walk ~c-incline-walk
+Running_Treadmill: c-treadmill-run
+Bicycling_Stationary: c-upright-bike
+Recumbent_Bike: c-recumbent-bike
+Fan_Bike: c-air-bike
+Elliptical_Trainer: c-elliptical
+Step_Mill: c-stair-climber
+Stairmaster: ~c-stepper
+Rowing_Stationary: c-rower
+Shadow_Boxing: c-shadow-boxing
+High_Knees: c-high-knees
+Butt_Kicks: c-butt-kicks
+Jumping_Jacks: c-jumping-jack
+Scissors_Jump: c-jump-lunge
+Burpees: c-burpee
+Rope_Jumping: c-jump-rope
+Battling_Ropes: c-battle-rope
+Step-up_with_Knee_Raise: ~c-step-up
+# ท่าเดียวกันแต่อุปกรณ์หรือมุมต่างเล็กน้อย
+One-Arm_Dumbbell_Row: ~d-staggered-stance-row
+Reverse_Grip_Bent-Over_Rows: ~d-underhand-row ~m-smith-underhand-row
+Barbell_Deadlift: ~d-deadlift
+Hyperextensions_With_No_Hyperextension_Bench: ~d-floor-back-extension
+Drag_Curl: ~d-drag-curl ~m-cable-drag-curl
+Close-Grip_Dumbbell_Press: ~d-incline-squeeze-press
+Dumbbell_Flyes: ~d-floor-fly
+Side_Bridge: ~d-side-plank
+Dead_Bug: ~d-dead-bug ~m-cable-dead-bug
+Jackknife_Sit-Up: ~d-v-up
+Flat_Bench_Lying_Leg_Raise: ~d-leg-raise
+Sit-Up: ~d-sit-up
+Kettlebell_Halo: ~d-half-kneeling-halo
+Kettlebell_Windmill: ~d-windmill
+Farmers_Walk: ~d-suitcase-carry ~f-suitcase-carry ~f-suitcase-barbell-hold
+Kettlebell_Thruster: ~d-thruster
+Barbell_Hip_Thrust: ~d-hip-thrust ~m-smith-hip-thrust ~m-hip-thrust-machine
+Butt_Lift_Bridge: ~d-glute-bridge ~b-band-glute-bridge
+Single_Leg_Glute_Bridge: ~d-single-leg-glute-bridge
+Barbell_Glute_Bridge: ~m-smith-glute-bridge
+Sumo_Deadlift: ~d-sumo-deadlift ~f-kettlebell-sumo-deadlift
+Glute_Kickback: ~d-glute-kickback ~m-cable-kneeling-kickback
+Goblet_Squat: ~d-heel-elevated-goblet-squat ~m-cable-goblet-squat
+Split_Squats: ~d-split-squat ~b-split-squat ~f-barbell-split-squat ~m-smith-split-squat
+Dumbbell_Lunges: ~d-walking-lunge
+Good_Morning: ~m-smith-good-morning
+Romanian_Deadlift: ~m-cable-romanian-deadlift ~b-band-romanian-deadlift
+Push_Press: ~d-push-press
+Side_Lateral_Raise: ~m-machine-lateral-raise
+Lying_Dumbbell_Tricep_Extension: ~d-incline-lying-triceps-extension ~d-floor-triceps-extension ~d-rolling-triceps-extension
+JM_Press: ~d-jm-press ~m-smith-jm-press
+Dumbbell_Floor_Press: ~d-close-grip-floor-press
+Pushups: ~f-weighted-push-up ~d-deficit-push-up ~b-band-push-up
+Incline_Push-Up: ~m-smith-incline-push-up
+Barbell_Lunge: ~f-barbell-reverse-lunge
+Kettlebell_Thruster: ~f-barbell-thruster
+Barbell_Rear_Delt_Row: ~d-bent-over-rear-delt-row
+Standing_Front_Barbell_Raise_Over_Head: ~f-barbell-front-raise
+Seated_Cable_Rows: ~m-seated-cable-row-wide ~m-seated-cable-row-underhand ~m-seated-cable-row-wide-neutral ~b-band-seated-row
+Leverage_Iso_Row: ~m-machine-row-wide-high-elbow ~m-plate-loaded-low-row
+Inverted_Row: ~m-smith-inverted-row
+Hyperextensions_Back_Extensions: ~m-45-glute-back-extension ~m-roman-chair-back-extension
+Wide-Grip_Lat_Pulldown: ~m-lat-pulldown-shoulder-pronated ~m-lat-pulldown-wide-neutral ~m-lever-lat-pulldown ~m-plate-loaded-iso-lat-pulldown
+Straight-Arm_Pulldown: ~m-single-arm-straight-arm-pulldown ~b-band-straight-arm-pulldown
+Pullups: ~m-assisted-pull-up
+Chin-Up: ~m-assisted-chin-up
+V-Bar_Pullup: ~m-assisted-neutral-pull-up
+Machine_Bicep_Curl: ~m-iso-lateral-curl-machine
+Reverse_Barbell_Preacher_Curls: ~m-reverse-preacher-curl-machine
+Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl: ~m-smith-behind-back-wrist-curl
+Machine_Bench_Press: ~m-neutral-grip-chest-press
+Butterfly: ~m-lever-seated-fly
+Cable_Crossover: ~m-cable-crossover-mid
+Dips_-_Chest_Version: ~m-assisted-chest-dip
+Dips_-_Triceps_Version: ~m-assisted-dip-triceps
+Weighted_Sit-Ups_-_With_Bands: ~f-decline-bench-sit-up
+Pallof_Press: ~m-cable-half-kneeling-pallof-press ~b-band-pallof-press
+Knee_Hip_Raise_On_Parallel_Bars: ~m-captains-chair-leg-raise ~m-captains-chair-oblique-knee-raise
+One-Legged_Cable_Kickback: ~m-cable-diagonal-kickback ~m-glute-kickback-machine
+Lying_Leg_Curls: ~d-lying-leg-curl ~m-cable-lying-leg-curl ~b-band-lying-leg-curl
+Standing_Leg_Curl: ~m-kneeling-leg-curl ~m-cable-standing-leg-curl
+Seated_Leg_Curl: ~m-cable-seated-leg-curl
+Leg_Press: ~m-leg-press-45-single ~m-leg-press-high-wide ~m-leg-press-horizontal
+Leg_Extensions: ~m-cable-leg-extension ~d-seated-leg-extension
+Hack_Squat: ~m-v-squat ~m-pendulum-squat
+Smith_Machine_Squat: ~m-smith-front-squat ~m-smith-sumo-squat ~m-smith-hack-squat
+Weighted_Sissy_Squat: ~m-sissy-squat-machine
+Smith_Machine_Overhead_Shoulder_Press: ~m-smith-standing-shoulder-press
+Smith_Machine_Behind_the_Back_Shrug: ~m-smith-shrug
+Triceps_Overhead_Extension_with_Rope: ~m-cable-overhead-extension-seated ~b-band-overhead-extension
+Hammer_Curls: ~b-band-hammer-curl
+Dumbbell_Bicep_Curl: ~b-band-curl
+Triceps_Pushdown: ~b-band-pushdown
+Tricep_Dumbbell_Kickback: ~b-band-kickback
+Front_Two-Dumbbell_Raise: ~b-band-front-raise ~d-hammer-front-raise
+Dumbbell_Shrug: ~b-band-shrug
+Face_Pull: ~b-band-face-pull
+Bent_Over_Two-Dumbbell_Row: ~b-band-bent-over-row
+Standing_Cable_Chest_Press: ~b-band-chest-press
+Standing_Cable_Wood_Chop: ~b-band-woodchop
+Low_Cable_Crossover: ~b-band-low-to-high-fly
+Standing_Calf_Raises: ~f-single-leg-calf-raise ~b-calf-raise ~b-single-leg-calf-raise
+Standing_Dumbbell_Calf_Raise: ~d-single-leg-calf-raise ~d-bent-knee-calf-raise
+Dumbbell_Rear_Lunge: ~d-deficit-reverse-lunge
+Landmine_Linear_Jammer: ~f-landmine-standing-one-arm-press
