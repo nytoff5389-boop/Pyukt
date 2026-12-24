@@ -168,7 +168,7 @@ const shrug = (b, vw, props, u, f, th, o = {}) => mk(b, vw, props, two({ u, f, t
 // ---- ดึงแถวศอกกาง ----
 const wideRow = (b, vw, props, { w = .38, x0 = w, h1 } = {}) => mk(b, vw, props, two({ h: [x0, b.S[1] - sqrt(.592 ** 2 - (x0 - .155) ** 2), b.S[2] + .02], th: PRO, el: b.dir(1, .1, -.3) }, { h: h1 || [w, b.S[1] - .27, b.S[2] - .02], el: b.dir(1, 0, -.8), sh: [0, -14] }));
 // ---- พุชอัพ: หมุนรอบปลายเท้า ----
-function plank({ w = .27, hand = .014, foot = 0, up = sqrt(.515 ** 2 - (w - .155) ** 2) + .015, dn = .2, dz = .07, knees, el = [1, .3, -.8], props = [], fd = [0, 0, 1], g = .08, th = PRO, vw, fp = -72, along = -.2 }) {
+function plank({ w = .27, hand = .014, foot = 0, up = sqrt(.515 ** 2 - (w - .155) ** 2) + .015, dn = .2, dz = .12, knees, el = [1, .3, -.8], props = [], fd = [0, 0, 1], g = .08, th = PRO, vw, fp = -72, along = -.2 }) {
   const ph = -fp * D, ay = foot + .066 * cos(ph) + .12 * sin(ph) - .012, az = .066 * sin(ph) - .12 * cos(ph);
   const at = (Sy) => { if (knees) { const L = .405 + .5, t = asin((Sy - .06) / L), pr = 90 - t / D, p = [0, .055 + .405 * sin(t), .405 * cos(t)]; return body(p, pr); } const an = [ay, az], L = .752 + .52, t = asin((Sy - an[0] + .03) / L); return body([0, an[0] + .752 * sin(t), an[1] + .752 * cos(t)], 90 - t / D); };
   let a, c, hz; if (hand < .6) { a = at(hand + up); c = at(hand + dn); hz = a.S[2] + dz; } else { // จับบาร์สูง: แขนตั้งฉากลำตัว หามุมด้วยการแบ่งครึ่ง
@@ -221,10 +221,10 @@ function carry() { const S = stand(0).S, p = y => [0, y, 0], top = { h: [.19, S[
 function proneFloor(u0, u1, th, f0) { const b = body([0, .125, -.1], 90); return mk({ ...b, sp: [-4, 0, 0], nk: -6, props: [{ t: 'mat', p: [0, .004, .1] }], l: { t: [.08, -.05, -1], s: [.02, -.06, -1], fp: -56 } }, v(40, .2, 3.5, .1, 24), [], [{ a: arm(u0, f0, th, { g: .2, el: [0, -1, 0] }) }, { a: arm(u1, u1, th, { g: .2, sh: [0, -14] }), sp: [-12, 0, 0] }]); }
 const pdBase = pr => { const b = body([0, .57, 0], pr); b.l = { h: [.15, 0, .36], to: 8 }; b.props = [{ t: 'pad', s: [.36, .07, .36], p: [0, .43, 0] }, { t: 'beam', a: [0, 0, 0], b: [0, .4, 0], sq: 1 }, { t: 'beam', a: [0, .03, -.3], b: [0, .03, 1], sq: 1 }, { t: 'roll', p: [0, .705, .27], w: .5, rad: .055 }, { t: 'beam', a: [0, .7, .27], b: [0, .62, 1], sq: 1, w: .05 }]; return b; };
 function pike(foot, dz) { // สะโพกสูงเป็นตัว V กลับหัว
-  const a = foot ? body([0, 1.13, -.02], 172) : body([0, .81, 0], 138), H = foot ? [.27, .03, a.S[2] + .02] : [.24, .03, a.S[2] + .47], c = foot ? body([0, .84, .02], 165) : body([0, .7, .13], 146), l = foot ? { b: [.09, foot, -.53], fp: -48, kn: [0, 0, 1] } : { b: [.09, 0, -.18], fp: -30, kn: [0, 0, 1] };
+  const a = foot ? body([0, 1.13, -.02], 172) : body([0, .81, 0], 138), H = foot ? [.27, .03, a.S[2] + .08] : [.24, .03, a.S[2] + .47], c = foot ? body([0, .84, .02], 165) : body([0, .7, .13], 146), l = foot ? { b: [.09, foot, -.53], fp: -48, kn: [0, 0, 1] } : { b: [.09, 0, -.18], fp: -30, kn: [0, 0, 1] };
   return ecc(v(68, .55, 3.7, .1, 10), foot ? [{ t: 'box', s: [.6, foot, .4], p: [0, foot / 2, -.64], c: 'wood' }] : [], [{ p: a.p, pr: a.pr, nk: 0, l, a: { h: H, th: PRO, fd: [0, 0, 1], g: 0, el: [.7, .2, -1], sh: [6, 0] } }, { p: c.p, pr: c.pr, nk: -15 }]); }
 function handstand(push) { const Y = .03 + (push ? .588 : .61), a = body([0, Y + .518, 0], 180), hz = a.S[2] + .0, c = body([0, .24 + .518, -.03], 180), L = p => ({ t: [.03, 1, -.02], s: [.0, 1, -.12], fp: -45 }), wall = { t: 'box', s: [1.5, 2.2, .06], p: [0, 1.1, -.29], c: 'wood' };
-  const k = [{ p: a.p, pr: 180, nk: -10, l: { t: [.03, 1, -.02], s: [0, 1, -.1], fp: -45 }, a: { h: [push ? .27 : .19, .03, hz + .03], th: PRO, fd: [0, 0, 1], g: 0, el: [.8, .3, -1], sh: [push ? 4 : 10, 0] } }]; if (push) { k.push({ p: c.p, pr: 178, nk: -8, l: { t: [.03, 1, -.01], s: [0, 1, -.06] } }); return ecc(v(60, .95, 4.6), [wall, { t: 'mat' }], k); } return { ...ecc(v(60, .95, 4.6), [wall, { t: 'mat' }], [k[0], { p: mv(a.p, [0, .006, 0]) }]), mode: 'hold' }; }
+  const k = [{ p: a.p, pr: 180, nk: -10, l: { t: [.03, 1, -.02], s: [0, 1, -.1], fp: -45 }, a: { h: [push ? .27 : .19, .03, hz + .08], th: PRO, fd: [0, 0, 1], g: 0, el: [.8, .3, -1], sh: [push ? 4 : 10, 0] } }]; if (push) { k.push({ p: c.p, pr: 178, nk: -8, l: { t: [.03, 1, -.01], s: [0, 1, -.06] } }); return ecc(v(60, .95, 4.6), [wall, { t: 'mat' }], k); } return { ...ecc(v(60, .95, 4.6), [wall, { t: 'mat' }], [k[0], { p: mv(a.p, [0, .006, 0]) }]), mode: 'hold' }; }
 function invRow() { const Y = .95, D2 = q => { const an = [.09, 0], t = asin((q - .12) / 1.25), pr = -(90 - t / D); return { t, pr }; }, mkb = Sy => { const { t, pr } = D2(Sy), p = [0, .1 + .745 * sin(t), .0]; const hz = .745 * cos(t); return { p, pr, foot: hz }; };
   const heel = .745, f = Sy => { const { t, pr } = D2(Sy), p = [0, .1 + .75 * sin(t), heel - .75 * cos(t)]; return body(p, pr); }, a = f(Y - .55), c = f(Y - .235), H = [.38, Y, a.S[2] + .03];
   return { first: 'con', view: v(48, .6, 3.8, -.1, 12), props: [{ t: 'rack', z: H[2], h: 1.3, w: .62 }, { t: 'cyl', p: [0, Y, H[2]], w: 1.4, rad: .0145 }], k: [{ p: a.p, pr: a.pr, l: { h: [.09, .0, heel + .02], fp: 62, to: 5 }, a: { h: H, th: PRO, el: a.dir(1, .1, -.3) } }, { p: c.p, pr: c.pr, l: { fp: 50 }, a: { el: [1, -.35, -.05], sh: [0, -14] } }] }; }
@@ -300,7 +300,7 @@ export const A = {
   'f-incline-push-up': () => plank({ hand: .443, w: .25, up: .505, props: z => [{ t: 'bench', r: [0, 90, 0], p: [.2, 0, z + .02] }] }),
   'f-decline-push-up': () => plank({ foot: .43, dn: .24, props: () => [{ t: 'bench', r: [0, 90, 0], p: [.2, 0, .02] }] }),
   'f-wide-push-up': () => plank({ w: .4, el: [1, .3, -.3], fd: [.25, 0, 1], th: [-1, 0, .25] }),
-  'f-diamond-push-up': () => plank({ w: .06, dz: .02, dn: .19, el: [1, .2, -.8], fd: [-.35, 0, 1], th: [-1, 0, -.35] }),
+  'f-diamond-push-up': () => plank({ w: .06, dz: .06, dn: .19, el: [1, .2, -.8], fd: [-.35, 0, 1], th: [-1, 0, -.35] }),
   'f-weighted-push-up': () => plank({ props: [{ t: 'disc', on: 'chest', rad: .17, th: .045, r: [0, 90, 0], o: [0, -.03, -.105] }] }),
   'f-chest-dip': () => dip({ lean: 34, lean1: 24, w: .29 }),
   'f-triceps-dip': () => dip({ lean: 6, w: .22, legs: { t: [.06, -1, .05], s: [0, -1, -.25], fp: -30 } }),
@@ -539,4 +539,6 @@ export const A = {
   'm-assisted-chin-up': () => assistedPull({ w: .18, th: SUP, el1: [.15, -1, .3] }),
   'm-assisted-neutral-pull-up': () => assistedPull({ w: .22, th: BK, el1: [.4, -1, .2] }),
 };
+// องศาข้อมือสูงสุดของท่าที่จับของอิสระ (ด้ามเอียงในมือได้)
+for (const [i, w] of Object.entries({'f-svend-press': 80, 'd-arnold-press': 36, 'f-plate-steering-wheel': 38, 'm-cable-face-pull': 36})) { const f = A[i]; A[i] = () => ({ ...f(), wm: w }); }
 export const specs = ids => Object.fromEntries((ids || Object.keys(A)).filter(i => A[i]).map(i => [i, A[i]()]));

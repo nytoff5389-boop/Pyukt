@@ -95,7 +95,7 @@ function tgu(tool) {
   return con(v(-58, .8, 4.6, .05, 12), [{ t: 'mat', p: [0, .004, -.2] }, ...tool], k, { side: 'R', both: ['rectus_abdominis', 'external_oblique', 'gluteus', 'quadriceps'] });
 }
 // ---- กังหันลม ----
-const windmill = tool => con(v(12, 1.02, 5), tool, [{ p: [0, .77, 0], pr: 0, pl: 0, py: 0, sp: [0, 0, 0], nk: -8, nr: -10, lR: { h: [.27, 0, .02], to: -18 }, lL: { h: [.27, 0, .02], to: 48 }, aR: { u: [.04, 1, 0], f: [0, 1, 0], th: [0, 0, -1], el: [1, 0, 0] }, aL: { u: [.2, -1, .1], f: [.12, -1, .15], th: [0, 0, 1], g: .1 } },
+const windmill = tool => ecc(v(12, 1.02, 5), tool, [{ p: [0, .77, 0], pr: 0, pl: 0, py: 0, sp: [0, 0, 0], nk: -8, nr: -10, lR: { h: [.27, 0, .02], to: -18 }, lL: { h: [.27, 0, .02], to: 48 }, aR: { u: [.04, 1, 0], f: [0, 1, 0], th: [0, 0, -1], el: [1, 0, 0] }, aL: { u: [.2, -1, .1], f: [.12, -1, .15], th: [0, 0, 1], g: .1 } },
   { p: [-.12, .725, -.08], pr: 62, pl: 0, py: 38, sp: [4, 0, -66], nk: 0, nr: -30, aR: { u: [0, 1, 0], f: [0, 1, 0] }, aL: { u: [.02, -1, .08], f: [-.02, -1, .1], th: [0, 0, 1] } }], { side: 'R', both: ['rectus_abdominis', 'biceps_femoris', 'semitendinosus', 'gluteus'] });
 
 // ---- ท่ารวมดัมเบล ----
@@ -123,7 +123,7 @@ function pullThrough() {
 // ---- แลนด์ไมน์หมุน ----
 function landRot() {
   const piv = [0, .05, 1.75], Bp = [0, .77, -.02], P = (c, ro, fl, dy = 0) => { const d = nrm(piv.map((x, i) => x - c[i])), t = i => c[i] + d[i] * .42, yaw = Math.atan2(d[0], d[2]) / D, pit = asin(d[1]) / D; return { p: [Bp[0], Bp[1] + dy, Bp[2]], sp: [fl, 0, ro], aR: { h: [-c[0] - d[0] * .045, c[1] + d[1] * .045, c[2] + d[2] * .045], th: [0, 1, -.2], el: [.8, -1, -.3] }, aL: { h: [c[0] - d[0] * .045, c[1] - d[1] * .045, c[2] - d[2] * .045], th: [0, 1, -.2], el: [.8, -1, -.3] }, x: { e: c.map((x, i) => x - d[i] * .12), pl: [t(0), t(1), t(2), 0, yaw - 90, pit] } }; };
-  return { ...con(v(30, .95, 4.3, .4), [{ t: 'beam', a: piv, b: 'x:e', w: .0145, c: 'steel' }, { t: 'box', s: [.22, .06, .22], p: [0, .03, 1.75] }, { t: 'disc', on: 'x:pl', rad: .16 }], [{ pr: 6, l: { h: [.25, 0, -.03], to: 12 }, ...P([-.25, 1.0, .41], -28, 4, -.03) }, P([0, 1.36, .54], 0, 0), P([.25, 1.0, .41], 28, 4, -.03)]), };
+  return { ...con(v(30, .95, 4.3, .4), [{ t: 'beam', a: piv, b: 'x:e', w: .0145, c: 'steel' }, { t: 'box', s: [.22, .06, .22], p: [0, .03, 1.75] }, { t: 'disc', on: 'x:pl', rad: .16 }], [{ pr: 6, l: { h: [.25, 0, -.03], to: 12 }, ...P([-.23, 1.0, .38], -28, 4, -.03) }, P([0, 1.36, .54], 0, 0), P([.23, 1.0, .38], 28, 4, -.03)]), };
 }
 // ---- เครื่องหมุนลำตัว ----
 function torsoRot() {
@@ -194,4 +194,6 @@ export const A = {
   'm-cable-neck-extension': () => neck(seatNeck(), v(105, 1, 3.5, .2), 34, -20, { hands: THIGH, cable: { y: 1.25, z: 1.0 } }),
   'm-cable-neck-lateral-flexion': () => neckSide(1),
 };
+// องศาข้อมือสูงสุดของท่าที่จับของอิสระ (ด้ามเอียงในมือได้)
+for (const [i, w] of Object.entries({'d-devil-press': 40, 'd-man-maker': 40, 'd-thruster': 40, 'f-landmine-rotation': 40, 'm-cable-kneeling-oblique-crunch': 40, 'm-cable-woodchop-high-to-low': 40})) { const f = A[i]; A[i] = () => ({ ...f(), wm: w }); }
 export const specs = ids => Object.fromEntries((ids || Object.keys(A)).filter(i => A[i]).map(i => [i, A[i]()]));

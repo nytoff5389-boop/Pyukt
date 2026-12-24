@@ -1,11 +1,11 @@
 // GYMsudHOD · หน้าเว็บหลัก
 const Q = window.GYM_V ? '?v=' + window.GYM_V : '', $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const CAT = { m: 'เครื่องเล่น', d: 'ดัมเบล', f: 'ฟรีเวท' }, GT = { chest: 'อก', back: 'หลัง', traps: 'บ่า (Trapezius)', shoulders: 'ไหล่', biceps: 'หน้าแขน (Biceps)', triceps: 'หลังแขน (Triceps)', forearms: 'ปลายแขน', core: 'แกนกลาง', quads: 'ต้นขาหน้า (Quadriceps)', hamstrings: 'ต้นขาหลัง (Hamstrings)', calves: 'น่อง', adductors: 'ต้นขาด้านใน', glutes: 'ก้น (Glutes)', abductors: 'สะโพกด้านข้าง', neck: 'คอ' };
+const CAT = { m: 'เครื่องเล่น', d: 'ดัมเบล', f: 'บอดี้เวท' }, GT = { chest: 'อก', back: 'หลัง', traps: 'บ่า (Trapezius)', shoulders: 'ไหล่', biceps: 'หน้าแขน (Biceps)', triceps: 'หลังแขน (Triceps)', forearms: 'ปลายแขน', core: 'แกนกลาง', quads: 'ต้นขาหน้า (Quadriceps)', hamstrings: 'ต้นขาหลัง (Hamstrings)', calves: 'น่อง', adductors: 'ต้นขาด้านใน', glutes: 'ก้น (Glutes)', abductors: 'สะโพกด้านข้าง', neck: 'คอ' };
 const SUB = [['ez', 'ครบทุกมัด (ท่าง่าย)', Object.keys(GT)], ['arms', 'แขน', ['biceps', 'triceps', 'forearms']], ['core', 'แกนกลาง', ['core']], ['back', 'หลัง', ['back', 'traps']], ['sh', 'ไหล่', ['shoulders']], ['legs', 'ขา', ['quads', 'hamstrings', 'calves', 'adductors']], ['gl', 'ก้น', ['glutes', 'abductors']], ['chest', 'อก', ['chest']], ['neck', 'คอ', ['neck']]];
 const nrm = s => s.toLowerCase().replace(/[-–()/,]+/g, ' ').replace(/\s+/g, ' ').trim(); // ให้ "push up" เจอ "Push-Up"
 const PH = { con: 'ออกแรง', ecc: 'ผ่อนกลับช้า ๆ', peak: 'ค้าง เกร็ง', str: 'ยืดสุด', rest: 'เริ่ม', hold: 'ค้างไว้' };
 const J = f => fetch(`data/${f}.json${Q}`).then(r => { if (!r.ok) throw Error(f); return r.json(); });
-const IDX = await J('index'), [{ A: AU }, { A: AL }, { A: AC }, PLAN] = await Promise.all([import('./anim_upper.js' + Q), import('./anim_lower.js' + Q), import('./anim_core.js' + Q), import('./plan.js' + Q)]), AN = { ...AC, ...AU, ...AL };
+const IDX = await J('index'), [{ A: AU }, { A: AL }, { A: AC }, { A: AB }, PLAN] = await Promise.all([import('./anim_upper.js' + Q), import('./anim_lower.js' + Q), import('./anim_core.js' + Q), import('./anim_body.js' + Q), import('./plan.js' + Q)]), AN = { ...AC, ...AU, ...AL, ...AB };
 const EX = IDX.ex.filter(e => AN[e[0]]).map(([id, en, th, c, g, lv, slug]) => ({ id, en, th, c, g, lv, slug, nm: nrm(th + ' ' + en), k: nrm(en + ' ' + th + ' ' + CAT[c] + ' ' + g.map(x => GT[x] + ' ' + x).join(' ') + ' ' + SUB.slice(1).filter(s => s[2].includes(g[0])).map(s => s[1] + ' ' + s[0]).join(' ')) })), BY = Object.fromEntries(EX.map(e => [e.id, e]));
 const EZ = new Set(IDX.easy); let st = null, cur = null, tab = 'm', sub = 'ez', mine = null; const cache = {}, det = s => cache[s] ||= J('ex/' + s).catch(e => { delete cache[s]; throw e; });
 const small = () => matchMedia('(max-width:899px),(max-height:500px)').matches; // ตรงกับ style.css
@@ -30,13 +30,22 @@ let tk = 0; const nav = h => { if (location.hash !== '#' + h) history.pushState(
 async function open(id, push = true) {
   const e = BY[id]; if (!e) return; const my = ++tk; cur = id; if (isP(tab) || tab !== e.c || !inSub(e, SUB.find(s => s[0] === sub))) { tab = e.c; sub = EZ.has(e.id) ? 'ez' : SUB.slice(1).find(s => s[2].includes(e.g[0]))[0]; } show(); document.body.classList.remove('navopen'); if (push) nav(id); mark(); document.title = e.en + ' · GYMsudHOD';
   let d; try { d = await det(e.slug); } catch { if (my === tk) $('#panel').innerHTML = `<h1>${esc(e.th)}</h1><p>โหลดคำอธิบายไม่สำเร็จ</p><button class="go" style="padding:0 18px" onclick="location.reload()">ลองอีกครั้ง</button>`; return; } if (my !== tk) return; const x = d.ex[id]; panel(e, x, d.src);
-  if (st) { const s = AN[id](); s.tempo ||= x.tempo; st.set(s, x.mus); setAg(0); setPlay(true); }
+  BRX = x.br; $('#br').dataset.k = ''; if (st) { const s = AN[id](); s.tempo ||= x.tempo; st.set(s, x.mus); setAg(0); setPlay(true); }
 }
 const li = a => a.map(t => `<li>${esc(t)}</li>`).join('');
+// ป้ายหายใจบนโมเดล: วงกลมพองตอนหายใจเข้า ยุบตอนหายใจออก
+let BRX = null; const IN = 'หายใจเข้า', OUT = 'หายใจออก';
+function live(ph) {
+  const el = $('#br'); if (!BRX || !st?.spec) { el.hidden = true; return; } el.hidden = false; const steady = BRX.k === 's' || st.spec.mode === 'hold' || st.spec.mode === 'cycle', n = ph.name, out = n === 'con' || n === 'peak';
+  const key = steady ? 's' : n, r = steady ? .5 + .5 * Math.sin(performance.now() / 1300) : n === 'con' ? 1 - ph.f : n === 'peak' ? 0 : n === 'ecc' ? ph.f : n === 'rest' && st.spec.first === 'ecc' ? 0 : 1;
+  el.firstChild.style.transform = `scale(${.45 + .55 * r})`; if (el.dataset.k === key) return; el.dataset.k = key; el.className = steady ? 'st' : out ? 'out' : 'in';
+  el.querySelector('b').textContent = steady ? 'หายใจต่อเนื่อง' : out ? OUT : IN; el.querySelector('small').textContent = steady ? (BRX.o ? OUT + BRX.o : 'ไม่กลั้นหายใจ') : BRX.k === 'b' && (n === 'str' || n === 'rest') ? 'เกร็งท้อง' : PH[n];
+}
+const breath = b => `<div class="sec brh"><h2>การหายใจ</h2>${b.k === 's' ? `<p>${esc(b.t)}</p>` : `<p><b class="in">หายใจเข้า</b>${esc(b.i)}</p><p><b class="out">หายใจออก</b>${esc(b.o)}</p>`}${b.k === 'b' ? '<p class="fine">ถ้ามีความดันสูงหรือโรคหัวใจ อย่ากลั้นหายใจ ให้หายใจออกยาวตลอดช่วงออกแรง</p>' : ''}</div>`;
 function panel(e, x, src) {
   const mus = {}; for (const [k, v] of Object.entries(x.mus)) { const b = k.split('__')[0]; mus[b] = Math.max(mus[b] || 0, v); } const M = Object.entries(mus).sort((a, b) => b[1] - a[1]), role = v => v >= .8 ? 'ออกแรงหลัก' : v >= .45 ? 'ช่วยออกแรง' : 'พยุง', col = v => v >= .8 ? '#e0160c' : v >= .45 ? '#a03a30' : '#6a4a47', [ec, , co] = x.tempo;
   $('#panel').innerHTML = `<h1>${esc(e.th)}</h1><p class="en">${esc(e.en)}</p><p class="dose1"><b>${esc(x.sets)} เซ็ต × ${esc(x.reps)}</b> · ยก ${co} วิ ผ่อน ${ec} วิ</p>
-<div class="sec feel"><h2>ต้องรู้สึกตรงไหน</h2><ul>${li(x.feel)}</ul></div><div class="sec"><h2>วิธีเล่น</h2><ol>${li(x.steps)}</ol><p class="fine">${esc(x.breath)}</p></div><div class="sec warn"><h2>ข้อควรระวัง</h2><ul>${li(x.warn)}</ul></div>
+${breath(x.br)}<div class="sec feel"><h2>ต้องรู้สึกตรงไหน</h2><ul>${li(x.feel)}</ul></div><div class="sec"><h2>วิธีเล่น</h2><ol>${li(x.steps)}</ol></div><div class="sec warn"><h2>ข้อควรระวัง</h2><ul>${li(x.warn)}</ul></div>
 <details><summary>กล้ามเนื้อที่ทำงาน</summary>${M.map(([k, v]) => `<div class="mu"><i style="background:${col(v)}"></i>${esc(IDX.mus[k]?.[0] || k.replace(/_/g, ' '))}<small>${role(v)}</small></div>`).join('')}<p class="fine">ระดับสีเป็นค่าประมาณเพื่อการเรียนรู้ ไม่ใช่ค่า EMG ที่วัดจริง</p></details>${x.wrong?.length ? `<details><summary>จุดที่พลาดบ่อย</summary><ul>${li(x.wrong.map(w => w.replace(/\s*->\s*/, ' → ')))}</ul></details>` : ''}${src.length ? `<details><summary>แหล่งข้อมูลอ่านต่อ</summary>${src.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join('')}</details>` : ''}`; $('#panel').scrollTop = 0;
 }
 
@@ -92,5 +101,5 @@ $('#focusBtn').onclick = () => window.paFull?.toggle(); addEventListener('keydow
 route(true);
 try {
   const { createStage } = await import('./engine.js' + Q); st = await createStage($('#cv'), { onProgress: p => { $('#load .bar i').style.width = p * 100 + '%'; } }); window.gym = st;
-  st.on(ph => { const c = $('#cPhase'); if (c.dataset.p !== ph.name) { c.dataset.p = ph.name; c.textContent = PH[ph.name]; c.className = ph.name === 'con' ? 'con' : ph.name === 'peak' || ph.name === 'hold' ? 'hold' : ''; } }); setSp(+$('#speed').value); if (cur) { const e = BY[cur], x = (await det(e.slug)).ex[cur], s = AN[cur](); s.tempo ||= x.tempo; st.set(s, x.mus); } st.play(!isP(tab) && playing); $('#load').classList.add('off');
+  st.on(ph => { live(ph); }); setSp(+$('#speed').value); if (cur) { const e = BY[cur], x = (await det(e.slug)).ex[cur], s = AN[cur](); s.tempo ||= x.tempo; st.set(s, x.mus); } st.play(!isP(tab) && playing); $('#load').classList.add('off');
 } catch (e) { console.error(e); $('#load p').innerHTML = 'โหลดโมเดล 3 มิติไม่สำเร็จ เช็กอินเทอร์เน็ตแล้ว<button onclick="location.reload()" style="color:var(--ac);font-weight:600">ลองใหม่</button>'; }
