@@ -65,8 +65,8 @@ function captain(l1, { pr1 = -16, fl = 18, ro = 0, cyc } = {}) {
 const NB = b => b.loc(0, .60, -.03);
 function neck(b, vw, q0, q1, { cable, back, pads = 1, hands }) { // q = มุมก้ม(+)/แหงน(-)
   const B = NB(b), at = (q, y, z) => [B[0], B[1] + .08 * cos(q * D / 2) + (y - .08) * cos(q * D) - z * sin(q * D), B[2] + .08 * sin(q * D / 2) + (y - .08) * sin(q * D) + z * cos(q * D)], sg = back ? -1 : 1;
-  const xp = q => ({ pad: [...at(q, back ? .135 : .175, back ? -.112 : .115), q, 0, 0], arm: at(q, back ? .135 : .175, sg * .15), strap: [...at(q, .185, -.012), q, 0, 0], ring: at(q, .185, cable && cable.z > 0 ? .1 : -.115) }), P = [];
-  if (cable) P.push(tower([0, 0, cable.z + .06 * Math.sign(cable.z)], 1.75), cab([0, cable.y, cable.z], 'x:ring'), { t: 'cyl', ax: 'y', on: 'x:strap', rad: .097, w: .035, c: 'pad' });
+  const xp = q => ({ pad: [...at(q, back ? .135 : .175, back ? -.112 : .115), q, 0, 0], arm: at(q, back ? .135 : .175, sg * .15), strap: [...at(q, .185, .022), q, 0, 0], ring: at(q, .185, cable && cable.z > 0 ? .138 : -.1) }), P = [];
+  if (cable) P.push(tower([0, 0, cable.z + .06 * Math.sign(cable.z)], 1.75), cab([0, cable.y, cable.z], 'x:ring'), { t: 'cyl', ax: 'y', on: 'x:strap', rad: .118, w: .035, c: 'pad' });
   else P.push({ t: 'pad', s: [.2, .11, .055], on: 'x:pad' }, { t: 'beam', a: [B[0] - .2, B[1], B[2]], b: 'x:armR', w: .016 }, { t: 'beam', a: [B[0] + .2, B[1], B[2]], b: 'x:armL', w: .016 }, { t: 'beam', a: 'x:armR', b: 'x:armL', w: .016 }, { t: 'beam', a: [-.2, B[1], B[2]], b: [-.42, B[1], B[2]], w: .02, m: 1 }, { t: 'beam', a: [-.42, .03, B[2]], b: [-.42, B[1] + .04, B[2]], sq: 1, w: .05, m: 1 }, { t: 'beam', a: [-.42, .03, B[2]], b: [.42, .03, B[2]], sq: 1, w: .05 });
   const X = q => { const z = xp(q); return { ...z, armR: [-.2, z.arm[1], z.arm[2]], armL: [.2, z.arm[1], z.arm[2]] }; };
   return con(vw, [...b.props, ...P], [{ ...base(b), sp: [0, 0, 0], nk: q0, a: hands, x: X(q0) }, { nk: q1, x: X(q1) }]);
@@ -76,8 +76,8 @@ const seatNeck = () => { const b = sit(0); return b; };
 const GRIPS = (b, y = .78, z = .3) => { b.props.push({ t: 'cyl', ax: 'y', p: [.2, y, z], w: .16, rad: .0165, c: 'pad', m: 1 }, { t: 'beam', a: [.2, .03, z], b: [.2, y - .08, z], w: .018, m: 1 }, { t: 'beam', a: [-.2, .03, z], b: [.2, .03, z], sq: 1, w: .05 }); return { h: [.2, y, z], th: [0, 1, 0], el: [.4, -1, -.3] }; };
 function neckSide(cable) { // คอเอียงข้าง (ns = องศาเอียงคอ)
   const b = seatNeck(), S0 = 14, B = [0, b.p[1] + .60, -.03], hd = q => { const a = q * D, r = (x, y) => [-sin(x) * y, cos(x) * y], u = r(a / 2, .06), w = r(a, .085), c = [u[0] + w[0], B[1] + u[1] + w[1]]; return { c, a }; };
-  const F = q => { const { c, a } = hd(q), n = [cos(a), sin(a)]; return { strap: [c[0], c[1], -.045, 0, 0, q], ring: [c[0] - n[0] * .1, c[1] - n[1] * .1, -.045], pad: [c[0] + n[0] * .115, c[1] + n[1] * .115 - .01, -.04, 0, 0, q], arm: [c[0] + n[0] * .15, c[1] + n[1] * .15, -.04] }; };
-  const K = q => ({ ns: q, x: F(q) }), P = cable ? [tower([-1.0, 0, -.045], 1.75), cab([-.94, 1.22, -.045], 'x:ring'), { t: 'cyl', ax: 'y', on: 'x:strap', rad: .097, w: .035, c: 'pad' }] : [{ t: 'pad', s: [.055, .12, .18], on: 'x:pad' }, { t: 'beam', a: 'x:arm', b: [.42, B[1] - .02, -.04], w: .018 }, { t: 'beam', a: [.42, .03, -.04], b: [.42, B[1] + .02, -.04], sq: 1, w: .06 }, { t: 'beam', a: [-.1, .03, -.04], b: [.42, .03, -.04], sq: 1, w: .05 }];
+  const F = q => { const { c, a } = hd(q), n = [cos(a), sin(a)]; return { strap: [c[0], c[1] + .024, -.012, 0, 0, q], ring: [c[0] - n[0] * .113, c[1] + .024 - n[1] * .113, -.045], pad: [c[0] + n[0] * .115, c[1] + n[1] * .115 - .01, -.04, 0, 0, q], arm: [c[0] + n[0] * .15, c[1] + n[1] * .15, -.04] }; };
+  const K = q => ({ ns: q, x: F(q) }), P = cable ? [tower([-1.0, 0, -.045], 1.75), cab([-.94, 1.22, -.045], 'x:ring'), { t: 'cyl', ax: 'y', on: 'x:strap', rad: .118, w: .035, c: 'pad' }] : [{ t: 'pad', s: [.055, .12, .18], on: 'x:pad' }, { t: 'beam', a: 'x:arm', b: [.42, B[1] - .02, -.04], w: .018 }, { t: 'beam', a: [.42, .03, -.04], b: [.42, B[1] + .02, -.04], sq: 1, w: .06 }, { t: 'beam', a: [-.1, .03, -.04], b: [.42, .03, -.04], sq: 1, w: .05 }];
   const h = cable ? { ...EDGE, h: [.18, .46, -.02] } : GRIPS(b); b.props.push(...P); return con(v(10, 1, 3.1), b.props, [{ ...base(b), a: h, ...K(22) }, K(-30)], { side: 'L' });
 }
 
