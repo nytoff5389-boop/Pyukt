@@ -1,0 +1,145 @@
+# regex ของ id | คลิปไทย | คลิปต่างประเทศ   (กฎแรกที่ตรงชนะ)
+^c-(treadmill|jog) | tu_UFDLrh4o | 9ccVxEvWtpA Ii71nAaRc_8
+^c-incline-walk | tu_UFDLrh4o | NAsObfFJXvE Ii71nAaRc_8
+^c-(upright|spin)-bike | | AG6Dwi1T9do SJZ7Jm2du5k
+^c-recumbent | QofCHOWBp90 |
+^c-air-bike | | aFm69I-DVyM
+^c-elliptical | 1IVHfvrvBEc emZD7owMDns |
+^c-(stair|stepper) | | ww3YV_N6U_U 3em7OSwezhI
+^c-rower | NcuLhhg8ris | XF_3ppHjQLI UmKkF2FG8xE
+^c-ski-erg | | OWjW7ziMa7k tJU6VGbGEaI
+^c-shadow | | fWfsbL2ulj8 af4NKPjHsqs
+^c-high-knees | | D0GwAezTvtg
+^c-jumping-jack | | uLVt6u15L98 Q4QnlZs9PqI
+^c-burpee | w1oEw40iAZY | XuRtKqvt8Ns
+mountain-climber | | NjmU34zhXvA e9Nwd8ckkYA
+^c-jump-rope | w_Mo_YyVtWE | 7GZ3uEDJqXA kDOGb9C5kp0
+^c-battle | | j-tp5SfF48c WwojJ5IQVxU
+^c- | |
+^b-band.*(pushdown|overhead-ext|kickback) | PuFeuowQ6l0 |
+^b-band.*chest-press|^b-band.*fly$|^b-band-push-up | wxNHaHQwLX4 | POx0bVn823Q
+^b-band-pull-apart | z2Ms8k4s5gs | smSSXITNpCI B5pg51YcXiU
+^b-band.*row|^b-band.*pulldown | WVIYV2-p1uM RK2_sgqZqwg | LSkyinhmA8k ysAjxPSFC7M
+^b-band-hammer | z2Ms8k4s5gs | RP1b_3eZO7g
+^b-band-lying-leg-curl | |
+^b-band.*(curl|press|raise|shrug|face|reverse-fly)$ | z2Ms8k4s5gs yjY8KucxFqs |
+pallof | | u4XcUc_3F5s 2sW5qodcOak
+woodchop | | PCQCwP1Xy0g oL7exAOo_0I
+clamshell | | ymjOGuPjOSE KX4k5Bi068I
+fire-hydrant|quadruped | 9y_tk7i4tdM |
+^b-band-glute | tBSaB_cnVeE | bUjVlVtJOk0
+pull-through$ | | 4oZ_0_bQcOg JAC3pLnhLJI
+^b-band.*(squat) | ebIIQuL-2Uc UwNSJasche8 |
+^b-band | UwNSJasche8 Cw93rIhjjt8 |
+neck | | brkZW0fdc5k WnKcq1Uh8m4
+copenhagen | | HXGuE3Ay5s4 48wlc5zn02A
+nordic-(ham|bench)|glute-ham | | F-AaE8mw_pY 63FvI4dXn2M
+leg-curl | dpn7z7nYRcQ | NlZeAGZ_YJw SjqyLjxSlCY
+leg-extension | dpn7z7nYRcQ | eVFTm7fRmls X4ANCCW9Weo
+tibialis | | VcKT5kwlSmg
+seated.*calf | | _LxQH4o7COk eKFUkmpu4_A
+single-leg-calf | lSs2bibPx_M | Ux47hU-ePXs
+donkey-calf | I2wXvfo8jSs | WeipVje1YXo
+calf | I2wXvfo8jSs lSs2bibPx_M | fOfPwmb5FXU
+leg-press | OZKEaeWJc4I RGZ5ZAWel-k | uRFWe2nOUjg ei-GOc_ki_w
+pendulum|v-squat | | Nmq-8AK-GJQ Bvfb6Mh6Q0E
+^m-(reverse-)?hack-squat$ | Dx9H77VVIrY | 2iTjPX_ogAg
+smith-hack | | xRVexmfTx4g
+smith-front-squat | | gyYxhh_g7no
+smith-sumo | | 3U7qpAfEba0
+smith-squat | | jPrzu4kp47o iAcRGCsG_PY
+belt-squat | | waSmuMiU4rQ
+smith.*glute-bridge | tBSaB_cnVeE | ADgWjz9i42Y
+glute-bridge|hamstring-bridge|squeeze-bridge|frog-pump | tBSaB_cnVeE | bUjVlVtJOk0 J4b0uRf-n6I
+hip-thrust | yiwjmutQZ34 | UmY5lVwpycE LZWQgMxryDc
+glute-kickback|kneeling-kickback|diagonal-kickback | 9y_tk7i4tdM | 5jJNfIlKTmg
+reverse-hyper | |
+^[dfb].*(abduction|adduction)|cable-hip-a|side-lying-abduction | |
+abduction|adduction | | 2zqXU95SSqM _ARUxqrII3Y
+bulgarian | O9KfCw0-vac | hiLF_pF3EJM PVU2fGcQqLk
+walking-lunge | O9KfCw0-vac | I34ysEkPK7w
+lunge|split-squat | O9KfCw0-vac | GcYirgCLhnI Q2k3kYbtOcI
+goblet | ebIIQuL-2Uc | 6mf0oa2GGUc MeIiIdhvXT4
+step-up|step-down|sissy|reverse-nordic|spanish|pistol|shrimp|skater|cossack|jump-squat|wall-sit | |
+squat-clean|power-clean|clean|snatch$|thruster|high-pull|devil|man-maker|get-up|windmill|halo | |
+squat | ebIIQuL-2Uc sj0y7SWoXic | OFu8yBi2-uI dAhb5y_W7D0
+^d.*(romanian|stiff-leg|rdl) | tj7j66O4h7E | wqMYwk_-P14 A_teuKNOy6Y
+romanian|stiff-leg | tj7j66O4h7E | OjYtl68wxy4 yjqRj72AuaE
+deadlift|rack-pull | g8D36mA_-fY | UqO5f4A_kC0 ntr64W6ZWB0
+good-morning | |
+back-extension|hyper | 10wUMPOERHs | a2UrKheEcIc WJm88qItjeE
+swing | | 6GNj51XESbE SgZf7NYWFkc
+plate-pinch | | LARw21BBiDk
+carry|static-hold|gripper|roller|pronation|supination|deviation|pinch|finger|barbell-hold | |
+wrist-curl | | NoO4ol8Zw2I
+side-plank | eSAbQM5Hmok |
+^f-plank$ | Ul7wX7kzV1Y jDZsXIkwWQ4 | HAfPYPN60As
+dead-bug|bird-dog | | oV1_T-5ksj8 a7h-3nBM8k8
+bicycle | | VaL7XWK3MVE kDPxFoCmb-w
+russian | | wkD8rjkodUI DF0sPfwys_g
+decline-bench-(sit|crunch) | cRUpaZzEfe8 |
+sit-up | _0LcMmP7q4I |
+hanging|captains-chair-leg | | Pr1ieGZ5atk
+reverse-crunch | | mIXIIoMXLhs
+machine-seated-ab | | zDSvdyyxH4w
+^m-.*crunch | |
+crunch | o9gUnP01Hdc Hq-cfXOFJyM |
+ab-wheel | | ikkOq5mHaho drV0KGxu1fY
+hollow | | 0yPin8hSc8o
+superman | | z6PJMT2y8GQ ZNVWTVdJW5s
+face-pull | pmi_a0nhfF8 | 03irpA4veHM
+reverse-pec-deck | woIoS0MbNYg | bWh5B3G6xpE
+rear-delt|reverse-fly|rear-raise | WBMLGZFBiZg | zlfisQZSxU0 stklqGi9M48
+external-rotation | | t5Ft8OMG_D8 X_ssXl7trVM
+shrug | wTSt22ay31w | xiLT85G_GuU zrs4FLeF_-4
+upright-row | kqrdcvPI4cY | q60uzHhYZ2I
+machine-lateral | surQI5CjJUE | IropE3iOk2c
+landmine-lateral | |
+lateral-raise | surQI5CjJUE QKdU9z9cf1A | f6qyLT4oHxQ CVkvFQeTT64
+front-raise | 1BG22jgIuEI | RNQ4Y0xqj2E h-0BU7fQl68
+assisted-(pull|chin|neutral) | zUcKGiVnUT4 | 4_nOqg5eM-A
+chin-up | zUcKGiVnUT4 b-30kO6EmSY | GcfAzEVEJ9M XlcTbrnJaAo
+pull-up | zUcKGiVnUT4 b-30kO6EmSY | Fs34jeP_98E 4_nOqg5eM-A
+straight-arm-pulldown-rope | M8IttnLz17M | o6LIKji8TCk
+straight-arm | M8IttnLz17M | 3ikjqmJZ0U8 o6LIKji8TCk
+^d-pullover|barbell-pullover | 8SKSaEHK42k MOd3nPcM4s0 |
+pulldown | dLR_1sAbGZg J4Ehqaq1DyE | AKl1em_pH_c rpkWBC1gCcE
+(kick)back$|kickback | re_1dap1_3I |
+t-bar | | 5LY6eogGNA4
+^d-one-arm-row|staggered-stance-row | IyfWH-J2E4c | WkFX6_GxAs8 bMGrPEl9ox0
+^d-chest-supported-row | | XLoIFFXjFyY ro2vfHfD0DQ
+^d.*row | IyfWH-J2E4c u3Ta05aAPI0 | k6zVg1zu-x0
+seated-cable-row|seated-row | | lJoozxC0Rns f_r95UajQcg
+^f-(barbell|underhand|pendlay).*row|smith.*over-row | | vT2GjY_Umpw
+row | |
+reverse.*curl|zottman | |
+hammer | I0WmTzb7viM | JoF6iPSStCw zC3nLlEvin4
+ez-.*curl | QiaZABBmrnY |
+^d.*curl | TFUznuXdPVo 7x78LafylGI | ykJmrZ5v0Oo
+barbell.*curl|strict-curl | WeuuOP73t1g | LY1V6UbRHFM
+curl | WeuuOP73t1g |
+pec-deck|lever-seated-fly | YKe1nIDNtZU woIoS0MbNYg | s0-r_osOKQQ
+^d.*fly | mWQVzsdHLLI |
+cable.*(fly|crossover) | I_vzdv8TLtA | -Yq-KH_3uCI taI4XduLpTk
+knee-push-up | tb_6obSPLMc |
+handstand|pike | |
+push-up | s3z0w-82Y00 BNpwbSfLl5k | WDIpL0pjun0 mECzqUIDWfU
+bench-dip | |
+dip | | sM6XUdt1rm4
+close-grip-bench | | XEnAUu6WtSw
+squeeze-press | 4euwSwWAsdE |
+^d-.*overhead-triceps | jwp9BLH91sM q8S4DRDMWIc |
+^d-.*triceps-ext | 7ieru2ySjJ4 | ir5PsbniVSc 6LkkeK5aooM
+skull|ez-triceps|behind-head | 7ieru2ySjJ4 | d_KZxkY_0cM 6LkkeK5aooM
+cable-overhead | Uk7j8H5dp3Q | ny7Xx1CYkVg
+pushdown|crossbody | Uk7j8H5dp3Q | 2-LAMcpzODU
+jm-press|tate|svend|z-press|landmine|triceps | |
+floor-press | |
+incline-barbell-bench|smith-incline-bench | iB-xqnyr2-o |
+^d-(incline|high-incline).*press | uD7sMno9-Qs |
+^f.*bench-press|smith.*bench | | XFKZ6Yw8XbE
+^d.*(bench-press) | DI20cv690ik mJeHcz2FCUE | bVCsBdAv8SQ EPsJ9cH9o_c
+machine-shoulder | aMB82ZgfdJ8 jiJVhzMno7g | GcY6TZxfS0k
+^d.*(shoulder-press|arnold) | 1BG22jgIuEI |
+barbell-(overhead|seated-overhead|push)-press|smith.*shoulder | | a81SaIpjGlA
+^m-(seated|neutral|incline|decline|wide|lying).*press | syuzjQgV14g 7DB5eHEpL7g |
