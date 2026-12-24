@@ -51,6 +51,9 @@ function musW(p, id, side, sec) { // → {seg: น้ำหนัก}
     if (id === 'm_psoas_major') { const b = trunkW(p.y); for (const q in b) add(q, b[q] * (1 - f)); } else add('pelvis', 1 - f);
     add('femur' + s, f * (1 - k)); add('shank' + s, f * k * (1 - a)); add('foot' + s, f * k * a * (1 - t)); add('toes' + s, f * k * a * t); return w; }
   if (sec === 'm-face' || sec === 'm-mast' || sec === 'm-eye') return { head: 1 };
+  if (sec === 'm-fore' || sec === 'm-hand') { // เอ็นและมัดที่ไปนิ้วโป้ง ตามนิ้วโป้ง
+    const sd = (a, b) => { const d = b.clone().sub(a), t = Math.min(1, Math.max(0, p.clone().sub(a).dot(d) / d.lengthSq())); return [p.distanceTo(a.clone().addScaledVector(d, t)), t]; }, A = sd(j.TP, j.mcp[1]), B1 = sd(j.mcp[1], j.tip[1]), M2 = sd(j.TP.clone().lerp(j.mcp[2], .15), j.mcp[2]), F2 = sd(j.mcp[2], j.tip[2]), dT = Math.min(A[0], B1[0]);
+    if (p.y < j.W.y - .012 && dT < .02 && dT < Math.min(M2[0], F2[0])) { const k = ss(0, .45, A[1]), q = B1[0] < A[0] ? 1 : ss(.8, 1, A[1]); add('hand' + s, 1 - k); add('thumb' + s, k * (1 - q)); add('thumbd' + s, k * q); return w; } }
   const arm = isArm(sec), trk = TRK.has(id), own = arm && !trk;
   const Sx = Math.abs(j.S.x), SCx = Math.abs(j.SC.x);
   const band = (p.x * j.lat.x > 0 ? 1 : 0) * ss(j.S.y - .27, j.S.y - .15, p.y) * ss(j.S.y + .13, j.S.y + .05, p.y);

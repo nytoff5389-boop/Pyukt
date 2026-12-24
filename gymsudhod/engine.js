@@ -3,7 +3,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createProps } from './props.js?v=1798126357';
+import { createProps } from './props.js?v=1798128663';
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D2R = Math.PI / 180, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 const qa = (a, d) => new T.Quaternion().setFromAxisAngle(a, d * D2R);
@@ -15,10 +15,10 @@ const clone = o => JSON.parse(JSON.stringify(o));
 // ---- แทรกค่าระหว่างเฟรม ----
 const GROUPS = ['aR', 'aL', 'lR', 'lL'];
 function normFrames(spec) {
-  const F = [], base = { p: [0, .824, 0], pr: 0, py: 0, pl: 0, sp: [0, 0, 0], nk: 0, nr: 0 };
+  const F = [], base = { p: [0, .824, 0], pr: 0, py: 0, pl: 0, sp: [0, 0, 0], nk: 0, nr: 0, ns: 0 };
   spec.k.forEach((k, i) => {
     const prev = F[i - 1] || base, o = {};
-    for (const q of ['p', 'pr', 'py', 'pl', 'sp', 'nk', 'nr']) o[q] = k[q] ?? prev[q];
+    for (const q of ['p', 'pr', 'py', 'pl', 'sp', 'nk', 'nr', 'ns']) o[q] = k[q] ?? prev[q];
     for (const g of ['a', 'l']) for (const s of ['R', 'L']) o[g + s] = { ...(prev[g + s] || {}), ...(k[g] || {}), ...(k[g + s] || {}) };
     if (k.x) o.x = { ...(prev.x || {}), ...k.x }; else if (prev.x) o.x = prev.x;
     F.push(o);
@@ -33,7 +33,7 @@ const lerpA = (F, get, t, dir) => { // F เฟรม, t 0..n-1
 };
 function sample(F, t) {
   if (F.length === 1) return F[0]; const o = {};
-  for (const q of ['p', 'pr', 'py', 'pl', 'sp', 'nk', 'nr']) o[q] = lerpA(F, k => k[q], t);
+  for (const q of ['p', 'pr', 'py', 'pl', 'sp', 'nk', 'nr', 'ns']) o[q] = lerpA(F, k => k[q], t);
   for (const g of GROUPS) { o[g] = {}; for (const q of Object.keys(F[0][g])) o[g][q] = lerpA(F, k => k[g][q], t, DIR.has(q)); }
   if (F[0].x) { o.x = {}; for (const q of Object.keys(F[0].x)) o.x[q] = lerpA(F, k => k.x[q], t); }
   return o;
@@ -43,7 +43,15 @@ function sample(F, t) {
 export function createRig(meta, bones) {
   const P = {}, par = {}, B = {}; for (const [n, p, v] of meta.seg) { P[n] = V(...v); par[n] = p; B[n] = bones[n]; }
   const J = {}; for (const s of ['R', 'L']) { const j = J[s] = {}; for (const [k, v] of Object.entries(meta.J[s])) j[k] = Array.isArray(v) ? V(...v) : typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([a, b]) => [a, V(...b)])) : v; }
-  const HAND = {}; for (const s of ['R', 'L']) { const j = J[s], c = V(); for (let k = 2; k <= 5; k++) c.addScaledVector(j.mcp[k], .25); const th = j.mcp[2].clone().sub(j.mcp[5]).normalize(), fd = c.clone().sub(j.W); fd.addScaledVector(th, -fd.dot(th)).normalize(); const n = s === 'R' ? V().crossVectors(th, fd) : V().crossVectors(fd, th); HAND[s] = { th, fd, n, grip: c.addScaledVector(fd, .012).addScaledVector(n, .027) }; }
+  const HAND = {}; for (const s of ['R', 'L']) { const j = J[s], c = V(); for (let k = 2; k <= 5; k++) c.addScaledVector(j.mcp[k], .25); const th = j.mcp[2].clone().sub(j.mcp[5]).normalize(), fd = c.clone().sub(j.W); fd.addScaledVector(th, -fd.dot(th)).normalize(); const n = s === 'R' ? V().crossVectors(th, fd) : V().crossVectors(fd, th); HAND[s] = { th, fd, n, grip: c.addScaledVector(fd, .013).addScaledVector(n, .027) }; }
+  const FING = {}; for (const s of ['R', 'L']) FING[s] = wrap(J[s], HAND[s], s === 'R' ? 1 : -1);
+  // ท่ากำ: หมุนแต่ละข้อนิ้วให้สัมผัสด้ามพอดี แล้วพับนิ้วโป้งทับอีกฝั่ง (คำนวณครั้งเดียวในกรอบของมือ)
+  function wrap(j, H, sx) {
+    const O = {}, R = .0225, ax = H.th.clone(), q0 = new T.Quaternion(), rot = d => qa(ax, d), ang = v => Math.atan2(v.dot(H.n), v.dot(H.fd)) / D2R; if (V().copy(H.fd).applyQuaternion(rot(20)).dot(H.n) < 0) ax.negate();
+    for (let k = 2; k <= 5; k++) { let P = j.mcp[k].clone(); const pts = [j.mcp[k], j.pip[k], j.dip[k], j.tip[k]]; let last = 0; const s0 = pts[2].clone().sub(pts[0]), la = Math.atan2(s0.dot(H.th), s0.dot(H.fd)) / D2R; let qL = qa(H.n, la * .85); if (Math.abs(s0.clone().applyQuaternion(qL).dot(H.th)) > Math.abs(s0.dot(H.th))) qL = qa(H.n, -la * .85); ['p', 'm', 'd'].forEach((c, i) => { const seg = pts[i + 1].clone().sub(pts[i]).applyQuaternion(qL), rest = ang(seg), to = H.grip.clone().sub(P), d = Math.hypot(to.dot(H.n), to.dot(H.fd)); let th = ang(to); while (th < last - 60) th += 360; th -= Math.asin(Math.min(.985, R / d)) / D2R; const fl = Math.max(4, Math.min(th - rest, last + 105)); last = th; const r = rot(fl), q = r.clone().multiply(qL); O[`f${k}${c}`] = { grip: q, open: rot([-14, -22, -28][i]) }; P = P.clone().add(seg.applyQuaternion(r)); }); }
+    const a0 = j.mcp[1].clone().sub(j.TP), b0 = j.tip[1].clone().sub(j.mcp[1]), goal = H.grip.clone().addScaledVector(H.th, .016).addScaledVector(H.fd, .027).addScaledVector(H.n, .021), r = ik(j.TP, goal, a0.length(), b0.length(), H.n.clone().addScaledVector(H.th, .9).addScaledVector(H.fd, -.2)), f = (x, y) => new T.Quaternion().setFromUnitVectors(x.clone().normalize(), y.clone().normalize());
+    O.thumb = { grip: f(a0, r.u), open: q0 }; const q1 = O.thumb.grip; O.thumbd = { grip: f(b0.clone().applyQuaternion(q1), r.f).multiply(q1), open: q0 }; return O;
+  }
   const Q = {}, W = {}, warn = [];
   const joint = n => { const p = par[n]; return P[n].clone().sub(P[p]).applyQuaternion(Q[p]).add(W[p]); };
   const put = (n, q) => { W[n] = par[n] ? joint(n) : W[n]; Q[n] = q; };
@@ -57,7 +65,7 @@ export function createRig(meta, bones) {
     W.pelvis = V(...o.p); Q.pelvis = qa(Y, o.py).multiply(qa(X, o.pr)).multiply(qa(Z, o.pl));
     const [fl, si, ro] = o.sp, part = w => qa(Y, ro * w).multiply(qa(X, fl * w)).multiply(qa(Z, si * w));
     put('lum', Q.pelvis.clone().multiply(part(.35))); put('tho', Q.lum.clone().multiply(part(.35))); put('chest', Q.tho.clone().multiply(part(.3)));
-    const nk = w => qa(Y, o.nr * w).multiply(qa(X, o.nk * w)); put('neck', Q.chest.clone().multiply(nk(.5))); put('head', Q.neck.clone().multiply(nk(.5)));
+    const nk = w => qa(Z, o.ns * w).multiply(qa(Y, o.nr * w)).multiply(qa(X, o.nk * w)); put('neck', Q.chest.clone().multiply(nk(.5))); put('head', Q.neck.clone().multiply(nk(.5)));
     const down = V(0, -1, 0).applyQuaternion(Q.chest), side = X.clone().applyQuaternion(Q.chest);
     for (const s of ['R', 'L']) { arm(s, o['a' + s], S, sg[s], down, side, opt); leg(s, o['l' + s], S, sg[s], o); }
     return { W, Q, warn };
@@ -83,10 +91,8 @@ export function createRig(meta, bones) {
     else place(u, f);
     const wr = Q['fore' + s].clone().multiply(qa(tx, arm.tw * sg)).invert().multiply(Q['hand' + s]), wa = 2 * Math.acos(Math.min(1, Math.abs(wr.w))) / D2R; if (wa > (a.fd ? 95 : 50)) warn.push(`arm${s}: ข้อมือบิด ${wa.toFixed(0)}°`);
     if (arm.tw < -25 || arm.tw > 190) warn.push(`arm${s}: ปลายแขนหมุนเกิน ${arm.tw.toFixed(0)}°`);
-    // นิ้ว
-    const g = a.g ?? 1, HQ = Q['hand' + s], ax = H.th.clone().multiplyScalar(sg); // g: 1 กำ, 0 แบ
-    for (let i = 2; i <= 5; i++) { const b = [58, 72, 38]; let q = HQ.clone(); ['p', 'm', 'd'].forEach((c, n) => { q = q.clone().multiply(qa(ax, b[n] * g - (1 - g) * [18, 12, 8][n])); put(`f${i}${c}` + s, q); }); }
-    const tq = HQ.clone().multiply(qa(H.fd, sg * -48 * g)).multiply(qa(ax, 14 * g)); put('thumb' + s, tq); put('thumbd' + s, tq.clone().multiply(qa(H.fd, sg * -30 * g)).multiply(qa(ax, 12 * g)));
+    const g = a.g ?? 1, HQ = Q['hand' + s], N = FING[s], I = new T.Quaternion(); // g: 1 กำรอบด้าม, 0 แบ
+    for (const n in N) put(n + s, HQ.clone().multiply(I.clone().slerpQuaternions(N[n].open, N[n].grip, g)));
   }
   function leg(s, l, S, sg, o) {
     const j = J[s], t0 = j.K.clone().sub(j.H), s0 = j.A.clone().sub(j.K), l1 = t0.length(), l2 = s0.length(); t0.normalize(); s0.normalize(); const H = joint('femur' + s); let t, k, FQ, ax;
