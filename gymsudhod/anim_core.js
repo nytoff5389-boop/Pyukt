@@ -172,7 +172,7 @@ function manMaker() {
   return Object.assign(con(v(58, .9, 5, .55, 10), [{ t: 'db' }], glide([{ p: a.p, pr: a.pr, nk: -12, sp: [0, 0, 0], l: wide, a: H }, { p: c.p, pr: c.pr, a: { sh: [0, -6] } }, { p: a.p, pr: a.pr, a: H }, { aR: row }, { aR: H }, { aL: row }, { aL: H }, { p: [0, .42, z - .33], pr: 62, nk: -20, l: F, a: { ...H, el: [.8, 0, -1] } }, { p: [0, .74, z - .17], pr: 18, nk: -6, a: { h: [.25, .72, z - .05], el: [.4, 0, -1] } }, { p: b.p, pr: 0, nk: 0, a: RACK(b.S) }, { a: TOP(b) }], 4, k => inReach(k))), { tempo: [4, .5, 10, .5] });
 }
 function devilPress() {
-  const { a, c, hz, y } = plankKit(1), H = { h: [.2, y, hz], th: [0, 0, 1], el: [.7, 0, -1], g: 1, sh: [0, 6] }, z = hz - .08, b = body([0, .795, z - .1], 0), F = FOOT(.3, z + .04);
+  const { a, c, hz, y } = plankKit(1), H = { h: [.2, y, hz], th: [0, 0, 1], el: [.7, 0, -1], g: 1, sh: [0, 6] }, z = hz - .08, b = body([0, .795, z - .1], 0), F = FOOT(.36, z + .04);
   return Object.assign(con(v(58, .9, 5, .55, 10), [{ t: 'db' }], glide([{ p: c.p, pr: c.pr, nk: -14, l: FOOT(.13, .02, -62), a: { ...H, sh: [0, -6] } }, { p: a.p, pr: a.pr, a: H }, { p: [0, .5, z - .34], pr: 62, nk: -18, l: F, a: { ...H, h: [.13, .13, hz - .1] } }, { p: [0, .6, z - .36], pr: 58, a: { h: [.1, .47, z - .27], el: [1, 0, -.2] } }, { p: b.p, pr: 0, nk: 0, a: { h: [.18, b.S[1] - .02, b.S[2] + .5], th: [0, 1, .1], el: [1, -.4, 0] } }, { a: TOP(b) }], 4, k => inReach(k))), { tempo: [3, .5, 6, .5] });
 }
 function pullThrough() {
@@ -197,7 +197,7 @@ function torsoRot() {
 // ---- เครื่องนั่งครันช์ ----
 function seatedCrunch() {
   const b = machine(.45, 86, { back: .62 }), piv = [-.3, b.p[1] + .24, b.p[2]], K = t => { const k = { ...base(b), l: { h: [.12, 0, .4], to: 4 }, sp: [45 * t, 0, 0], nk: 12 * t }, c = (x, y, z) => at(k, 'chest', [x, y, z]), q = [0, 1.275, .165]; return { ...k, a: { h: c(.23, 1.38, .26), th: cdir(k, [0, 1, 0]), el: cdir(k, [.5, -1, -.2]) }, x: { pad: [...c(...q), 45 * t, 0, 0], s: c(-.3, ...q.slice(1)), t: c(.3, ...q.slice(1)) } }; }; // ลูกกลิ้งและด้ามติดอกตลอด
-  return con(v(55, .85, 3.7), [...b.props, { t: 'roll', on: 'x:pad', w: .34, rad: .06 }, { t: 'beam', a: 'x:s', b: 'x:t', w: .016 }, { t: 'beam', a: piv, b: 'x:s', w: .022, m: 0 }, { t: 'beam', a: [.3, piv[1], piv[2]], b: 'x:t', w: .022 }, { t: 'cyl', p: [.3, piv[1], piv[2]], w: .07, rad: .04, m: 1 }, { t: 'beam', a: [.33, piv[1], piv[2]], b: [.33, piv[1], -.45], sq: 1, w: .05, m: 1 }, { t: 'beam', a: [.33, piv[1], -.45], b: [.33, 0, -.45], sq: 1, w: .05, m: 1 }, { t: 'grip', w: .15 }, { t: 'lever', piv: [-.3, piv[1], piv[2]], to: 'handR', w: .03, m: 1 }, { t: 'roll', p: [0, .16, .43], w: .44, rad: .05 }, { t: 'beam', a: [0, .16, .43], b: [0, .03, .3], w: .02 }],
+  return con(v(55, .85, 3.7), [...b.props, { t: 'roll', on: 'x:pad', w: .34, rad: .06 }, { t: 'beam', a: 'x:s', b: 'x:t', w: .016 }, { t: 'beam', a: piv, b: 'x:s', w: .022, m: 0 }, { t: 'beam', a: [.3, piv[1], piv[2]], b: 'x:t', w: .022 }, { t: 'cyl', p: [.3, piv[1], piv[2]], w: .07, rad: .04, m: 1 }, { t: 'beam', a: [.33, piv[1], piv[2]], b: [.33, piv[1], -.45], sq: 1, w: .05, m: 1 }, { t: 'beam', a: [.33, piv[1], -.45], b: [.33, 0, -.45], sq: 1, w: .05, m: 1 }, { t: 'grip', w: .15 }, { t: 'lever', piv: [-.3, piv[1], piv[2]], to: 'handR', w: .03, m: 1 }, { t: 'roll', p: [0, .16, .482], w: .44, rad: .05 }, { t: 'beam', a: [0, .16, .482], b: [0, .03, .3], w: .02 }],
     seq(5, K));
 }
 // ---- แอ็บโคสเตอร์ ----

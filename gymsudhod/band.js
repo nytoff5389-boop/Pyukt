@@ -8,7 +8,7 @@ export function createBand(T, { mat, rig, add, handle, between, beam }) {
     for (let i = 0; i < (closed ? N : N - 1); i++) for (let k = 0; k < K; k++) { const a = i * K + k, b = i * K + (k + 1) % K, c = ((i + 1) % N) * K + k, d = ((i + 1) % N) * K + (k + 1) % K; ix.push(a, b, c, b, d, c); }
     g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(Nn, 3)); g.setIndex(ix); const o = new T.Mesh(g, mat); o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
     const nn = new T.Vector3(), b = new T.Vector3(), t = new T.Vector3(), q = new T.Vector3();
-    o.shape = (pts, ra, rb, axis) => { nn.set(0, 0, 0); o.pts = pts; // ra = ครึ่งความหนา, rb = ครึ่งความกว้าง (ตาม axis)
+    o.shape = (pts, ra, rb, axis) => { nn.set(0, 0, 0); o.pts = pts; o.rad = ra; // ra = ครึ่งความหนา, rb = ครึ่งความกว้าง (ตาม axis)
       for (let i = 0; i < N; i++) { const p = pts[i]; t.subVectors(pts[closed ? (i + 1) % N : Math.min(N - 1, i + 1)], pts[closed ? (i - 1 + N) % N : Math.max(0, i - 1)]).normalize();
         if (axis) nn.crossVectors(t, axis[i]); else if (!i) nn.crossVectors(t, Math.abs(t.y) > .9 ? q.set(1, 0, 0) : UP); nn.addScaledVector(t, -nn.dot(t)); if (nn.lengthSq() < 1e-10) nn.set(t.y, -t.x, 0); nn.normalize(); b.crossVectors(t, nn);
         for (let k = 0; k < K; k++) { const w = k / K * 2 * Math.PI, c = Math.cos(w), s = Math.sin(w), j = (i * K + k) * 3; P[j] = p.x + nn.x * c * ra + b.x * s * rb; P[j + 1] = p.y + nn.y * c * ra + b.y * s * rb; P[j + 2] = p.z + nn.z * c * ra + b.z * s * rb; q.copy(nn).multiplyScalar(c / ra).addScaledVector(b, s / rb).normalize(); Nn[j] = q.x; Nn[j + 1] = q.y; Nn[j + 2] = q.z; } }
@@ -49,8 +49,8 @@ export function createBand(T, { mat, rig, add, handle, between, beam }) {
   // เชือกกระโดด (หมุนรอบตัว) และเชือก battle rope (คลื่นวิ่งจากมือ)
   function rope(d) {
     const N = 64, j = d.fx === 'jump', o = tube(N, 8, false); o.material = j ? ropeMat : padMat; add(o, (_, t) => { t = t || 0; const P = []; if (j) { const a = rig.anchor('handR'), b = rig.anchor('handL'), al = t * 2 * Math.PI, e = s => rig.anchor('hand' + s); for (let i = 0; i < N; i++) { const s = i / (N - 1), r = Math.sin(Math.PI * s) ** .55, p = a.p.clone().lerp(b.p, s); p.x *= 1 + .25 * r; p.y += r * .93 * Math.cos(al); p.z += r * .8 * -Math.sin(al); if (p.y < .006) p.y = .006; P.push(p); } o.shape(P, .0045, .0045); }
-      else { const g = rig.anchor('hand' + d.s).p, sg = d.s === 'R' ? 1 : -1, e = V([-sg * .06, .06, 2.05]); for (let i = 0; i < N; i++) { const s = i / (N - 1), p = g.clone().lerp(e, s); const env = Math.sin(Math.PI * Math.min(1, s * 1.15)) * (1 - .55 * s); p.y = (g.y - .05) * (1 - s) ** 1.7 + .05 + sg * .17 * env * Math.sin(2 * Math.PI * (t - s * 2.2)); if (!i) p.copy(g); if (p.y < .02) p.y = .02; P.push(p); } o.shape(P, .017, .017); } });
+      else { const A = rig.anchor('hand' + d.s), g = A.p.clone().addScaledVector(A.x, .055), sg = d.s === 'R' ? 1 : -1, e = V([-sg * .06, .06, 2.05]), G = 5; for (let i = 0; i < G; i++) P.push(A.p.clone().addScaledVector(A.x, -.085 + .035 * i)); for (let i = G; i < N; i++) { const s = (i - G + 1) / (N - G), p = g.clone().lerp(e, s), hd = .3 * Math.min(s, .2) * (1 - Math.min(1, s / .2)) ** 2; const env = Math.sin(Math.PI * Math.min(1, s * 1.15)) * (1 - .55 * s); p.y = (g.y - .05) * (1 - s) ** 1.7 + .05 + sg * .17 * env * Math.sin(2 * Math.PI * (t - s * 2.2)); p.addScaledVector(A.x, hd * 4); if (p.y < .02) p.y = .02; P.push(p); } o.shape(P, .017, .017); } });
   }
   const ropeMat = new T.MeshStandardMaterial({ color: 0xff9000, roughness: .5 }), padMat = new T.MeshStandardMaterial({ color: 0x8a7a5c, roughness: .9 });
-  return d => d.fx ? rope(d) : d.on ? loop(d) : path(d);
+  return Object.assign(d => d.fx ? rope(d) : d.on ? loop(d) : path(d), { tube });
 }
