@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const VQ = window.GYM_V ? '?v=' + window.GYM_V : '', { createMats } = await import('./mats.js' + VQ), { createReactor } = await import('./reactor.js' + VQ), { createShoulder } = await import('./shoulder.js' + VQ), { createContact } = await import('./contact.js' + VQ);
-import { createProps } from './props.js?v=1798187002';
+import { createProps } from './props.js?v=1798195750';
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D2R = Math.PI / 180, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 const qa = (a, d) => new T.Quaternion().setFromAxisAngle(a, d * D2R);
@@ -271,7 +271,7 @@ export async function createStage(el, { base = './', pixelRatio = Math.min(2, de
   function pose(t, lv = 1, o = smp(t)) { info = rig.solve(o); rig.write(); cor?.update(); const br = 1 + .013 * (o.br ?? 0); bones.chest.scale.setScalar(br); for (const n of CK) bones[n].scale.setScalar(1 / br); g.scene.updateMatrixWorld(true); props.update(o, t);
     for (let i = 0; i < N; i++) { const a = (weights[i] || 0) * lv; act[i] += (a - act[i]) * (1 - Math.exp(-sdt * 11)); aT.image.data[i * 4] = window.__shot ? a : act[i]; } aT.needsUpdate = true; return info; }
   function set(sp, m) { spec = sp; mus = m || {}; F = normFrames(sp); if (sp.mode === 'cycle' && F.length > 1) { F.push(F[0]); F.loop = true; } props.build(sp.props || []); rig.setSurf(surfs(sp.props || [])); bake(); weights = new Float32Array(N); const only = sp.side; // กล้ามเนื้อข้างเดียว
-    meta.names.forEach((nm, i) => { const w = mus[pre[i]] ?? mus[pre[i].split('__')[0]] ?? 0; weights[i] = only && nm.endsWith('_' + (only === 'R' ? 'L' : 'R')) && !(sp.both || []).some(b => pre[i].startsWith(b)) ? w * .15 : w; }); if ((sp.props || []).some(x => x.t === 'band')) for (let i = 0; i <= 10; i++) { rig.solve(smp(i / 10)); props.measure(); } clock = 0; pose(0); view(sp.view); wake(); }
+    meta.names.forEach((nm, i) => { const w = mus[pre[i]] ?? mus[pre[i].split('__')[0]] ?? 0; const op = (sp.opp || []).some(b => pre[i].startsWith(b)); weights[i] = only && nm.endsWith('_' + ((only === 'R') !== op ? 'L' : 'R')) && !(sp.both || []).some(b => pre[i].startsWith(b)) ? w * .15 : w; }); if ((sp.props || []).some(x => x.t === 'band')) for (let i = 0; i <= 10; i++) { rig.solve(smp(i / 10)); props.measure(); } clock = 0; pose(0); view(sp.view); wake(); }
   // จัดเฟรม: ใช้มุมที่ตั้งไว้ในท่า แล้วถอยหรือเลื่อนกล้องเท่าที่จำเป็นให้เห็นร่างครบ ไม่โดนขอบจอและปุ่มบัง
   function view(vw = {}) { vLast = vw; moved = false; const y = (vw.yaw ?? 35) * D2R, p = (vw.pitch ?? 8) * D2R, c = V(...(vw.at || [0, .85, 0])), asp = cam.aspect || 1, d0 = vw.d ?? 4, sy = Math.sin(y), cy = Math.cos(y), sp = Math.sin(p), cp = Math.cos(p), ex = V(cy, 0, -sy), ez = V(sy * cp, sp, cy * cp), ey = V(-sy * sp, cp, -cy * sp);
     const tv = Math.tan(cam.fov * D2R / 2), h = el.clientHeight || 1, [pt, pb] = pad(), tx = tv * asp * .97, tt = tv * (.98 - 2 * pt / h), tb = tv * (.98 - 2 * pb / h), Q = [], q = V();

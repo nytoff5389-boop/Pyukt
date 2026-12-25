@@ -1,0 +1,138 @@
+d-deadlift	C	M	ได้ยืดก้น แต่ดัมเบลหนักไม่พอ มือล้าก่อน	E3
+d-suitcase-deadlift	D	M	น้ำหนักข้างเดียว แกนกลางและมือล้าก่อนก้น	E3
+d-snatch	D	M	ท่าพลังระเบิด ก้นรับแรงแค่ช่วงสั้น	E1
+d-swing	D	P	ก้นรับแรงตึงน้อย เหมาะฝึกพลังและคาร์ดิโอ	E1,E5
+d-devil-press	F	M	เป็นท่าคาร์ดิโอทั้งตัว แรงตึงที่ก้นน้อยมาก	E1
+d-hip-thrust	B	M	ก้นทำงานดี เริ่มง่าย แต่ดัมเบลเพิ่มหนักได้จำกัด	E3,E7
+d-single-leg-hip-thrust	A	P	ก้นแต่ละข้างรับแรงเต็ม ไม่ต้องใช้น้ำหนักมาก	E1,E4
+d-b-stance-hip-thrust	B	M	เน้นก้นทีละข้าง ทรงตัวง่ายกว่าขาเดียว	E4
+d-glute-bridge	C	M	ช่วงยกสั้น ก้นไม่ค่อยยืด น้ำหนักจำกัด	E3
+d-single-leg-glute-bridge	C	M	หนักกว่าสองขา แต่ช่วงยกสั้น ก้นไม่ค่อยยืด	E3
+d-frog-pump	C	P	บีบก้นดี แต่ไม่มีช่วงยืด เหมาะปิดท้าย	E4,E11
+d-bulgarian-split-squat-glute	A	P	ก้นยืดลึกใต้น้ำหนัก แต่ล้าและต้องทรงตัว	E2,E4
+d-crossover-step-up	A	R	ก้นทำงานสูงมากในงานวิจัย แต่ต้องคุมสมดุล	E9,E4
+d-deficit-reverse-lunge	S	M	แท่นช่วยให้ก้นยืดลึกขึ้น เพิ่มน้ำหนักได้	E3,E5
+d-curtsy-lunge	B	P	ได้ก้นด้านข้างเพิ่ม แต่ใส่หนักยาก	E4
+d-sumo-squat	C	M	ก้นกับขาในช่วยกัน ดัมเบลหนักไม่พอเร็ว	E8
+d-sumo-deadlift	C	M	ท่าเรียนง่าย แต่ดัมเบลเบาเกินไปเร็ว	E3
+d-glute-kickback	D	P	หนีบดัมเบลหนักไม่ได้ ก้นตึงน้อยตอนยืด	E3,E4
+d-frog-reverse-hyper	C	M	บีบก้นได้ดี แต่เพิ่มน้ำหนักยาก	E4
+d-adductor-squeeze-bridge	D	M	แรงไปที่ขาในมาก ช่วงยกก้นสั้นและเบา	E3
+f-conventional-deadlift	B	P	ก้นล่างยืดใต้น้ำหนักมาก แต่ล้าทั้งตัว	E3
+f-sumo-deadlift	B	P	ใส่หนักได้ ก้นช่วยมาก แต่ล้าทั้งตัว	E3,E8
+f-deficit-deadlift	B	M	ยืดมากขึ้นอีกนิด แต่หลังล้ามากขึ้น	E3
+f-snatch-grip-deadlift	C	M	หลังบนและมือล้าก่อนก้น	E3
+f-barbell-hip-thrust	A	P	ใส่หนักได้มาก ก้นโตเท่าสควอต แต่ยืดน้อย	E2,E4,E6,E7
+f-b-stance-hip-thrust	A	M	ก้นข้างหลักรับแรงมาก เพิ่มน้ำหนักง่าย	E4,E7
+f-single-leg-hip-thrust	B	M	ดีเมื่อไม่มีน้ำหนัก แต่จะเบาเกินไปเร็ว	E4
+f-glute-bridge	C	M	เริ่มง่าย แต่เบาและช่วงยกสั้น	E3
+f-barbell-glute-bridge	B	P	ใส่หนักได้ แต่ช่วงยกสั้นกว่าฮิปทรัสต์	E3
+f-single-leg-glute-bridge	C	M	หนักกว่าสองขา แต่ก้นยืดน้อย	E3
+f-frog-pump	C	P	บีบก้นดี แต่ไม่มีช่วงยืด เหมาะปิดท้าย	E4,E11
+f-quadruped-hip-extension	D	P	แรงต้านน้อยมาก เพิ่มน้ำหนักยาก	E3,E4
+f-curtsy-lunge	C	M	ได้ก้นด้านข้าง แต่ไม่มีน้ำหนักเลยเบาเร็ว	E4
+f-reverse-hyperextension-bench	C	M	ปลอดภัยต่อหลัง แต่เพิ่มน้ำหนักยาก	E8
+f-back-extension-45	A	P	ก้นยืดดี เพิ่มแผ่นง่าย หลังขาช่วยพอควร	E3,E5
+f-barbell-sumo-squat	B	M	ใส่หนักได้ ก้นและขาในทำงานร่วมกัน	E7
+f-kettlebell-swing	D	P	แรงตึงที่ก้นไม่พอสร้างกล้าม เหมาะฝึกพลัง	E1,E5
+f-one-arm-kettlebell-swing	D	M	เบากว่าสองมือ เน้นพลังและแกนกลาง	E1
+f-kettlebell-clean	D	M	ท่าพลังระเบิด ก้นรับแรงแค่ช่วงสั้น	E1
+f-kettlebell-snatch	D	M	ไหล่และมือล้าก่อน ก้นตึงแค่ช่วงสั้น	E1
+f-kettlebell-high-pull	D	M	ท่าพลังระเบิด ไหล่ช่วยมาก ก้นตึงน้อย	E1
+f-kettlebell-sumo-deadlift	C	M	เรียนง่าย แต่น้ำหนักเบาเกินไปเร็ว	E3
+f-box-squat	B	M	ก้นยืดดี ใส่หนักได้ แต่ขาและหลังล้าด้วย	E7
+m-45-glute-back-extension	S	P	ก้นยืดใต้น้ำหนัก มั่นคง เพิ่มแผ่นง่าย	E3,E5
+m-hip-thrust-machine	A	P	มั่นคง ใส่หนักง่าย แต่แรงมากสุดตอนหดสั้น	E1,E4,E5
+m-smith-hip-thrust	A	M	บาร์มั่นคง ใส่หนักได้มาก ตั้งท่ายุ่งนิดหน่อย	E4,E7
+m-smith-glute-bridge	B	M	มั่นคง ใส่หนักได้ แต่ช่วงยกสั้น	E3
+m-glute-kickback-machine	A	P	แยกก้นทีละข้าง มั่นคง เพิ่มน้ำหนักง่าย	E3,E4
+m-cable-glute-kickback	A	P	แยกก้นได้ดี แรงตึงต่อเนื่อง ไม่หนักหลัง	E4,E11
+m-cable-kneeling-kickback	B	M	ก้นเริ่มจากช่วงยืด แต่ตั้งสายและทรงตัวยาก	E4
+m-cable-diagonal-kickback	A	P	เตะเฉียงโดนก้นบน แรงตึงต่อเนื่อง	E11,E4
+m-cable-pull-through	B	P	ก้นยืดดี ไม่หนักหลัง แต่จับเชือกหนักๆ ลำบาก	E3
+m-seated-hip-abduction-lean	S	P	โดนก้นบนชัด มั่นคง เพิ่มน้ำหนักง่าย	E1,E3,E28
+m-multi-hip-extension	B	M	ก้นได้ช่วงกว้างทีละข้าง แต่ตั้งเครื่องยาก	E4
+m-reverse-hyper	B	M	ก้นทำงานโดยหลังรับแรงน้อย แต่เหวี่ยงง่าย	E3
+m-smith-reverse-lunge	A	M	มั่นคง ก้นยืดดี ยิ่งดีถ้ายกเท้าหน้าสูงขึ้น	E2,E3
+m-smith-step-up	A	P	ก้นยืดลึกทีละข้าง บาร์ช่วยเรื่องทรงตัว	E3,E4,E8
+m-smith-sumo-squat	B	M	มั่นคง ใส่หนักได้ แต่ขาช่วยมาก	E7
+m-leg-press-high-wide	B	M	มั่นคง ใส่หนักได้ แต่หน้าขายังช่วยมาก	E7
+m-reverse-hack-squat	B	M	พับสะโพกได้มั่นคง ใส่หนักได้ ขาช่วยมาก	E7
+b-sumo-squat	D	M	ไม่มีน้ำหนัก เบาเกินไปสำหรับสร้างก้น	E8
+b-band-pull-through	C	M	เล่นที่บ้านได้ แต่ยางเบาสุดตอนก้นยืด	E3
+b-band-glute-bridge	C	M	ยางช่วยให้ก้นตื่น แต่น้ำหนักน้อย	E3
+d-side-lying-hip-abduction	B	R	ก้นด้านข้างทำงานสูง แต่เพิ่มน้ำหนักได้จำกัด	E9,E10
+d-side-lying-clamshell	C	M	ช่วงสั้น แต่มีน้ำหนักช่วยเพิ่มแรงต้าน	E10
+f-standing-hip-abduction	C	M	ได้ทรงตัวด้วย แต่แรงต้านน้อย	E9
+d-fire-hydrant	D	P	หนีบดัมเบลหนักไม่ได้ แรงตึงน้อย	E3
+f-fire-hydrant	D	P	แรงต้านน้อยมาก เพิ่มความหนักยาก	E3
+f-side-lying-hip-abduction	B	R	ก้นด้านข้างทำงานสูงแม้ไม่มีอุปกรณ์	E9,E10
+f-clamshell	D	R	ก้นด้านข้างทำงานน้อยและไม่มีแรงต้านเพิ่ม	E10
+f-side-plank-hip-abduction	B	R	ก้นด้านข้างทำงานสูงมาก แต่ลำตัวล้าก่อน	E9
+m-seated-hip-abduction	S	P	มั่นคง ก้นด้านข้างยืดใต้แรง เพิ่มน้ำหนักง่าย	E1,E3,E4
+m-cable-hip-abduction	A	M	แรงตึงต่อเนื่อง ปรับหนักละเอียด แต่ต้องทรงตัว	E1,E9
+m-multi-hip-abduction	A	M	แรงต้านชัด เพิ่มง่าย แต่ตั้งแกนให้ตรงก่อน	E1
+b-band-clamshell	C	M	ทำง่ายที่บ้าน แต่ช่วงสั้นและไม่มีช่วงยืด	E10
+b-band-fire-hydrant	D	M	ช่วงสั้น แรงต้านน้อย เพิ่มหนักยาก	E3
+b-band-side-lying-abduction	B	R	ก้นด้านข้างทำงานสูง ยางช่วยเพิ่มแรงต้าน	E9
+b-band-standing-abduction	B	R	ยางที่ข้อเท้าทำให้ก้นด้านข้างทำงานสูง	E9
+b-band-lateral-walk	C	P	วอร์มดี แต่ไม่มีแรงตึงตอนกล้ามยืด	E2,E4
+d-standing-calf-raise	B	M	เข่าตรงน่องยืดดี แต่มือล้าก่อนเมื่อหนัก	E12
+d-single-leg-calf-raise	A	M	ใช้น้ำหนักน้อยก็หนักพอ น่องยืดสุด	E12,E13
+d-bent-knee-calf-raise	D	M	ช่วงสั้น ขาหน้าล้าก่อน น่องใหญ่ไม่ยืด	E12
+d-seated-calf-raise	C	M	ได้แค่น่องล่าง และดัมเบลหนักไม่พอ	E12
+d-single-leg-seated-calf-raise	C	M	หนักพอขึ้นเมื่อทำข้างเดียว แต่ได้แค่น่องล่าง	E12
+d-tibialis-raise	B	M	ท่าหน้าแข้งโดยตรง เพิ่มน้ำหนักได้ ไม่ใช่ท่าสร้างน่อง	E12
+f-standing-barbell-calf-raise	B	P	เข่าตรงน่องยืดดี แต่ต้องทรงตัวกับบาร์	E12,E15
+f-seated-barbell-calf-raise	C	M	ได้แค่น่องล่าง บาร์กดต้นขาไม่สบาย	E12
+f-single-leg-calf-raise	B	M	ทำที่ไหนก็ได้ น่องยืดดี แต่จะเบาเกินไปเร็ว	E12,E13
+f-donkey-calf-raise	C	M	น่องยืดดี แต่ไม่มีน้ำหนักเพิ่ม	E15
+f-tibialis-raise	C	M	ท่าหน้าแข้งเริ่มต้นดี แต่เพิ่มหนักยาก ไม่ใช่ท่าสร้างน่อง	E12
+m-standing-calf-raise	S	R	เข่าตรง น่องโตกว่าท่านั่งชัด ใส่หนักง่าย	E12,E15
+m-seated-calf-raise	B	R	ดีกับน่องล่าง แต่น่องใหญ่แทบไม่โต	E12,E15
+m-leg-press-calf-raise	A	P	เข่าตรง ใส่หนักได้ ไม่กดหลัง	E15,E16
+m-horizontal-calf-press	A	M	เข่าตรง มั่นคง น่องยืดได้เต็มที่	E15,E16
+m-donkey-calf-raise	A	P	เข่าตรง น่องยืดมาก ไม่กดหลัง	E15
+m-hack-squat-calf-raise	A	M	เข่าตรง มั่นคง ใส่หนักได้	E12,E15
+m-smith-standing-calf-raise	S	P	เข่าตรง มั่นคง ใส่หนักง่าย น่องยืดสุด	E12,E15
+m-smith-seated-calf-raise	B	M	ดีกับน่องล่าง ใส่หนักได้ แต่ตั้งท่ายุ่ง	E12
+m-cable-standing-calf-raise	B	M	เข่าตรงน่องยืดดี แต่มือล้าและทรงตัวยาก	E12
+m-tibialis-raise-machine	A	M	ท่าหน้าแข้งที่เพิ่มหนักง่ายสุด ไม่ใช่ท่าสร้างน่อง	E12
+m-cable-tibialis-raise	B	M	ท่าหน้าแข้ง แรงต้านต่อเนื่อง แต่ตั้งสายยุ่ง ไม่ใช่ท่าสร้างน่อง	E12
+b-calf-raise	D	M	ไม่มีช่วงยืดและเบาเกินไปเร็ว	E13
+b-single-leg-calf-raise	C	M	หนักกว่าสองขา แต่พื้นราบทำให้น่องไม่ยืด	E13
+d-reverse-curl	B	M	ได้แขนด้านนอกดี แต่ข้อมือล้าก่อนบ้าง	E19,E20
+d-wrist-curl	A	M	แขนด้านในยืดและหดเต็ม ปรับทีละข้างได้	E17,E21
+d-reverse-wrist-curl	A	M	โดนหลังแขนล่างตรงจุด ใช้น้ำหนักเบา	E17
+d-behind-back-wrist-curl	C	M	ช่วงขยับสั้น แรงตึงตอนยืดน้อย	E17
+d-finger-curl	B	M	กล้ามงอนิ้วยืดมาก แต่ดัมเบลลื่นหลุดง่าย	E21
+d-pronation	C	M	โดนกล้ามหมุนแขนมัดเล็ก เสริมสุขภาพศอก	E31
+d-supination	C	M	โดนกล้ามหมุนแขนมัดเล็ก เสริมสุขภาพศอก	E31
+d-radial-deviation	D	M	กล้ามมัดเล็ก ช่วงสั้น ท่าอื่นโดนอยู่แล้ว	E25
+d-ulnar-deviation	D	M	กล้ามมัดเล็ก ช่วงสั้น ท่าอื่นโดนอยู่แล้ว	E25
+d-head-pinch-hold	D	M	ได้แรงหนีบนิ้ว แต่เกร็งค้างไม่มีช่วงยืด	E19
+d-farmers-carry	B	P	จับหนักได้มาก แต่เกร็งค้างและล้าทั้งตัว	E18
+f-reverse-curl	A	P	โดนแขนล่างด้านบนชัด เพิ่มน้ำหนักง่าย	E19,E20
+f-reverse-preacher-curl	B	M	ห้ามโกงได้ดี แต่ข้อมือล้าก่อนเมื่อหนัก	E20
+f-barbell-wrist-curl	S	P	ปลายแขนนอนราบ แรงตึงสูงตอนยืด ใส่หนักได้	E17,E21
+f-barbell-reverse-wrist-curl	A	M	โดนหลังแขนล่างตรงจุด แต่ใส่หนักไม่ได้มาก	E17
+f-behind-back-wrist-curl	B	P	ใส่หนักได้มาก แต่แรงตึงตอนยืดน้อย	E17,E20
+f-barbell-finger-curl	A	P	กล้ามงอนิ้วยืดเต็มที่ ต้องคุมบาร์ให้ดี	E21
+f-wrist-roller-flexion	B	P	แขนล่างล้าดี แต่ไหล่ล้าและช่วงขยับสั้น	E19
+f-wrist-roller-extension	B	P	หลังแขนล่างล้าดี แต่ไหล่ล้าไปด้วย	E19
+f-plate-pinch	C	M	ได้แรงหนีบนิ้ว แต่เกร็งค้างไม่มีช่วงยืด	E19
+f-barbell-static-hold	C	M	แรงบีบมือดี แต่เกร็งค้างสร้างกล้ามได้น้อย	E18,E19
+f-suitcase-barbell-hold	D	M	แกนกลางและสมดุลล้าก่อนแขนล่าง	E18
+m-cable-reverse-curl	A	M	แรงตึงต่อเนื่อง ข้อมือสบาย เพิ่มหนักละเอียด	E19,E20
+m-reverse-preacher-curl-machine	B	M	มั่นคง โกงยาก แต่ข้อมือมักล้าก่อน	E20
+m-cable-wrist-curl	S	M	แรงตึงต่อเนื่องตอนยืด ปรับหนักละเอียด	E17,E21
+m-cable-reverse-wrist-curl	A	M	โดนหลังแขนล่างตรงจุด แรงตึงต่อเนื่อง	E17
+m-smith-behind-back-wrist-curl	B	M	มั่นคง ใส่หนักได้ แต่แรงตึงตอนยืดน้อย	E17,E20
+m-cable-pronation	C	M	กล้ามมัดเล็ก แต่แรงต้านดีกว่าดัมเบล	E31
+m-cable-supination	C	M	กล้ามมัดเล็ก แต่แรงต้านดีกว่าดัมเบล	E31
+m-cable-radial-deviation	D	M	กล้ามมัดเล็ก ช่วงสั้น ท่าอื่นโดนอยู่แล้ว	E25
+m-cable-ulnar-deviation	D	M	กล้ามมัดเล็ก ช่วงสั้น ท่าอื่นโดนอยู่แล้ว	E25
+m-wrist-roller-station	B	P	แขนล่างล้าดี ไหล่สบายกว่าแบบถือเอง	E19
+m-gripper-machine	B	P	กล้ามงอนิ้วทำงานเต็มช่วง เพิ่มหนักง่าย	E18,E19
+b-band-reverse-curl	C	M	เล่นที่บ้านได้ แต่ยางเบาตอนกล้ามยืด	E19
+b-band-behind-back-wrist-curl	C	M	ช่วงสั้น และยางเบาสุดตอนกล้ามยืด	E17

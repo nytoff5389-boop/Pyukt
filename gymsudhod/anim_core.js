@@ -71,7 +71,7 @@ const POST = { h: [.17, 0, -.03], to: 10 };
 const TEMPLE = { on: 'head', at: [.118, 1.565, .03], th: [.7, -.5, -.6], el: [.55, -.35, 1] }, COLLAR = { on: 'chest', at: [.12, 1.41, .1], th: [0, .35, -.95], el: [.7, -1, .1], kn: [0, 1.47, -.17] };
 function crunch(b, vw, tw, from, hold, { fl = 45, ro = 0, nk = 12, p1 = b.p, pr1 = b.pr, kd = .3, k0 = {}, nr = 0 } = {}) {
   return con(vw, [...b.props, tw, cab(from, 'x:kn'), { t: 'rope', from: 'x:kn', o: [0, 0, 0] }], seq(5, t => {
-    const k = { ...base(b), p: L(b.p, p1, t), pr: L(b.pr, pr1, t), sp: L([-4, 0, 0], [fl, 0, ro], t), nk: L(0, nk, t), nr: L(0, nr, t), ...k0 }; if (hold.y) k.p[1] = hold.y(k.pr);
+    const k = { ...base(b), p: L(b.p, p1, t), pr: L(b.pr, pr1, t), sp: L([-10, 0, 0], [fl, 0, ro], t), nk: L(0, nk, t), nr: L(0, nr, t), ...k0 }; if (hold.y) k.p[1] = hold.y(k.pr);
     const H = s => O(s, at(k, hold.on, O(s, hold.at))), c = lerp(O('R', H('R')), H('L'), .5), kn = hold.kn ? at(k, 'chest', hold.kn) : add(c, unit(sub(from, c)), kd);
     for (const s of ['R', 'L']) k['a' + s] = { h: H(s), th: O(s, cdir(k, O(s, hold.th))), el: O(s, cdir(k, O(s, hold.el))) };
     return { ...k, x: { kn } };
@@ -100,7 +100,7 @@ function chop(y, d0, d1, k0, k1, { ro = 34, py = 8, legs = { h: [.24, 0, -.03], 
 function pallof(b) { const S = b.S, y = S[1] - .1, c0 = [0, y, S[2] + .2]; return con(v(30, b.p[1] + .25, 3.9, .1, 8, -.25), [...b.props, ...handle([-1.05, y, S[2] + .2])], [{ ...base(b), ...(b.lr || {}), ...duoHands(c0, [0, 1, 0], [1, -.7, -.3]) }, duoOut(base(b), [0, -.05, 1], [0, 1, .05], [1, -.7, 0], .05, .604)]); }
 
 // ---- แคปเทนแชร์: ไหล่นิ่ง เชิงกรานม้วน ----
-function captain(l1, { pr1 = -16, fl = 18, ro = 0, cyc } = {}) {
+function captain(l1, { pr1 = -30, fl = 32, ro = 0, cyc } = {}) {
   const a = body([0, 1.0, .02], 0), S = a.S, c = body([0, 0, 0], pr1), off = c.loc(0, .30, 0), p1 = [0, a.p[1] + .30 - off[1] + .012, .02 - off[2] - .01], y = S[1] - .285;
   const arms = { h: [.21, y + .06, S[2] + .29], th: [0, 1, .12], el: [.25, -1, -.5], sh: [5, 0] };
   const props = [{ t: 'pad', s: [.34, .62, .07], p: [0, 1.32, -.142] }, { t: 'pad', s: [.09, .06, .32], p: [.215, y - .06, S[2] + .12], m: 1 }, { t: 'cyl', ax: 'y', p: [.21, y + .06, S[2] + .29], w: .15, rad: .0165, c: 'pad', m: 1 }, { t: 'beam', a: [.215, y - .1, -.24], b: [.215, y - .1, S[2] + .3], sq: 1, w: .045, m: 1 }, { t: 'beam', a: [.21, y - .1, S[2] + .29], b: [.21, y + .0, S[2] + .29], w: .014, m: 1 }, { t: 'beam', a: [.3, 0, -.26], b: [.3, 1.62, -.26], sq: 1, m: 1 }, { t: 'beam', a: [-.3, 1.3, -.26], b: [.3, 1.3, -.26], sq: 1 }, { t: 'beam', a: [.215, y - .1, -.26], b: [.3, y - .1, -.26], sq: 1, w: .045, m: 1 }, { t: 'beam', a: [.3, .03, -.5], b: [.3, .03, .45], sq: 1, m: 1 }];
@@ -242,9 +242,9 @@ export const A = {
   // เครื่อง
   'm-machine-seated-ab-crunch': seatedCrunch,
   'm-machine-torso-rotation': torsoRot,
-  'm-captains-chair-knee-raise': () => captain({ t: [.05, .36, 1], s: [.03, -1, -.05], fp: -10 }),
-  'm-captains-chair-leg-raise': () => captain({ t: [.05, .02, 1], s: [.04, .04, 1], fp: -25 }, { pr1: -14, fl: 16 }),
-  'm-captains-chair-oblique-knee-raise': () => captain({ t: [0, .36, 1], s: [0, -1, -.05], fp: -10 }, { ro: 17, cyc: 1 }),
+  'm-captains-chair-knee-raise': () => captain({ t: [-.05, .72, 1], s: [.05, -1, -.1], fp: -10 }),
+  'm-captains-chair-leg-raise': () => captain({ t: [.05, .42, 1], s: [.04, .42, 1], fp: -25 }, { pr1: -32, fl: 32 }),
+  'm-captains-chair-oblique-knee-raise': () => captain({ t: [-.03, .85, 1], s: [0, -1, -.1], fp: -10 }, { ro: 17, cyc: 1 }),
   'm-ab-coaster': coaster,
   'm-cable-reverse-crunch': () => { const b = body([0, .115, 0], -90), post = { h: [.09, .16, -.93], th: [0, 1, 0], el: [1, .1, .1] }; return con(v(60, .45, 4.1, .05, 14), [{ t: 'mat', p: [0, .004, -.15] }, { t: 'cyl', ax: 'y', p: [.09, .16, -.93], w: .24, rad: .0165, c: 'pad', m: 1 }, { t: 'box', s: [.4, .05, .2], p: [0, .025, -.93] }, tower([0, 0, 1.25], 1.4), cab([0, .16, 1.17], 'ankles'), { t: 'cuff', s: 'R' }, { t: 'cuff', s: 'L' }], [{ ...SUPP, l: { t: [.06, .85, .55], s: [.02, -.35, 1], fp: 0 }, a: post }, ...[.5, 1].map(t => ({ ...pin({ p: [0, 0, 0], pr: L(-88.5, -116, t), sp: [L(-3, 32, t), 0, 0], nk: -9 }, 'chest', [0, 1.27, -.15], at(SUPP, 'chest', [0, 1.27, -.15])), l: { t: lerp([.06, .85, .55], [.06, .75, -.62], t), s: lerp([.02, -.35, 1], [.02, .5, .9], t), fp: 0 }, a: post }))]); },
   // คอ

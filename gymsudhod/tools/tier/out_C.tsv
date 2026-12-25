@@ -1,0 +1,134 @@
+d-standing-upward-fly	D	M	แรงต้านสูงสุดตอนกล้ามหดสั้น แบ่งงานให้อกบน	C1
+d-half-kneeling-halo	F	M	ท่าวอร์มข้อไหล่ แรงตึงน้อยเกินสร้างกล้าม	C18
+d-clean-and-press	C	M	ท่าระเบิดแรง ไหล่ได้แค่ช่วงดัน ล้าทั้งตัวก่อน	C1
+d-man-maker	D	M	เน้นหัวใจและทั้งตัว น้ำหนักเบาเกินสำหรับไหล่	C1
+d-seated-shoulder-press	A	P	มั่นคง ช่วงกว้าง เพิ่มน้ำหนักง่าย เด่นไหล่หน้า	C1,C2,C16,C21,C28
+d-standing-shoulder-press	B	R	ไหล่ทำงานสูง แต่ทรงตัวยาก ใช้น้ำหนักได้น้อยกว่านั่ง	C22
+d-neutral-grip-shoulder-press	B	M	สบายข้อไหล่ แต่ไหล่ข้างทำงานน้อยกว่าแบบศอกเปิด	C1
+d-arnold-press	B	M	ช่วงกว้าง แต่การหมุนทำให้เพิ่มน้ำหนักยาก	C1
+d-one-arm-shoulder-press	B	M	แก้ซ้ายขวาไม่เท่า แต่ลำตัวเป็นตัวจำกัด	C22
+d-half-kneeling-press	C	M	เด่นเรื่องคุมลำตัว ใช้น้ำหนักได้น้อยกว่านั่งพิง	C22
+d-z-press	C	M	ลำตัวและต้นขาหลังล้าก่อนไหล่ น้ำหนักเบาลง	C22
+d-push-press	C	M	ท่าระเบิดแรง ขาช่วยส่ง แรงตึงไหล่ช่วงล่างหาย	C1
+d-high-incline-press	B	M	ไหล่หน้าได้เต็ม มั่นคง แต่อกบนช่วยมาก	C1
+d-lateral-raise	B	P	สร้างไหล่ข้างได้จริง แต่แรงต้านช่วงล่างน้อย	C5,C7,C20
+d-seated-lateral-raise	B	M	โกงยากกว่ายืน แรงต้านช่วงล่างยังน้อย	C5,C7,C20
+d-incline-side-lying-lateral-raise	A	P	แรงตึงสูงตอนไหล่ข้างยืด ทำทีละข้างจึงใช้เวลา	C1,C5
+d-side-lying-lateral-raise	A	P	หนักสุดตอนไหล่ข้างยืด ใช้น้ำหนักเบาก็พอ	C1,C5
+d-chest-supported-lateral-raise	B	M	เหวี่ยงไม่ได้ เน้นไหล่ข้างดี ช่วงยืดยังเบา	C4,C5
+d-upright-row	B	P	ใช้น้ำหนักได้มากกว่ากางแขน แต่บางคนเจ็บไหล่	C5,C7,C24
+d-front-raise	D	P	ซ้ำกับงานไหล่หน้าที่ได้จากท่าดันอยู่แล้ว	C1,C2,C25
+d-hammer-front-raise	D	P	สบายไหล่กว่าคว่ำมือ แต่ยังซ้ำกับท่าดัน	C1,C4
+d-incline-front-raise	B	P	ไหล่หน้ายืดมากกว่ายืนยก จำเป็นน้อยถ้าดันอยู่แล้ว	C5,C6
+d-scaption-raise	C	M	ดีต่อ supraspinatus และข้อไหล่ น้ำหนักเบา	C30
+d-bent-over-reverse-fly	B	P	โดนไหล่หลังดี แต่โกงง่ายและหลังล่างล้า	C4,C28
+d-seated-bent-over-rear-raise	B	R	ไหล่หลังทำงานสูงมาก แต่ช่วงยืดเบาและโกงง่าย	C28
+d-chest-supported-reverse-fly	A	M	อกมีที่พิง ไหล่หลังรับงานเต็ม หลังล่างไม่ล้า	C4,C28
+d-incline-rear-delt-row	A	R	ไหล่หลังทำงานสูง มั่นคง เพิ่มน้ำหนักได้	C28
+d-bent-over-rear-delt-row	B	M	ใช้น้ำหนักได้ดี แต่หลังล่างล้าและหลังช่วยมาก	C28
+d-side-lying-rear-delt-raise	B	M	หนักตอนไหล่หลังยืด แต่จุดบนไม่มีแรงต้าน	C28
+d-incline-w-raise	C	M	ดีต่อสะบักและ rotator cuff เบาเกินสำหรับเดลต์	C29
+d-side-lying-external-rotation	B	R	เยี่ยมสำหรับ rotator cuff แต่แทบไม่สร้างเดลต์	C29
+d-prone-external-rotation-90	B	R	ดีมากสำหรับ rotator cuff ไม่ใช่ท่าสร้างเดลต์	C29
+d-seated-knee-supported-external-rotation	B	M	ดีสำหรับ rotator cuff แขนนิ่ง แต่ไม่สร้างเดลต์	C29
+d-lying-internal-rotation	C	M	ฝึก subscapularis ซึ่งได้งานจากท่าดันดึงแล้ว	C18
+d-prone-full-can	B	R	ดีต่อ supraspinatus ไหล่หลังทำงานสูง น้ำหนักเบา	C29,C30
+d-cuban-press	D	M	แรงหมุนจำกัดน้ำหนัก เดลต์ได้งานน้อย ใช้วอร์มพอ	C18
+d-overhead-carry	D	M	เกร็งค้างไม่มีช่วงยืด เด่นที่ความมั่นคงไหล่	C1
+f-kettlebell-press	C	M	ดันได้ดี แต่เพิ่มน้ำหนักเป็นขั้นใหญ่ ทรงตัวยาก	C22
+f-kettlebell-halo	F	M	ท่าวอร์มข้อไหล่ แรงตึงน้อยเกินสร้างกล้าม	C18
+f-barbell-overhead-press	B	P	เพิ่มน้ำหนักง่ายมาก แต่ล้าทั้งตัว ไหล่ข้างได้น้อย	C1,C2,C3,C22
+f-barbell-seated-overhead-press	B	P	นิ่งกว่ายืน เน้นไหล่หน้า บาร์จำกัดช่วงล่าง	C2,C4,C22
+f-barbell-push-press	C	M	ท่าระเบิดแรง ฝึกพลังดี แต่ขาแย่งงานไหล่	C1
+f-barbell-z-press	C	M	แกนกลางเป็นตัวจำกัดก่อนไหล่ น้ำหนักเบาลง	C22
+f-barbell-upright-row	B	P	จับกว้างโดนไหล่ข้างมากขึ้น แต่บางคนเจ็บไหล่	C5,C7,C23,C24
+f-barbell-front-raise	D	P	ซ้ำกับงานไหล่หน้าจากท่าดัน เหวี่ยงง่าย	C1,C4
+f-plate-front-raise	D	P	ซ้ำกับท่าดัน และเพิ่มน้ำหนักทีละนิดไม่ได้	C1,C4
+f-plate-steering-wheel	F	M	เกร็งค้างน้ำหนักเบา แทบไม่กระตุ้นการโต	C18
+f-barbell-rear-delt-row	B	M	ใช้น้ำหนักได้มาก แต่หลังช่วยเยอะและหลังล่างล้า	C27,C28
+f-barbell-incline-rear-delt-row	B	M	อกมีที่พิง แต่บาร์ชนเบาะทำให้ช่วงสั้น	C28
+f-landmine-half-kneeling-press	B	M	เป็นมิตรกับไหล่ เด่นไหล่หน้า อกบนช่วยด้วย	C1
+f-landmine-standing-one-arm-press	B	M	เป็นมิตรกับไหล่ แต่ลำตัวล้าก่อนได้	C1
+f-landmine-lateral-raise	C	M	แนวบาร์เฉียงไปไหล่หน้า ปรับน้ำหนักละเอียดยาก	C5
+f-pike-push-up	C	M	ดีเมื่อไม่มีอุปกรณ์ แต่เพิ่มความหนักได้จำกัด	C21
+f-elevated-pike-push-up	B	M	ใกล้ท่าดันเหนือหัว หนักพอโดยไม่ใช้อุปกรณ์	C21
+f-wall-handstand-push-up	B	M	หนักมากต่อไหล่หน้า แต่ศีรษะจำกัดช่วงและยาก	C21
+f-wall-handstand-hold	D	M	เกร็งค้าง ไม่มีช่วงยืด เด่นที่ทักษะ	C21
+f-prone-t-raise	D	M	มีแค่น้ำหนักแขน เบาเกินสร้างกล้าม ใช้วอร์มดี	C30
+f-inverted-row-high-elbow	B	M	หนักพอโดยใช้น้ำหนักตัว แต่หลังช่วยมาก	C28
+m-machine-shoulder-press	A	P	มั่นคงมาก ดันใกล้หมดแรงปลอดภัย เพิ่มง่าย	C1
+m-machine-shoulder-press-neutral	A	M	มั่นคงและสบายไหล่ เด่นไหล่หน้า	C1
+m-smith-seated-shoulder-press	A	M	นิ่งมาก เพิ่มน้ำหนักง่าย แนวบาร์ตายตัว	C1,C22
+m-smith-standing-shoulder-press	B	M	รางช่วยทรงตัว แต่ยืนล้ากว่านั่งพิง	C1,C22
+m-cable-shoulder-press	B	M	แรงต้านต่อเนื่อง แต่ตั้งท่ายากเมื่อหนัก	C1
+m-machine-lateral-raise	A	P	นิ่ง โกงยาก เพิ่มง่าย ช่วงยืดขึ้นกับรุ่นเครื่อง	C4,C5
+m-cable-lateral-raise	S	P	ไหล่ข้างตึงตลอดช่วงรวมตอนยืด เพิ่มง่าย	C1,C2,C3,C5,C20
+m-cable-behind-back-lateral-raise	S	P	ตึงตั้งแต่ช่วงยืด แนวแรงตรงไหล่ข้าง	C4,C5,C6
+m-cable-front-raise	C	M	แรงต้านดีกว่าดัมเบล แต่ยังซ้ำกับท่าดัน	C1,C5
+m-cable-single-arm-front-raise	C	M	แรงต้านต่อเนื่อง แต่ไหล่หน้าได้จากท่าดันแล้ว	C1,C5
+m-cable-y-raise	A	P	โดนไหล่หน้าและข้างพร้อมกัน แรงต้านต่อเนื่อง	C8,C9
+m-reverse-pec-deck	S	P	นิ่ง ไหล่หลังทำงานสูงสุด เพิ่มน้ำหนักง่าย	C1,C27
+m-cable-reverse-fly	S	P	ไหล่หลังตึงตลอดช่วง ยืดข้ามลำตัวได้	C3,C6
+m-cable-face-pull	A	P	ได้ไหล่หลังและหลังบนพร้อมกัน แต่หลังแย่งงาน	C1,C7
+m-cable-rear-delt-row	A	M	แรงต้านต่อเนื่อง เพิ่มง่าย หลังบนช่วยบ้าง	C27,C28
+m-cable-upright-row	B	P	แรงต้านต่อเนื่อง สบายกว่าบาร์ แต่ trap ช่วยมาก	C5,C7,C23
+m-smith-upright-row	B	M	นิ่ง เพิ่มง่าย แต่แนวตายตัวอาจกวนไหล่	C5,C7,C23
+m-cable-external-rotation	B	M	ดีมากสำหรับ rotator cuff แต่ไม่สร้างเดลต์	C18,C29
+m-cable-internal-rotation	C	M	ฝึก subscapularis จำเป็นน้อยกว่าหมุนออก	C18
+m-cable-external-rotation-90	B	M	ฝึก rotator cuff ในมุมกีฬาขว้าง ไม่สร้างเดลต์	C29
+b-band-shoulder-press	C	M	ใช้ที่บ้านได้ แต่ช่วงล่างแทบไม่มีแรงต้าน	C1
+b-band-lateral-raise	C	P	แรงต้านไปอยู่ปลายช่วง ตอนไหล่ข้างยืดเบามาก	C1,C4
+b-band-front-raise	D	P	ซ้ำกับท่าดัน และช่วงยืดแทบไม่มีแรงต้าน	C1,C4
+b-band-upright-row	C	M	พอใช้ที่บ้าน แต่ช่วงล่างเบาและ trap ช่วยมาก	C5,C7
+b-band-bent-over-reverse-fly	C	M	โดนไหล่หลัง แต่ช่วงยืดเบา วัดความก้าวหน้ายาก	C1
+b-band-face-pull	C	M	ทำง่ายที่บ้าน แต่ตึงแค่ปลายช่วง	C1
+b-band-external-rotation	C	M	ฝึก rotator cuff ที่บ้านได้ แรงต้านหนักแค่ปลาย	C29
+b-band-internal-rotation	C	M	ฝึก subscapularis ได้ แต่จำเป็นน้อย	C18
+b-band-pull-apart	C	M	วอร์มไหล่หลังดี แต่เบาและเพิ่มยาก	C1
+d-standing-supinating-curl	A	P	ทำง่าย ฝึกแยกข้างได้ แต่จุดล่างแรงต้านน้อย	C11,C13
+d-seated-curl	A	M	เหวี่ยงยากกว่ายืน จุดล่างแรงต้านยังน้อย	C11,C13
+d-incline-curl	A	P	biceps ยืดมาก ช่วงใกล้ไหล่โตดี แต่ใช้น้ำหนักน้อย	C12,C13,C33
+d-concentration-curl	B	R	biceps ทำงานสูงและโกงยาก แต่ไม่ได้ช่วงยืด	C36
+d-incline-bench-preacher-curl	S	P	หนักสุดตอนแขนเหยียด โกงยาก เพิ่มง่าย	C4,C10,C13,C33
+d-spider-curl	C	P	หนักตอนหดสั้น ช่วงยืดแทบไม่มีแรงต้าน	C10,C11
+d-lying-supine-curl	A	P	ยืด biceps สุดช่วง แต่ตั้งท่ายากและเพิ่มช้า	C4,C13,C14
+d-drag-curl	C	P	ช่วงสั้น แรงแขนลดลงเมื่อศอกถอยหลัง	C10,C11
+d-wide-curl	B	M	ใกล้เคียงเคิร์ลปกติ ไม่ได้ผลเพิ่มชัดเจน	C11
+d-waiter-curl	F	P	มือจับจำกัดน้ำหนัก แรงตึง biceps ต่ำ	C10,C11
+d-hammer-curl	A	P	ได้ brachialis และปลายแขน เพิ่มง่าย สบายข้อมือ	C11,C12,C37
+d-cross-body-hammer-curl	B	M	เน้น brachialis ดี แต่ biceps น้อยกว่าหงายมือ	C37
+d-incline-hammer-curl	B	M	ยืดหัวยาวได้ แต่จับค้อนใช้ biceps น้อยลง	C33,C37
+d-preacher-hammer-curl	S	P	หนักตอนยืด โกงยาก ได้ brachialis เพิ่ม	C4
+d-zottman-curl	C	M	ขาลงคว่ำมือจำกัดน้ำหนัก biceps ได้งานน้อยลง	C10,C37
+f-barbell-curl	B	P	เพิ่มน้ำหนักง่าย แต่จุดล่างเบา บางคนเจ็บข้อมือ	C12,C13
+f-ez-bar-curl	A	P	เพิ่มน้ำหนักง่าย สบายข้อมือกว่าบาร์ตรง	C4,C12,C13
+f-wide-grip-barbell-curl	B	M	ผลใกล้เคียงจับปกติ แต่ข้อมือรับแรงมากขึ้น	C13
+f-close-grip-ez-curl	B	M	ผลใกล้เคียงจับปกติ เลือกตามความสบายข้อมือ	C4,C13
+f-drag-curl	C	P	ช่วงสั้น จุดยืดไม่มีแรงต้าน เคิร์ลปกติดีกว่า	C10,C11
+f-strict-curl	B	M	โกงไม่ได้ biceps รับงานเต็ม แต่จุดล่างเบา	C13
+f-seated-barbell-curl	D	R	ตัดช่วงยืดซึ่งสำคัญต่อการโตทิ้งไป	C34
+f-preacher-curl	S	P	หนักสุดตอนแขนเหยียด นิ่ง เพิ่มน้ำหนักง่าย	C10,C13,C15,C33
+f-spider-curl	C	P	หนักตอนหดสั้น ช่วงยืดแทบไม่มีแรงต้าน	C10,C11
+f-thick-bar-curl	C	M	แรงบีบมือหมดก่อน biceps เหมาะฝึกมือ	C13
+f-plate-curl	D	M	จับยาก เพิ่มน้ำหนักทีละนิดไม่ได้	C13
+m-cable-curl-straight-bar	A	P	แรงต้านต่อเนื่องกว่าบาร์เบล เพิ่มง่าย	C11,C13
+m-cable-curl-ez-bar	A	M	แรงต้านต่อเนื่องและสบายข้อมือ	C11,C13
+m-cable-rope-hammer-curl	B	M	เน้น brachialis ดี แรงต้านต่อเนื่อง	C37
+m-one-arm-cable-curl	A	M	แรงต้านต่อเนื่อง แก้ซ้ายขวาไม่เท่าได้	C11,C13
+m-bayesian-curl	S	P	biceps ยืดเต็มและตึงตลอดช่วง เพิ่มง่าย	C4,C10,C12,C15,C32
+m-high-cable-curl	A	P	แรงต้านต่อเนื่องขณะ biceps ยืด แต่ใช้เบา	C13
+m-seated-high-pulley-curl	C	M	ยกแขนสูงทำให้ biceps หดสั้น ใช้น้ำหนักได้น้อย	C32
+m-lying-high-cable-curl	C	M	biceps อยู่ในช่วงสั้น ตั้งท่ายุ่งยาก	C32
+m-lying-low-cable-curl	B	M	ลำตัวนิ่ง โกงยาก แต่ช่วงยืดธรรมดา	C13
+m-cable-preacher-curl	S	R	โตเท่าเบย์เซียนในการทดลอง โกงยาก เพิ่มง่าย	C32,C35
+m-preacher-curl-machine	A	P	นิ่ง โกงยาก เพิ่มง่าย ผลขึ้นกับแนวเครื่อง	C4,C12,C13
+m-seated-curl-machine-high-pad	B	M	นิ่งและเพิ่มง่าย แต่แขนยกสูงจึงยืดน้อย	C13,C32
+m-iso-lateral-curl-machine	A	M	นิ่ง ฝึกแยกข้างได้ เพิ่มน้ำหนักง่าย	C4,C13
+m-cable-concentration-curl	B	M	โกงยาก แรงต้านต่อเนื่อง แต่ไม่ได้ช่วงยืด	C36
+m-incline-cable-curl	S	P	ยืด biceps เต็ม ตัวนิ่ง แรงต้านตลอดช่วง	C9,C13
+m-cable-drag-curl	C	M	ช่วงสั้น แต่เคเบิลช่วยให้ตึงดีกว่าบาร์	C10,C11
+b-band-curl	C	P	หนักแค่ปลายช่วง ช่วงยืดเบา เพิ่มยาก	C13
+b-band-hammer-curl	C	M	ใช้ที่บ้านได้ แต่ช่วงยืดเบา เพิ่มยาก	C13
+b-band-wide-curl	C	M	ผลคล้ายเคิร์ลสายยางปกติ ช่วงยืดเบา	C13
+b-band-drag-curl	D	M	ช่วงสั้นและจุดยืดแทบไม่มีแรงต้าน	C10,C13
+b-band-cross-body-curl	C	M	ใช้ที่บ้านได้ แต่ช่วงยืดเบา เพิ่มยาก	C13

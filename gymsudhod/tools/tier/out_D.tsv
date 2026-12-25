@@ -1,0 +1,121 @@
+d-thruster	F	P	จำกัดที่แรงไหล่ ขายังไม่ล้าก็ต้องหยุดก่อน	D1,D3
+d-cossack-squat	C	M	ทรงตัวยาก ใส่น้ำหนักได้น้อย ได้หน้าขาไม่เต็ม	D16
+d-goblet-squat	B	P	ลงลึกง่ายและปลอดภัย แต่แขนมักล้าก่อนขา	D1,D2
+d-heel-elevated-goblet-squat	B	M	ยกส้นช่วยให้เข่างอลึก แต่น้ำหนักจำกัดที่แขน	D1,D16
+d-squat	C	M	แรงจับหมดก่อนหน้าขา ลงลึกได้จำกัดเพราะดัมเบล	D1
+d-front-squat	B	M	ลำตัวตั้ง เข่างอลึก แต่ค้างดัมเบลหนักที่ไหล่ยาก	D1
+d-box-squat	C	M	เหมาะมือใหม่ แต่เก้าอี้จำกัดความลึกและน้ำหนัก	D14
+d-split-squat	B	M	ใส่แรงทีละขาได้ดี แต่ลึกน้อยกว่าแบบยกเท้าหลัง	D2
+d-bulgarian-split-squat	S	P	ยืดหน้าขาลึก น้ำหนักไม่มากก็หนักพอ หลังไม่ล้า	D2,D4
+d-front-foot-elevated-split-squat	A	M	ยกเท้าหน้าช่วยให้เข่างอลึกกว่าสปลิทธรรมดา	D2,D16
+d-forward-lunge	B	P	ได้ผลดี แต่แรงลงก้นมากและต้องคุมจังหวะก้าว	D1,D2
+d-reverse-lunge	B	P	นิ่งกว่าก้าวหน้า แต่แรงลงก้นมากกว่าหน้าขา	D1,D2
+d-walking-lunge	B	P	ฝึกขาได้หนัก แต่เหนื่อยและทรงตัวจำกัดน้ำหนัก	D1,D2
+d-lateral-lunge	C	M	แรงไปก้นและขาหนีบมาก เพิ่มน้ำหนักยาก	D1
+d-step-up	C	P	หน้าขายืดน้อย และมักเผลอถีบช่วยจากขาล่าง	D1,D2
+d-lateral-step-up	C	M	ช่วงงอเข่าสั้น เพิ่มน้ำหนักยาก	D1
+d-step-down	C	M	คุมขาลงได้ดี แต่น้ำหนักรวมเบาเกินไป	D1
+d-skater-squat	C	M	การทรงตัวจำกัดแรงที่ลงหน้าขา	D1
+d-single-leg-box-squat	C	M	ทรงตัวยาก และม้านั่งจำกัดความลึก	D1
+d-seated-leg-extension	D	M	หนีบดัมเบลหนักไม่ได้ แรงแทบไม่มีตอนเข่างอ	D13
+f-trap-bar-deadlift	C	M	แรงกระจายทั้งตัว เข่างอน้อยกว่าสควอท	D1
+f-kettlebell-goblet-squat	B	P	ลงลึกง่าย ฝึกท่าดี แต่แขนล้าก่อนขา	D1,D2
+f-kettlebell-front-rack-squat	B	M	ลำตัวตั้งดี แต่น้ำหนักจำกัดที่ลำตัวและไหล่	D1
+f-high-bar-back-squat	S	P	ลงลึก เพิ่มน้ำหนักง่าย หน้าขารับแรงสูง	D1,D5
+f-low-bar-back-squat	A	P	ยกได้หนัก แต่ลำตัวเอนมาก แรงแบ่งไปที่สะโพก	D1,D3
+f-front-squat	A	P	ลำตัวตั้ง เข่างอลึก แต่ค้างบาร์ที่ไหล่ยาก	D1,D6
+f-pause-back-squat	A	M	ค้างช่วงยืดและคุมท่าดี แต่ต้องลดน้ำหนักลง	D1,D16
+f-zercher-squat	C	M	บาร์กดข้อพับแขน เจ็บก่อนที่หน้าขาจะล้า	D1
+f-overhead-squat	D	M	ไหล่และการทรงตัวจำกัดน้ำหนักมาก	D1
+f-barbell-forward-lunge	B	P	ใส่น้ำหนักได้มาก แต่ทรงตัวยากและแรงลงก้น	D1,D2
+f-barbell-reverse-lunge	B	P	นิ่งกว่าก้าวหน้า ใส่น้ำหนักได้ แต่ก้นช่วยมาก	D1,D6
+f-barbell-walking-lunge	B	P	หนักและได้ผล แต่ทรงตัวยากเมื่อแบกบาร์	D1,D2
+f-barbell-lateral-lunge	D	M	ทรงตัวยากเมื่อแบกบาร์ ได้หน้าขาน้อย	D1
+f-barbell-split-squat	B	M	เพิ่มน้ำหนักได้ง่าย แต่ช่วงงอเข่าไม่ลึกมาก	D2
+f-barbell-bulgarian-split-squat	A	M	ยืดลึกและหนักดี แต่ทรงตัวยากกว่าใช้ดัมเบล	D2,D4
+f-barbell-step-up	C	P	หน้าขายืดน้อย และเสี่ยงเสียหลักเมื่อแบกบาร์	D1,D2
+f-landmine-squat	B	M	แนวบาร์ช่วยให้นิ่ง ลงลึกง่าย แต่แขนจำกัดน้ำหนัก	D1
+f-barbell-hack-squat	C	M	บาร์ติดหลังขา จับลำบาก ทำให้เพิ่มน้ำหนักยาก	D1
+f-power-clean	F	M	ท่าฝึกพลังระเบิด หน้าขาออกแรงสั้น ไม่มีช่วงลง	D1
+f-hang-squat-clean	D	M	ท่าฝึกพลังระเบิด น้ำหนักจำกัดที่จังหวะรับบาร์	D1
+f-barbell-thruster	D	M	แรงดันไหล่หมดก่อน ขาได้น้ำหนักไม่พอ	D1,D3
+f-plate-heel-elevated-squat	C	M	เข่างอลึกดี แต่ถือแผ่นได้ไม่หนักพอ	D1,D16
+f-bodyweight-squat	D	M	เบาเกินไปสำหรับคนที่ฝึกมาสักพัก	D1
+f-jump-squat	F	P	เบา หน้าขาไม่ตึงนาน และเข่ารับแรงกระแทก	D1,D3
+f-wall-sit	D	M	เกร็งค้างมุมเดียว ไม่มีช่วงยืด เพิ่มน้ำหนักยาก	D16
+f-sissy-squat	B	P	ยืดหน้าขาลึกมาก แต่เข่ารับแรงสูง ทรงตัวยาก	D3,D4,D6
+f-reverse-nordic	A	P	ยืดหน้าขาเต็มที่ถึงส่วนบน แต่เพิ่มน้ำหนักยาก	D30,D12
+f-spanish-squat	B	M	หน้าขาทำงานตรงจุด หลังไม่ล้า แต่น้ำหนักจำกัด	D16
+f-pistol-squat	C	P	การทรงตัวและความยืดหยุ่นจำกัดก่อนหน้าขา	D1,D2
+f-shrimp-squat	C	M	ทรงตัวยาก เพิ่มน้ำหนักทีละน้อยลำบาก	D1
+m-leg-press-45	A	P	นิ่ง ใส่น้ำหนักได้มาก หลังไม่ล้า	D1,D2
+m-leg-press-45-low-stance	A	M	วางเท้าต่ำ เข่างอมากขึ้น เน้นหน้าขา	D17,D2
+m-leg-press-45-single	A	M	แก้ขาสองข้างไม่เท่ากัน แต่ใช้เวลานานกว่า	D15,D2
+m-leg-press-horizontal	C	P	ช่วงงอเข่ามักสั้น และน้ำหนักเครื่องหมดเร็ว	D1,D3
+m-leg-press-vertical	D	P	หลังล่างม้วนง่าย เข่างอได้ไม่ลึก	D17
+m-hack-squat	S	P	นิ่งมาก เข่างอลึก ดันจนใกล้หมดแรงได้ปลอดภัย	D1,D2,D3
+m-pendulum-squat	S	P	เข่างอลึกมาก นิ่ง และหลังไม่รับภาระมาก	D4
+m-v-squat	A	M	นิ่งและหนักได้ แต่สะโพกช่วยมากกว่าแฮกสควอท	D1
+m-belt-squat	A	P	ฝึกขาหนักโดยหลังไม่รับน้ำหนัก แต่ใส่เข็มขัดยุ่ง	D5,D6
+m-leg-extension	A	P	แยกหน้าขาได้ครบถึงส่วนบน เพิ่มน้ำหนักง่าย	D4,D12
+m-leg-extension-single	A	M	แยกหน้าขาได้ดี และแก้สองข้างไม่เท่ากัน	D4,D12
+m-cable-leg-extension	B	M	แรงตึงต่อเนื่อง แต่จัดท่ายาก น้ำหนักจำกัด	D12,D13
+m-cable-goblet-squat	C	M	สายดึงตัวไปข้างหน้า แขนล้าก่อนขา	D1
+m-cable-split-squat	C	M	จัดท่ายุ่ง และแขนจำกัดน้ำหนัก	D2
+m-cable-step-up	D	M	หน้าขายืดน้อย ใส่น้ำหนักได้น้อย	D1
+m-smith-squat	A	P	นิ่ง ดันใกล้หมดแรงได้ปลอดภัย แต่บางคนไม่ถนัดแนวบาร์	D1,D4,D6
+m-smith-front-squat	A	M	ลำตัวตั้ง เข่างอลึก และรางช่วยให้นิ่ง	D1
+m-smith-hack-squat	C	M	บาร์อยู่หลังขา จับลำบากและลงลึกยาก	D1
+m-smith-split-squat	A	M	ไม่ต้องทรงตัว จึงใส่น้ำหนักลงหน้าขาได้เต็ม	D1,D2
+m-smith-bulgarian-split-squat	S	M	ยืดลึกเหมือนแบบดัมเบล แต่นิ่งกว่า เพิ่มน้ำหนักง่าย	D2,D4
+m-sissy-squat-machine	B	M	ล็อกเท้าให้นิ่งขึ้น แต่เพิ่มน้ำหนักยากและกดเข่า	D3,D6
+b-forward-lunge	C	M	ท่าดีสำหรับมือใหม่ แต่ไม่มีน้ำหนักเพิ่ม	D1
+b-reverse-lunge	C	M	เข่าสบาย ทำที่บ้านได้ แต่เบาเกินไปเมื่อแข็งแรง	D1
+b-split-squat	C	M	ฝึกทีละขาได้ที่บ้าน แต่เบาเมื่อเริ่มแข็งแรง	D2
+b-walking-lunge	C	M	ทำได้ทุกที่ แต่เหนื่อยก่อนหน้าขาจะล้าจริง	D1
+b-lateral-lunge	D	M	เบาและแรงไปขาหนีบกับก้นมากกว่า	D1
+b-band-squat	D	M	ยางหย่อนที่จุดล่าง ซึ่งเป็นช่วงที่หน้าขายืด	D16
+b-band-split-squat	D	M	ยางเบาที่สุดตอนหน้าขายืด เพิ่มแรงยาก	D16
+d-romanian-deadlift	A	P	ยืดหลังขาเต็มที่ ทำง่าย แต่แรงจับจำกัด	D8,D9
+d-stiff-leg-deadlift	A	P	เข่าเกือบตรง ยืดหลังขามาก หลังรับแรงน้อยกว่าบาร์	D9,D10
+d-single-leg-rdl	B	M	ยืดหลังขาดี แต่ทรงตัวจำกัดน้ำหนัก	D9
+d-b-stance-rdl	B	M	เน้นทีละขาและนิ่งกว่าขาเดียว แต่ก้นช่วยมาก	D9
+d-good-morning	C	M	ท่ายืดดี แต่กอดดัมเบลหนักพอได้ยาก	D9
+d-lying-leg-curl	C	M	หนีบดัมเบลลำบาก และแรงหายไปช่วงบน	D11
+d-incline-leg-curl	C	M	ทำที่บ้านได้ แต่หนีบดัมเบลหนักไม่ได้	D11
+d-slider-leg-curl	C	R	หลังขาทำงานสูง แต่สะโพกเหยียดและเพิ่มน้ำหนักยาก	D29,D11
+d-elevated-hamstring-bridge	C	R	หลังขาเกร็งดี แต่ช่วงสั้นและไม่ได้ยืดลึก	D29
+f-barbell-romanian-deadlift	S	P	ยืดหลังขาใต้น้ำหนักมาก เพิ่มน้ำหนักง่าย	D8,D9
+f-barbell-stiff-leg-deadlift	A	P	ยืดหลังขามากที่สุด แต่หลังล่างล้าเร็ว	D9,D10
+f-single-leg-romanian-deadlift	C	M	ถือบาร์ขาเดียวทรงตัวยาก น้ำหนักจึงน้อย	D9
+f-barbell-good-morning	A	P	ยืดหลังขาลึกมาก แต่หลังล่างล้าและต้องฝึกท่าก่อน	D9,D19
+f-nordic-hamstring-curl	B	R	หนักขาลง แต่หลังขาโตน้อยกว่าท่าที่งอสะโพก	D18,D19
+f-glute-ham-raise	B	M	งอเข่าได้หนัก แต่สะโพกเหยียด หลังขาไม่ยืดสุด	D10,D18
+f-sliding-leg-curl	C	R	หลังขาทำงานสูง แต่เพิ่มน้ำหนักได้ยาก	D29,D11
+m-lying-leg-curl	A	P	แยกหลังขาได้ดี แต่ยืดน้อยกว่าแบบนั่ง	D10,D11,D19
+m-seated-leg-curl	S	P	สะโพกงอ หลังขายืดกว่า จึงโตมากกว่าแบบนอน	D7,D11
+m-standing-leg-curl	B	M	แยกทีละขาได้ แต่สะโพกเหยียด หลังขายืดน้อย	D11
+m-kneeling-leg-curl	A	M	ก้มตัวช่วยยืดหลังขา และฝึกทีละข้างได้	D11
+m-cable-standing-leg-curl	C	M	ทรงตัวยาก น้ำหนักน้อย หลังขายืดน้อย	D11
+m-cable-lying-leg-curl	C	M	จัดท่ายุ่ง และข้อเท้าจำกัดน้ำหนัก	D11
+m-cable-seated-leg-curl	B	M	งอสะโพกยืดหลังขาได้ แต่ตัวไม่ถูกล็อกนิ่ง	D11
+m-nordic-bench-curl	B	R	หนักขาลงและล็อกเท้าดี แต่หลังขาไม่ยืดที่สะโพก	D18,D19
+m-glute-ham-raise	B	M	งอเข่าหนักได้ แต่มือใหม่ทำยาก หลังขาไม่ยืดสุด	D10,D18
+m-smith-romanian-deadlift	A	M	ยืดหลังขาดี รางช่วยให้นิ่ง เพิ่มน้ำหนักง่าย	D8,D9
+m-smith-stiff-leg-deadlift	A	M	ยืดหลังขามากและนิ่ง แต่หลังล่างล้าเร็ว	D9,D10
+m-smith-good-morning	B	M	ยืดหลังขาได้ แต่แนวบาร์ตรงฝืนการพับสะโพก	D9
+m-cable-romanian-deadlift	B	M	แรงตึงต่อเนื่อง แต่น้ำหนักเครื่องมักไม่พอ	D9
+m-cable-single-leg-romanian-deadlift	B	M	ฝึกทีละขา สายช่วยให้นิ่งขึ้น แต่น้ำหนักจำกัด	D9
+b-good-morning	D	M	ใช้ฝึกท่าพับสะโพก แต่แทบไม่มีน้ำหนัก	D9
+b-hamstring-walkout	D	M	ช่วงยืดน้อย เพิ่มน้ำหนักไม่ได้	D29
+b-band-romanian-deadlift	C	M	ฝึกที่บ้านได้ แต่ยางเบาตอนหลังขายืดสุด	D9
+b-band-good-morning	D	M	ยางเบาตอนหลังขายืด และสายกดหลังคอ	D9
+b-band-lying-leg-curl	C	M	ฝึกงอเข่าที่บ้านได้ แต่ยางเบาช่วงยืด	D11
+d-side-lying-hip-adduction	C	R	ขาหนีบทำงานตรงจุด แต่ช่วงสั้นและน้ำหนักน้อย	D28
+f-copenhagen-long	A	R	ขาหนีบทำงานสูงมาก แต่ยากและเพิ่มน้ำหนักลำบาก	D20,D21
+f-cossack-squat	B	M	ยืดขาหนีบลึกใต้น้ำหนักตัว แต่ทรงตัวยาก	D14
+f-side-lying-hip-adduction	D	R	มีแค่น้ำหนักขา เบาเกินไปเมื่อแข็งแรงขึ้น	D28
+f-copenhagen-plank	A	R	ขาหนีบทำงานหนักโดยไม่ใช้เครื่อง ง่ายกว่าแบบขาตรง	D20,D21
+m-seated-hip-adduction	S	M	ยืดขาหนีบขณะรับแรง นิ่ง และเพิ่มน้ำหนักง่าย	D27
+m-cable-hip-adduction	B	R	ขาหนีบทำงานสูงได้ แต่ต้องทรงตัวขาเดียว	D20
+m-multi-hip-adduction	B	M	เพิ่มน้ำหนักง่าย แต่ช่วงหนีบสั้นกว่าเครื่องนั่ง	D27
