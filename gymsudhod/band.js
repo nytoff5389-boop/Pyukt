@@ -36,7 +36,8 @@ export function createBand(T, { mat, rig, add, handle, between, beam }) {
     for (let i = 0; i < S; i++) { const a = w[i], b = w[(i + 1) % n]; if (part(a) !== part(b) || typeof a === 'string') seg.push({ i, o: new T.Vector3(), v: new T.Vector3(), m: null }); }
     const f = (_, __, measure) => {
       const p = w.map(at); for (const [, i] of hs) { const k = i ? i - 1 : i + 1, u = p[k].clone().sub(p[i]), l = u.length(); p[i] = p[i].clone().addScaledVector(u, Math.min(.1, l * .4) / (l || 1)); const S_ = w[i].slice(-1), g = rig.anchor(w[i]).p, fa = rig.anchor('elbow' + S_).p.sub(g).normalize(), c = Math.min(1, Math.max(0, (u.dot(fa) / (l || 1) - .45) / .4)); if (c) { const o = V([S_ === 'R' ? -1 : 1, 0, 0]); o.addScaledVector(fa, -o.dot(fa)).normalize(); p[i].addScaledVector(o, .055 * c * c * (3 - 2 * c)); } } // สายวิ่งย้อนแนวปลายแขน: เบี่ยงออกข้างแขน
-      let L = 0; for (let i = 0; i < S; i++) L += p[i].distanceTo(p[(i + 1) % n]); if (measure) { L0 = Math.min(L0, L * 1.012); return; } const rest = L0 === Infinity ? L : L0;
+      let L = 0; for (let i = 0; i < S; i++) L += p[i].distanceTo(p[(i + 1) % n]); if (measure) { L0 = Math.min(L0, L * 1.012); return; } const rest = (L0 === Infinity ? L : L0) * (d.k || 1); // k < 1 = จับสั้นให้ตึงตลอดช่วง
+
       const now = performance.now(), dt = (now - last) / 1000; last = now; const snap = window.__shot || dt > .12, pts = [];
       for (let i = 0; i < n; i++) { pts.push(p[i]); const g = seg.find(x => x.i === i); if (!g) continue; const a = p[i], b = p[(i + 1) % n], c = b.clone().sub(a), l = c.length(), m = a.clone().add(b).multiplyScalar(.5), h = Math.min(.12, .07 * l * Math.exp(-Math.max(0, L * 1.012 / rest - 1) / .1)) + .003; c.normalize();
         const s = V([Math.sign(m.x) * .35, -1, 0]); s.addScaledVector(c, -s.dot(c)); s.multiplyScalar(h / Math.max(.35, s.length()));
