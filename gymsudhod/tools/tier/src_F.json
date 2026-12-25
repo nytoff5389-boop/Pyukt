@@ -1,0 +1,254 @@
+{
+ "F1": {
+  "t": "Exercise Scientist Milo Wolf Ranks the Best and Worst Ab Exercises",
+  "a": "Men's Fitness",
+  "y": null,
+  "u": "https://www.mensfitness.com/news/best-and-worst-ab-exercises",
+  "kind": "expert"
+ },
+ "F2": {
+  "t": "An exercise scientist ranks every ab exercise – and the worst one may surprise you",
+  "a": "T3",
+  "y": null,
+  "u": "https://www.t3.com/active/an-exercise-scientist-ranks-every-ab-exercise-and-the-worst-one-may-surprise-you",
+  "kind": "expert"
+ },
+ "F3": {
+  "t": "Exercise Tier Lists (Wolf Coaching) - HackMD",
+  "a": "community notes on Wolf Coaching videos",
+  "y": null,
+  "u": "https://hackmd.io/@dastratman/HyW5jMiDke",
+  "kind": "article"
+ },
+ "F4": {
+  "t": "Ab Exercise Selection Guide — Wolf Coaching",
+  "a": "Wolf Coaching",
+  "y": null,
+  "u": "https://wolfcoaching.com/articles/ab-exercise-selection-guide",
+  "kind": "expert"
+ },
+ "F5": {
+  "t": "Best Ab Exercises: 30 Tested and Ranked for Building Abs",
+  "a": "Built With Science",
+  "y": null,
+  "u": "https://builtwithscience.com/fitness-tips/best-ab-exercises/",
+  "kind": "expert"
+ },
+ "F6": {
+  "t": "Planks Got an F Rating in This Scientific Ab Test. Here's What Actually Works (And Why)",
+  "a": "Box Life Magazine",
+  "y": null,
+  "u": "https://boxlifemagazine.com/emg-test-reveals-underrated-lower-ab-move/",
+  "kind": "article"
+ },
+ "F7": {
+  "t": "A 6x CrossFit Games Athletes Ranked the Most Popular Ab Exercises—and the Winner Might Surprise You",
+  "a": "Men's Journal",
+  "y": null,
+  "u": "https://www.mensjournal.com/fitness/a-6x-crossfit-games-athletes-ranked-the-most-popular-ab-exercises-and-the-winner-might-surprise-you",
+  "kind": "expert"
+ },
+ "F8": {
+  "t": "How to Get Abs by Summer, Jeff Nippard (BarBend news page; title taken from its URL)",
+  "a": "BarBend",
+  "y": null,
+  "u": "https://barbend.com/news/how-to-get-abs-by-summer-jeff-nippard/",
+  "kind": "expert"
+ },
+ "F9": {
+  "t": "Forget sit-ups — these fitness trainers ranked 22 abs exercises and this is the top bodyweight move to build a stronger core",
+  "a": "Nick Harris-Fry, Tom's Guide",
+  "y": null,
+  "u": "https://www.tomsguide.com/wellness/fitness/forget-sit-ups-these-fitness-trainers-ranked-22-abs-exercises-and-this-is-the-top-bodyweight-move-to-build-a-stronger-core",
+  "kind": "expert"
+ },
+ "F10": {
+  "t": "Electromyographic Analysis of Traditional and Nontraditional Abdominal Exercises: Implications for Rehabilitation and Training",
+  "a": "Escamilla et al., Physical Therapy",
+  "y": 2006,
+  "u": "https://academic.oup.com/ptj/article-abstract/86/5/656/2857416",
+  "kind": "study"
+ },
+ "F11": {
+  "t": "Muscle activities of the rectus abdominis and rectus femoris and their ratio during leg raises performed by healthy adults",
+  "a": "PMC",
+  "y": null,
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4395661/",
+  "kind": "study"
+ },
+ "F12": {
+  "t": "Effect of Traditional vs. Modified Bent-Knee Sit-Up on Abdominal and Hip Flexor Muscle Electromyographic Activity",
+  "a": "PubMed",
+  "y": 2015,
+  "u": "https://pubmed.ncbi.nlm.nih.gov/25970493/",
+  "kind": "study"
+ },
+ "F13": {
+  "t": "Abdominal and hip flexor muscle activation during various training exercises",
+  "a": "PubMed",
+  "y": 1997,
+  "u": "https://pubmed.ncbi.nlm.nih.gov/9118976/",
+  "kind": "study"
+ },
+ "F14": {
+  "t": "An electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise",
+  "a": "Schoenfeld et al., Sports Biomechanics",
+  "y": 2014,
+  "u": "https://pubmed.ncbi.nlm.nih.gov/25325773/",
+  "kind": "study"
+ },
+ "F15": {
+  "t": "This Common Cable Crunch Mistake Makes the Exercise Less Effective, According to a Top Trainer",
+  "a": "Men's Journal",
+  "y": null,
+  "u": "https://www.mensjournal.com/fitness/trainer-fix-this-cable-crunch-mistake-that-hurts-your-form",
+  "kind": "expert"
+ },
+ "F16": {
+  "t": "Specificity of resistance training responses in neck muscle size and strength",
+  "a": "PubMed",
+  "y": 1997,
+  "u": "https://pubmed.ncbi.nlm.nih.gov/9189733",
+  "kind": "study"
+ },
+ "F17": {
+  "t": "Neck Strength Training: Are Deadlifts and Shrugs Enough?",
+  "a": "Stronger by Science",
+  "y": null,
+  "u": "https://www.strongerbyscience.com/neck-strength-training/",
+  "kind": "expert"
+ },
+ "F18": {
+  "t": "Eight Weeks of Self-Resisted Neck Strength Training Improves Neck Strength in Age-Grade Rugby Union Players: A Pilot Randomized Controlled Trial",
+  "a": "PMC",
+  "y": null,
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9214908",
+  "kind": "study"
+ },
+ "F19": {
+  "t": "Cervical resistance training: effects on isometric and dynamic strength",
+  "a": "PubMed",
+  "y": null,
+  "u": "https://pubmed.ncbi.nlm.nih.gov/17086765/",
+  "kind": "study"
+ },
+ "F20": {
+  "t": "Energy expenditure with indoor exercise machines",
+  "a": "Zeni, Hoffman, Clifford, JAMA",
+  "y": 1996,
+  "u": "https://pubmed.ncbi.nlm.nih.gov/8618368/",
+  "kind": "study"
+ },
+ "F21": {
+  "t": "Mike Israetel Says Incline Walks and Elliptical Training Are the Best Cardio Methods for Burning Fat Without Losing Muscle",
+  "a": "Men's Fitness via Yahoo",
+  "y": null,
+  "u": "https://www.yahoo.com/lifestyle/mike-israetel-says-incline-walks-143724246.html",
+  "kind": "expert"
+ },
+ "F22": {
+  "t": "Mike Israetel Says Walking Is the Best Cardio Option for Maximum Fat Loss and Minimum Muscle Loss",
+  "a": "Men's Fitness",
+  "y": null,
+  "u": "https://www.mensfitness.com/news/mike-israetel-walking-is-the-best-cardio-option",
+  "kind": "expert"
+ },
+ "F23": {
+  "t": "Renaissance Periodization's Dr. Mike Just Ranked Every Cardio Method. The #1 Pick Burns Fat Without Any Extra Time",
+  "a": "Box Life Magazine",
+  "y": null,
+  "u": "https://boxlifemagazine.com/best-zero-time-cardio-fat-loss-method/",
+  "kind": "article"
+ },
+ "F24": {
+  "t": "An Exploratory Study Comparing the Metabolic Responses between the 12-3-30 Treadmill Workout and Self-Paced Treadmill Running",
+  "a": "International Journal of Exercise Science",
+  "y": 2025,
+  "u": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11798546/",
+  "kind": "study"
+ },
+ "F25": {
+  "t": "The effect of handrail support on oxygen uptake during steady-state treadmill exercise.",
+  "a": "Berling et al., J Cardiopulm Rehabil",
+  "y": 2006,
+  "u": "https://www.semanticscholar.org/paper/The-effect-of-handrail-support-on-oxygen-uptake-Berling-Foster/c80039a960f6ec9844959b08752fbbd0c510e777",
+  "kind": "study"
+ },
+ "F26": {
+  "t": "Continuous handrail support, oxygen uptake, and heart rate in women during submaximal step treadmill exercise",
+  "a": "ResearchGate",
+  "y": 2000,
+  "u": "https://www.researchgate.net/publication/12628122_Continuous_handrail_support_oxygen_uptake_and_heart_rate_in_women_during_submaximal_step_treadmill_exercise",
+  "kind": "study"
+ },
+ "F27": {
+  "t": "Effects of bicycle saddle height on knee injury risk and cycling performance",
+  "a": "Bini et al., Sports Medicine",
+  "y": 2011,
+  "u": "https://pubmed.ncbi.nlm.nih.gov/21615188/",
+  "kind": "study"
+ },
+ "F28": {
+  "t": "Methods to determine saddle height in cycling and implications of changes in saddle height in performance and injury risk: A systematic review",
+  "a": "Bini, Priego-Quesada",
+  "y": 2022,
+  "u": "https://www.researchgate.net/publication/355706088_Methods_to_determine_saddle_height_in_cycling_and_implications_of_changes_in_saddle_height_in_performance_and_injury_risk_A_systematic_review",
+  "kind": "study"
+ },
+ "F29": {
+  "t": "A Physiological and Kinematic Comparison of two Different Lean Back Positions During Stationary Rowing on a Concept II Machine",
+  "a": "PMC",
+  "y": null,
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3796848/",
+  "kind": "study"
+ },
+ "F30": {
+  "t": "conditioning exercise (Compendium of Physical Activities)",
+  "a": "pacompendium.com",
+  "y": 2024,
+  "u": "https://pacompendium.com/conditioning-exercise",
+  "kind": "study"
+ },
+ "F31": {
+  "t": "HIIT running versus functional (whole-body) HIIT, 4-week trial (title not shown in search result)",
+  "a": "Journal of Sports Science and Medicine",
+  "y": 2019,
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683610",
+  "kind": "study"
+ },
+ "F32": {
+  "t": "ACE-Sponsored Research: The Relative Intensity and Energy Expenditure of Battle Rope Exercise",
+  "a": "American Council on Exercise",
+  "y": 2020,
+  "u": "https://www.acefitness.org/continuing-education/certified/may-2020/7526/ace-sponsored-research-the-relative-intensity-and-energy-expenditure-of-battle-rope-exercise/",
+  "kind": "study"
+ },
+ "F33": {
+  "t": "VO2max responses in separate and combined arm and leg air-braked ergometer exercise",
+  "a": "PubMed",
+  "y": null,
+  "u": "https://pubmed.ncbi.nlm.nih.gov/6513773/",
+  "kind": "study"
+ },
+ "F34": {
+  "t": "Joint loading in the lower extremities during elliptical exercise",
+  "a": "PubMed",
+  "y": 2007,
+  "u": "https://pubmed.ncbi.nlm.nih.gov/17805099/",
+  "kind": "study"
+ },
+ "F35": {
+  "t": "Oblique Muscles: Anatomy, Rotation and Best Exercises",
+  "a": "Prept",
+  "y": null,
+  "u": "https://prept.pro/muscles/obliques",
+  "kind": "article"
+ },
+ "F37": {
+  "t": "Comparison of the acute metabolic responses to traditional resistance, body-weight, and battling rope exercises",
+  "a": "PubMed",
+  "y": 2015,
+  "u": "https://pubmed.ncbi.nlm.nih.gov/24942174/",
+  "kind": "study"
+ }
+}

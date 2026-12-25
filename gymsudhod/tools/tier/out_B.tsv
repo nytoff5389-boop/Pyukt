@@ -1,0 +1,112 @@
+d-flat-bench-press	A	P	อกยืดลึกกว่าบาร์ น้ำหนักเพิ่มได้ดี ต้องคุมสมดุลเอง	B1,B3
+d-incline-bench-press	S	P	เน้นอกบน ยืดลึก สบายไหล่ เพิ่มน้ำหนักง่าย	B1,B3,B17,B11
+d-decline-bench-press	B	P	อกล่างได้ดี แต่จัดท่ายาก ระยะเคลื่อนสั้นลง	B1
+d-floor-press	C	M	พื้นหยุดศอกไว้ อกไม่ได้ยืดเต็มที่	B1,B3
+d-neutral-grip-bench-press	B	M	สบายไหล่ แต่ศอกชิดตัว อกทำงานน้อยลงเล็กน้อย	B1
+d-single-arm-bench-press	D	P	ใช้แรงกับการทรงตัวมาก ใส่น้ำหนักเข้าอกได้น้อย	B1,B2
+d-squeeze-press	F	P	อกยืดน้อย แรงไปลงหลังแขน มีท่าที่ดีกว่ามาก	B1,B2
+d-incline-squeeze-press	F	M	เหมือนท่าบีบแบบราบ อกบนแทบไม่ได้ยืด	B1,B2
+d-reverse-grip-bench-press	C	M	ได้อกบน แต่ถือยาก คุมข้อมือยาก เพิ่มน้ำหนักช้า	B3
+d-flat-fly	A	P	ตึงมากตอนอกยืด แต่ช่วงบนแทบไม่มีแรงต้าน	B1,B24
+d-incline-fly	A	M	ยืดอกบนได้ดี ช่วงบนแรงต้านหาย	B1,B10
+d-decline-fly	B	M	ยืดอกล่างได้ แต่จัดท่ายากและเพิ่มน้ำหนักลำบาก	B1
+d-floor-fly	D	M	พื้นกันไว้ก่อนอกยืดเต็มที่ ช่วงบนก็ไม่มีแรงต้าน	B1
+d-fly-press	B	M	ยืดดีและหนักกว่าฟลาย แต่คุมฟอร์มให้คงที่ยาก	B1
+d-pullover	C	P	ยืดได้ลึก แต่หลายคนรู้สึกที่ lat มากกว่าอก	B1,B2,B15
+d-deficit-push-up	A	P	อกยืดลึกกว่าวิดพื้นปกติ แต่เพิ่มน้ำหนักยากกว่าเพรส	B15,B3
+f-barbell-bench-press	A	P	หนักได้มาก เพิ่มน้ำหนักง่าย แต่บาร์จำกัดระยะยืด	B1,B15
+f-incline-barbell-bench-press	A	P	อกบนโตดี เพิ่มน้ำหนักง่าย บาร์จำกัดระยะยืด	B1,B3,B11
+f-decline-barbell-bench-press	B	P	หนักได้ แต่ระยะสั้น ดิปทำอกล่างได้ดีกว่า	B1,B3
+f-wide-grip-bench-press	B	R	อกทำงานใกล้เคียงจับปกติ แต่ไหล่รับแรงมากขึ้น	B9,B14
+f-reverse-grip-bench-press	B	P	ช่วยอกบน แต่บาร์หลุดง่าย ควรมีคนเซฟ	B3
+f-push-up	C	P	อกโตได้ถ้าทำใกล้หมดแรง แต่เพิ่มความหนักยาก	B1,B13
+f-knee-push-up	D	M	เบาเกินไปสำหรับคนทั่วไป เหมาะเป็นบันไดขั้นแรก	B13
+f-incline-push-up	D	M	มือสูงทำให้เบาลง เหมาะกับมือใหม่	B13
+f-decline-push-up	C	M	หนักกว่าวิดพื้นปกติเล็กน้อย ยังเพิ่มน้ำหนักยาก	B1
+f-wide-push-up	C	M	คล้ายวิดพื้นปกติ ระยะสั้นลง ไหล่รับแรงมากขึ้น	B1,B9
+f-weighted-push-up	B	M	แก้เรื่องเพิ่มน้ำหนักได้ แต่อกยืดไม่สุดเพราะติดพื้น	B1,B13
+f-chest-dip	A	P	อกล่างยืดลึก เพิ่มน้ำหนักได้ บางคนเจ็บไหล่	B1,B2,B15
+f-svend-press	F	P	แรงต้านน้อยมาก ไม่มีช่วงยืด เพิ่มน้ำหนักไม่ได้จริง	B1,B2
+f-landmine-chest-press	D	M	มือชิดกัน อกยืดน้อย แรงไปไหล่หน้าและหลังแขน	B1
+f-barbell-pullover	C	M	ยืดลึก แต่ lat ช่วยมากกว่าอก	B1,B15
+m-seated-chest-press	S	P	มั่นคง ยืดเต็มที่ เพิ่มน้ำหนักง่าย ใกล้หมดแรงได้ปลอดภัย	B1,B2,B16
+m-neutral-grip-chest-press	A	M	มั่นคง สบายไหล่ อกทำงานน้อยกว่าจับคว่ำเล็กน้อย	B1
+m-incline-machine-press	A	P	เน้นอกบน มั่นคง เพิ่มน้ำหนักง่าย	B16,B1,B10
+m-decline-machine-press	B	M	อกล่างได้ดีและมั่นคง แต่ระยะสั้นกว่าแบบราบ	B1
+m-wide-chest-press	A	M	มั่นคง ใส่แผ่นหนักได้ หุบแขนเข้าหากันได้	B1
+m-lying-lever-bench-press	A	M	หนักได้เหมือนเบนช์ แต่ไม่ต้องคุมบาร์	B1
+m-pec-deck	A	P	แยกอกชัด ตึงตลอดช่วง ปลอดภัยตอนใกล้หมดแรง	B1,B3
+m-lever-seated-fly	A	P	ตึงตลอดช่วง ตัวมั่นคง ยืดอกได้ดี	B3,B1
+m-cable-crossover-high	B	P	ตึงต่อเนื่อง แต่ยืนไม่นิ่งเมื่อหนัก	B2,B3
+m-cable-crossover-mid	A	P	ตึงตลอดช่วงและยืดดี แต่ต้องทรงตัว	B3,B1
+m-cable-fly-low-to-high	B	M	เน้นอกบน แต่ช่วงยืดตึงน้อยและไหล่หน้าช่วยมาก	B3
+m-cable-single-arm-fly	B	M	หุบข้ามกลางตัวได้ แต่ทรงตัวยากและใช้เวลาสองเท่า	B1
+m-cable-standing-press	C	M	การทรงตัวหมดแรงก่อนอก ใส่น้ำหนักได้จำกัด	B1
+m-cable-lying-press	B	M	มั่นคงและตึงต่อเนื่อง แต่จัดเครื่องยุ่งกว่าเพรสอื่น	B1
+m-cable-lying-fly	A	M	มีเบาะพยุง ตึงตลอดช่วง ยืดอกได้ดี	B1,B3
+m-cable-incline-fly	A	M	เน้นอกบน ตึงตลอดช่วง มีเบาะพยุง	B1,B10
+m-cable-incline-press	B	M	อกบนตึงต่อเนื่อง แต่ใส่น้ำหนักได้น้อยกว่าดัมเบล	B1,B10
+m-smith-flat-bench-press	A	P	มั่นคง ใกล้หมดแรงได้ปลอดภัย เพิ่มน้ำหนักง่าย	B1,B3
+m-smith-incline-bench-press	A	P	เน้นอกบน มั่นคง เพิ่มน้ำหนักง่าย	B1,B3
+m-smith-decline-bench-press	B	M	อกล่างได้ดี แต่ระยะสั้นและจัดม้ายุ่ง	B1,B3
+m-smith-incline-push-up	D	M	เบาเกินไปสำหรับคนทั่วไป ดีสำหรับมือใหม่	B13
+m-assisted-chest-dip	B	M	อกล่างยืดดี ปรับแรงช่วยได้ แต่ตัวนิ่งน้อยกว่าเพรส	B1
+m-lever-chest-dip	B	M	เพิ่มน้ำหนักง่าย แต่ยืนกดแล้วตัวลอยเมื่อหนัก	B1
+b-band-chest-press	D	M	สายหย่อนตอนอกยืด หนักเฉพาะปลายช่วง	B1
+b-band-chest-fly	D	M	แทบไม่มีแรงต้านตอนอกยืด เพิ่มน้ำหนักยาก	B1
+b-band-push-up	B	P	หนักกว่าวิดพื้นปกติ แต่แรงเพิ่มเฉพาะช่วงบน	B1
+b-band-low-to-high-fly	D	M	ช่วงยืดแทบไม่มีแรงต้าน ไหล่หน้าช่วยมาก	B1
+d-lying-triceps-extension	A	P	หลังแขนยืดดี แต่เพิ่มน้ำหนักยากกว่าบาร์	B4,B6
+d-incline-lying-triceps-extension	A	P	แขนยกสูงกว่านอนราบ long head ยืดมากขึ้น	B18,B8
+d-decline-lying-triceps-extension	B	M	หลังแขนทำงานตรง แต่ long head ยืดน้อยกว่า	B4,B17,B8
+d-cross-body-lying-triceps-extension	B	M	ทำง่าย แต่ long head ยืดน้อยและใช้น้ำหนักเบา	B4
+d-floor-triceps-extension	B	M	เหมือนสกัลครัชเชอร์ แต่พื้นจำกัดช่วงยืด	B4
+d-rolling-triceps-extension	B	M	หนักได้และยืดดี แต่จังหวะซับซ้อน คุมยาก	B4
+d-seated-overhead-triceps-extension	A	P	ยืด long head เต็มที่ แต่ดัมเบลหนักยกเข้าท่ายาก	B4,B6,B8
+d-standing-overhead-triceps-extension	A	M	ยืด long head เต็มที่ แต่ทรงตัวยากกว่านั่ง	B4,B6,B8
+d-single-arm-overhead-triceps-extension	A	P	ยืด long head ลึก เข้าท่าง่าย ทำทีละข้างช้ากว่า	B4,B7,B8
+d-incline-seated-overhead-triceps-extension	A	M	มีเบาะพยุง ยืด long head ได้ดี	B6,B8
+d-one-arm-triceps-kickback	C	P	หนักเฉพาะตอนแขนเหยียด ไม่มีแรงต้านตอนยืด	B4,B5
+d-bent-over-two-arm-kickback	D	M	เหมือนคิกแบ็กข้างเดียว แถมหลังล่างล้าก่อน	B4,B5
+d-chest-supported-incline-kickback	C	M	ตัวนิ่งกว่า แต่ยังไม่มีแรงต้านตอนยืด	B4,B5
+d-tate-press	C	M	ใช้น้ำหนักเบา ข้อศอกรับแรงมาก ยืด long head น้อย	B4
+d-jm-press	B	M	หนักได้และศอกงอลึก แต่คุมดัมเบลสองข้างยาก	B4,B6
+d-close-grip-floor-press	C	M	พื้นตัดช่วงล่าง ฝึกแค่ช่วงเหยียดแขน	B1,B4
+f-bench-dip-straight-leg	C	M	ไหล่เหยียดไปหลังมาก เพิ่มน้ำหนักยาก	B4,B12
+f-incline-close-grip-push-up	D	M	มือสูงทำให้เบาเกินไป เหมาะกับมือใหม่	B4
+f-barbell-floor-press	C	M	หนักได้ แต่ระยะสั้น อกและไหล่ช่วยมาก	B1,B4
+f-close-grip-bench-press	A	P	หนักได้มาก เพิ่มน้ำหนักง่าย แต่ long head โตน้อย	B5,B6
+f-jm-press	B	P	หนักได้และศอกงอลึก แต่ต้องฝึกทางบาร์นาน	B4,B6
+f-diamond-push-up	B	P	หลังแขนทำงานหนัก แต่เพิ่มน้ำหนักยาก	B4,B5
+f-triceps-dip	B	P	หนักได้ดี แต่อกช่วยและบางคนเจ็บไหล่	B4,B6,B12
+f-bench-dip	C	P	ไหล่เหยียดไปหลังมากสุดในกลุ่มดิป เพิ่มน้ำหนักยาก	B4,B12
+f-ez-bar-skull-crusher	S	P	หลังแขนตึงตอนยืด เพิ่มน้ำหนักง่าย	B4,B7
+f-ez-bar-behind-head-extension	S	M	เลยศีรษะแล้ว long head ยืดมากกว่าลงหน้าผาก	B4,B22,B8
+f-incline-ez-triceps-extension	A	M	ม้าเอียงช่วยให้ long head ยืดมากขึ้น	B7,B8
+f-decline-ez-triceps-extension	B	P	ได้หลังแขนดี แต่ long head ยืดน้อย จัดท่ายาก	B17,B8
+f-seated-ez-overhead-extension	S	P	ยืด long head เต็มที่ หนักได้ ไหล่ต้องคล่องพอ	B7,B18,B8
+f-standing-barbell-overhead-extension	A	M	ยืด long head เต็มที่ แต่ต้องคุมลำตัวมาก	B7,B8
+f-plate-overhead-triceps-extension	B	M	ยืด long head ได้ แต่จับยากและเพิ่มน้ำหนักเป็นขั้นใหญ่	B8
+f-bodyweight-triceps-extension	B	M	ยืดดีและไม่ต้องใช้น้ำหนัก แต่ปรับความหนักยาก	B8
+m-cable-pushdown-straight-bar	A	P	มั่นคง เพิ่มน้ำหนักง่าย แต่ long head ไม่ได้ยืด	B4,B6,B7
+m-cable-pushdown-v-bar	B	M	สบายข้อมือ คล้ายบาร์ตรง long head ไม่ได้ยืด	B4,B6
+m-cable-pushdown-rope	B	P	เหยียดได้สุด แต่ใช้น้ำหนักน้อยกว่าบาร์	B4,B8
+m-cable-pushdown-reverse-grip	C	P	แรงกำและข้อมือหมดก่อนหลังแขน	B4
+m-cable-pushdown-single-arm	B	M	จัดแนวแขนได้ดี แต่ long head ไม่ได้ยืด	B4,B8
+m-cable-crossbody-extension	B	M	แนวสายตรงกับหลังแขน แต่ long head ไม่ได้ยืด	B8
+m-cable-overhead-rope-extension	S	P	ยืด long head เต็มที่ ตึงตลอดช่วง มีงานวิจัยรองรับ	B4,B6,B8
+m-cable-overhead-extension-high-pulley	S	M	ยืด long head ตึงตลอดช่วง เข้าท่าง่ายกว่ารอกต่ำ	B4,B8
+m-cable-overhead-extension-single-arm	A	M	ยืด long head เต็มที่ แต่ทำทีละข้างช้ากว่า	B4,B8
+m-cable-overhead-extension-seated	S	M	ยืด long head เต็มที่ มีพนักพยุง ตึงตลอดช่วง	B4,B6,B8
+m-cable-overhead-extension-kneeling-bench	A	M	ศอกนิ่งบนม้านั่ง long head ยืดดี แต่จัดท่านาน	B8
+m-cable-lying-extension	A	M	เหมือนสกัลครัชเชอร์ แต่ตึงต่อเนื่องกว่า	B4,B8
+m-cable-triceps-kickback	A	P	สายทำให้ตึงตลอดช่วง ดีกว่าดัมเบลมาก	B4
+m-machine-triceps-extension	B	M	มั่นคง เพิ่มน้ำหนักง่าย แต่ long head ยืดไม่สุด	B8
+m-machine-overhead-extension	A	M	ยืด long head มั่นคง แต่บางเครื่องไม่เข้ากับสรีระ	B8,B4
+m-machine-seated-dip	B	P	เพิ่มน้ำหนักง่าย แต่อกและไหล่ช่วยมาก	B4
+m-assisted-dip-triceps	B	M	ปรับแรงช่วยได้ แต่อกยังช่วยมาก	B4,B6
+m-smith-close-grip-bench-press	A	M	มั่นคง หนักได้ แต่ long head โตน้อย	B5,B6
+m-smith-jm-press	A	P	รางช่วยคุมบาร์ หนักได้ ศอกงอลึก	B4,B6
+b-band-pushdown	D	P	สายหย่อนตอนเริ่ม เพิ่มน้ำหนักยาก	B6
+b-band-overhead-extension	C	M	ท่าแขนดี แต่ช่วงยืดแรงต้านน้อย	B8,B6
+b-band-kickback	D	M	แรงต้านน้อยตอนยืด เพิ่มน้ำหนักยาก	B4,B6

@@ -1,0 +1,87 @@
+d-one-arm-row	A	P	ยืด lat ได้ลึก มีม้านั่งพยุง แต่ดัมเบลหนักจำกัด	A1,A2,A5
+d-staggered-stance-row	B	M	ได้ lat คล้ายโรว์บนม้านั่ง แต่ทรงตัวยากกว่า	A1
+d-bent-over-row	B	M	โดนหลังทั้งแผ่น แต่หลังล่างล้าก่อน	A1,A5
+d-underhand-row	B	M	ศอกชิดตัวเน้น lat แต่หน้าแขนและหลังล่างล้าก่อน	A1,A24
+d-chest-supported-row	A	P	อกพิงเบาะ หลังล่างไม่ล้า แต่ดัมเบลหนักจัดท่ายาก	A1,A2,A5
+d-gorilla-row	C	M	ช่วงดึงสั้น ต้องค้างก้มนาน หลังล่างล้าก่อน	A1
+d-renegade-row	F	P	ทรงตัวเป็นตัวจำกัด หลังได้แรงตึงน้อยมาก	A1,A2,A4
+d-incline-t-raise	C	M	โดนกลางหลังกับไหล่หลัง แต่น้ำหนักเบา lat แทบไม่ทำงาน	A37
+d-floor-back-extension	D	M	ช่วงขยับสั้น เพิ่มน้ำหนักยาก	A10
+f-rack-pull	D	P	ช่วงสั้น ความล้าสูง หลังแค่เกร็งค้าง	A1,A2,A5
+f-barbell-row	B	P	เพิ่มน้ำหนักง่าย โดนทั้งหลัง แต่หลังล่างล้า	A1,A2,A5,A6
+f-underhand-barbell-row	C	P	ตัวตั้งขึ้น ช่วงดึงสั้น หน้าแขนช่วยมาก	A1,A2,A3
+f-pendlay-row	B	P	ดึงหนักท่าคงที่ ถ้ายืนบนแผ่นให้ยืดลึกจะดีขึ้นอีก	A1,A2
+f-t-bar-row	B	P	โหลดหนักได้ แต่ต้องทรงตัวและแผ่นใหญ่กันช่วง	A1,A2,A5
+f-meadows-row	S	P	ยืด lat ลึก เพิ่มแผ่นง่าย มีแขนพยุงตัว	A1,A2
+f-seal-row	B	P	ตัดการโกงและหลังล่าง แต่ม้านั่งกันช่วงบน จัดท่ายาก	A2,A5
+f-pull-up	A	P	lat ทำงานสูง ยืดเต็มช่วง แต่คุมน้ำหนักยากในมือใหม่	A2,A5,A6,A7
+f-chin-up	B	P	ได้ lat ใกล้พูลอัพ แต่หน้าแขนมักล้าก่อน	A2,A31
+f-neutral-grip-pull-up	A	P	ไหล่และข้อมือสบาย ยืด lat เต็ม เพิ่มน้ำหนักถ่วงได้	A1,A2
+f-wide-grip-pull-up	A	P	เน้น lat ชัด ยืดเต็มช่วง แต่ยากกับมือใหม่	A1,A2
+f-inverted-row	C	P	เริ่มง่าย แต่เพิ่มน้ำหนักยาก ช่วงยืดน้อย	A2,A4,A5
+f-underhand-inverted-row	C	M	เริ่มง่าย แต่เพิ่มน้ำหนักยาก หน้าแขนช่วยมาก	A4,A5
+f-superman	D	M	ช่วงสั้น เพิ่มน้ำหนักแทบไม่ได้	A10
+f-bird-dog	D	M	ดีกับการคุมลำตัว แต่แรงตึงที่หลังต่ำ	A10
+m-seated-cable-row-close	S	P	แรงตึงคงที่ ยืดหน้าได้ลึก ปรับน้ำหนักละเอียด	A1,A2,A5
+m-seated-cable-row-wide	S	P	เน้นหลังบน แรงตึงคงที่ ปรับน้ำหนักละเอียด	A1,A2
+m-seated-cable-row-underhand	A	M	แรงตึงคงที่ เน้น lat แต่หน้าแขนช่วยมากขึ้น	A1,A24
+m-seated-cable-row-wide-neutral	A	M	ข้อมือสบาย โดนหลังบนและ lat ปรับน้ำหนักง่าย	A1,A2
+m-single-arm-seated-cable-row	A	M	ยืดทีละข้างได้ลึก แต่ต้องกันลำตัวบิด	A1,A24
+m-standing-single-arm-cable-row	B	M	แรงตึงคงที่ แต่ยืนทรงตัวจำกัดน้ำหนัก	A1
+m-cable-bent-over-row	B	M	แรงตึงคงที่ แต่ต้องค้างก้ม หลังล่างล้า	A1
+m-chest-supported-machine-row	S	P	มั่นคง หลังล่างไม่ล้า เพิ่มน้ำหนักง่ายมาก	A1,A2,A4,A6
+m-machine-row-wide-high-elbow	A	M	มั่นคง เน้นหลังบนชัด แต่ lat ได้น้อยกว่า	A1,A24
+m-plate-loaded-iso-row	S	M	อกพิงเบาะ มั่นคง โหลดหนักได้ทีละข้าง	A1,A6
+m-plate-loaded-high-row	A	M	ยืด lat จากมุมสูง มั่นคง เพิ่มแผ่นง่าย	A1
+m-plate-loaded-low-row	A	M	อกพิงเบาะ เน้น lat ล่าง แต่ช่วงยืดน้อยกว่าดึงลง	A1,A8
+m-t-bar-row-chest-supported	S	P	อกพิงเบาะ โหลดหนัก หลังล่างไม่จำกัด	A1,A2,A7
+m-smith-bent-over-row	B	M	รางช่วยให้นิ่ง แต่ยังต้องค้างก้ม	A1
+m-smith-underhand-row	C	M	ตัวตั้งขึ้น ช่วงสั้น หน้าแขนช่วยมาก	A2
+m-smith-inverted-row	C	M	ปรับความสูงง่าย แต่เพิ่มน้ำหนักยาก	A4,A5
+m-seated-back-extension	C	M	ปลอดภัยเริ่มง่าย แต่โดนแค่หลังล่าง	A10
+m-45-back-extension	B	M	เน้นหลังล่างตรงจุด ถือน้ำหนักเพิ่มได้ ล้าต่ำ	A10
+m-roman-chair-back-extension	B	M	หลังล่างรับแรงเต็มตอนตัวขนานพื้น ถือน้ำหนักเพิ่มได้	A10
+m-lat-pulldown-wide-pronated	S	P	ยืด lat เต็มที่ มั่นคง เพิ่มน้ำหนักง่าย	A1,A2,A5,A11,A24
+m-lat-pulldown-shoulder-pronated	S	R	lat ทำงานเท่าจับกว้าง แต่ดึงได้หนักกว่าเล็กน้อย	A2,A25
+m-lat-pulldown-supinated	A	P	ยืด lat ดี แต่หน้าแขนมักล้าก่อน	A5,A7,A9,A42
+m-lat-pulldown-close-neutral	A	P	ข้อมือสบาย ยืด lat ลึก แต่หน้าแขนช่วยมากขึ้น	A2,A5,A9
+m-lat-pulldown-wide-neutral	S	P	ข้อมือและไหล่สบาย ยืด lat เต็ม เพิ่มน้ำหนักง่าย	A1,A2,A7
+m-lat-pulldown-dual-handle	A	M	มืออิสระ ไหล่สบาย แต่คุมสองข้างยากกว่าบาร์	A2
+m-single-arm-pulldown-seated	S	P	ยืด lat ทีละข้างลึก ล็อกต้นขาได้ มั่นคง	A1,A2
+m-half-kneeling-single-arm-pulldown	S	P	ดึงศอกแนวใย lat ยืดลึก แรงตึงคงที่	A1,A16
+m-kneeling-dual-cable-pulldown	A	M	แนวดึงตรงใย lat แต่น้ำหนักมากตัวจะลอย	A1
+m-straight-arm-pulldown-bar	A	P	lat ทำงานโดยหน้าแขนไม่จำกัด ยืดลึก	A2,A9,A10,A41
+m-straight-arm-pulldown-rope	A	P	lat ทำงานโดยหน้าแขนไม่จำกัด ดึงผ่านสะโพกได้	A2,A9,A10
+m-single-arm-straight-arm-pulldown	A	M	แยกข้าง ยืด lat ลึก แต่ต้องกันลำตัวบิด	A2,A10
+m-lying-cable-pullover	B	M	ตึงตอนยืดดี แต่อกช่วยและจัดท่ายาก	A2,A3,A24
+m-pullover-machine	A	P	lat ตึงทั้งช่วง แขนไม่จำกัด แต่หาเครื่องยาก	A5,A8
+m-plate-loaded-iso-lat-pulldown	A	M	มั่นคง โหลดหนัก แต่เส้นทางเครื่องไม่พอดีทุกคน	A1
+m-lever-lat-pulldown	A	M	มั่นคง ใช้ง่าย แต่แรงต้านขึ้นกับแบบเครื่อง	A1
+m-assisted-pull-up	A	P	ปรับแรงช่วยละเอียด ยืด lat เต็มช่วงทุกครั้ง	A5,A7
+m-assisted-chin-up	B	M	ปรับแรงช่วยได้ แต่หน้าแขนมักล้าก่อน	A2,A5
+m-assisted-neutral-pull-up	A	M	ไหล่สบาย ปรับแรงช่วยละเอียด ยืดเต็มช่วง	A2,A7
+b-band-bent-over-row	C	M	สายตึงมากแค่ปลายช่วง ตอนยืดแทบไม่มีแรง	A1
+b-band-standing-row	C	M	ทำที่บ้านได้ แต่ตอนยืดแรงน้อย เพิ่มแรงยาก	A1
+b-band-seated-row	C	M	ทำที่บ้านได้ แต่ตอนยืดแรงน้อย เพิ่มแรงยาก	A1
+b-band-half-kneeling-pulldown	C	M	แนวดึงดี แต่สายหย่อนตอน lat ยืด	A1
+b-band-straight-arm-pulldown	C	M	แยก lat ได้ แต่สายหย่อนตอนยืด	A2
+b-band-overhead-pulldown	D	M	แรงเบา ไหล่หลังทำงานแทน lat เหมาะวอร์มอัพ	A1
+b-prone-lat-pull	D	M	แทบไม่มีแรงต้าน เพิ่มน้ำหนักไม่ได้	A1
+d-shrug	B	P	ช่วงขยับดี ไหล่สบาย แต่มือและดัมเบลจำกัดน้ำหนัก	A9,A34
+d-seated-shrug	A	P	นั่งกันเด้งขา บ่ายืดและหดชัด	A7
+d-incline-prone-shrug	S	P	บ่ากลางยืดลึก อกพิงเบาะ โกงยาก	A9,A38
+d-overhead-shrug	C	M	บ่าหมุนสะบักดี แต่ไหล่ล้าก่อน เพิ่มน้ำหนักยาก	A9,A38
+d-incline-y-raise	B	P	บ่าล่างทำงานสูง แต่ใช้น้ำหนักได้เบา	A34,A37
+f-scapular-pull-up	C	M	ฝึกคุมบ่าล่างดี แต่ช่วงสั้นและเพิ่มแรงยาก	A37
+f-prone-y-raise	C	R	บ่าล่างทำงานสูง แต่เพิ่มน้ำหนักได้น้อยมาก	A37
+f-barbell-shrug	A	P	โหลดหนัก เพิ่มน้ำหนักง่ายสุด จับกว้างยิ่งดี	A34,A35,A36
+f-behind-back-barbell-shrug	B	P	อกเปิดดี แต่บาร์ติดก้น ช่วงขยับสั้นลง	A9
+f-trap-bar-shrug	S	P	โหลดหนัก น้ำหนักอยู่ข้างตัว ไหล่สบาย	A9,A34
+f-overhead-barbell-shrug	C	P	บ่าหมุนสะบักดี แต่เกะกะ ไหล่และหลังล้าก่อน	A9,A38
+f-incline-barbell-shrug	A	M	เน้นบ่ากลางกับ rhomboid อกพิงเบาะ แต่แผ่นติดม้า	A9
+f-barbell-high-pull	C	P	ฝึกพลังระเบิด บ่าได้แรงตึงสั้น ท่ายาก	A9,A34
+m-smith-shrug	A	M	รางนิ่ง โหลดหนัก เน้นบ่าได้เต็มที่	A34
+m-smith-behind-back-shrug	B	M	รางนิ่ง แต่บาร์ติดก้น ช่วงขยับสั้นลง	A9
+m-cable-shrug	B	P	ตึงตลอดช่วง แต่น้ำหนักสูงสุดจำกัด	A9,A16
+m-machine-shrug	A	M	มั่นคง โหลดหนัก เพิ่มแผ่นง่าย	A34
+b-band-shrug	D	M	สายหย่อนตอนบ่ายืด แรงน้อย เพิ่มยาก	A34
