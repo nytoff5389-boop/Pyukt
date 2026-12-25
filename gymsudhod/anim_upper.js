@@ -8,8 +8,8 @@ const mv = (v, d) => v.map((x, i) => x + (d[i] || 0));
 const body = (p, pr = 0) => { const c = cos(pr * D), s = sin(pr * D), loc = (x, y, z) => [x, p[1] + y * c - z * s, p[2] + y * s + z * c]; return { p, pr, loc, sho: (x, a, f) => loc(x, .518 + a, -.034 + f), dir: (x, a, f) => [x, a * c - f * s, a * s + f * c], S: loc(.155, .518, -.034) }; };
 const PRO = [-1, 0, 0], SUP = [1, 0, 0], NEU = [0, 0, 1], BK = [0, 0, -1], UP = [0, 1, 0];
 const v = (yaw, y = .85, d = 3.8, z = 0, pitch = 8, x = 0) => ({ yaw, pitch, at: [x, y, z], d });
-const FEET = { h: [.1, 0, -.03] }, HIP = { th: [0, .8, .5], fd: [-.2, -.5, .8], el: [1, .1, -.6], g: .3 };
-const hipHand = b => ({ ...HIP, h: b.loc(.172, .1, .02) });
+const FEET = { h: [.1, 0, -.03] }, HIP = { th: [-.54, .61, .59], fd: [-.06, -.72, .69], el: [1, .1, -.6], g: .6 };
+const hipHand = b => ({ ...HIP, h: b.loc(.143, .137, .047) });
 const SPLIT = { lR: { h: [.1, 0, -.3], fp: 0, to: 12 }, lL: { h: [.1, 0, .2], to: 4 } }, PS = [0, .775, -.05];
 // ---- จลนศาสตร์แขนแบบเดียวกับ engine.js (ข้างขวา): หาตำแหน่งมือจากข้อไหล่จริงหลังสะบักเลื่อน ----
 const BN = { lum: [-0.00046, 0.13255, -0.00187], tho: [0, 0.09876, -0.00023], ch: [0, 0.1496, -0.03683], cl: [-0.01692, 0.14338, 0.07822], sc: [-0.12707, 0.01521, -0.06998], hu: [-0.01127, -0.0304, 0.01323], S: [-0.0543, -0.27787, -0.01007], F: [-0.05366, -0.22851, 0.04621], ra: [-0.02175, -0.01077, 0.0019], ha: [-0.03191, -0.21774, 0.04431], tx: [-0.03279, -0.98095, 0.19149], TH: [-0.96864, -0.24253, -0.05406], FD: [0.22184, -0.94208, 0.25155], gr: [0.00617, -0.09119, 0.05052] };
@@ -91,11 +91,10 @@ function mpress({ h = .42, inc = 82, w = .32, w2, al = -.14, al2 = -.1, fr = .15
 }
 function mfly({ pads }) { // เพ็คเด็ค / ฟลายเครื่อง
   const b = machine(.42, 84), T = UP, top = 1.95, piv = [-.2, top, b.S[2]], pr = [...b.props, { t: 'beam', a: [-.2, top, -.72], b: [-.2, top, .1], sq: 1, m: 1 }, { t: 'beam', a: [-.3, top, -.72], b: [.3, top, -.72], sq: 1 }, { t: 'beam', a: [-.3, 0, -.72], b: [-.3, top, -.72], sq: 1, m: 1 }];
-  if (pads) { const o = { u: [1, -.12, -.02], f: [.05, 1, .12], th: [0, .1, -1] }, c = { u: [.1, -.12, 1], f: [-.05, 1, .05], th: [-1, 0, .1] }; const pt = (u, k) => { const q = nrm(u); return [-(.155 + q[0] * k), b.S[1] + q[1] * k + .13, b.S[2] + q[2] * k + 0]; };
-    const xo = (s, u, q) => { const z = pt(u, .27), e = nrm(u); return [(z[0] - 0) * s, z[1], z[2] + .0, 0, q * s, 0]; };
+  if (pads) { // แขนตั้งฉาก ฝ่ามือกับปลายแขนด้านในแนบเบาะตลอดช่วง (มุมปลายแขนคงที่ ไม่บิด)
     pr.push({ t: 'pad', s: [.05, .34, .16], on: 'x:r' }, { t: 'pad', s: [.05, .34, .16], on: 'x:l' }, { t: 'lever', piv, to: 'x:r', o: [0, .14, 0], w: .045 }, { t: 'lever', piv: [.2, top, piv[2]], to: 'x:l', o: [0, .14, 0], w: .045 });
-    const P = (u, f, q) => { const e = nrm(u), g = [e[0] * .285, e[1] * .285, e[2] * .285], n = q === 90 ? [0, 0, .075] : [-.075, 0, 0], X = .155 + g[0] + n[0] * 1, Y = b.S[1] + g[1] + .14, Z = b.S[2] + g[2] + n[2]; return { r: [-X, Y, Z, 0, q, 0], l: [X, Y, Z, 0, -q, 0] }; };
-    return con(v(30, .95, 3.4), pr, [{ ...base(b), a: arm(o.u, o.f, [0, 0, -1], { g: .7, sh: [0, -8] }), x: P(o.u, o.f, 90) }, { a: arm([.62, -.12, .8], [0, 1, .1], [-.8, 0, -.6], { g: .7 }), x: (() => { const q = nrm([.62, -.12, .8]), X = .155 + q[0] * .285 - .055, Y = b.S[1] + .11, Z = b.S[2] + q[2] * .285 + .05; return { r: [-X, Y, Z, 0, 45, 0], l: [X, Y, Z, 0, -45, 0] }; })() }, { a: arm(c.u, c.f, [-1, 0, .1], { g: .7 }), x: P(c.u, c.f, 0) }]); }
+    const F = a => { const c = cos(a * D), s = sin(a * D), u = nrm([c, -.12, s]), K = [.155 + u[0] * .285, b.S[1] + u[1] * .285, b.S[2] + u[2] * .285], X = K[0] - s * .091, Y = K[1] + .155, Z = K[2] + c * .091; return { a: arm(u, [s * .09, 1, -c * .09], [-c, 0, -s], { g: .7, sh: [0, -8 + 10 * s] }), x: { r: [-X, Y, Z, 0, a - 90, 0], l: [X, Y, Z, 0, 90 - a, 0] } }; };
+    return con(v(30, .95, 3.4), pr, [0, 21, 42, 63, 84].map((a, i) => ({ ...(i ? {} : base(b)), ...F(a) }))); }
   pr.push({ t: 'lever', piv, to: 'handR', o: [0, .06, 0], w: .045, m: 1 }, { t: 'grip' });
   return con(v(30, .95, 3.4), pr, [{ ...base(b), a: arm([1, -.2, -.02], [.95, -.12, .35], T, { sh: [-2, -8] }) }, { a: arm([.18, -.2, 1], [-.36, -.02, .95], T) }]);
 }
@@ -168,7 +167,7 @@ function preacher(props, { kind = 'sup', single, d0 = 12, d1 = 122, lat = .0, ma
 // ปลายแขนวางบนต้นขา: กระดกข้อมือ
 function forearm(props, { kind = 'sup', w0 = kind === 'pro' ? -45 : 40, w1 = kind === 'pro' ? 40 : -38, g0, th0, th1, single, fx = -.04 } = {}) {
   const b = sit(46, .42, { w: .15, fz: .44 }); b.sp = [12, 0, 0]; const f = [fx, -.1, 1], u = toE(b, [.135, .533, .275]), t = kind === 'pro' ? PRO : SUP, A0 = { u, f, th: perp(th0 || t, f), wx: w0, ...(g0 !== undefined ? { g: g0 } : {}) }, A1 = { th: perp(th1 || t, f), wx: w1, ...(g0 !== undefined ? { g: 1 } : {}) };
-  return mk(b, single ? v(-50, .7, 2.7, .25) : v(50, .7, 2.7, .25), props, single ? [{ aR: A0, aL: { u, f: [.2, -.06, 1], th: PRO, g: .2 } }, { aR: A1 }] : two(A0, A1), single ? RT : {});
+  return mk(b, single ? v(-50, .7, 2.7, .25) : v(50, .7, 2.7, .25), props, single ? [{ aR: A0, aL: { u: toE(b, [.21, .545, .235]), f: [.3, -.12, 1], th: PRO, g: .2 } }, { aR: A1 }] : two(A0, A1), single ? RT : {});
 }
 const wrist = (props, w0, w1, { b = stand(0), u = [.08, -1, .0], th, single, vw } = {}) => mk(b, vw || v(single ? -60 : 60, .85, 3), props, (single ? q => one(b, ...q) : q => two(...q))([{ u, f: u, ...w0 }, w1]), single ? RT : {});
 const hold = (b, vw, props, a, o = {}) => ({ ...mk(b, vw, props, [a, { ...(a.aR ? { aR: { sh: [1.5, -2] } } : { a: { sh: [1.5, -2] } }) }], o), mode: 'hold' });
@@ -239,7 +238,7 @@ function reversePec() { const b = body([0, .555 - sink(4), 0], 4); b.l = { h: [.
   return mk(b, v(148, 1, 3.9), [{ t: 'lever', piv: [-.16, top, S[2]], to: 'handR', o: [0, .06, 0], w: .045, m: 1 }, { t: 'grip' }], two(arm([.12, -.06, 1], [-.12, -.02, 1], UP), arm([1, -.05, -.08], [1, -.03, .15], UP, { sh: [0, -14] }))); }
 const upright = (props, vw, w, z, y = 1.1) => mk(stand(0), vw, props, two(far(stand(0), { h: [w, .95, z], th: PRO, el: [1, 0, -.3], sh: [0, 0] }, [0, -1, 0]), { h: [w, y, z + .02], el: [1, .45, -.05], sh: [4, 0] }));
 const rotate0 = ext => { const b = stand(0), u = [.24, -1, .02], x = ext ? .85 : -.85; return arcs(b, v(-20, 1, 3.6), [uno([x, 1.05, .2], [x * 1.1, 0, .2], 1.6), { t: 'roll', p: [-.158, 1.1, -.03], rad: .03, w: .045 }].flat(), arm(u, ext ? [-.75, .02, .65] : [.75, .02, .65], UP), arm(u, ext ? [.72, .02, .7] : [-.75, .02, .65], UP), { single: 1 }); };
-const arcsS = (b, vw, props, a, c) => mk(b, vw, props, [{ aR: a, aL: b.pl === -83.5 ? { u: [.4, .02, .9], f: [.8, .06, -.25], th: [0, 1, 0], g: .1 } : { u: [.35, .1, 1], f: [.3, -1, .1], th: [-1, -.2, 0], g: .3 } }, { aR: c }], RT); // ตะแคง: x ของแขนขวา = -x โลก
+const arcsS = (b, vw, props, a, c) => mk(b, vw, props, [{ aR: a, aL: b.pl === -83.5 ? { u: [.1, .07, 1], f: [.35, -1, .45], th: [-1, -.2, 0], g: .3 } : { u: [.35, .1, 1], f: [.3, -1, .1], th: [-1, -.2, 0], g: .3 } }, { aR: c }], RT); // ตะแคง: x ของแขนขวา = -x โลก
 const PL = { t: [.1, -.02, -1], s: [.03, .02, -1], fp: -60 }; // คว่ำเหยียดขาบนเบาะ
 function sideRaise(inc, u1, f1, th1, u0 = [1, .2, .22], f0 = [1, .1, .3]) { const b = side(inc), T = th1; if (inc) { u0 = [.75, -.5, .35]; f0 = [.75, -.6, .4]; } const w = q => q; return arcsS(b, v(inc ? 12 : 15, .7, 3.6, 0, 12, .15), TOOL.dbR, arm(w(u0), w(f0), T === PRO ? [0, .3, 1] : u0[2] > .9 ? [-1, 0, 0] : [0, .2, 1], u0[2] > .9 ? { el: [1, 0, 0] } : {}), arm(w(u1), w(f1), T === PRO ? [0, 0, 1] : u0[2] > .9 ? [-1, 0, 0] : [0, .1, 1])); }
 function carry() { const S = stand(0).S, p = y => [0, y, 0], top = far(stand(0), { h: [.19, S[1] + .4, S[2] + .02], th: BK, el: [1, -.3, .3], sh: [4, 0] }, UP, 10), K = (q, sw) => ({ p: p(sw ? .79 : .8), py: 0, aR: { ...top, h: mv(top.h, [0, (sw ? .79 : .8) - .812, 0]) }, aL: { u: [.12, -1, -q * .3], f: [.1, -1, -q * .3 + .2], th: NEU, g: .5 } });
@@ -249,9 +248,9 @@ function proneFloor(u0, u1, th, f0) { const b = body([0, .125, -.1], 90); return
 const pdBase = pr => { const b = body([0, .565 - sink(pr), 0], pr); b.l = { h: [.15, 0, .36], to: 8 }; b.props = [{ t: 'pad', s: [.36, .07, .36], p: [0, .43, 0] }, { t: 'beam', a: [0, 0, 0], b: [0, .4, 0], sq: 1 }, { t: 'beam', a: [0, .03, -.3], b: [0, .03, 1], sq: 1 }, { t: 'roll', p: [0, .575, .25], w: .5, rad: .055 }, { t: 'beam', a: [0, .57, .25], b: [0, .55, 1], sq: 1, w: .05 }]; return b; };
 function pike(foot, dz) { // สะโพกสูงเป็นตัว V กลับหัว
   const ay = foot + .0667 * cos(38 * D) + .0995 * sin(38 * D), pr = foot ? 168 : 135, AT = b => ({ h: [foot ? .27 : .24, .03, b.S[2] - (b.S[1] - .03) * Math.tan(pr * D)], th: PRO, fd: [0, 0, 1], g: 0, el: [.7, .2, -1], sh: [6, 0] }), [a, H] = far(0, 0, s => { const b = body([0, (foot ? 1.02 : .68) + s, 0], pr); return [b, AT(b)]; }, 12), hz = y => sqrt(LG * LG - (y - ay) ** 2), cy = foot ? .83 : .62, c = body([0, cy, hz(cy) - hz(a.p[1])], foot ? 165 : 135), l = { b: [.09, foot, .037 - hz(a.p[1])], fp: -38, kn: [0, 0, 1], to: 0 }; // ขาตรงหมุนรอบข้อเท้า
-  return ecc(v(68, .55, 3.7, .1, 10), foot ? [{ t: 'box', s: [.6, foot, .4], p: [0, foot / 2, -.64], c: 'wood' }] : [], [{ p: a.p, pr: a.pr, nk: 0, l, a: H }, ...[1, 2].map(i => { const y = a.p[1] + (cy - a.p[1]) * i / 3; return { p: [0, y, hz(y) - hz(a.p[1])], pr: a.pr + (c.pr - a.pr) * i / 3, nk: -5 * i }; }), { p: c.p, pr: c.pr, nk: -15 }]); }
+  return ecc(v(68, .55, 3.7, .1, 10), foot ? [{ t: 'box', s: [.6, foot, .4], p: [0, foot / 2, -.64], c: 'wood' }] : [], [{ p: foot ? mv(a.p, [0, -.012, .004]) : a.p, pr: a.pr, nk: 0, l, a: H }, ...[1, 2].map(i => { const y = a.p[1] + (cy - a.p[1]) * i / 3; return { p: [0, y, hz(y) - hz(a.p[1])], pr: a.pr + (c.pr - a.pr) * i / 3, nk: -5 * i }; }), { p: c.p, pr: c.pr, nk: -15 }]); }
 function handstand(push) { const pr = 184, L = { t: [.03, 1, .1], s: [0, 1, .16], fp: -40 }, AT = { h: [push ? .27 : .19, .03, .1], th: PRO, fd: [0, 0, 1], g: 0, el: [.8, .3, -1], sh: [push ? 4 : 10, 0] }, at = y => fromS(y, .04, pr), [a, A0] = far(0, 0, s => [at(.45 + s), AT], push ? 12 : 9), c = at(.315), wall = { t: 'box', s: [1.5, 2.2, .06], p: [0, 1.1, .262], c: 'wood' }, vw = v(125, .95, 4.6);
-  const k = [{ p: a.p, pr, nk: -10, l: L, a: A0 }]; if (push) { k.push({ p: c.p, pr, nk: -14 }); return ecc(vw, [wall, { t: 'mat' }], k); } return { ...ecc(vw, [wall, { t: 'mat' }], [k[0], { p: mv(a.p, [0, .006, 0]) }]), mode: 'hold' }; }
+  a.p = mv(a.p, [0, -.02, 0]); const k = [{ p: a.p, pr, nk: -10, l: L, a: A0 }]; if (push) { k.push({ p: c.p, pr, nk: -14 }); return ecc(vw, [wall, { t: 'mat' }], k); } return { ...ecc(vw, [wall, { t: 'mat' }], [k[0], { p: mv(a.p, [0, .006, 0]) }]), mode: 'hold' }; }
 function invRow() { const Y = .95;
   const heel = .745, f = Sy => { const t = asin((Sy - .07) / (LG + .518)); return body([0, .07 + LG * sin(t), heel - .037 - LG * cos(t)], t / D - 90); }, AT = b => ({ h: [.38, Y, b.S[2] + .03], th: PRO, el: b.dir(1, .1, -.3), sh: [0, 0] }), [a, A0] = far(0, 0, s => { const b = f(Y - .4 - s); return [b, AT(b)]; }), c = f(Y - .235), H = A0.h;
   return { first: 'con', view: v(48, .6, 3.8, -.1, 12), props: [{ t: 'rack', z: H[2], h: 1.3, w: .62 }, { t: 'cyl', p: [0, Y, H[2]], w: 1.4, rad: .0145 }], k: [{ p: a.p, pr: a.pr, l: { h: [.09, .04, heel + .02], fp: 62, to: 5 }, a: A0 }, { p: c.p, pr: c.pr, a: { el: [1, -.35, -.05], sh: [0, -14] } }] }; }
@@ -348,7 +347,7 @@ export const A = {
   'm-cable-pushdown-v-bar': () => { const b = stand(11, { dip: .01 }), hs = [105, 78, 50, 22, -4].map(d => ({ h: [.155, 1.025 - .298 * cos(d * D), .085 + .298 * sin(d * D)], th: [-.84, .54, 0], el: [.25, -.3, -1] })), q = far(b, hs[4], [0, -1, 0], 12).h[1] - hs[4].h[1]; hs.forEach((a, i) => a.h[1] += q * i / 4); return mk(b, v(60, 1.05, 3.7, .15), front(2.0, .5, { t: 'straight', len: .18, bend: 1, o: [0, .045, 0] }), two(...hs)); }, // มืออยู่บนปลายบาร์ที่ลาดลงทั้งสองข้าง
   'm-cable-pushdown-rope': () => pushdown(ropeTo([0, 2.0, .5], [0, 1, .3]), { kind: 'neu', lat: -.35, lat2: .18 }),
   'm-cable-pushdown-reverse-grip': () => pushdown({ t: 'straight', len: .62 }, { kind: 'sup' }),
-  'm-cable-pushdown-single-arm': () => elbow(stand(10, { dip: .01 }), v(-60, 1.05, 3.7, .15), uno([-.17, 2, .55], [-.17, 0, .65], 2.1), { u: [.1, -1, .05], d0: 105, d1: 3, kind: 'pro', single: 1 }),
+  'm-cable-pushdown-single-arm': () => elbow(stand(10, { dip: .01 }), v(-60, 1.05, 3.7, .15), uno([-.17, 2, .55], [-.17, 0, .65], 2.1), { u: [.1, -1, .05], u2: [.13, -1, .14], d0: 105, d1: 3, kind: 'pro', single: 1 }),
   'm-cable-crossbody-extension': () => { const b = stand(0); return mk(b, v(-42, 1.1, 3.9, .2), uno([.38, 1.95, .75], [.38, 0, .85], 2.1), one(b, arm([.35, -1, .25], [-1, .45, .55], [.2, 1, 0]), arm([.42, -1, .06], [.5, -1, .1], [-.3, .2, 1])), RT); },
   'm-cable-overhead-rope-extension': () => overhead(split(10), v(72, 1.1, 4, -.1), [tower([0, 0, -.85], 2.1), cab([0, .75, -.75], 'hands', { o: [0, -.07, -.1] }), { t: 'rope', o: [0, -.07, -.1] }], { u: [.04, 1, .16], lat2: -.1 }),
   'm-cable-overhead-extension-high-pulley': () => overhead(split(42), v(72, 1, 4, 0), [tower([0, 0, -.95], 2.1), cab([0, 1.75, -.85], 'hands', { o: [0, .04, -.12] }), { t: 'rope', o: [0, .04, -.12] }], { u: [.04, .45, 1], lat2: -.1, d0: 115 }),
@@ -367,12 +366,12 @@ export const A = {
   'd-lying-triceps-extension': () => skull(lie(0), TOOL.db, { kind: 'neu', lat: 0, lat2: .1, u2: [.05, 1, -.3] }),
   'd-incline-lying-triceps-extension': () => skull(lie(38), TOOL.db, { kind: 'neu', lat: 0, u: [0, 1, -.1], d1: 116 }),
   'd-decline-lying-triceps-extension': () => skull(lie(-20), TOOL.db, { kind: 'neu', lat: 0, lat2: .1, u: [0, 1, -.05], u2: [.05, 1, -.22] }),
-  'd-cross-body-lying-triceps-extension': () => { const b = lie(0); return { ...mk(b, v(-50, .65, 3.3, -.3, 14), TOOL.dbR, [{ aR: tws(b, arm([-.05, 1, 0], [-.05, 1, 0], [-.6, 0, -.8]), 155), aL: { h: [-.115, b.S[1] + .15, b.S[2] + .05], fd: [-1, .1, 0], th: [.1, 1, 0], el: [.4, -.1, 1], g: .35 } }, ...[[-.35, .9, -.03], [-.75, .65, -.07], [-1, .2, -.1], [-1, -.3, -.12]].map(f => ({ aR: tws(b, arm([-.05, 1, 0], f, [0, .15, -1]), 155) }))], RT), first: 'ecc' }; },
-  'd-floor-triceps-extension': () => skull(floorLie(), TOOL.db, { kind: 'neu', lat: 0, lat2: .08, u: [0, 1, -.12], u2: [.05, 1, -.66], d1: 119 }),
+  'd-cross-body-lying-triceps-extension': () => { const b = lie(0), u = [-.05, 1, 0], F = f => arm(u, f, perp([-f[1], f[0], 0], f)); return { ...mk(b, v(-50, .65, 3.3, -.3, 14), TOOL.dbR, [{ aR: F([-.05, 1, 0]), aL: { h: [-.094, b.S[1] + .225, b.S[2] - .02], fd: [-.47, .34, -.81], th: [-.17, -.94, -.3], el: [.6, 0, 1], g: .35 } }, ...[[-.35, .9, -.06], [-.75, .65, -.2], [-1, .3, -.35], [-1, .05, -.42]].map(f => ({ aR: F(f) }))], RT), first: 'ecc' }; },
+  'd-floor-triceps-extension': () => skull(floorLie(), TOOL.db, { kind: 'neu', lat: 0, lat2: .08, u: [0, 1, -.12], u2: [.05, 1, -.42], d1: 104 }),
   'd-rolling-triceps-extension': () => { const b = lie(0); return ecc(v(65, .65, 3.4, -.3, 10), [...b.props, ...TOOL.db], [{ ...base(b), a: hinge([0, 1, .02], 4, 'neu', 0) }, { a: hinge([.03, 1, -.05], 95, 'neu', 0) }, { a: hinge([.08, 1, -.6], 112, 'neu', .06) }]); },
   'd-seated-overhead-triceps-extension': () => { const b = sitBack(84, .42, .45); return mk(b, v(118, 1.05, 3.8), [CUP], two(...cupArc(b, -6, -4, 122, 18))); },
   'd-standing-overhead-triceps-extension': () => { const b = split(2); return mk(b, v(118, 1.12, 4.2), [CUP], two(...cupArc(b, -6, -4, 122, 18))); },
-  'd-single-arm-overhead-triceps-extension': () => { const b = stand(0); b.rest = { h: [-.13, b.S[1] + .1, b.S[2] + .085], fd: [-.85, .5, 0], th: [.5, .85, 0], el: [.3, -1, .8], g: .3 }; return overhead(b, v(-140, 1.15, 3.6), TOOL.dbR, { single: 1, lat: -.55, lat2: 0, d0: 122 }); },
+  'd-single-arm-overhead-triceps-extension': () => { const b = stand(0); return overhead(b, v(-140, 1.15, 3.6), TOOL.dbR, { single: 1, lat: -.55, lat2: 0, d0: 122 }); },
   'd-incline-seated-overhead-triceps-extension': () => overhead(lie(52), v(72, .85, 3.6, -.2), TOOL.db, { u: [.04, 1, -.45], lat: .02, d0: 118 }),
   'd-one-arm-triceps-kickback': () => { const b = body([0, .8, -.1], 80); b.sp = [0, 0, 0]; b.nk = -25; b.lr = { lR: { h: [.14, 0, -.12], to: 8 }, lL: { t: [0, -1, .12], s: [0, -.03, -1], fp: -56 } }; b.props = [{ t: 'bench', p: [.1, 0, .46], h: .345, back: .78 }]; b.props[0].r = [0, 0, 0]; b.rest = far(b, { h: [.15, .37, b.S[2] + .02], th: [-.95, 0, .3], fd: [.3, 0, .95], g: 0, el: [.2, .6, -1], sh: [-4, 6] }, NEU, 12, { lo: 0 }); return kick(b, v(-85, .75, 3.6, .1), TOOL.dbR, { single: 1 }); },
   'd-bent-over-two-arm-kickback': () => kick(stand(66, { dip: -.012 }), v(80, .85, 3.6, .1), TOOL.db),
@@ -381,7 +380,7 @@ export const A = {
   'd-jm-press': () => skull(lie(0), TOOL.db, { u: [0, 1, 0], u2: [.12, .72, .69], d1: 122, lat2: -.04, kind: 'neu', lat: 0 }),
   'd-close-grip-floor-press': () => press({ floor: 1, th: 'neu', w: .19, wt: .16, tuck: .8, al: -.24, fr: .26 }),
   'f-bench-dip-straight-leg': () => benchDip({ h: [.1, .02, 1.005], to: 5, fp: 28 }, 1),
-  'f-incline-close-grip-push-up': () => plank({ hand: .443, w: .13, el: [.2, 0, -1], fd: [.5, -.04, 1], th: [-1, 0, .5], dn: .2, dz: .15, props: z => [{ t: 'bench', r: [0, 90, 0], p: [.2, 0, z + .02] }] }),
+  'f-incline-close-grip-push-up': () => plank({ hand: .443, w: .13, el: [.2, 0, -1], fd: [.5, -.04, 1], th: [-1, 0, .5], dn: .215, dz: .15, props: z => [{ t: 'bench', r: [0, 90, 0], p: [.2, 0, z + .02] }] }),
   // ไหล่: เครื่อง/เคเบิล
   'm-machine-shoulder-press': () => shoulderMachine(PRO, .34, .28, [.7, -1, .1]),
   'm-machine-shoulder-press-neutral': () => shoulderMachine(BK, .24, .2, [.15, -1, .5]),
@@ -395,12 +394,12 @@ export const A = {
   'm-cable-single-arm-front-raise': () => arcs(split(4), v(-55, 1, 4, -.1), uno([-.24, .14, -.75], [-.24, 0, -.85], 1.4), arm([.12, -1, -.05], [.1, -1, .1], NEU), arm([.08, 0, 1], [.03, .1, 1], UP), { single: 1 }),
   'm-cable-y-raise': () => arcs(stand(3), v(150, 1.05, 4.3), [{ ...tower([.42, 0, .8], 2.0), m: 1 }, { ...cab([.42, .16, .74], 'handR'), m: 1 }, { t: 'dhandle' }, { t: 'beam', a: [-.42, 2, .8], b: [.42, 2, .8], sq: 1 }], arm([-.1, -1, .4], [-.35, -1, .42], [0, .4, 1]), arm([.62, .9, .32], [.6, 1, .2], [.1, .2, -1]), {}),
   'm-reverse-pec-deck': () => reversePec(),
-  'm-cable-reverse-fly': () => arcs(split(0), v(150, 1.05, 4.3), [{ ...tower([.5, 0, .8], 2.0), m: 1 }, { ...cab([.48, 1.5, .74], 'handR'), m: 1 }, { t: 'beam', a: [-.5, 2, .8], b: [.5, 2, .8], sq: 1 }, { t: 'dhandle' }], arm([-.3, .05, 1], [-.5, .05, 1], UP), arm([1, -.03, -.05], [1, -.02, .2], UP, { sh: [0, -14] })),
+  'm-cable-reverse-fly': () => mk(split(0), v(150, 1.05, 4.3), [{ ...tower([.5, 0, .8], 2.0), m: 1 }, { ...cab([.48, 1.5, .74], 'handR'), m: 1 }, { t: 'beam', a: [-.5, 2, .8], b: [.5, 2, .8], sq: 1 }, { t: 'dhandle' }], [{ aR: arm([-.27, .16, 1], [-.45, .16, 1], UP), aL: arm([-.27, -.02, 1], [-.45, -.02, 1], UP) }, { aR: arm([1, -.03, -.05], [1, -.02, .2], UP, { sh: [0, -14] }), aL: arm([1, -.03, -.05], [1, -.02, .2], UP, { sh: [0, -14] }) }]),
   'm-cable-face-pull': () => { const b = split(-4), r = { t: 'rope', o: [0, .02, .3] }; return mk(b, v(40, 1.1, 3.9, .1), [tower([0, 0, 1.0], 2.1), cab([0, 1.56, .93], 'hands', { o: r.o }), r], two(far(b, { h: [.09, 1.47, .3], th: [.3, .7, -.62], el: [.6, -1, -.2], sh: [0, 4] }, NEU, 14, { wm: 36 }), { h: [.29, 1.52, .06], th: [.25, .35, -.8], el: [1, -.35, -.4], sh: [0, -12] })); },
   'm-cable-rear-delt-row': () => { const b = body([0, .467, 0], 0); b.l = { h: [.12, .14, .62], fp: 50, to: 5 }; b.props = [{ t: 'pad', s: [.38, .07, .6], p: [0, .365, -.05] }, { t: 'beam', a: [0, .03, -.3], b: [0, .03, 1.2], sq: 1 }, { t: 'beam', a: [0, 0, -.1], b: [0, .33, -.1], sq: 1 }, { t: 'box', s: [.5, .3, .03], p: [0, .222, .709], r: [40, 0, 0] }, { t: 'beam', a: [0, .03, .72], b: [0, .22, .72], sq: 1 }]; return mk(b, v(140, .85, 4.2, .2), [...front(1.0, 1.15, { t: 'straight', len: .95 })], two(far(b, { h: [.36, 1.0, .3], th: PRO, el: [1, .2, -.2], sh: [0, 4] }, NEU), { h: [.38, 1.0, .1], el: [1, .15, -.9], sh: [0, -14] })); },
   'm-cable-upright-row': () => upright(low({ t: 'straight', len: .6 }, .42), v(35, 1, 3.8), .2, .125),
   'm-smith-upright-row': () => upright(smithZ(.13), v(35, 1, 4), .27, .13, 1.08),
-  'm-smith-shrug': () => shrug(stand(0), v(28, 1.05, 4), smithZ(.105), [.1, -1, .23], [.08, -1, .23], PRO),
+  'm-smith-shrug': () => shrug(stand(0), v(28, 1.05, 4), smithZ(.128), [.1, -1, .275], [.08, -1, .275], PRO),
   'm-smith-behind-back-shrug': () => shrug(stand(0), v(152, 1.05, 4), smithZ(-.225), [.12, -1, -.34], [.08, -1, -.3], PRO, { ret: -10 }),
   'm-cable-shrug': () => shrug(stand(0), v(35, 1.05, 3.7), low({ t: 'straight', len: .6 }, .45), [.08, -1, .22], [.05, -1, .22], PRO),
   'm-machine-shrug': () => shrug(stand(0), v(28, 1, 3.9), [{ t: 'lever', piv: [-.34, .8, -.75], to: 'handR', o: [0, 0, -.07], m: 1 }, { t: 'beam', a: [-.34, 0, -.75], b: [-.34, 1.2, -.75], sq: 1, m: 1 }, { t: 'beam', a: [-.34, 1.2, -.75], b: [.34, 1.2, -.75], sq: 1 }, { t: 'beam', a: [-.34, .03, -.75], b: [-.34, .03, .3], sq: 1, m: 1 }, { t: 'grip' }, { t: 'disc', on: 'handR', r: [0, 90, 90], o: [0, 0, 0], rad: .001 }, { t: 'disc', p: [-.42, .8, -.62], rad: .2, m: 1 }], [.22, -1, .02], [.18, -1, .02], NEU),
@@ -425,7 +424,7 @@ export const A = {
   'd-upright-row': () => upright(TOOL.db, v(28, 1, 3.8), .17, .185, 1.1),
   'd-front-raise': () => arcs(stand(0), v(50, 1, 3.8), TOOL.db, FD0, FD1),
   'd-hammer-front-raise': () => arcs(stand(0), v(50, 1, 3.8), TOOL.db, arm([.12, -1, .02], [.1, -1, .15], NEU), arm([.05, -.02, 1], [.02, .06, 1], UP)),
-  'd-incline-front-raise': () => { const b = lie(45); return arcs(b, v(62, .75, 3.6, -.1), TOOL.db, arm([.3, -1, .16], [.22, -1, .3], PRO, { sh: [0, 0] }), arm([.1, .72, .7], [.1, .76, .66], PRO, { sh: [0, 0] })); },
+  'd-incline-front-raise': () => { const b = lie(45); return arcs(b, v(62, .75, 3.6, -.1), TOOL.db, arm([.42, -1, .16], [.36, -1, .3], PRO, { sh: [0, 0] }), arm([.26, .72, .7], [.2, .76, .66], PRO, { sh: [0, 0] })); },
   'd-scaption-raise': () => arcs(stand(0), VS, TOOL.db, LAT0, arm([.8, -.02, .6], [.78, .02, .68], UP)),
   'd-bent-over-reverse-fly': () => { const b = stand(72, { dip: .05 }); return arcs(b, v(35, .85, 3.8, .1, 14), TOOL.db, ...REV(b)); },
   'd-seated-bent-over-rear-raise': () => { const b = sit(66, .42, { w: .06, fz: .3 }); return arcs(b, v(35, .7, 3.4, .1, 16), TOOL.db, ...REV(b)); },
@@ -462,7 +461,7 @@ export const A = {
   'f-prone-y-raise': () => proneFloor([.55, -.14, 1], [.5, .3, 1], UP, [.55, -.1, 1]),
   'f-prone-t-raise': () => proneFloor([1, -.2, 0], [1, .12, 0], UP, [1, -.13, .02]),
   'f-inverted-row-high-elbow': () => invRow(),
-  'f-barbell-shrug': () => shrug(stand(0), v(28, 1.05, 4), TOOL.bar, [.1, -1, .23], [.08, -1, .23], PRO),
+  'f-barbell-shrug': () => shrug(stand(0), v(28, 1.05, 4), TOOL.bar, [.1, -1, .3], [.08, -1, .3], PRO),
   'f-behind-back-barbell-shrug': () => shrug(stand(0), v(150, 1.05, 4), TOOL.bar, [.12, -1, -.34], [.08, -1, -.3], PRO, { ret: -10 }),
   'f-trap-bar-shrug': () => shrug(stand(0), v(28, 1, 4), [{ t: 'trap' }], [.22, -1, .06], [.2, -1, .06], NEU),
   'f-overhead-barbell-shrug': () => shrug(stand(0), v(28, 1.15, 4.6), TOOL.bar, [.42, 1, .02], [.42, 1, .02], PRO),
@@ -498,7 +497,7 @@ export const A = {
   'm-gripper-machine': () => { const b = sit(4), S = b.S, u = nrm([.05, -1, .12]), f = nrm([-.02, -.12, 1]), y = S[1] + u[1] * .285 + f[1] * .3 - .012, z = S[2] + u[2] * .285 + f[2] * .3 + .02, g = q => ({ g: [0, y, z + q, 0, 0, 0] }); b.props.push({ t: 'beam', a: [0, 0, .7], b: [0, y - .1, .7], sq: 1 }, { t: 'beam', a: [0, y - .1, z - .12], b: [0, y - .1, .7], sq: 1 }, { t: 'pad', s: [.5, .05, .16], p: [0, y - .05, z - .16] }, { t: 'cyl', p: [0, y, z - .02], w: .52, rad: .013 }, { t: 'beam', a: [-.25, y, z - .02], b: [-.25, y, .7], w: .025, m: 1 }, { t: 'cyl', on: 'x:g', w: .46, rad: .013, c: 'ac' }, { t: 'beam', a: 'x:g', b: [0, y, .85], w: .008, c: 'cable' }, { t: 'stack', p: [0, 0, .85], r: [0, 180, 0], h: 1.1, lift: .08 }); const A = { u, f, th: perp(PRO, f) }; return mk(b, v(48, .75, 2.8, .25), [], [{ a: { ...A, g: .3 }, x: g(.095) }, { a: { g: 1 }, x: g(.02) }]); },
   // หน้าแขน: ดัมเบล
   'd-standing-supinating-curl': () => { const u = [.14, -1, 0], w = [.14, -1, .1], n = hinge(w, 55, 'neu', .1).th; return mk(stand(0), VC, TOOL.db, two(hinge(u, 8, 'neu', .1), hinge(w, 55, nrm([.8, n[1] * .6, n[2] * .6]), .08), hinge(w, 95, 'sup', .05), hinge([.14, -1, .16], 132, 'sup', .05))); },
-  'd-seated-curl': () => curl(sit(0), TOOL.db, { u: [.2, -1, 0], u2: [.18, -1, .14], vw: v(38, .85, 3.4) }),
+  'd-seated-curl': () => curl(sit(0), TOOL.db, { u: [.34, -1, 0], u2: [.26, -1, .14], vw: v(38, .85, 3.4) }),
   'd-incline-curl': () => curl(thin(lie(52)), TOOL.db, { u: [.3, -1, .02], u2: [.3, -1, .08], lat2: .28, d1: 126, vw: v(58, .75, 3.5, -.1) }),
   'd-concentration-curl': () => concentration(TOOL.dbR),
   'd-incline-bench-preacher-curl': () => benchPreacher('sup'),
@@ -543,13 +542,13 @@ export const A = {
   'f-wrist-roller-flexion': () => roller(SUP),
   'f-wrist-roller-extension': () => roller(PRO),
   'f-plate-pinch': () => { const u = [.26, -1, .0]; return hold(stand(0), v(28, .85, 3.6), ['R', 'L'].map(s => ({ t: 'disc', on: 'hand' + s, r: [0, 0, 90], o: [0, .01, s === 'L' ? .13 : -.13], rad: .16, th: .026 })), { a: { u, f: u, th: perp([0, 0, 1], u), g: .36 } }); },
-  'f-barbell-static-hold': () => { const u = [.08, -1, .23]; return hold(stand(0), v(28, .95, 4.1), [{ t: 'bar' }, { t: 'rack', z: -.02, w: .6, pins: .6, h: 1.7 }], { a: { u, f: u, th: PRO } }); },
-  'f-suitcase-barbell-hold': () => { const b = stand(0), u = [.24, -1, .02]; return hold(b, v(-35, .85, 4.3), [{ t: 'bar', on: 'handR', lvl: 0, len: 1.7, plates: [.17] }, ...[.5, -.5].flatMap(z => [{ t: 'beam', a: [-.62, 0, z], b: [-.62, .85, z], sq: 1, w: .05 }, { t: 'beam', a: [-.62, .7, z], b: [-.18, .7, z], sq: 1, w: .03 }, { t: 'beam', a: [-.78, .02, z], b: [-.46, .02, z], sq: 1, w: .05 }])], { aR: { u, f: u, th: perp(NEU, u) }, aL: { u: [.3, -1, 0], f: [.28, -1, .1], th: NEU, g: .4 } }, RT); },
+  'f-barbell-static-hold': () => { const u = [.08, -1, .3]; return hold(stand(0), v(28, .95, 4.1), [{ t: 'bar' }, { t: 'rack', z: -.02, w: .6, pins: .6, h: 1.7 }], { a: { u, f: u, th: PRO } }); },
+  'f-suitcase-barbell-hold': () => { const b = stand(0), u = [.24, -1, .02]; return hold(b, v(-35, .85, 4.3), [{ t: 'bar', on: 'handR', lvl: 0, len: 1.7, plates: [.17] }, ...[.5, -.5].flatMap(z => [{ t: 'beam', a: [-.62, 0, z], b: [-.62, .85, z], sq: 1, w: .05 }, { t: 'beam', a: [-.62, .7, z], b: [-.18, .7, z], sq: 1, w: .03 }, { t: 'beam', a: [-.78, .034, z], b: [-.46, .034, z], sq: 1, w: .05 }])], { aR: { u, f: u, th: perp(NEU, u) }, aL: { u: [.3, -1, 0], f: [.28, -1, .1], th: NEU, g: .4 } }, RT); },
   // หลัง: ดึงลง
   'm-lat-pulldown-wide-pronated': () => pulldown({ w: .42 }),
   'm-lat-pulldown-shoulder-pronated': () => pulldown({ w: .24, el1: [.3, -1, -.5] }),
   'm-lat-pulldown-supinated': () => pulldown({ w: .19, th: SUP, el0: [.4, -1, .6], el1: [.05, -1, -.6], att: { t: 'straight', len: .7 } }),
-  'm-lat-pulldown-close-neutral': () => pulldown({ w: .07, th: BK, el0: [.6, -1, .6], el1: [.3, -1, -.5], att: { t: 'vhandle', o: [0, .13, .02] }, lean1: -20, y1: -.05, th1: [0, .6, -.8] }),
+  'm-lat-pulldown-close-neutral': () => pulldown({ w: .07, th: BK, el0: [.6, -1, .6], el1: [.3, -1, -.5], att: { t: 'vhandle', o: [0, .13, .02] }, lean1: -20, y1: -.05, z1: .2, th1: [0, .6, -.8] }),
   'm-lat-pulldown-wide-neutral': () => pulldown({ w: .3, el1: [.35, -1, -.4], att: { t: 'vhandle', o: [0, .13, .02] }, y1: -.02, th: [0, .3, -1], el0: [.8, -1, .3], th1: [0, .65, -.75] }),
   'm-lat-pulldown-dual-handle': () => pulldown({ w: .15, w1: .27, th: BK, th1: [0, 1, -.4], el0: [.6, -1, .4], el1: [.25, -1, -.6], y1: -.1, att: { t: 'dhandle' }, props: [tower([0, 0, .7], 2.3), { t: 'beam', a: [0, 2.28, .7], b: [0, 2.28, .2], sq: 1 }, { ...cab([-.04, 2.22, .24], 'handR'), m: 1 }, { t: 'dhandle' }, { t: 'stack', p: [0, 0, .95], r: [0, 180, 0], h: 1.7, lift: .4 }] }),
   'm-single-arm-pulldown-seated': () => pulldown({ single: 1, w: .16, w1: .24, th: BK, th1: [0, 1, -.4], el0: [.4, -1, .4], el1: [.2, -1, -.6], y1: -.14, vw: v(-145, 1.15, 4.2, .1), props: [tower([0, 0, .7], 2.3), { t: 'beam', a: [0, 2.28, .7], b: [0, 2.28, .2], sq: 1 }, cab([-.04, 2.22, .24], 'handR'), { t: 'dhandle', s: 'R' }, { t: 'stack', p: [0, 0, .95], r: [0, 180, 0], h: 1.7, lift: .4 }] }),

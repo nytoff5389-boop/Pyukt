@@ -14,7 +14,7 @@ const hangK = deg => k => full(k).map(f => { const r = { ...f }; for (const g of
 const pair = (f, d) => { const M = [0, 1, 2].map(i => ((i ? 1 : -1) * kin(f, f.aR).S[i] + kin({ ...f, sp: [f.sp[0], -f.sp[1], -f.sp[2]] }, f.aL).S[i]) / 2); let best = [999]; for (let r = .3; r < .72; r += .01) { const l = Math.hypot(...d), w = M.map((x, i) => x + d[i] / l * r), R = { ...f.aR, h: [-w[0], w[1] - .045, w[2]] }, L = { ...f.aL, h: [w[0], w[1] + .045, w[2]] }, a = kin(f, R), b = kin({ ...f, p: [-f.p[0], f.p[1], f.p[2]], sp: [f.sp[0], -f.sp[1], -f.sp[2]] }, L); if (Math.max(a.err, b.err) > .004) continue; const e = Math.max(a.deg, b.deg); if (e < best[0]) best = [e, R, L]; } return best[1] ? { aR: best[1], aL: best[2] } : {}; }; // สองมือจับด้ามเดียว เลื่อนออกจนแขนคู่เหยียดที่สุด
 const seq = (n, f) => Array.from({ length: n }, (_, i) => f(i / (n - 1), i));
 const HH = p => band('handR', ...p, 'handL');
-const get = (id, props, k) => () => { const s = B[id](); s.props = typeof props === 'function' ? props(s.props) : props; if (k) s.k = k(s.k) || s.k; return s; };
+const get = (id, props, k, o) => () => { const s = B[id](); s.props = typeof props === 'function' ? props(s.props) : props; if (k) s.k = k(s.k) || s.k; return Object.assign(s, o); };
 const feet = (id, k) => get(id, [G, HH(both(SOLE))], k), foot1 = (id, s = 'R') => get(id, [G, HH(s === 'R' ? SOLE : SOLE.map(mir).reverse())]); // เหยียบสายยางสองเท้า / เท้าเดียว
 const keepMat = p => p.filter(x => x.t === 'mat');
 // สายเคเบิล -> สายยางคล้องประตู
@@ -44,7 +44,7 @@ export const A = {
   'b-band-pushdown': wall('m-cable-pushdown-rope'), 'b-band-overhead-extension': wall('m-cable-overhead-rope-extension'), 'b-band-kickback': feet('d-bent-over-two-arm-kickback'),
   // ไหล่ บ่า
   'b-band-shoulder-press': feet('d-standing-shoulder-press', k => full(k).map((f, i) => i > 1 ? f : { ...f, a: { ...f.a, h: [[.27, .33][i], f.a.h[1], .05], el: [1, -1, .1] } })), 'b-band-lateral-raise': feet('d-lateral-raise'), 'b-band-front-raise': feet('d-front-raise'), 'b-band-upright-row': feet('d-upright-row'), 'b-band-shrug': feet('d-shrug'), 'b-band-bent-over-reverse-fly': feet('d-bent-over-reverse-fly'),
-  'b-band-face-pull': wall('m-cable-face-pull'), 'b-band-external-rotation': wall('m-cable-external-rotation'), 'b-band-internal-rotation': wall('m-cable-internal-rotation'), 'b-band-pull-apart': get('m-cable-reverse-fly', [G, band('handR', 'handL')], k => (k = full(k), k.at(-1).a = { ...k.at(-1).a, u: [1, -.03, .1], f: [1, -.02, .28] }, k)),
+  'b-band-face-pull': wall('m-cable-face-pull'), 'b-band-external-rotation': wall('m-cable-external-rotation'), 'b-band-internal-rotation': wall('m-cable-internal-rotation'), 'b-band-pull-apart': get('m-cable-reverse-fly', [G, band('handR', 'handL')], k => { k = full(k); const A = (f, u, v) => { for (const s of ['aR', 'aL']) f[s] = { ...f[s], u, f: v }; }; A(k[0], [-.02, .04, 1], [-.1, .04, 1]); A(k.at(-1), [1, -.03, .1], [1, -.02, .28]); return k; }, { view: v(38, 1.05, 4.3) }),
   // หลัง
   'b-band-bent-over-row': feet('d-bent-over-row', ext(0, [0, -1, .1])), 'b-band-standing-row': wall('m-standing-single-arm-cable-row', ext(0, [0, 0, 1], 13, ['aR'])), 'b-band-half-kneeling-pulldown': wall('m-half-kneeling-single-arm-pulldown'), 'b-band-straight-arm-pulldown': wall('m-straight-arm-pulldown-rope'),
   'b-band-seated-row': mk('con', v(52, .45, 3, .3, 12), [MAT, G, HH(both(SOLE))], [{ ...SEAT, a: to(SEAT, { h: [.13, .47, .4], th: [0, 1, 0], el: [.5, -1, -.2], sh: [0, 6] }, [0, -.1, 1], 13) }, { a: { h: [.2, .36, .1], el: [.4, -.3, -1], sh: [0, -14] } }]),
@@ -57,7 +57,7 @@ export const A = {
   'b-lying-leg-raise': mk('con', v(62, .4, 3.4, .2, 12), [MAT], [{ p: SUP.p, pr: SUP.pr, a: FLOOR, ...legsUp(.04) }, { l: { t: [.05, 1, .12], s: [.05, 1, .12], fp: -20 } }]),
   'b-flutter-kick': mk('con', v(62, .3, 3.4, .2, 12), [MAT], [{ p: SUP.p, pr: SUP.pr, nk: 18, a: FLOOR, lR: legsUp(.1).l, lL: legsUp(.45).l }, { lR: legsUp(.45).l, lL: legsUp(.1).l }], { mode: 'cycle', dur: 1.6 }),
   'b-mountain-climber': mk('con', PV, [], [{ ...PU, p: MP, l: undefined, lR: PU.l, lL: MK }, { p: MH, pr: PU.pr + 10.5, nk: PU.nk - 6, lR: MM, lL: MM }, { p: MP, pr: PU.pr, nk: PU.nk, lR: MK, lL: PU.l }, { p: MH, pr: PU.pr + 10.5, nk: PU.nk - 6, lR: MM, lL: MM }], { mode: 'cycle', dur: 1.8 }),
-  'b-plank-shoulder-tap': mk('con', { ...PV, yaw: 35 }, [], [{ ...PU, l: { ...PU.l, b: [.17, 0, 0] }, a: undefined, aR: PU.a, aL: PU.a }, { aR: { ...PU.a, ...TAP } }, { aR: PU.a }, { aL: { ...PU.a, ...TAP } }], { mode: 'cycle', dur: 4 }),
+  'b-plank-shoulder-tap': mk('con', { ...PV, yaw: 35 }, [], [{ ...PU, p: [PU.p[0], PU.p[1] - .016, PU.p[2]], l: { ...PU.l, b: [.17, 0, 0] }, a: undefined, aR: PU.a, aL: PU.a }, { aR: { ...PU.a, ...TAP } }, { aR: PU.a }, { aL: { ...PU.a, ...TAP } }], { mode: 'cycle', dur: 4 }),
   // ขา ก้น
   'b-forward-lunge': hang('d-forward-lunge'), 'b-reverse-lunge': hang('d-reverse-lunge'), 'b-split-squat': hang('d-split-squat'), 'b-walking-lunge': hang('d-walking-lunge'), 'b-lateral-lunge': clasp('d-lateral-lunge'), 'b-sumo-squat': clasp('d-sumo-squat'), 'b-good-morning': clasp('d-good-morning'),
   'b-calf-raise': mk('con', v(60, .7, 3.8), [], [{ ...STAND, l: { b: [.09, 0, .09], fp: 0, to: 5 } }, { p: [0, .874, .02], l: { fp: -40 } }]),

@@ -1,4 +1,4 @@
-const { BODY } = await import('./collide.js' + (window.GYM_V ? '?v=' + window.GYM_V : ''));
+const { BODY, sections, outOf } = await import('./collide.js' + (window.GYM_V ? '?v=' + window.GYM_V : ''));
 // สายยาง: ท่อยางเส้นเดียวโค้งตามจุดผ่าน บางลงเมื่อยืด หย่อนเมื่อไม่ตึง และแกว่งตามแรงเหวี่ยง
 // จุดผ่าน: {h:มือ, d:[dx,dz], y} ใต้ฝ่ามือ | 'handR' | [x,y,z] โลก | {b:กระดูก, v:[x,y,z] ตำแหน่งในท่ายืนตรง} ช่วงข้ามส่วนร่างกายจะลอยอิสระ
 export function createBand(T, { mat, rig, add, handle, between, beam }) {
@@ -8,18 +8,20 @@ export function createBand(T, { mat, rig, add, handle, between, beam }) {
     for (let i = 0; i < (closed ? N : N - 1); i++) for (let k = 0; k < K; k++) { const a = i * K + k, b = i * K + (k + 1) % K, c = ((i + 1) % N) * K + k, d = ((i + 1) % N) * K + (k + 1) % K; ix.push(a, b, c, b, d, c); }
     g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(Nn, 3)); g.setIndex(ix); const o = new T.Mesh(g, mat); o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
     const nn = new T.Vector3(), b = new T.Vector3(), t = new T.Vector3(), q = new T.Vector3();
-    o.shape = (pts, ra, rb, axis) => { nn.set(0, 0, 0); o.pts = pts; // ra = ครึ่งความหนา, rb = ครึ่งความกว้าง (ตาม axis)
+    o.shape = (pts, ra, rb, axis) => { nn.set(0, 0, 0); o.pts = pts; o.rad = ra; // ra = ครึ่งความหนา, rb = ครึ่งความกว้าง (ตาม axis)
       for (let i = 0; i < N; i++) { const p = pts[i]; t.subVectors(pts[closed ? (i + 1) % N : Math.min(N - 1, i + 1)], pts[closed ? (i - 1 + N) % N : Math.max(0, i - 1)]).normalize();
         if (axis) nn.crossVectors(t, axis[i]); else if (!i) nn.crossVectors(t, Math.abs(t.y) > .9 ? q.set(1, 0, 0) : UP); nn.addScaledVector(t, -nn.dot(t)); if (nn.lengthSq() < 1e-10) nn.set(t.y, -t.x, 0); nn.normalize(); b.crossVectors(t, nn);
         for (let k = 0; k < K; k++) { const w = k / K * 2 * Math.PI, c = Math.cos(w), s = Math.sin(w), j = (i * K + k) * 3; P[j] = p.x + nn.x * c * ra + b.x * s * rb; P[j + 1] = p.y + nn.y * c * ra + b.y * s * rb; P[j + 2] = p.z + nn.z * c * ra + b.z * s * rb; q.copy(nn).multiplyScalar(c / ra).addScaledVector(b, s / rb).normalize(); Nn[j] = q.x; Nn[j + 1] = q.y; Nn[j + 2] = q.z; } }
       g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; }; return o; };
   // กันทะลุตัว: ดันจุดที่อยู่ในหน้าตัดร่างกายออกมาที่ผิว แล้วเกลี่ยให้โค้งเรียบ
-  const COL = Object.entries(BODY).flatMap(([b, s]) => /R$/.test(b) ? [[b, s, 2.2, 1], [b.replace(/R$/, 'L'), s, 2.2, -1]] : [[b, s, 2.8, 1]]), q0 = new T.Vector3();
-  const push = (x, r, C) => { r += .006; for (const [c, s, n, m, i] of C) { q0.copy(x).sub(rig.W[c]).applyQuaternion(i).add(rig.P[c]); const f = (q0.y - s[0][0]) / .04, k = Math.floor(f); if (k < 0 || k >= s.length - 1) continue; const g = f - k, A = s[k], B = s[k + 1], L = j => A[j] + (B[j] - A[j]) * g, dx = q0.x - L(1) * m, dz = q0.z - L(2), e = (Math.abs(dx / (L(3) + r)) ** n + Math.abs(dz / (L(4) + r)) ** n) ** (1 / n);
-    if (e < 1 && e > .02) { q0.x += dx * (1 / e - 1); q0.z += dz * (1 / e - 1); x.copy(q0.sub(rig.P[c]).applyQuaternion(rig.Q[c]).add(rig.W[c])); } } };
-  const clear = (P, r, closed, e0, e1) => { const C = COL.map(([c, s, n, m]) => [c, s, n, m, rig.Q[c].clone().invert()]), N = P.length, O = P.map(p => p.clone()), D = P.map(() => new T.Vector3());
+  const COL = sections(BODY);
+  const push = (x, r, C) => { for (const c of C) { const v = outOf(rig, c, x, r + .006); if (v) x.add(v); } };
+  const clear = (P, r, closed, e0, e1) => { const C = COL.map(c => ({ ...c, i: rig.Q[c.b].clone().invert() })), N = P.length, O = P.map(p => p.clone()), D = P.map(() => new T.Vector3());
     for (let it = 0; it < 4; it++) { for (let i = e0 ? 0 : 1; i < (e1 || closed ? N : N - 1); i++) { const x = O[i].clone().add(D[i]); push(x, r, C); push(x, r, C); D[i].subVectors(x, O[i]); } if (it < 3) for (let z = 0; z < 4; z++) { const E = D.map(d => d.clone()); for (let i = closed ? 0 : 1; i < (closed ? N : N - 1); i++) D[i].copy(E[i]).multiplyScalar(.5).addScaledVector(E[(i - 1 + N) % N], .25).addScaledVector(E[(i + 1) % N], .25); } }
     for (let i = 0; i < N; i++) { P[i].copy(O[i]).add(D[i]); if (P[i].y < -.009) P[i].y = -.009; } return P; };
+  // จุดรวมสายรัดต้องอยู่นอกข้อมือ/ส้นมือ (หน้าตัดวงรีในกรอบของมือ) เลี่ยงไปทางฝั่งฝ่ามือก่อน
+  const wrist = (p, h) => { const A = rig.anchor(h), q = p.clone().sub(A.p), z = q.dot(A.z), k = Math.min(1, Math.max(0, -z / .045)), X = .054, Y = .05; if (!k) return; const x0 = -.013, y0 = -.027, x = (q.dot(A.x) - x0) / X, y = (q.dot(A.y) - y0) / Y, s = Math.hypot(x, y); if (s >= 1) return;
+    const m = 1 - s, dx = x, dy = y + .5 * m, l = Math.hypot(dx, dy) || 1, e = k * k * (3 - 2 * k); p.addScaledVector(A.x, (dx / l - x) * X * e).addScaledVector(A.y, (dy / l - y) * Y * e); };
   const at = w => Array.isArray(w) ? V(w) : typeof w === 'string' ? rig.anchor(w).p : w.h ? rig.anchor(w.h).p.setY(w.y).add(V([w.d[0], 0, w.d[1]])) : rig.at(w.b, V(w.v));
   const part = w => Array.isArray(w) ? 'w' : typeof w === 'string' ? 'h' : w.h ? 'u' : w.b.replace(/[RL]$/, '');
   // ห่วงรัดสองขา (mini band แบบแบน)
@@ -35,7 +37,7 @@ export function createBand(T, { mat, rig, add, handle, between, beam }) {
     for (const [h, i] of hs) for (const e of [-.058, .058]) { const q = beam(V([0, 0, 0]), V([0, 1, 0]), .0045, 'pad'); add(q); st.push([h, i, e, q]); }
     for (let i = 0; i < S; i++) { const a = w[i], b = w[(i + 1) % n]; if (part(a) !== part(b) || typeof a === 'string') seg.push({ i, o: new T.Vector3(), v: new T.Vector3(), m: null }); }
     const f = (_, __, measure) => {
-      const p = w.map(at); for (const [, i] of hs) { const k = i ? i - 1 : i + 1, u = p[k].clone().sub(p[i]), l = u.length(); p[i] = p[i].clone().addScaledVector(u, Math.min(.1, l * .4) / (l || 1)); const S_ = w[i].slice(-1), g = rig.anchor(w[i]).p, fa = rig.anchor('elbow' + S_).p.sub(g).normalize(), c = Math.min(1, Math.max(0, (u.dot(fa) / (l || 1) - .45) / .4)); if (c) { const o = V([S_ === 'R' ? -1 : 1, 0, 0]); o.addScaledVector(fa, -o.dot(fa)).normalize(); p[i].addScaledVector(o, .055 * c * c * (3 - 2 * c)); } } // สายวิ่งย้อนแนวปลายแขน: เบี่ยงออกข้างแขน
+      const p = w.map(at); for (const [, i] of hs) { const k = i ? i - 1 : i + 1, u = p[k].clone().sub(p[i]), l = u.length(); p[i] = p[i].clone().addScaledVector(u, Math.min(.1, l * .4) / (l || 1)); const S_ = w[i].slice(-1), g = rig.anchor(w[i]).p, fa = rig.anchor('elbow' + S_).p.sub(g).normalize(), c = Math.min(1, Math.max(0, (u.dot(fa) / (l || 1) - .45) / .4)); if (c) { const o = V([S_ === 'R' ? -1 : 1, 0, 0]); o.addScaledVector(fa, -o.dot(fa)); const ol = o.length(); if (ol > .05) p[i].addScaledVector(o, .055 * c * c * (3 - 2 * c) * Math.min(1, ol / .5) / ol); } wrist(p[i], w[i]); } // สายวิ่งย้อนแนวปลายแขน: เบี่ยงออกข้างแขน
       let L = 0; for (let i = 0; i < S; i++) L += p[i].distanceTo(p[(i + 1) % n]); if (measure) { L0 = Math.min(L0, L * 1.012); return; } const rest = (L0 === Infinity ? L : L0) * (d.k || 1); // k < 1 = จับสั้นให้ตึงตลอดช่วง
 
       const now = performance.now(), dt = (now - last) / 1000; last = now; const snap = window.__shot || dt > .12, pts = [];
@@ -50,8 +52,8 @@ export function createBand(T, { mat, rig, add, handle, between, beam }) {
   // เชือกกระโดด (หมุนรอบตัว) และเชือก battle rope (คลื่นวิ่งจากมือ)
   function rope(d) {
     const N = 64, j = d.fx === 'jump', o = tube(N, 8, false); o.material = j ? ropeMat : padMat; add(o, (_, t) => { t = t || 0; const P = []; if (j) { const a = rig.anchor('handR'), b = rig.anchor('handL'), al = t * 2 * Math.PI, e = s => rig.anchor('hand' + s); for (let i = 0; i < N; i++) { const s = i / (N - 1), r = Math.sin(Math.PI * s) ** .55, p = a.p.clone().lerp(b.p, s); p.x *= 1 + .25 * r; p.y += r * .93 * Math.cos(al); p.z += r * .8 * -Math.sin(al); if (p.y < .006) p.y = .006; P.push(p); } o.shape(P, .0045, .0045); }
-      else { const g = rig.anchor('hand' + d.s).p, sg = d.s === 'R' ? 1 : -1, e = V([-sg * .06, .06, 2.05]); for (let i = 0; i < N; i++) { const s = i / (N - 1), p = g.clone().lerp(e, s); const env = Math.sin(Math.PI * Math.min(1, s * 1.15)) * (1 - .55 * s); p.y = (g.y - .05) * (1 - s) ** 1.7 + .05 + sg * .17 * env * Math.sin(2 * Math.PI * (t - s * 2.2)); if (!i) p.copy(g); if (p.y < .02) p.y = .02; P.push(p); } o.shape(P, .017, .017); } });
+      else { const A = rig.anchor('hand' + d.s), g = A.p.clone().addScaledVector(A.x, .055), sg = d.s === 'R' ? 1 : -1, e = V([-sg * .06, .06, 2.05]), G = 5; for (let i = 0; i < G; i++) P.push(A.p.clone().addScaledVector(A.x, -.085 + .035 * i)); for (let i = G; i < N; i++) { const s = (i - G + 1) / (N - G), p = g.clone().lerp(e, s), hd = .3 * Math.min(s, .2) * (1 - Math.min(1, s / .2)) ** 2; const env = Math.sin(Math.PI * Math.min(1, s * 1.15)) * (1 - .55 * s); p.y = (g.y - .05) * (1 - s) ** 1.7 + .05 + sg * .17 * env * Math.sin(2 * Math.PI * (t - s * 2.2)); p.addScaledVector(A.x, hd * 4); if (p.y < .02) p.y = .02; P.push(p); } o.shape(P, .017, .017); } });
   }
   const ropeMat = new T.MeshStandardMaterial({ color: 0xff9000, roughness: .5 }), padMat = new T.MeshStandardMaterial({ color: 0x8a7a5c, roughness: .9 });
-  return d => d.fx ? rope(d) : d.on ? loop(d) : path(d);
+  return Object.assign(d => d.fx ? rope(d) : d.on ? loop(d) : path(d), { tube });
 }
