@@ -4,16 +4,41 @@ from bake_arap import *
 from multiprocessing import Pool
 from scipy.spatial import cKDTree
 Nr=np.array(d['nor']).reshape(-1,3);mu=np.array(d['mu']).reshape(-1,3);K=len(dirs);NC=14
+def fnrm(X,f):
+    a=np.cross(X[f[:,1]]-X[f[:,0]],X[f[:,2]]-X[f[:,0]]);return a/np.maximum(np.linalg.norm(a,axis=1,keepdims=True),1e-12)
+def hinge(f):
+    e={};o=[]
+    for t,r in enumerate(f):
+        for a,b in((0,1),(1,2),(2,0)):
+            k=(min(r[a],r[b]),max(r[a],r[b]))
+            if k in e:o.append((e[k],t,*k))
+            else:e[k]=t
+    return np.array(o)
+def relax(R,X,rounds=6,it=30,cut=28.):
+    # คลี่รอยพับ: หาขอบที่หักเกินรูปพัก แล้วเกลี่ยเฉพาะบริเวณนั้นให้เป็นผิวโค้งต่อเนื่อง
+    f,h,G=R['f'],R['h'],R['G'];m=R['m'];X=X.copy();ang=lambda X:np.degrees(np.arccos(np.clip((lambda n:(n[h[:,0]]*n[h[:,1]]).sum(1))(fnrm(X,f)),-1,1)))
+    for _ in range(rounds):
+        b=ang(X)-R['h0']>cut
+        if b.sum()<3: break
+        w=np.zeros(len(X));w[np.unique(f[np.unique(h[b][:,:2])])]=1
+        g=w.copy()
+        for _ in range(4): g=np.maximum(w,.5*g+.5*(G@g))
+        g[m:]=0;g=np.clip(g*1.6,0,1)[:,None]*.6
+        for _ in range(it): X+=g*(G@X-X)
+    return X
 def one(a):
     s,k=a;R=RS[s];X=R['p'].copy()
     for st in range(8): X=solve(R,target(R,MT[k,st]),X,it=10 if st<7 else 45)
+    X=relax(R,X)
     base=lbs(MT[k,7]);Y=base.copy();rg=R['idx'][:R['m']];Y[rg]=X[:R['m']]
     a=np.einsum('vk,vkij->vij',wt[rg],MT[k,7][ji[rg]][...,:3,:3]);n0=np.einsum('vij,vj->vi',a,Nr[rg]);n0/=np.maximum(np.linalg.norm(n0,axis=1,keepdims=True),1e-9)
     n1=norms(Y)[rg]; n1*=np.sign((norms(P)[rg]*Nr[rg]).sum(1,keepdims=True)+1e-9)
     c=(n0*n1).sum(1,keepdims=True);h=np.sqrt(np.maximum((1+c)/2,.02));S=np.cross(n0,n1)/(2*h)
     return Y[rg]-base[rg],S
 RS={s:setup(s) for s in'RL'}
-for R in RS.values(): R['ar']=np.median(L)**2;solver(R)
+for R in RS.values():
+    R['ar']=np.median(L)**2;solver(R);R['h']=hinge(R['f']);n0=fnrm(R['p'],R['f']);R['h0']=np.degrees(np.arccos(np.clip((n0[R['h'][:,0]]*n0[R['h'][:,1]]).sum(1),-1,1)))
+    A=(R['K']>0).astype(float);R['G']=sp.diags(1/np.maximum(np.asarray(A.sum(1)).ravel(),1))@A
 if __name__=='__main__':
     with Pool(4) as p: out=p.map(one,[(s,k) for s in'RL' for k in range(K)],chunksize=4)
     th=np.arccos(np.clip(dirs@dirs.T,-1,1));SG=.5;Phi=np.exp(-(th/SG)**2);inv=np.linalg.inv(Phi+1e-3*np.eye(K))

@@ -71,7 +71,7 @@ const LD = {
   ears: () => ({ arm: k => both(s => ({ h: on(k, 'head', .115, 1.5, -.03, s), th: dr(k, 'chest', [0, -.6, -.8], s), el: dr(k, 'chest', [1, .15, .15], s), g: .15 })) }),
   hold: (o) => ({ props: o.props || [], arm: k => Object.fromEntries([...(o.s || 'RL')].map(s => ['a' + s, { h: o.h, th: o.th || NEU, el: o.el || [.4, -.8, -.5], ...(o.x || {}) }])) }), // จับจุดคงที่
 };
-const bal = (seg, pt, z, a = 0, b = 70) => k => { const f = v => at({ ...k, pr: v }, seg, pt)[2] - z; k.pr = f(a) > 0 ? a : solve(f, a, b); return k; }, T0 = [0, 1.388, -.105], FR = [0, 1.357, .066], RKF = [0, .5, -1], RKE = [.35, -.6, 1], RG = .31,
+const bal = (seg, pt, z, a = 0, b = 70) => k => { const f = v => at({ ...k, pr: v }, seg, pt)[2] - z; k.pr = f(a) > 0 ? a : solve(f, a, b); return k; }, T0 = [0, 1.388, -.105], FR = [0, 1.357, .066], RKF = [0, .5, -1], RKE = [.4, -.2, 1], RG = .31,
   // แร็คหน้าแบบ clean grip (เทียบภาพถ่ายจริง): ข้อมืออยู่หน้าบาร์และสูงกว่าเล็กน้อย ปลายนิ้วเกี่ยวใต้บาร์ชี้ออกนอก ศอกห่างเท่าช่วงไหล่
   RKN = unit([.72, -.4, -.57]), RKT = (() => { const n = unit(add([0, 1, 0], RKN, -RKN[1])); return [n[1] * RKN[2] - n[2] * RKN[1], n[2] * RKN[0] - n[0] * RKN[2], n[0] * RKN[1] - n[1] * RKN[0]]; })(), RKO = .034, RKP = [.34 - RKN[0] * RKO, FR[1] - RKN[1] * RKO, FR[2] - RKN[2] * RKO]; // แร็คหน้า: บาร์พาดไหล่ ศอกยกไปหน้า
 const rackB = { t: 'rack', z: -.62, hook: 1.33 }, benchX = (z, h = .43, x = .21) => ({ t: 'bench', p: [x, 0, z], r: [0, 90, 0], h }), padB = (k, y, z, s, dr = 0) => ({ t: 'pad', s, p: at(k, 'pelvis', [0, y, z]), r: [(k.pr || 0) + dr, 0, 0] });
