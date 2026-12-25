@@ -1,4 +1,4 @@
-const { BODY } = await import('./collide.js' + (window.GYM_V ? '?v=' + window.GYM_V : ''));
+const { BODY, sections, outOf } = await import('./collide.js' + (window.GYM_V ? '?v=' + window.GYM_V : ''));
 // สายยาง: ท่อยางเส้นเดียวโค้งตามจุดผ่าน บางลงเมื่อยืด หย่อนเมื่อไม่ตึง และแกว่งตามแรงเหวี่ยง
 // จุดผ่าน: {h:มือ, d:[dx,dz], y} ใต้ฝ่ามือ | 'handR' | [x,y,z] โลก | {b:กระดูก, v:[x,y,z] ตำแหน่งในท่ายืนตรง} ช่วงข้ามส่วนร่างกายจะลอยอิสระ
 export function createBand(T, { mat, rig, add, handle, between, beam }) {
@@ -14,10 +14,9 @@ export function createBand(T, { mat, rig, add, handle, between, beam }) {
         for (let k = 0; k < K; k++) { const w = k / K * 2 * Math.PI, c = Math.cos(w), s = Math.sin(w), j = (i * K + k) * 3; P[j] = p.x + nn.x * c * ra + b.x * s * rb; P[j + 1] = p.y + nn.y * c * ra + b.y * s * rb; P[j + 2] = p.z + nn.z * c * ra + b.z * s * rb; q.copy(nn).multiplyScalar(c / ra).addScaledVector(b, s / rb).normalize(); Nn[j] = q.x; Nn[j + 1] = q.y; Nn[j + 2] = q.z; } }
       g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; }; return o; };
   // กันทะลุตัว: ดันจุดที่อยู่ในหน้าตัดร่างกายออกมาที่ผิว แล้วเกลี่ยให้โค้งเรียบ
-  const COL = Object.entries(BODY).flatMap(([b, s]) => /R$/.test(b) ? [[b, s, 2.2, 1], [b.replace(/R$/, 'L'), s, 2.2, -1]] : [[b, s, 2.8, 1]]), q0 = new T.Vector3();
-  const push = (x, r, C) => { r += .006; for (const [c, s, n, m, i] of C) { q0.copy(x).sub(rig.W[c]).applyQuaternion(i).add(rig.P[c]); const f = (q0.y - s[0][0]) / .04, k = Math.floor(f); if (k < 0 || k >= s.length - 1) continue; const g = f - k, A = s[k], B = s[k + 1], L = j => A[j] + (B[j] - A[j]) * g, dx = q0.x - L(1) * m, dz = q0.z - L(2), e = (Math.abs(dx / (L(3) + r)) ** n + Math.abs(dz / (L(4) + r)) ** n) ** (1 / n);
-    if (e < 1 && e > .02) { q0.x += dx * (1 / e - 1); q0.z += dz * (1 / e - 1); x.copy(q0.sub(rig.P[c]).applyQuaternion(rig.Q[c]).add(rig.W[c])); } } };
-  const clear = (P, r, closed, e0, e1) => { const C = COL.map(([c, s, n, m]) => [c, s, n, m, rig.Q[c].clone().invert()]), N = P.length, O = P.map(p => p.clone()), D = P.map(() => new T.Vector3());
+  const COL = sections(BODY);
+  const push = (x, r, C) => { for (const c of C) { const v = outOf(rig, c, x, r + .006); if (v) x.add(v); } };
+  const clear = (P, r, closed, e0, e1) => { const C = COL.map(c => ({ ...c, i: rig.Q[c.b].clone().invert() })), N = P.length, O = P.map(p => p.clone()), D = P.map(() => new T.Vector3());
     for (let it = 0; it < 4; it++) { for (let i = e0 ? 0 : 1; i < (e1 || closed ? N : N - 1); i++) { const x = O[i].clone().add(D[i]); push(x, r, C); push(x, r, C); D[i].subVectors(x, O[i]); } if (it < 3) for (let z = 0; z < 4; z++) { const E = D.map(d => d.clone()); for (let i = closed ? 0 : 1; i < (closed ? N : N - 1); i++) D[i].copy(E[i]).multiplyScalar(.5).addScaledVector(E[(i - 1 + N) % N], .25).addScaledVector(E[(i + 1) % N], .25); } }
     for (let i = 0; i < N; i++) { P[i].copy(O[i]).add(D[i]); if (P[i].y < -.009) P[i].y = -.009; } return P; };
   const at = w => Array.isArray(w) ? V(w) : typeof w === 'string' ? rig.anchor(w).p : w.h ? rig.anchor(w.h).p.setY(w.y).add(V([w.d[0], 0, w.d[1]])) : rig.at(w.b, V(w.v));

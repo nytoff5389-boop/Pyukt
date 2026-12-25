@@ -3,7 +3,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-const VQ = window.GYM_V ? '?v=' + window.GYM_V : '', { createMats } = await import('./mats.js' + VQ), { createReactor } = await import('./reactor.js' + VQ), { createShoulder } = await import('./shoulder.js' + VQ);
+const VQ = window.GYM_V ? '?v=' + window.GYM_V : '', { createMats } = await import('./mats.js' + VQ), { createReactor } = await import('./reactor.js' + VQ), { createShoulder } = await import('./shoulder.js' + VQ), { createContact } = await import('./contact.js' + VQ);
 import { createProps } from './props.js?v=1798176983';
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D2R = Math.PI / 180, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
@@ -94,7 +94,7 @@ export function createRig(meta, bones) {
   function arm(s, a, S, sg, down, side, opt) {
     const j = J[s], H = HAND[s], sh = a.sh || [0, 0], u0 = j.E.clone().sub(j.S), f0 = j.W.clone().sub(j.E), l1 = u0.length(), l2 = f0.length(); u0.normalize(); f0.normalize();
     const tx = j.uBot.clone().sub(j.rTop).normalize(), CQ = Q.chest; let u, f, k, over = 0;
-    const target = a.h ? S(s, a.h) : null, th = a.th ? S(s, a.th).normalize() : null, hx = AX && AX['a' + s] && V(...AX['a' + s]), pole = S(s, a.el || [.4, -.6, -.6]);
+    const pv = a.push && V(...a.push), pushed = pv && pv.lengthSq() > 1e-7; let target = a.h ? S(s, a.h) : null; if (target && pushed) target.add(pv); const th = a.th ? S(s, a.th).normalize() : null, hx = AX && AX['a' + s] && V(...AX['a' + s]), pole = S(s, a.el || [.4, -.6, -.6]);
     const shoulder = dir => { const e = Math.acos(T.MathUtils.clamp(dir.dot(down), -1, 1)) / D2R, lat = V().copy(dir).applyQuaternion(CQ.clone().invert());
       const el = Math.max(0, e - 25) * .16 + sh[0], pro = Math.max(-.6, lat.z) * 12 * Math.min(1, e / 60) + sh[1], up = Math.max(0, e - 30) * .33;
       put('clav' + s, CQ.clone().multiply(qa(Y, -sg * pro)).multiply(qa(Z, sg * el))); put('scap' + s, CQ.clone().multiply(qa(Y, -sg * pro * .8)).multiply(qa(Z, sg * (el * .2 + up)))); };
@@ -108,13 +108,14 @@ export function createRig(meta, bones) {
       arm.tw = tw * sg; const R = w => fo.clone().multiply(qa(tx, tw * w)); put('twa' + s, R(1 / 3)); put('twb' + s, R(2 / 3)); put('rad' + s, R(1)); { const nt = R(1), an = nt.angleTo(hq) / D2R, lim = WM || (a.fd ? 180 : Math.max(36, an - 13)); if (an > lim) hq.copy(nt.slerp(hq, lim / an)); } // ด้ามพาดเฉียงในอุ้งมือได้เล็กน้อย ข้อมือจึงไม่งอเกิน
       put('hand' + s, hq);
       return H.grip.clone().sub(P['hand' + s]).applyQuaternion(hq).add(W['hand' + s]); };
-    if (target) { u = target.clone().sub(joint('clav' + s)).normalize(); shoulder(u); let goal = target.clone(), g = null; for (let i = 0; i < 22; i++) { const from = joint('hum' + s), r = ik(from, goal, l1, l2 + (i ? 0 : .08), hx ? V().crossVectors(hx, goal.clone().sub(from).normalize()) : pole); u = r.u; f = r.f; over = r.over; g = place(u, f); const e = target.clone().sub(g); const ng = target.clone().sub(g).add(from).addScaledVector(u, l1).addScaledVector(f, l2); if (i) goal.lerp(ng, i < 4 ? .85 : .55); else goal = ng; if (e.length() < .0008) break; }
+    let pole1 = pole; if (!target && pushed) { target = place(u, f).add(pv); pole1 = joint('fore' + s).sub(joint('hum' + s)); const sw = W['hand' + s].clone().sub(W['hum' + s]).normalize(); pole1.addScaledVector(sw, -pole1.dot(sw)); if (pole1.length() < .02) pole1 = a.el ? pole : V(0, 0, -1).applyQuaternion(CQ); }
+    if (target) { u = target.clone().sub(joint('clav' + s)).normalize(); shoulder(u); let goal = target.clone(), g = null; for (let i = 0; i < 22; i++) { const from = joint('hum' + s), r = ik(from, goal, l1, l2 + (i ? 0 : .08), hx ? V().crossVectors(hx, goal.clone().sub(from).normalize()) : pole1); u = r.u; f = r.f; over = r.over; g = place(u, f); const e = target.clone().sub(g); const ng = target.clone().sub(g).add(from).addScaledVector(u, l1).addScaledVector(f, l2); if (i) goal.lerp(ng, i < 4 ? .85 : .55); else goal = ng; if (e.length() < .0008) break; }
       const er = target.distanceTo(g); if (er > .012) warn.push(`arm${s}: มือไปไม่ถึงเป้า ${(er * 100).toFixed(1)} cm`); }
     else place(u, f);
     const wr = Q['fore' + s].clone().multiply(qa(tx, arm.tw * sg)).invert().multiply(Q['hand' + s]), wa = 2 * Math.acos(Math.min(1, Math.abs(wr.w))) / D2R; if (wa > (a.fd ? 95 : 50)) warn.push(`arm${s}: ข้อมือบิด ${wa.toFixed(0)}°`);
     if (arm.tw < -25 || arm.tw > 190) warn.push(`arm${s}: ปลายแขนหมุนเกิน ${arm.tw.toFixed(0)}°`);
     const g = a.g ?? 1, HQ = Q['hand' + s], N = FING[s], I = new T.Quaternion(); // g: 1 กำรอบด้าม, 0 แบ
-    for (const n in N) put(n + s, HQ.clone().multiply(I.clone().slerpQuaternions(N[n].open, N[n].grip, g)));
+    for (const n in N) put(n + s, HQ.clone().multiply(I.clone().slerpQuaternions(N[n].open, N[n].grip, a.fg ? Math.min(g, a.fg[n] ?? 1) : g)));
   }
   function leg(s, l, S, sg, o) {
     const j = J[s], t0 = j.K.clone().sub(j.H), s0 = j.A.clone().sub(j.K), l1 = t0.length(), l2 = s0.length(); t0.normalize(); s0.normalize(); const H = joint('femur' + s), hx = AX && AX['l' + s] && V(...AX['l' + s]); let t, k, FQ, ax;
@@ -140,7 +141,7 @@ export function createRig(meta, bones) {
     if (/^knee[RL]$/.test(n)) return { p: at('shank' + s, J[s].K), q: Q['shank' + s] }; if (/^elbow[RL]$/.test(n)) return { p: at('fore' + s, J[s].E), q: Q['fore' + s] };
     if (n === 'traps') return { p: at('chest', V(0, 1.388, -.105)), q: Q.chest }; if (n === 'rearDelt') return { p: at('chest', V(0, 1.345, -.12)), q: Q.chest }; if (n === 'front') return { p: at('chest', V(0, 1.34, .085)), q: Q.chest };
     if (n === 'hips') return { p: at('pelvis', V(0, .80, .125)), q: Q.pelvis }; return { p: at(n, P[n]), q: Q[n] }; };
-  return { solve, write, anchor, at, P, J, W, Q };
+  return { solve, write, anchor, at, P, J, W, Q, FING };
 }
 
 // ---- เวที ----
@@ -222,7 +223,7 @@ export async function createStage(el, { base = './', pixelRatio = Math.min(2, de
     const hid = scene.children.filter(o => o !== g.scene && !o.isLight && o.visible), au = R.shadowMap.autoUpdate, cc = R.getClearColor(new T.Color()), ca = R.getClearAlpha(); hid.forEach(o => { o.visible = false; }); R.shadowMap.autoUpdate = false; sk.skin.visible = sk.head.visible = sk.reactor.visible = false; sk.muscles.visible = true; R.setClearColor(0, 0); R.setRenderTarget(mRT); R.clear(); R.render(scene, cam); { const px = Math.min(9, .0040 * h / 2 / Math.tan(cam.fov * Math.PI / 360) / Math.max(.3, cam.position.distanceTo(sk.skin.skeleton.bones[0].getWorldPosition(new T.Vector3()))) / cam.zoom); // เกลี่ย ~4 มม. ให้ผิวคลุมร่องเรียบ
       soft.uniforms.t.value = mRT.texture; soft.uniforms.d.value.set(px / w, 0); full(soft, mA); soft.uniforms.t.value = mA.texture; soft.uniforms.d.value.set(0, px / h); full(soft, mB); } R.setRenderTarget(rt); R.setClearColor(cc, ca); R.shadowMap.autoUpdate = au; hid.forEach(o => { o.visible = true; }); sk.skin.visible = sk.head.visible = sk.reactor.visible = true; sk.muscles.visible = false; };
   const draw = () => { under(); R.render(scene, cam); };
-  const rig = createRig(meta, bones), props = createProps(T, scene, rig), pre = meta.names.map(n => n.replace(/_[LR]$/, ''));
+  const rig = createRig(meta, bones), props = createProps(T, scene, rig), touch = createContact(T, { rig, props }), pre = meta.names.map(n => n.replace(/_[LR]$/, ''));
   const cor = sk.skin && await createShoulder(T, base + 'shoulder.bin' + v, { skin: sk.skin, muscles: sk.muscles, rig });
   // หยุดนิ่ง: เฉลี่ย 64 ภาพที่ขยับกล้องเศษพิกเซลและขยับไฟในแผ่น softbox ให้เงานุ่มและขอบเนียน ขยับเมื่อไรเลิกทันที
   const AN_ = 64, acc = { n: 0, still: 0, a: null, b: null, k: '' }, hal = (i, b) => { let f = 1, r = 0; while (i) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, KX = V().crossVectors(Y, KP).normalize(), KYv = V().crossVectors(KP, KX).normalize();
@@ -242,9 +243,10 @@ export async function createStage(el, { base = './', pixelRatio = Math.min(2, de
   const RP = .34, smooth = f => { const g = x => (x - RP / Math.PI * Math.sin(Math.PI * x / RP)) / 2 / (1 - RP); return f < RP ? g(f) : f > 1 - RP ? 1 - g(1 - f) : (f - RP / 2) / (1 - RP); }; // เร่ง-คงที่-ผ่อน ความเร็วและความเร่งเป็นศูนย์ที่ปลายช่วง
   function phase(t) { const S = segs().map(s => [Math.max(.12, s[0]), s[1], s[2], s[3]]), tot = S.reduce((a, s) => a + s[0], 0); let q = ((t % tot) + tot) % tot; for (const s of S) { if (q <= s[0]) { const f = q / s[0]; return { t: spec.mode === 'cycle' ? f : s[1] + (s[2] - s[1]) * smooth(f), name: s[3], f, tot, sec: q }; } q -= s[0]; } return { t: 0, name: 'rest', f: 0, tot }; }
   const LV = { con: f => .62 + .38 * Math.sin(Math.PI * Math.min(1, f * 1.15 + .12)), ecc: f => .78 - .3 * f, peak: () => .95, str: () => .5, rest: () => .3, hold: () => .92 };
-  const CK = meta.seg.filter(x => x[1] === 'chest').map(x => x[0]); let DT = {}, AXT = null, sdt = 1 / 60;
-  const smp = t => { const o = sample(F, t * (F.length - 1)); for (const g of GROUPS) for (const q in o[g]) if (DT[g + q]) o[g][q] = track(DT[g + q], t, F.loop); if (AXT) { o.ax = {}; for (const g in AXT) o.ax[g] = track(AXT[g], t, F.loop); } return o; };
-  function bake() { DT = {}; AXT = null; if (F.length < 2) return; const M = Math.max(120, 8 * (F.length - 1)), S = segs(), sec = spec.mode === 'cycle' ? S[0][0] : Math.min(...S.filter(s => s[1] !== s[2]).map(s => s[0])); DT = smoothDirs(F, M);
+  const CK = meta.seg.filter(x => x[1] === 'chest').map(x => x[0]); let DT = {}, AXT = null, PT = null, FT = null, sdt = 1 / 60;
+  const smp = t => { const o = sample(F, t * (F.length - 1)); for (const g of GROUPS) for (const q in o[g]) if (DT[g + q]) o[g][q] = track(DT[g + q], t, F.loop); if (PT) for (const g in PT) o[g] = { ...o[g], push: track(PT[g], t, F.loop) }; if (FT) for (const s in FT) { const v = track(FT[s].v, t, F.loop), fg = {}; FT[s].ks.forEach((k, i) => { fg[k] = v[i]; }); o['a' + s] = { ...o['a' + s], fg }; } if (AXT) { o.ax = {}; for (const g in AXT) o.ax[g] = track(AXT[g], t, F.loop); } return o; };
+  function bake() { DT = {}; AXT = PT = FT = null; if (F.length > 1) DT = smoothDirs(F, Math.max(120, 8 * (F.length - 1))); touch.push(smp, { ...spec, k: F }, P => { PT = P; }); axes(); FT = touch.fingers(smp, { ...spec, k: F }); }
+  function axes() { if (F.length < 2) return; const M = Math.max(120, 8 * (F.length - 1)), S = segs(), sec = spec.mode === 'cycle' ? S[0][0] : Math.min(...S.filter(s => s[1] !== s[2]).map(s => s[0]));
     const A = {}, C = {}; for (let i = 0; i <= M; i++) { const { HX } = rig.solve(smp(i / M)); for (const g of GROUPS) { (A[g] ||= []).push(HX[g][0]); (C[g] ||= []).push(HX[g][1]); } }
     const lam = (.055 * M / sec) ** 2; AXT = {}; for (const g of GROUPS) { if (F.loop) { A[g].pop(); C[g].pop(); } AXT[g] = smoothAxis(A[g], C[g], F.loop, lam); if (F.loop) AXT[g].push(AXT[g][0]); } }
   // ชีวิตของร่าง: หายใจตามจังหวะยก ลำตัวส่ายเล็กน้อย ศีรษะไม่นิ่งสนิท (มิลลิเมตร/ไม่กี่องศา มือเท้าที่ยึดไว้ไม่เลื่อน)
@@ -256,12 +258,12 @@ export async function createStage(el, { base = './', pixelRatio = Math.min(2, de
   function play1(c) { const ph = phase(c); pose(ph.t, LV[ph.name](ph.f), life(smp(ph.t), ph, c)); return ph; }
   function pose(t, lv = 1, o = smp(t)) { info = rig.solve(o); rig.write(); cor?.update(); const br = 1 + .013 * (o.br ?? 0); bones.chest.scale.setScalar(br); for (const n of CK) bones[n].scale.setScalar(1 / br); g.scene.updateMatrixWorld(true); props.update(o, t);
     for (let i = 0; i < N; i++) { const a = (weights[i] || 0) * lv; act[i] += (a - act[i]) * (1 - Math.exp(-sdt * 11)); aT.image.data[i * 4] = window.__shot ? a : act[i]; } aT.needsUpdate = true; return info; }
-  function set(sp, m) { spec = sp; mus = m || {}; F = normFrames(sp); if (sp.mode === 'cycle' && F.length > 1) { F.push(F[0]); F.loop = true; } bake(); weights = new Float32Array(N); const only = sp.side; // กล้ามเนื้อข้างเดียว
-    meta.names.forEach((nm, i) => { const w = mus[pre[i]] ?? mus[pre[i].split('__')[0]] ?? 0; weights[i] = only && nm.endsWith('_' + (only === 'R' ? 'L' : 'R')) && !(sp.both || []).some(b => pre[i].startsWith(b)) ? w * .15 : w; }); props.build(sp.props || []); if ((sp.props || []).some(x => x.t === 'band')) for (let i = 0; i <= 10; i++) { rig.solve(smp(i / 10)); props.measure(); } clock = 0; pose(0); view(sp.view); wake(); }
+  function set(sp, m) { spec = sp; mus = m || {}; F = normFrames(sp); if (sp.mode === 'cycle' && F.length > 1) { F.push(F[0]); F.loop = true; } props.build(sp.props || []); bake(); weights = new Float32Array(N); const only = sp.side; // กล้ามเนื้อข้างเดียว
+    meta.names.forEach((nm, i) => { const w = mus[pre[i]] ?? mus[pre[i].split('__')[0]] ?? 0; weights[i] = only && nm.endsWith('_' + (only === 'R' ? 'L' : 'R')) && !(sp.both || []).some(b => pre[i].startsWith(b)) ? w * .15 : w; }); if ((sp.props || []).some(x => x.t === 'band')) for (let i = 0; i <= 10; i++) { rig.solve(smp(i / 10)); props.measure(); } clock = 0; pose(0); view(sp.view); wake(); }
   function view(vw = {}) { const y = (vw.yaw ?? 35) * D2R, p = (vw.pitch ?? 8) * D2R, c = V(...(vw.at || [0, .85, 0])), asp = cam.aspect || 1, d = (vw.d ?? 4) * (asp < .8 ? Math.min(1.7, .8 / asp) : 1); ctl.target.copy(c); cam.position.set(c.x + Math.sin(y) * Math.cos(p) * d, c.y + Math.sin(p) * d, c.z + Math.cos(y) * Math.cos(p) * d); ctl.update(); }
   function size() { wake(); const w = el.clientWidth || 1, h = el.clientHeight || 1; R.setSize(w, h, false); R.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none'; cam.aspect = w / h; cam.updateProjectionMatrix(); }
   new ResizeObserver(size).observe(el); size(); const cb = new Set();
   function tick(now) { requestAnimationFrame(tick); if (document.hidden || window.__shot) return; const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; ctl.update(); if (spec && !playing) { const k = camKey(); if (k === acc.k) { if (++acc.still > 24) { if (acc.n < AN_) { setPR(pixelRatio); refine(); } return; } } else { wake(); acc.k = k; } } else wake(); if (spec) { sdt += (dt - sdt) * .2; let ph; if (playing) { pace(dt); clock += sdt * speed; ph = play1(clock); } else { ph = phase(clock); pose(ph.t, ph.name !== 'rest' ? LV[ph.name](ph.f) : .5); } cb.forEach(f => f(ph)); if (!hv || !playing || (odd ^= 1)) contact(); } draw(); }
   requestAnimationFrame(tick);
-  return { set, view, pose, phase, life: play1, get dpr() { return prNow; }, rig, scene, cam, ctl, R, sk, meta, names: pre, get spec() { return spec; }, get info() { return info; }, play(v = true) { playing = v; }, get playing() { return playing; }, setSpeed(v) { speed = v; }, get speed() { return speed; }, seek(f) { const tot = phase(0).tot; clock = f * tot * .9999; }, on(f) { cb.add(f); return () => cb.delete(f); }, bones(v) { sk.bones.visible = v; }, resetView() { view(spec?.view); }, shot(t, lv, vw) { pose(t, lv); if (vw) view(vw); contact(); draw(); return R.domElement.toDataURL('image/png'); }, bands: () => props.root.children.filter(o => o.pts), warnings: () => [...info.warn] };
+  return { set, view, pose, phase, at: t => smp(t), life: play1, get dpr() { return prNow; }, rig, scene, cam, ctl, R, sk, meta, names: pre, get spec() { return spec; }, get info() { return info; }, play(v = true) { playing = v; }, get playing() { return playing; }, setSpeed(v) { speed = v; }, get speed() { return speed; }, seek(f) { const tot = phase(0).tot; clock = f * tot * .9999; }, on(f) { cb.add(f); return () => cb.delete(f); }, bones(v) { sk.bones.visible = v; }, resetView() { view(spec?.view); }, shot(t, lv, vw) { pose(t, lv); if (vw) view(vw); contact(); draw(); return R.domElement.toDataURL('image/png'); }, bands: () => props.root.children.filter(o => o.pts), warnings: () => [...info.warn] };
 }
