@@ -424,7 +424,7 @@ export const A = {
   'd-upright-row': () => upright(TOOL.db, v(28, 1, 3.8), .17, .185, 1.1),
   'd-front-raise': () => arcs(stand(0), v(50, 1, 3.8), TOOL.db, FD0, FD1),
   'd-hammer-front-raise': () => arcs(stand(0), v(50, 1, 3.8), TOOL.db, arm([.12, -1, .02], [.1, -1, .15], NEU), arm([.05, -.02, 1], [.02, .06, 1], UP)),
-  'd-incline-front-raise': () => { const b = lie(45); return arcs(b, v(62, .75, 3.6, -.1), TOOL.db, arm([.3, -1, .16], [.22, -1, .3], PRO, { sh: [0, 0] }), arm([.1, .72, .7], [.1, .76, .66], PRO, { sh: [0, 0] })); },
+  'd-incline-front-raise': () => { const b = lie(45); return arcs(b, v(62, .75, 3.6, -.1), TOOL.db, arm([.42, -1, .16], [.36, -1, .3], PRO, { sh: [0, 0] }), arm([.26, .72, .7], [.2, .76, .66], PRO, { sh: [0, 0] })); },
   'd-scaption-raise': () => arcs(stand(0), VS, TOOL.db, LAT0, arm([.8, -.02, .6], [.78, .02, .68], UP)),
   'd-bent-over-reverse-fly': () => { const b = stand(72, { dip: .05 }); return arcs(b, v(35, .85, 3.8, .1, 14), TOOL.db, ...REV(b)); },
   'd-seated-bent-over-rear-raise': () => { const b = sit(66, .42, { w: .06, fz: .3 }); return arcs(b, v(35, .7, 3.4, .1, 16), TOOL.db, ...REV(b)); },
@@ -497,7 +497,7 @@ export const A = {
   'm-gripper-machine': () => { const b = sit(4), S = b.S, u = nrm([.05, -1, .12]), f = nrm([-.02, -.12, 1]), y = S[1] + u[1] * .285 + f[1] * .3 - .012, z = S[2] + u[2] * .285 + f[2] * .3 + .02, g = q => ({ g: [0, y, z + q, 0, 0, 0] }); b.props.push({ t: 'beam', a: [0, 0, .7], b: [0, y - .1, .7], sq: 1 }, { t: 'beam', a: [0, y - .1, z - .12], b: [0, y - .1, .7], sq: 1 }, { t: 'pad', s: [.5, .05, .16], p: [0, y - .05, z - .16] }, { t: 'cyl', p: [0, y, z - .02], w: .52, rad: .013 }, { t: 'beam', a: [-.25, y, z - .02], b: [-.25, y, .7], w: .025, m: 1 }, { t: 'cyl', on: 'x:g', w: .46, rad: .013, c: 'ac' }, { t: 'beam', a: 'x:g', b: [0, y, .85], w: .008, c: 'cable' }, { t: 'stack', p: [0, 0, .85], r: [0, 180, 0], h: 1.1, lift: .08 }); const A = { u, f, th: perp(PRO, f) }; return mk(b, v(48, .75, 2.8, .25), [], [{ a: { ...A, g: .3 }, x: g(.095) }, { a: { g: 1 }, x: g(.02) }]); },
   // หน้าแขน: ดัมเบล
   'd-standing-supinating-curl': () => { const u = [.14, -1, 0], w = [.14, -1, .1], n = hinge(w, 55, 'neu', .1).th; return mk(stand(0), VC, TOOL.db, two(hinge(u, 8, 'neu', .1), hinge(w, 55, nrm([.8, n[1] * .6, n[2] * .6]), .08), hinge(w, 95, 'sup', .05), hinge([.14, -1, .16], 132, 'sup', .05))); },
-  'd-seated-curl': () => curl(sit(0), TOOL.db, { u: [.2, -1, 0], u2: [.18, -1, .14], vw: v(38, .85, 3.4) }),
+  'd-seated-curl': () => curl(sit(0), TOOL.db, { u: [.34, -1, 0], u2: [.26, -1, .14], vw: v(38, .85, 3.4) }),
   'd-incline-curl': () => curl(thin(lie(52)), TOOL.db, { u: [.3, -1, .02], u2: [.3, -1, .08], lat2: .28, d1: 126, vw: v(58, .75, 3.5, -.1) }),
   'd-concentration-curl': () => concentration(TOOL.dbR),
   'd-incline-bench-preacher-curl': () => benchPreacher('sup'),

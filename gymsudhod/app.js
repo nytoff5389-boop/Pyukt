@@ -106,5 +106,6 @@ $('#focusBtn').onclick = () => window.paFull?.toggle(); addEventListener('keydow
 route(true);
 try {
   const { createStage } = await import('./engine.js' + Q); st = await createStage($('#cv'), { onProgress: p => { $('#load .bar i').style.width = p * 100 + '%'; } }); window.gym = st;
+  st.setPad(() => { const c = $('#cv').getBoundingClientRect(), b = $('#viewbar').getBoundingClientRect(), full = document.body.classList.contains('fullv'); return [innerWidth > 1100 && !full ? 62 : 26, b.height ? c.bottom - b.top + 4 : 10]; });
   st.on(ph => { live(ph); }); setSp(+$('#speed').value); if (cur) { const e = BY[cur], x = (await det(e.slug)).ex[cur], s = AN[cur](); s.tempo ||= x.tempo; st.set(s, x.mus); } st.play(!isP(tab) && playing); $('#load').classList.add('off');
 } catch (e) { console.error(e); $('#load p').innerHTML = 'โหลดโมเดล 3 มิติไม่สำเร็จ เช็กอินเทอร์เน็ตแล้ว<button onclick="location.reload()" style="color:var(--ac);font-weight:600">ลองใหม่</button>'; }

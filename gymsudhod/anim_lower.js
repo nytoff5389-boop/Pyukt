@@ -176,7 +176,7 @@ const stepUp = ({ H = .4, load, props, cross = 0, side = 0, smz, pr = 22, view, 
     const fy = Math.max(0, y - .80), lx = side ? L(cross ? .34 : .3, .02, sm(clamp(t * 1.2 - .2, 0, 1))) : .1, kz = side ? L(-.0, .05, t) : L(-.2, z1 - .02, sm(clamp((t - .4) / .6, 0, 1)));
     const rise = t < .65 ? L(0, H + .08, sm(clamp((t - .12) / .5, 0, 1))) : L(H + .08, H + .003, sm((t - .65) / .35)); // ยกเท้าพ้นขอบกล่องก่อนเลื่อนเข้า
     k.lL = side ? ball(lx, kz + .1, -28 * Math.sin(PI * clamp(t * 1.1, 0, 1)) * (t < .95 ? 1 : 0), Math.min(fy + .02 * Math.sin(PI * t), H + .03)) : ball(.1, L(-.17, z1 + .08, sm(clamp((t - .5) / .5, 0, 1))), -22 * Math.sin(PI * clamp(t, 0, 1)), rise);
-if (cross) { const v = sm(clamp((t - .5) / .5, 0, 1)); k.p = [L(-.09, .22, sm(t)), y, L(-.08, .06, sm(t))]; k.lR = ft(-.14, .12, 0, H); k.lL = ball(L(-.09, .34, v), L(-.02, .12, v) - .25 * Math.sin(PI * v), -20 * Math.sin(PI * t), rise); }
+if (cross) { const v = sm(clamp((t - .4) / .6, 0, 1)); k.p = [L(-.09, .22, sm(t)), y, L(-.08, .06, sm(t))]; k.lR = ft(-.14, .12, 0, H); k.lL = ball(L(-.09, .34, v), L(-.02, .12, v) - .25 * Math.sin(PI * Math.min(1, v * 1.15 + .0) ** .8), -20 * Math.sin(PI * t), rise); }
     if (smz !== undefined) k = pin(k, 'chest', T0, [null, null, smz]); return k;
   }
 });

@@ -1,7 +1,7 @@
-import json,sys,numpy as np,scipy.sparse as sp,time
+import json,os,sys,numpy as np,scipy.sparse as sp,time
 from scipy.sparse.linalg import splu
 from scipy.sparse.csgraph import dijkstra
-W='/tmp/claude-0/s/427854686229/scratchpad/work/sh/'
+W=os.environ['BAKE_DIR'].rstrip('/')+'/'
 d=json.load(open(W+'d.json'));P=np.array(d['pos']).reshape(-1,3);F=np.array(d['tri']).reshape(-1,3);ji=np.array(d['ji']).reshape(-1,4);wt=np.array(d['wt']).reshape(-1,4);wt=wt/wt.sum(1,keepdims=True)
 names=d['names'];MT=np.array(d['mats']).reshape(len(d['mats']),8,len(names),4,4).transpose(0,1,2,4,3);J=d['J'];n=len(P)
 dirs=np.array(json.load(open(W+'dirs.json')))
