@@ -3,7 +3,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-const VQ = window.GYM_V ? '?v=' + window.GYM_V : '', { createMats } = await import('./mats.js' + VQ), { createReactor } = await import('./reactor.js' + VQ);
+const VQ = window.GYM_V ? '?v=' + window.GYM_V : '', { createMats } = await import('./mats.js' + VQ), { createReactor } = await import('./reactor.js' + VQ), { createShoulder } = await import('./shoulder.js' + VQ);
 import { createProps } from './props.js?v=1798176983';
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D2R = Math.PI / 180, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
@@ -130,8 +130,9 @@ export function createRig(meta, bones) {
     const kf = Math.acos(T.MathUtils.clamp(t.dot(k), -1, 1)) / D2R; if (kf > 152) warn.push(`leg${s}: เข่างอ ${kf.toFixed(0)}°`);
   }
   const cBall = j => { const c = V(); for (let k = 1; k <= 5; k++) c.addScaledVector(j.mt[k], .2); c.y = 0; return c; };
-  const QI = new T.Quaternion(), HF = Object.keys(bones).filter(n => /^(half|swing)/.test(n)).map(n => { const s = n.slice(-1), k = n.replace(/^(half|swing)/, ''), j = J[s], [a, b] = { hum: [j.S, j.E], fore: [j.E, j.W], femur: [j.H, j.K], shank: [j.K, j.A] }[k.slice(0, -1)]; return [bones[n], bones[k], b.clone().sub(a).normalize(), n[0] === 'h']; }); // ข้อช่วย: ครึ่งมุม และทิศล้วนไม่รวมการบิด
-  const write = () => { for (const [n, p] of meta.seg) { const b = B[n]; if (p) b.quaternion.copy(Q[p]).invert().multiply(Q[n]); else { b.position.copy(W[n]); b.quaternion.copy(Q[n]); } } for (const [h, b, d, half] of HF) { h.quaternion.setFromUnitVectors(d, d.clone().applyQuaternion(b.quaternion)); if (half) h.quaternion.slerp(QI, .5); } };
+  // ข้อช่วย: swing = ทิศแขนขาล้วนไม่รวมการบิด (อ้างอิงผ่านทิศ m ที่อยู่กลางช่วงการเคลื่อนไหว จุดเอกฐานจึงไปอยู่ทิศที่แขนไปไม่ถึง), half = ครึ่งมุม, twist = บิดเป็นขั้น
+  const HF = Object.keys(bones).filter(n => /^(half|swing|twist)/.test(n)).map(n => { const s = n.slice(-1), k = n.replace(/^(half|swing|twist\d)/, ''), j = J[s], [a, b] = { hum: [j.S, j.E], fore: [j.E, j.W], femur: [j.H, j.K], shank: [j.K, j.A] }[k.slice(0, -1)], d = b.clone().sub(a).normalize(), m = k.startsWith('hum') ? V(s === 'R' ? -.55 : .55, -.05, .85).normalize() : null; return { h: bones[n], b: bones[k], d, m, sg: s === 'R' ? -1 : 1, r: m && new T.Quaternion().setFromUnitVectors(d, m), t: n[0] === 'h' ? 0 : n[0] === 's' ? 1 : 2, w: +(n.match(/^twist(\d)/)?.[1] || 0) / 3 }; }), qs = new T.Quaternion(), qt = new T.Quaternion(), vd = V(), pw = (q, w) => { const l = Math.hypot(q.x, q.y, q.z), a = Math.atan2(l, q.w) * w, k = l > 1e-9 ? Math.sin(a) / l : 0; return q.set(q.x * k, q.y * k, q.z * k, Math.cos(a)); };
+  const write = () => { for (const [n, p] of meta.seg) { const b = B[n]; if (p) b.quaternion.copy(Q[p]).invert().multiply(Q[n]); else { b.position.copy(W[n]); b.quaternion.copy(Q[n]); } } for (const x of HF) { vd.copy(x.d).applyQuaternion(x.b.quaternion); if (x.m) qs.setFromUnitVectors(x.m, vd).multiply(x.r); else qs.setFromUnitVectors(x.d, vd); if (x.t === 0) pw(qs, .5); else if (x.t === 2) { qt.copy(qs).invert().multiply(x.b.quaternion); let a = 2 * Math.atan2(qt.x * x.d.x + qt.y * x.d.y + qt.z * x.d.z, qt.w) * x.sg / D2R; a = ((a + 220) % 360 + 360) % 360 - 220; /* ตัดรอบที่ +140° ซึ่งไม่มีท่าไหนผ่าน แขนจึงไม่พลิกกลางท่า */ qs.multiply(qa(x.d, a * x.sg * x.w)); } x.h.quaternion.copy(qs); } };
   const at = (n, p) => p.clone().sub(P[n]).applyQuaternion(Q[n]).add(W[n]);
   const anchor = n => { const s = n.slice(-1); // จุดยึดอุปกรณ์
     if (/^hand[RL]$/.test(n)) { const H = HAND[s], q = Q['hand' + s]; return { p: at('hand' + s, H.grip), x: H.th.clone().applyQuaternion(q), y: H.n.clone().applyQuaternion(q), z: H.fd.clone().applyQuaternion(q) }; }
@@ -222,6 +223,7 @@ export async function createStage(el, { base = './', pixelRatio = Math.min(2, de
       soft.uniforms.t.value = mRT.texture; soft.uniforms.d.value.set(px / w, 0); full(soft, mA); soft.uniforms.t.value = mA.texture; soft.uniforms.d.value.set(0, px / h); full(soft, mB); } R.setRenderTarget(rt); R.setClearColor(cc, ca); R.shadowMap.autoUpdate = au; hid.forEach(o => { o.visible = true; }); sk.skin.visible = sk.head.visible = sk.reactor.visible = true; sk.muscles.visible = false; };
   const draw = () => { under(); R.render(scene, cam); };
   const rig = createRig(meta, bones), props = createProps(T, scene, rig), pre = meta.names.map(n => n.replace(/_[LR]$/, ''));
+  const cor = sk.skin && await createShoulder(T, base + 'shoulder.bin' + v, { skin: sk.skin, muscles: sk.muscles, rig });
   // หยุดนิ่ง: เฉลี่ย 64 ภาพที่ขยับกล้องเศษพิกเซลและขยับไฟในแผ่น softbox ให้เงานุ่มและขอบเนียน ขยับเมื่อไรเลิกทันที
   const AN_ = 64, acc = { n: 0, still: 0, a: null, b: null, k: '' }, hal = (i, b) => { let f = 1, r = 0; while (i) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, KX = V().crossVectors(Y, KP).normalize(), KYv = V().crossVectors(KP, KX).normalize();
   const mixM = new T.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, blending: T.CustomBlending, blendSrc: T.ConstantAlphaFactor, blendDst: T.OneMinusConstantAlphaFactor, uniforms: { t: { value: null } }, vertexShader: VS, fragmentShader: 'uniform sampler2D t; varying vec2 u; void main(){ gl_FragColor = min(texture2D(t, u), vec4(24.)); }' });
@@ -252,7 +254,7 @@ export async function createStage(el, { base = './', pixelRatio = Math.min(2, de
     if (Math.abs(o.pr) < 60 && ['lR', 'lL'].some(g => o[g].h || o[g].b)) e.p = [o.p[0] + .0022 * wob(c, 6), o.p[1], o.p[2] + .0018 * wob(c, 7)];
     for (const g of ['aR', 'aL']) { const h = o[g].sh || [0, 0]; e[g] = { ...o[g], sh: [h[0] + 1.3 * b, h[1]] }; } e.br = b; return e; }
   function play1(c) { const ph = phase(c); pose(ph.t, LV[ph.name](ph.f), life(smp(ph.t), ph, c)); return ph; }
-  function pose(t, lv = 1, o = smp(t)) { info = rig.solve(o); rig.write(); const br = 1 + .013 * (o.br ?? 0); bones.chest.scale.setScalar(br); for (const n of CK) bones[n].scale.setScalar(1 / br); g.scene.updateMatrixWorld(true); props.update(o, t);
+  function pose(t, lv = 1, o = smp(t)) { info = rig.solve(o); rig.write(); cor?.update(); const br = 1 + .013 * (o.br ?? 0); bones.chest.scale.setScalar(br); for (const n of CK) bones[n].scale.setScalar(1 / br); g.scene.updateMatrixWorld(true); props.update(o, t);
     for (let i = 0; i < N; i++) { const a = (weights[i] || 0) * lv; act[i] += (a - act[i]) * (1 - Math.exp(-sdt * 11)); aT.image.data[i * 4] = window.__shot ? a : act[i]; } aT.needsUpdate = true; return info; }
   function set(sp, m) { spec = sp; mus = m || {}; F = normFrames(sp); if (sp.mode === 'cycle' && F.length > 1) { F.push(F[0]); F.loop = true; } bake(); weights = new Float32Array(N); const only = sp.side; // กล้ามเนื้อข้างเดียว
     meta.names.forEach((nm, i) => { const w = mus[pre[i]] ?? mus[pre[i].split('__')[0]] ?? 0; weights[i] = only && nm.endsWith('_' + (only === 'R' ? 'L' : 'R')) && !(sp.both || []).some(b => pre[i].startsWith(b)) ? w * .15 : w; }); props.build(sp.props || []); if ((sp.props || []).some(x => x.t === 'band')) for (let i = 0; i <= 10; i++) { rig.solve(smp(i / 10)); props.measure(); } clock = 0; pose(0); view(sp.view); wake(); }
