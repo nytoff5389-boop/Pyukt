@@ -206,7 +206,7 @@ export async function createStage(el, { base = './', pixelRatio = Math.min(2, de
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
           if (HAS > .01) { // MU: xy = ทิศผิวกล้ามเนื้อ, b = ระดับออกแรง, a = น้ำหนัก
             vec2 mx = MU.xy / max(MU.a, .02); vec3 mn = normalize(vec3(mx, sqrt(max(.02, 1. - dot(mx, mx))))); float fc = smoothstep(.05, .45, normal.z), cr = 1. - clamp(dot(mn, normal), 0., 1.), k = HAS * fc; // ลอนกล้ามเนื้อ + ร่องระหว่างมัด
-            diffuseColor.rgb *= mix(vec3(1.), vec3(.62, .46, .40), clamp(cr * 2.0, 0., 1.) * k * mix(1., .4, SH));
+            diffuseColor.rgb *= mix(vec3(1.), vec3(.76, .60, .54), smoothstep(.04, .85, cr) * k * mix(1., .4, SH));
             diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.66, .030, .022) * (1. - .45 * min(cr * 1.6, 1.)), ON * fc * mix(.86, .72, SH));
             normal = normalize(mix(normal, mn, k * mix(.70, .30, SH))); }
           diffuseColor.rgb *= mix(vec3(.30, .22, .20), vec3(1.), smoothstep(${(RCR * .98).toFixed(4)}, ${(RCR * 1.16).toFixed(4)}, RD));`)
