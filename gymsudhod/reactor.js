@@ -1,0 +1,29 @@
+// เตาปฏิกรณ์กลางอก: ตัวเรือนกลม ช่องไฟรอบวง สามเหลี่ยมคว่ำตรงกลาง (ปั้นด้วยโค้ดทั้งหมด หน่วย = รัศมีตัวเรือน แกน z ชี้ออกจากอก)
+export function createReactor(T, R) {
+  const g = new T.Group(), std = (c, r, m, e = 0, k = 1) => { const x = new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m, emissive: e, emissiveIntensity: k }); x.envMapIntensity = 1.1; return x; };
+  const steel = std(0x8d97a1, .30, 1), dark = std(0x1a222b, .42, .85), trim = std(0x4b5a68, .32, .95), glow = std(0x0a2a33, .35, 0, 0x35cfee, 1.55), soft = std(0x0a2a33, .4, 0, 0x1790b8, 1.0), core = std(0x20414a, .3, 0, 0xa8f4ff, 2.1);
+  // ไล่ระดับแสง: ช่องรอบวงสว่างที่กลางช่อง แกนกลางเป็นเหลี่ยมเจียระไน
+  const grad = (m, body) => { m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG = position.xy;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float r = length(vG), a = atan(vG.y, vG.x) + 1.5708, s = abs(mod(a + 1.0472, 2.0944) - 1.0472); ' + body + ' }'); }; m.customProgramCacheKey = () => body; };
+  grad(glow, 'float w = 1. - s / 1.0472, k = r > .5 ? smoothstep(.58, .80, r) : 0.; totalEmissiveRadiance *= .50 + .62 * k * smoothstep(1., .15, abs(w)) + .22 * smoothstep(.02, .0, abs(fract((a + .06) * 9.) - .5) - .32);');
+  grad(core, 'float f = mod(a + 1.0472, 2.0944) - 1.0472; float t = f > 0. ? .62 : 1.; t *= r < .16 + .10 * s ? 1.25 : .86; totalEmissiveRadiance = mix(vec3(.10, .62, .80), totalEmissiveRadiance, clamp(t * (1.15 - r * .9), 0., 1.));');
+  const add = (geo, m, z = 0) => { const o = new T.Mesh(geo, m); o.position.z = z; o.castShadow = m === steel; o.receiveShadow = true; g.add(o); return o; };
+  const ext = (s, d, b, m, z) => add(new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 2, curveSegments: 40 }), m, z);
+  const P = (r, a) => [r * Math.cos(a), r * Math.sin(a)], poly = (pts, holes = []) => { const s = new T.Shape(pts.map(p => new T.Vector2(...p))); holes.forEach(h => s.holes.push(new T.Path(h.map(p => new T.Vector2(...p))))); return s; };
+  const tri = (r, cut = 0) => { const o = []; for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 3, p = P(r, a); if (!cut) { o.push(p); continue; } for (const s of [-1, 1]) { const q = P(r, a + s * 2 * Math.PI / 3); o.push([p[0] + (q[0] - p[0]) * cut, p[1] + (q[1] - p[1]) * cut]); } } return o; }; // ยอดชี้ลง, cut = ตัดมุม
+  const sector = (r0, r1, a0, a1, n = 18) => { const o = []; for (let i = 0; i <= n; i++) o.push(P(r1, a0 + (a1 - a0) * i / n)); for (let i = n; i >= 0; i--) o.push(P(r0, a0 + (a1 - a0) * i / n)); return o; };
+  // ตัวเรือน: วงแหวนกลึงขอบมน ฝังลึกลงในอก
+  const L = [[.86, -.10], [.865, .03], [.885, .062], [.93, .085], [.965, .075], [.99, .045], [1, 0], [1, -.06], [.985, -.10], [.96, -.5]].map(p => new T.Vector2(...p)), ring = new T.LatheGeometry(L, 96); ring.rotateX(Math.PI / 2); add(ring, steel).material.side = T.DoubleSide;
+  add(new T.CircleGeometry(.9, 64), dark, -.10);
+  // ช่องไฟรอบวง: ด้านละ 3 ช่อง นอกแนวสามเหลี่ยม
+  for (let i = 0; i < 3; i++) { const c = Math.PI / 2 + i * 2 * Math.PI / 3; for (const [d, w] of [[-.60, .19], [0, .30], [.60, .19]]) { const h = Math.abs(d) < .1 ? .56 : .66; ext(poly(sector(h, .81, c + d - w, c + d + w)), .02, .008, soft, -.095); ext(poly(sector(h + .035, .775, c + d - w + .035, c + d + w - .035)), .02, .006, glow, -.078); }
+    for (const d of [-.36, .36]) { const o = ext(poly([[-.028, .50], [.028, .50], [.036, .87], [-.036, .87]]), .07, .012, trim, -.09); o.rotation.z = c + d - Math.PI / 2; } }
+  { const r = new T.TorusGeometry(.838, .012, 10, 96); add(r, glow, -.055); }
+  // โครงสามเหลี่ยมคว่ำ: คานหนา 3 ด้าน ร่องไฟ แผ่นเข้ม แล้วแกนสว่าง
+  ext(poly(tri(.97, .055), [tri(.76, .05).reverse()]), .09, .016, dark, -.085); ext(poly(tri(.905, .05), [tri(.845, .05).reverse()]), .022, .006, trim, .012);
+  ext(poly(tri(.76, .05), [tri(.70, .05).reverse()]), .03, 0, glow, -.07); ext(poly(tri(.70, .05), [tri(.60, .05).reverse()]), .06, .012, trim, -.075); ext(poly(tri(.60, .05), [tri(.50, .04).reverse()]), .03, .004, glow, -.06); add(new T.ShapeGeometry(poly(tri(.52, .04))), soft, -.055);
+  for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 3, k = ext(poly([P(.46, a), P(.27, a + .52), P(.085, a + Math.PI / 3), [0, 0], P(.085, a - Math.PI / 3), P(.27, a - .52)]), .035, .012, core, -.05); k.scale.setScalar(.97);
+    const b = ext(poly([[-.035, .235], [.035, .235], [.06, .335], [-.06, .335]]), .05, .01, trim, -.06); b.rotation.z = a + Math.PI / 3 - Math.PI / 2; const d = ext(poly([[0, -.035], [.026, 0], [0, .035], [-.026, 0]]), .02, 0, core, -.002); d.position.set(...P(.325, a + Math.PI / 3), -.002); }
+  // กระจกครอบบาง ๆ กับแสงฟุ้ง
+  const gl = new T.MeshStandardMaterial({ color: 0x9fe8ff, roughness: .06, metalness: 0, transparent: true, opacity: .07, depthWrite: false }), dm = new T.SphereGeometry(2.2, 40, 10, 0, Math.PI * 2, 0, Math.asin(.875 / 2.2)); dm.rotateX(Math.PI / 2); add(dm, gl, -2.2 * Math.cos(Math.asin(.875 / 2.2)) + .02);
+  const hm = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'varying vec2 u; void main(){ u = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; void main(){ float r = length(u), a = exp(-r * r * 2.6) * smoothstep(1.7, .9, r); gl_FragColor = vec4(vec3(.10, .55, .70) * a * .34, 0.); }' }); hm.premultipliedAlpha = true; add(new T.PlaneGeometry(3.4, 3.4), hm, .14).receiveShadow = false;
+  g.scale.setScalar(R); return g; }
