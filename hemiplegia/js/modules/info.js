@@ -146,7 +146,7 @@ const PICS = {
       return `<ellipse class="dash" data-id="ring"/>` + art.map((a, i) => `<g data-id="o${i}">${a}</g>`).join('') + [0, 1].map((i) => `<path data-id="a${i}" d="M-11-11L4 0L-11 11"/>`).join('');
     },
     place(v, ctx, q) {
-      const p = v.portrait, L = { x: v.w * (p ? 0.5 : 0.7), y: v.h * (p ? 0.32 : 0.47), rx: p ? v.w * 0.39 : Math.min(v.w * 0.235, v.h * 0.44), ry: v.h * (p ? 0.19 : 0.335), s: p ? Math.min(v.w / 560, v.h / 1150) : v.h / 640 };
+      const p = v.portrait, L = { x: v.w * (p ? 0.5 : 0.76), y: v.h * (p ? 0.32 : 0.47), rx: p ? v.w * 0.39 : Math.min(v.w * 0.19, v.h * 0.36), ry: v.h * (p ? 0.19 : 0.335), s: p ? Math.min(v.w / 560, v.h / 1150) : v.h / 640 };
       for (const [k, n] of [['cx', L.x], ['cy', L.y], ['rx', L.rx], ['ry', L.ry]]) q.ring.setAttribute(k, n); return L;
     },
     draw(q, r, d, L) {
@@ -161,7 +161,7 @@ const PICS = {
 
 export function create(ctx) {
   const layer = ctx.layer('info'); layer.setAttribute('aria-hidden', 'true');
-  const pics = Object.entries(PICS).filter(([id]) => ctx.beats.some((b) => b.id === id)).map(([id, p]) => {
+  const pics = Object.entries(PICS).filter(([id]) => id !== 'treatment-medication' && ctx.beats.some((b) => b.id === id)).map(([id, p]) => {
     const el = document.createElementNS(NS, 'svg'); el.setAttribute('class', 'pic'); el.innerHTML = p.svg(); layer.append(el);
     const q = {}; el.querySelectorAll('[data-id]').forEach((n) => { q[n.dataset.id] = n; });
     return { i: at(id), p, el, q, on: null, L: null };

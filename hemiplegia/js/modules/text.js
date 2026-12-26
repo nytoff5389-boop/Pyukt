@@ -21,7 +21,7 @@ const CLINGS_PREV = set('ได้ ลง แล้ว ขึ้น มาก �
 const STARTS_WELL = set('และ หรือ ที่ แต่ เพราะ เมื่อ ก็ ด้วย จาก นับ');
 
 // Never split inside these, even where the dictionary sees two words. การ / ความ always hold on to what follows.
-const WHOLE = /ทางเดินประสาท|เปลือกสมอง|โพรงสมอง|(?:การ|ความ)?(?:เคลื่อนไหว|มองเห็น|อ่อนแรง|อ่อนล้า|แข็งเกร็ง|ทรงตัว|เสียหาย|กินอาหาร)|โรคอัมพาต|ครึ่งซีก|ซีกเดียว|ตรงข้าม|ข้าง(?=อ่อนแรง|ปกติ)|(?:สมอง|ร่างกาย|แขน)(?:ซ้าย|ขวา)(?:เสีย)?|กล้ามเนื้อ|ไขสันหลัง|ปลอกประสาท|ใยประสาท|หลอดเลือด|เส้นเลือด|เลือดออก|ความดัน(?:สูง|โลหิต)?|ลิ่มเลือด|ขาดเลือด|กายภาพบำบัด|กิจวัตรประจำวัน|ไม่ได้|(?:การ|ความ)[ก-ฮเ-ไ][ก-ฮ]?/g;
+const WHOLE = /ก้านสมอง|เนื้อสมอง|เข้าเกณฑ์|ส่งต่อ|ผู้เชี่ยวชาญ|ความดันโลหิต|ช่วยเหลือ|คำสั่ง|ซีก(?:ซ้าย|ขวา)|เสียงดัง|เนื้องอก|อักเสบ|ออกซิเจน|เปลี่ยนง่าย|สม่ำเสมอ|ผลกระทบ|ชั่วโมงแรก|ต่าง ๆ|เล็ก ๆ|กลับมา|กำลังใจ|สภาพแวดล้อม|เนื้อร้าย|ทางเดินประสาท|เปลือกสมอง|โพรงสมอง|(?:การ|ความ)?(?:เคลื่อนไหว|มองเห็น|อ่อนแรง|อ่อนล้า|แข็งเกร็ง|ทรงตัว|เสียหาย|กินอาหาร)|โรคอัมพาต|ครึ่งซีก|ซีกเดียว|ตรงข้าม|ข้าง(?=อ่อนแรง|ปกติ)|(?:สมอง|ร่างกาย|แขน)(?:ซ้าย|ขวา)(?:เสีย)?|กล้ามเนื้อ|ไขสันหลัง|ปลอกประสาท|ใยประสาท|หลอดเลือด|เส้นเลือด|เลือดออก|ความดัน(?:สูง|โลหิต)?|ลิ่มเลือด|ขาดเลือด|กายภาพบำบัด|กิจวัตรประจำวัน|ไม่ได้|(?:การ|ความ)[ก-ฮเ-ไ][ก-ฮ]?/g;
 function join(parts) {
   const text = parts.join(''), glue = new Set();
   for (const m of text.matchAll(WHOLE)) for (let i = m.index + 1; i < m.index + m[0].length; i++) glue.add(i);
@@ -96,15 +96,15 @@ function compose(b, first) {
     if (b.number.label) add('lede', b.number.label, 0.1, 'num');
   }
   add(kind === 'number' ? 'sub' : 'title', b.headline, kind === 'number' ? 0.7 : 0, 'h');
-  lines.forEach((l, i) => {
+  if (kind !== 'list') lines.forEach((l, i) => {
     add(lines.length > 1 ? 'item' : 'lede', l, i ? 0.42 : 0.6, i);
   });
-  return { kind, blocks, count: lines.length };
+  return { kind, blocks, count: lines.length, cards: kind === 'list' ? lines.map((l) => l.split('|')) : null };
 }
 // Font size in px per role. h scales headlines, s scales reading text.
 function sizes(kind, v, h, s) {
   const p = v.portrait, u = v.u;
-  const big = { hero: p ? 0.150 : 0.088, statement: p ? 0.118 : 0.062, list: p ? 0.112 : 0.058, pairs: p ? 0.112 : 0.056 }[kind] ?? 0.05;
+  const big = { hero: p ? 0.150 : 0.088, statement: p ? 0.118 : 0.062, list: p ? 0.098 : 0.052, pairs: p ? 0.112 : 0.056 }[kind] ?? 0.05;
   const body = Math.max(v.min, (p ? 11.5 + v.w * 0.0175 : u * 0.0205) * s);
   const head = (k) => Math.max(v.minHead, u * k * h);
   return {
@@ -145,6 +145,17 @@ export async function create(ctx) {
   ].map(([f, t]) => document.fonts.load(f, t))).catch(() => {})]);
 
   /* semantic DOM once; only the line spans inside are rebuilt on resize */
+  // Tile copy wraps by itself; words that belong together stay on one line.
+  const fillTile = (p, text) => {
+    let run = [];
+    const flush = () => { if (run.length) fill(el('span', 'nw', p), run); run = []; };
+    tokenize(text).forEach((t) => {
+      const prev = run.at(-1), tight = prev && !t.space && (CLINGS_NEXT.has(prev.w) || CLINGS_PREV.has(t.w)) && run.map((x) => x.w).join('').length < 16;
+      if (!tight) { flush(); if (t.space) p.append(' '); }
+      run.push({ ...t, space: tight && t.space });
+    });
+    flush();
+  };
   const beats = ctx.beats.map((b, i) => {
     const c = compose(b, i === 0), sec = el('section', `tx tx-${c.kind}`, layer), part = {};
     sec.id = `text-${b.id}`; sec.setAttribute('aria-labelledby', `h-${b.id}`);
@@ -167,7 +178,12 @@ export async function create(ctx) {
       else { from = to - 1; while (from > 0 && !host.tok[from].space) from--; }
       if (c.kind === 'hero' && !b.mark) from = to - 1;
     }
-    return { b, i, ...c, sec, mark: { host, from, to, type: b.markStyle ?? markFor(c.kind, i) }, in: 0, op: 0, lines: [], shown: null, box: null };
+    let grid = null;
+    if (c.cards) {
+      grid = el('ul', 'tx-grid', sec); grid.dataset.scene = b.sceneId;
+      for (const [name, text] of c.cards) { const t = el('li', 'tx-tile', grid); fill(el('strong', '', t), tokenize(name)); if (text) fillTile(el('p', '', t), text); }
+    }
+    return { b, i, ...c, sec, grid, mark: { host, from, to, type: b.markStyle ?? markFor(c.kind, i) }, in: 0, op: 0, lines: [], shown: null, box: null };
   });
 
   function fill(row, toks) {      // text plus tagged English runs
@@ -204,12 +220,12 @@ export async function create(ctx) {
     const u = p ? Math.min(w, 560 + (w - 560) * 0.62, h * 0.72) : Math.min(w, h * 1.85);
     const edge = sh.chrome?.bottom ?? 24;
     return { w, h, portrait: p, low, u, min: p && w < 700 ? 14.5 : w < 700 || low ? 15 : p ? 17 : Math.max(16, h * 0.0225), minHead: low ? 26 : p ? 30 : 34,
-      x: pad, W: p ? Math.min(w - pad * 2, w * 0.88) : w * (low ? 0.46 : 0.455) - pad,
-      top: p ? Math.min(ctx.view.h * 0.58, h - 300) : h * (low ? 0.05 : 0.075), bottom: p ? h - Math.max(36, h * 0.04, edge) : Math.min(h * 0.92, h - edge - 30) };
+      x: pad, W: p ? Math.min(w - pad * 2, w - pad * 2) : w * (low ? 0.5 : 0.505) - pad,
+      top: p ? Math.min(ctx.view.h * 0.58, h - 300) : h * (low ? 0.05 : 0.055), bottom: p ? h - Math.max(36, h * 0.04, edge) : Math.min(h * 0.92, h - edge - 30) };
   }
 
   function solve(B, v) {
-    const W = v.W + (B.kind === 'hero' && !v.portrait ? v.w * 0.015 : 0), H = v.bottom - v.top - (B.kind === 'list' ? 30 : 0);
+    const W = v.W + (B.kind === 'hero' && !v.portrait ? v.w * -0.035 : 0), H = v.bottom - v.top ;
     let r = null;
     for (let step = 0; step < 60; step++) {
       // headlines give way first, then reading text down to its floor, then headlines again
@@ -224,7 +240,7 @@ export async function create(ctx) {
         if (!ls) { ok = false; ls = [[0, k.tok.length]]; }
         if (k.role === 'title' && ls.worst > 2 && h > 0.7) ok = false;          // smaller is better than a bad break
         if ((k.role === 'sub' || k.role === 'title' && B.kind === 'list') && ls.length > 1) { const one = W / k.tok.reduce((a, t, j) => a + t.em + (j && t.space ? k.space : 0), 0.01); if (one > fs * 0.62) { fs = one; ls = [[0, k.tok.length]]; } }
-        const gap = !i ? 0 : i === 1 && B.kind === 'list' ? fs * 1.75 : B.blocks[i - 1].role === 'num' ? rows[i - 1].fs * 0.17 : k.gap * (/item|lede|pair/.test(k.role) ? z.item : fs);   // the ring needs room under the number
+        const gap = !i ? 0 : B.blocks[i - 1].role === 'num' ? rows[i - 1].fs * 0.17 : k.gap * (/item|lede|pair/.test(k.role) ? z.item : fs);   // the ring needs room under the number
         rows.push({ k, fs, ls, gap }); y += Math.round(gap) + ls.length * Math.round(fs * LEADING[k.role]);
       });
       r = { rows, height: y, W };
@@ -239,7 +255,7 @@ export async function create(ctx) {
     for (const B of beats) {
       B.off = !!sh.closingOwns?.includes(B.b.id); B.sec.hidden = B.off; B.box = B.path = null; B.lines = []; if (B.off) continue;
       const r = solve(B, v), free = Math.max(0, H - r.height);
-      const y = v.portrait ? v.top + free * (v.w > 700 ? 0.25 : 0.1) : v.top + (B.kind === 'hero' ? free + 18 : Math.max(0, free - 30) * 0.5);
+      const y = v.portrait ? v.top + (B.grid ? 0 : free * (v.w > 700 ? 0.25 : 0.1)) : v.top + (B.kind === 'hero' ? free + 18 : 0);
       B.sec.style.transform = `translate(${Math.round(v.x)}px,${Math.round(y)}px)`; B.sec.style.width = `${Math.ceil(r.W + 4)}px`;
       for (const { k, fs, ls, gap } of r.rows) {
         k.el.replaceChildren(); k.el.style.cssText = `font-size:${fs.toFixed(2)}px;margin-top:${Math.round(gap)}px;line-height:${Math.round(fs * LEADING[k.role])}px;--up:${Math.round(fs * 0.4)}px;--down:${Math.round(fs * 0.3)}px`;
@@ -258,14 +274,15 @@ export async function create(ctx) {
       }
       sh.textBoxes[B.b.id] = B.box = { id: B.b.id, x: v.x, y, w: r.W, h: r.height };
     }
-    // the reading card: a solid cream sheet, so the copy never melts into the scene behind it
+    // the reading tiles: one box per point, its name on a coloured band and the explanation underneath
     for (const B of beats) {
-      if (B.off || B.kind !== 'list') continue;
-      const first = B.blocks[1].el, px = v.w < 700 ? 13 : 24, py = v.w < 700 ? 9 : 15;
-      B.card ??= el('i', 'tx-card'); B.sec.prepend(B.card);
-      const w = Math.max(...B.lines.filter((l) => !B.blocks[0].el.contains(l.inn)).map((l) => l.inn.offsetWidth)), top = first.offsetTop;
-      B.card.style.cssText = `left:${-px}px;top:${top - py}px;width:${Math.ceil(w + px * 2)}px;height:${Math.ceil(B.box.h - top + py * 2)}px`;
-      B.box.h += py; B.pad = px;
+      if (B.off || !B.grid) continue;
+      const top = B.box.h + Math.round(v.w < 700 ? 6 : v.portrait ? 12 : 16), room = v.bottom + (v.portrait ? 0 : v.low ? 40 : 14) - v.top - top;
+      const max = v.portrait ? (v.w < 700 ? 16 : 24) : Math.min(v.w / 52, v.h / 28), min = v.low ? 9 : v.w < 700 ? 11.5 : 14;
+      B.grid.style.cssText = `top:${top}px;width:${Math.round(B.box.w)}px`;
+      let fs = max; do { B.grid.style.fontSize = `${fs.toFixed(2)}px`; fs -= 0.4; } while (B.grid.offsetHeight > room && fs > min);
+      const spare = Math.max(0, room - B.grid.offsetHeight); B.box.h = top + B.grid.offsetHeight;
+      if (!v.portrait) { B.box.y += spare * 0.4; B.sec.style.transform = `translate(${Math.round(v.x)}px,${Math.round(B.box.y)}px)`; }
     }
     // reads together, then the drawn accents (on the last line that holds the marked words)
     const jobs = [];
@@ -273,7 +290,7 @@ export async function create(ctx) {
       if (B.off) continue;
       for (const l of B.lines) l.inn.style.transform = 'none';
       const L = B.lines.filter((l) => l.hit).at(-1);
-      B.box.w = Math.min(B.box.w, Math.max(...B.lines.map((l) => l.inn.offsetWidth))) + (B.pad ?? 0);
+      if (!B.grid) B.box.w = Math.min(B.box.w, Math.max(...B.lines.map((l) => l.inn.offsetWidth)));
       if (!L) continue;
       const foot = el('span', 'foot'); L.hit.prepend(foot);
       const a = L.hit.getBoundingClientRect(), o = L.ln.getBoundingClientRect();
@@ -299,6 +316,10 @@ export async function create(ctx) {
       const x = range(B.in, i * gap, i * gap + span), done = x >= 1 || reduced;
       l.inn.style.transform = done ? 'none' : `translateY(${((1 - back(x)) * 118).toFixed(2)}%) rotate(${((1 - cubic(x)) * 2.2).toFixed(2)}deg)`;
       l.mask.style.overflow = done ? 'visible' : '';
+    });
+    if (B.grid) [...B.grid.children].forEach((t, i) => {       // tiles pop in one after another
+      const x = reduced ? 1 : range(B.in, 0.15 + i * 0.06, 0.55 + i * 0.06);
+      t.style.opacity = Math.min(1, x * 3); t.style.transform = x >= 1 ? 'none' : `translateY(${((1 - back(x)) * 28).toFixed(1)}px) scale(${(0.94 + 0.06 * cubic(x)).toFixed(3)})`;
     });
     if (B.path) { const x = reduced ? 1 : range(B.in, 0.5, 1); B.path.style.strokeDashoffset = 1 - cubic(x); B.path.style.visibility = x > 0.004 ? '' : 'hidden'; }
   }

@@ -9,7 +9,7 @@
 //   at    [x, y] screen fractions for `look`, 0,0 = top left (default: centre of ZONE)
 //   tall  overrides for portrait screens
 // left, top, right, bottom of the subject zone. Below it sit the L/R marker and the scene line.
-export const ZONE = { wide: [0.49, 0.05, 0.98, 0.85], tall: [0.04, 0.09, 0.96, 0.525] };
+export const ZONE = { wide: [0.545, 0.05, 0.98, 0.85], tall: [0.04, 0.09, 0.96, 0.525] };
 
 // Brain: about 1.5 wide, 1.3 tall, 1.8 deep. Figure: head top y 1.25, chin -1.15, feet -5.6.
 const HERO = { look: [0, -0.04, 0], el: 9, fit: [1.02, 1.2], at: [0.79, 0.585], fov: 30, tall: { fit: [1.6, 0.9], at: [0.54, 0.415] } };
@@ -25,12 +25,12 @@ export const POSES = {
   'symptoms-speech':        { look: [0, -0.35, 0], az: 366, el: 3, fit: [3.4, 3.6], fov: 24 },
   'symptoms-senses':        { look: [0, -0.95, 0], az: 352, el: 5, fit: [3.8, 4.7], fov: 26 },
   'symptoms-vision':        { look: [0, 0.0, 0], az: 360, el: 2, fit: [3.3, 3.2], fov: 22, at: [0.655, 0.45], tall: { at: [0.42, 0.31] } },
-  'symptoms-behaviour':     { look: [0, -0.75, 0], az: 368, el: 6, fit: [3.9, 4.6], fov: 24, at: [0.67, 0.46], tall: { at: [0.42, 0.31] } },
+  'symptoms-behaviour':     { look: [0, -0.75, 0], az: 368, el: 6, fit: [3.9, 4.6], fov: 24, at: [0.715, 0.46], tall: { at: [0.42, 0.31] } },
   'symptoms-emotion':       { look: [0, -0.5, 0], az: 352, el: 4, fit: [3.9, 4.2], fov: 24, at: [0.675, 0.46], tall: { at: [0.42, 0.31] } },
   'symptoms-children':      { look: [0, -1.65, 0], az: 386, el: 8, fit: [4, 6.5], fov: 26 },
 
   'cause-cns':              { look: [0, -0.72, -0.05], az: 435, el: 5, fit: [2.6, 2.9] },
-  'cause-stroke-types':     { look: [0, -0.13, 0], az: 450, el: 5, fit: [2.45, 2.9], at: [0.6, 0.27], tall: { fit: [1.9, 2.25], at: [0.5, 0.22] } },
+  'cause-stroke-types':     { look: [0, -0.13, 0], az: 450, el: 5, fit: [2.45, 2.9], at: [0.655, 0.27], tall: { fit: [1.9, 2.25], at: [0.5, 0.22] } },
   'cause-stroke-scan':      { look: [0, -0.16, 0], az: 476, el: 12, fit: [3.6, 3.6], at: [0.9, 0.72], tall: { fit: [4, 4], at: [0.86, 0.5] } },
   'cause-trauma':           { look: [0, -0.16, 0], az: 498, el: 10, fit: [1.9, 1.75] },
   'cause-tumor':            { look: [0, -0.16, 0], az: 470, el: 8, fit: [1.9, 1.75] },
@@ -45,7 +45,7 @@ export const POSES = {
   'cause-decussation':      { look: [0, -0.82, -0.12], az: 540, el: 3, fit: [0.72, 0.74], fov: 18 },
   'cause-spinal':           { look: [0, -1.35, -0.1], az: 546, el: 8, fit: [1.0, 1.3], fov: 24 },
 
-  'treatment-medication':   { look: [0, -0.13, 0], az: 452, el: 3, fit: [2.1, 2.15], at: [0.725, 0.33], tall: { fit: [1.9, 2.25], at: [0.5, 0.22] } },
+  'treatment-medication':   { look: [0, -0.13, 0], az: 452, el: 3, fit: [2.1, 2.15], at: [0.75, 0.33], tall: { fit: [1.9, 2.25], at: [0.5, 0.22] } },
   'treatment-surgery':      { look: [0, -0.06, 0], az: 396, el: 16, fit: [1.85, 1.5] },
   'treatment-physio':       { look: [0, -2.2, 0], az: 572, el: 8, fit: [3.8, 7.3] },
   'treatment-walk':         { look: [0, -2.3, 0], az: 678, el: 6, fit: [4.2, 7.6], at: [0.68, 0.45] },
