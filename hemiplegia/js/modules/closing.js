@@ -4,7 +4,7 @@ import { at, clamp, range, smooth } from '../context.js';
 import { SOURCES } from '../sources.js';
 
 const UI = {
-  supporting: 'งานวิชาการที่ใช้วิเคราะห์', core: 'จากรายงานของกลุ่ม', images: 'เครดิตภาพ',
+  supporting: 'งานวิชาการเพิ่มเติม', core: 'จากรายงานของกลุ่ม', images: 'เครดิตภาพ',
   more: 'เลื่อนอ่านรายการต่อ', next: 'ไปหน้าถัดไป', restart: 'เริ่มใหม่ตั้งแต่ต้น', items: 'รายการ', call: 'โทร 1669', list: 'รายการแหล่งที่มา', edited: 'ปรับแต่ง:',
 };
 const EMERGENCY = '1669';

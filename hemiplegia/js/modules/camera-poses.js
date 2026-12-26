@@ -16,6 +16,7 @@ const HERO = { look: [0, -0.04, 0], el: 9, fit: [1.1, 1.25], at: [0.8, 0.585], f
 
 export const POSES = {
   'opening-title':          { ...HERO, az: 25, tall: { fit: [2.05, 1.95], at: [0.56, 0.45] } },
+  'opening-members':        { ...HERO, az: 25, fit: [1.95, 1.8], at: [0.79, 0.5], tall: { fit: [2.05, 1.95], at: [0.56, 0.45] } },
   'opening-definition':     { look: [0, -0.1, 0], az: 58, el: 8, fit: [1.85, 1.5] },
 
   'symptoms-opposite':      { look: [0, -2.2, 0], az: 180, el: 5, fit: [4, 7.3], fov: 26 },

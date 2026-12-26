@@ -50,3 +50,4 @@
 .tx-paper.full{-webkit-mask:none;mask:none;background:var(--bg)}
 @media (max-height:519px) and (orientation:landscape){.tx-grid{grid-template-columns:repeat(3,1fr);gap:.45em}.tx-tile{border-width:2px;border-radius:.6em}.tx-tile strong{border-width:2px;padding:.08em .6em .12em;line-height:1.35}.tx-tile p{padding:.18em .6em .28em;line-height:1.36}.tx-tile:last-child:nth-child(5){grid-column:2/-1}
 .layer-decor,.layer-media,.layer-labels,.layer-vessels,.ch-lr{display:none!important}}
+#text-opening-members .tx-tile strong{white-space:nowrap;font-size:.84em}      /* names stay on one line */
