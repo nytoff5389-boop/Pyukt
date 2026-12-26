@@ -4,7 +4,7 @@ import { at, clamp, range, smooth } from '../context.js';
 import { SOURCES } from '../sources.js';
 
 const UI = {
-  supporting: 'งานวิชาการที่ใช้ตรวจสอบเพิ่ม', core: 'จากรายงานของกลุ่ม', images: 'เครดิตภาพ', models: 'โมเดล ฟอนต์ และซอฟต์แวร์',
+  supporting: 'งานวิชาการที่ใช้วิเคราะห์', core: 'จากรายงานของกลุ่ม', images: 'เครดิตภาพ', models: 'โมเดล ฟอนต์ และซอฟต์แวร์',
   more: 'เลื่อนอ่านรายการต่อ', next: 'ไปหน้าถัดไป', restart: 'เริ่มใหม่ตั้งแต่ต้น', items: 'รายการ', call: 'โทร 1669', list: 'รายการแหล่งที่มา', edited: 'ปรับแต่ง:',
 };
 const EMERGENCY = '1669';
@@ -49,8 +49,8 @@ export async function create(ctx) {
     for (const it of items) { const li = h('li'); li.append(...it); ol.append(li); total++; }
     pane.append(s);
   };
-  const cite = ({ author, year, title, url }) => {
-    const p = h('p', 'src-cite'); p.append(h('b', '', author), ` (${year}). ${title}.`); return [p, link(url)].filter(Boolean);
+  const cite = ({ author, year, title, journal, url }) => {
+    const p = h('p', 'src-cite'); p.append(h('b', '', author), ` (${year}). ${title}.${journal ? ` ${journal}.` : ''}`); return [p, link(url)].filter(Boolean);
   };
   group(UI.core, SOURCES.filter((s) => s.tier === 'core').map(cite));
   group(UI.supporting, SOURCES.filter((s) => s.tier !== 'core').map(cite));
@@ -62,7 +62,7 @@ export async function create(ctx) {
   };
   group(UI.images, [ctx.images, decor].flatMap((x) => (Array.isArray(x) ? x : x?.items ?? [])).map((m) => credit({ ...m, title: m.title ?? m.file, licence: m.licence ?? m.license, licenceUrl: m.licenceUrl ?? m.licenseUrl, url: m.source ?? m.url })), 'small');
   group(UI.models, CREDITS.map(credit), 'small');
-  count.textContent = `${total} ${UI.items}`;
+  count.textContent = `เอกสารอ้างอิง ${SOURCES.length} ${UI.items}`;
   const more = h('button', 'src-more'); more.type = 'button';
   more.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9V37M11 25L24 38L37 25"/></svg>';
   const bar = h('div', 'src-bar'), thumb = h('i'); bar.append(thumb);
@@ -101,13 +101,10 @@ export async function create(ctx) {
   pane.addEventListener('scroll', paint, { passive: true });
   more.addEventListener('click', () => (goal() >= max() - 2 ? ctx.scroll.next() : flip(1)));
   restart.addEventListener('click', () => { restart.blur(); pane.scrollTop = 0; ctx.scroll.goTo(0); });
-  // Clicker and keys: page through the list first, then hand over to the page at either end.
+  // The right arrow pages through the list, because this is the last page. The left arrow always goes back.
   addEventListener('keydown', (e) => {
-    if (!atList || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === ' ' && e.target.closest?.('a,button')) return;
-    const dir = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
-    if (!dir || (dir > 0 ? goal() >= max() - 2 : goal() <= 2)) return;
-    e.preventDefault(); flip(dir);
+    if (!atList || e.key !== 'ArrowRight' || e.repeat || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || goal() >= max() - 2) return;
+    e.preventDefault(); flip(1);
   }, true);
 
   return {

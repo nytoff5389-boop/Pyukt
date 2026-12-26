@@ -59,26 +59,26 @@ async function start() {
   }
   for (const n of MODULES.slice(1)) await load(n);
 
-  ctx.scroll = createScroll({
-    track: document.querySelector('#track'), autoRaf: false,
-    scenes: BEATS.map((b) => ({ id: b.id, length: 1.15, rest: 0.5 })),
-  });
-  // The first and last beats have nothing before/after them: start the page resting on beat 0.
-  if (!scrollY) ctx.scroll.goTo(0, { immediate: true });
+  ctx.scroll = createScroll({ scenes: BEATS, onChange: () => { dirty = true; } });
   const q = query.get('beat');
   if (q) ctx.scroll.goTo(q, { immediate: true });
 
-  resize(); addEventListener('resize', () => { sized = false; dirty = true; });
+  resize();
+  // Watch the stage itself: tablets change its size (address bar, full screen) without always sending a resize event.
+  new ResizeObserver(() => {
+    if ($stage.clientWidth === ctx.view.w && $stage.clientHeight === fullHeight) return;
+    sized = false; dirty = true;
+  }).observe($stage);
   await document.fonts.ready.catch(() => {});
   if (ctx.renderer) await ctx.renderer.compileAsync(ctx.scene, ctx.camera).catch(() => {});
   ctx.progress(1); ctx.shared.onReady?.();
   requestAnimationFrame(loop);
 }
 
-let governor = null, sized = true;      // a new canvas size is applied right before drawing, so no blank frame is ever shown
+let cover = true, fullHeight = 0, governor = null, sized = true;      // a new canvas size is applied right before drawing, so no blank frame is ever shown
 function resize() {
-  const w = $stage.clientWidth, full = $stage.clientHeight, portrait = full > w * 1.05;
-  const h = portrait ? Math.round(full * (w < 700 ? 0.46 : 0.66)) : full;      // upright screens: the drawing keeps the upper part, the reading card gets the rest
+  const w = $stage.clientWidth, full = $stage.clientHeight, portrait = full > w * 1.05; fullHeight = full;
+  const h = portrait ? Math.round(w < 700 ? (cover ? full * 0.46 : Math.min(full * 0.46, Math.max(full * (full < 655 ? 0.13 : 0.19), (full - 660) / 0.58))) : full * 0.66) : full;      // upright screens: the drawing keeps the upper part, the reading card gets the rest
   ctx.view = { w, h, portrait }; if (ctx.canvas) ctx.canvas.style.height = `${h}px`;
   document.documentElement.classList.toggle('portrait', ctx.view.portrait);
   ctx.camera.aspect = w / h; ctx.camera.updateProjectionMatrix();
@@ -111,6 +111,7 @@ function loop(now) {
   f.t = clamp(st.scenes.reduce((s, x) => s + x.progress, 0) - 0.5, 0, BEATS.length - 1);
   f.k = st.reduced ? Math.round(f.t) : hold(f.t);
   f.index = Math.round(f.t); f.beat = BEATS[f.index]; f.dt = dt; f.now = now / 1000; f.reduced = st.reduced;
+  if (cover !== (f.index === 0)) { cover = !cover; if (ctx.view.portrait && ctx.view.w < 700) resize(); dirty = false; }      // phones: big drawing on the cover, more room for reading after it
   paintBackground(f.k);
   const wasActive = active; active = false;
   for (const m of mods) { try { if (m.update?.(f)) active = true; } catch (e) { if (!m.err) console.error(`[${m.name}]`, m.err = e); } }

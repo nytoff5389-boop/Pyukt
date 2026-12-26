@@ -80,5 +80,68 @@ export const SOURCES = [
     "author": "Zao Rehab",
     "year": "2023",
     "url": "https://zaorehab.com/2023/01/16/9-major-areas-of-the-brain-affected-by-stroke-how-location-impacts-effects-recovery/"
+  },
+  {
+    "id": "wso",
+    "tier": "academic",
+    "title": "World Stroke Organization: Global Stroke Fact Sheet 2025",
+    "author": "World Stroke Organization",
+    "year": "2025",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39635884/",
+    "journal": "International Journal of Stroke, 20(2), 132-144"
+  },
+  {
+    "id": "aha2026",
+    "tier": "academic",
+    "title": "2026 Guideline for the early management of patients with acute ischemic stroke",
+    "author": "Prabhakaran, S., et al. (AHA/ASA)",
+    "year": "2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+    "journal": "Stroke"
+  },
+  {
+    "id": "cochrane",
+    "tier": "academic",
+    "title": "Constraint-induced movement therapy for upper extremities in people with stroke",
+    "author": "Corbetta, D., et al.",
+    "year": "2015",
+    "url": "https://doi.org/10.1002/14651858.CD004433.pub3",
+    "journal": "Cochrane Database of Systematic Reviews"
+  },
+  {
+    "id": "esposito",
+    "tier": "academic",
+    "title": "Prevalence of spatial neglect post-stroke: A systematic review",
+    "author": "Esposito, E., Shekhtman, G., & Chen, P.",
+    "year": "2021",
+    "url": "https://doi.org/10.1016/j.rehab.2020.10.010",
+    "journal": "Annals of Physical and Rehabilitation Medicine"
+  },
+  {
+    "id": "corticospinal",
+    "tier": "academic",
+    "title": "Neuroanatomy, corticospinal cord tract",
+    "author": "Natali, A. L., Reddy, V., & Bordoni, B.",
+    "year": "2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30571044/",
+    "journal": "StatPearls"
+  },
+  {
+    "id": "brownsequard",
+    "tier": "academic",
+    "title": "Brown-Séquard syndrome",
+    "author": "Shams, S., & Arain, A.",
+    "year": "2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30844162/",
+    "journal": "StatPearls"
+  },
+  {
+    "id": "surin",
+    "tier": "academic",
+    "title": "ผลของกระบวนการเยี่ยมบ้านและฟื้นฟูสมรรถภาพผู้ป่วยโรคหลอดเลือดสมองระยะกลางในอำเภอเมือง จังหวัดสุรินทร์",
+    "author": "ถกลวรรณ บุญเต็ม และอ้อมแก้ว นิยมวัน",
+    "year": "2565",
+    "url": "https://he02.tci-thaijo.org/index.php/MJSSBH/article/view/260120",
+    "journal": "วารสารการแพทย์โรงพยาบาลศรีสะเกษ สุรินทร์ บุรีรัมย์, 37(3), 519-529"
   }
 ];

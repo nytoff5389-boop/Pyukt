@@ -14,10 +14,12 @@
 *{box-sizing:border-box;margin:0}
 html.night{--fg:var(--cream)}
 html{background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;scrollbar-width:none;overscroll-behavior:none}
-html::-webkit-scrollbar{display:none}
+html,body{height:100%;overflow:hidden}
+body{position:fixed;inset:0;touch-action:pinch-zoom}      /* pages change by button or arrow key only */
 body{font:500 clamp(18px,1.6vw,30px)/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
-#stage{position:fixed;inset:0 0 auto 0;height:100vh;height:100lvh;overflow:hidden;pointer-events:none}
+/* everything takes the size of the visible screen, so drawing and text can never disagree about where it ends */
+#stage{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.layer{position:absolute;inset:0 0 auto 0;height:100vh;height:100svh;pointer-events:none}
+.layer{position:absolute;inset:0;pointer-events:none}
 a{color:inherit}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--fg);outline-offset:4px}

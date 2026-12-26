@@ -12,7 +12,7 @@
 export const ZONE = { wide: [0.545, 0.05, 0.98, 0.85], tall: [0.04, 0.09, 0.96, 0.525] };
 
 // Brain: about 1.5 wide, 1.3 tall, 1.8 deep. Figure: head top y 1.25, chin -1.15, feet -5.6.
-const HERO = { look: [0, -0.04, 0], el: 9, fit: [1.02, 1.2], at: [0.79, 0.585], fov: 30, tall: { fit: [1.6, 0.9], at: [0.54, 0.415] } };
+const HERO = { look: [0, -0.04, 0], el: 9, fit: [1.1, 1.25], at: [0.8, 0.585], fov: 30, tall: { fit: [1.6, 0.9], at: [0.54, 0.415] } };
 
 export const POSES = {
   'opening-title':          { ...HERO, az: 25, tall: { fit: [2.05, 1.95], at: [0.56, 0.45] } },

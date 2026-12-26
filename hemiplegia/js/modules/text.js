@@ -104,7 +104,7 @@ function compose(b, first) {
 // Font size in px per role. h scales headlines, s scales reading text.
 function sizes(kind, v, h, s) {
   const p = v.portrait, u = v.u;
-  const big = { hero: p ? 0.150 : 0.088, statement: p ? 0.118 : 0.062, list: p ? 0.098 : 0.052, pairs: p ? 0.112 : 0.056 }[kind] ?? 0.05;
+  const big = { hero: p ? 0.150 : 0.088, statement: p ? 0.118 : 0.062, list: p ? 0.085 : 0.042, pairs: p ? 0.112 : 0.056 }[kind] ?? 0.05;
   const body = Math.max(v.min, (p ? 11.5 + v.w * 0.0175 : u * 0.0205) * s);
   const head = (k) => Math.max(v.minHead, u * k * h);
   return {
@@ -181,7 +181,7 @@ export async function create(ctx) {
     let grid = null;
     if (c.cards) {
       grid = el('ul', 'tx-grid', sec); grid.dataset.scene = b.sceneId;
-      for (const [name, text] of c.cards) { const t = el('li', 'tx-tile', grid); fill(el('strong', '', t), tokenize(name)); if (text) fillTile(el('p', '', t), text); }
+      for (const [name, text] of c.cards) { const t = el('li', name === 'วิเคราะห์' ? 'tx-tile an' : 'tx-tile', grid); fill(el('strong', '', t), tokenize(name)); if (text) fillTile(el('p', '', t), text); }
     }
     return { b, i, ...c, sec, grid, mark: { host, from, to, type: b.markStyle ?? markFor(c.kind, i) }, in: 0, op: 0, lines: [], shown: null, box: null };
   });
@@ -220,12 +220,12 @@ export async function create(ctx) {
     const u = p ? Math.min(w, 560 + (w - 560) * 0.62, h * 0.72) : Math.min(w, h * 1.85);
     const edge = sh.chrome?.bottom ?? 24;
     return { w, h, portrait: p, low, u, min: p && w < 700 ? 14.5 : w < 700 || low ? 15 : p ? 17 : Math.max(16, h * 0.0225), minHead: low ? 26 : p ? 30 : 34,
-      x: pad, W: p ? Math.min(w - pad * 2, w - pad * 2) : w * (low ? 0.5 : 0.505) - pad,
-      top: p ? Math.min(ctx.view.h * 0.58, h - 300) : h * (low ? 0.05 : 0.055), bottom: p ? h - Math.max(36, h * 0.04, edge) : Math.min(h * 0.92, h - edge - 30) };
+      x: pad, W: p ? Math.min(w - pad * 2, w - pad * 2) : w * (low ? 0.57 : 0.575) - pad,
+      top: p ? Math.min(ctx.view.h * 0.58, h - 300) : h * (low ? 0.03 : 0.028), bottom: p ? h - Math.max(36, h * 0.04, edge) : Math.min(h * 0.92, h - edge - 30) };
   }
 
   function solve(B, v) {
-    const W = v.W + (B.kind === 'hero' && !v.portrait ? v.w * -0.035 : 0), H = v.bottom - v.top ;
+    const W = v.low && B.grid ? v.w - v.x * 2 : v.W + (B.kind === 'hero' && !v.portrait ? v.w * -0.035 : 0), H = v.bottom - v.top ;
     let r = null;
     for (let step = 0; step < 60; step++) {
       // headlines give way first, then reading text down to its floor, then headlines again
@@ -251,7 +251,7 @@ export async function create(ctx) {
 
   function layout() {
     const v = frame(), H = v.bottom - v.top; sh.textBoxes = {};
-    paper.hidden = !v.portrait; paper.style.top = `${Math.round(v.top - 44)}px`;
+    low = v.low; paper.hidden = !v.portrait && !low; paper.style.top = low ? 0 : `${Math.round(v.top - 44)}px`; paper.classList.toggle('full', low);   // phone on its side: no room for the drawing, reading first
     for (const B of beats) {
       B.off = !!sh.closingOwns?.includes(B.b.id); B.sec.hidden = B.off; B.box = B.path = null; B.lines = []; if (B.off) continue;
       const r = solve(B, v), free = Math.max(0, H - r.height);
@@ -278,11 +278,11 @@ export async function create(ctx) {
     for (const B of beats) {
       if (B.off || !B.grid) continue;
       const top = B.box.h + Math.round(v.w < 700 ? 6 : v.portrait ? 12 : 16), room = v.bottom + (v.portrait ? 0 : v.low ? 40 : 14) - v.top - top;
-      const max = v.portrait ? (v.w < 700 ? 16 : 24) : Math.min(v.w / 52, v.h / 28), min = v.low ? 9 : v.w < 700 ? 11.5 : 14;
+      const max = v.low ? 16 : v.portrait ? (v.w < 700 ? 16 : 24) : Math.min(v.w / 52, v.h / 28), min = v.low ? 9 : v.w < 700 ? (v.h < 655 ? 9.6 : 10) : 13;
       B.grid.style.cssText = `top:${top}px;width:${Math.round(B.box.w)}px`;
       let fs = max; do { B.grid.style.fontSize = `${fs.toFixed(2)}px`; fs -= 0.4; } while (B.grid.offsetHeight > room && fs > min);
       const spare = Math.max(0, room - B.grid.offsetHeight); B.box.h = top + B.grid.offsetHeight;
-      if (!v.portrait) { B.box.y += spare * 0.4; B.sec.style.transform = `translate(${Math.round(v.x)}px,${Math.round(B.box.y)}px)`; }
+      if (!v.portrait) { B.box.y += spare * 0.5; B.sec.style.transform = `translate(${Math.round(v.x)}px,${Math.round(B.box.y)}px)`; }
     }
     // reads together, then the drawn accents (on the last line that holds the marked words)
     const jobs = [];
@@ -324,7 +324,7 @@ export async function create(ctx) {
     if (B.path) { const x = reduced ? 1 : range(B.in, 0.5, 1); B.path.style.strokeDashoffset = 1 - cubic(x); B.path.style.visibility = x > 0.004 ? '' : 'hidden'; }
   }
 
-  let size = '', first = true, reduced = false, idle = true;
+  let low = false, size = '', first = true, reduced = false, idle = true;
   measure();
   const relayout = () => {
     const k = `${layer.clientWidth}x${layer.clientHeight}x${ctx.view.h}x${sh.chrome?.bottom}|${sh.closingOwns}`;
@@ -352,8 +352,8 @@ export async function create(ctx) {
         }
         if (!B.off) paint(B);
       }
-      const lo = beats[Math.floor(f.k)], hi = beats[Math.ceil(f.k)], mix = f.k - lo.i;
-      paper.style.opacity = ((lo.off ? 0 : 1 - mix) + (hi.off ? 0 : mix)).toFixed(3);
+      const lo = beats[Math.floor(f.k)], hi = beats[Math.ceil(f.k)], mix = f.k - lo.i, bare = (B) => B.off || (low && !B.grid);
+      paper.style.opacity = ((bare(lo) ? 0 : 1 - mix) + (bare(hi) ? 0 : mix)).toFixed(3);
       first = false; idle = !moving; sh.textBox = cur.box;
       return moving;
     },
