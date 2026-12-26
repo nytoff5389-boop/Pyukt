@@ -1,11 +1,11 @@
-// Loader, navigation, first-visit hint, presenter helpers, patient left/right marker, failure notice.
+// Loader, navigation, presenter helpers, patient left/right marker, failure notice.
 // Publishes: ctx.shared.onProgress(0..1), ctx.shared.onReady(), ctx.shared.introDone (true once the curtain has gone),
 // ctx.shared.chrome = { top, bottom } px kept by the controls; same values as CSS --chrome-top / --chrome-bottom on <html>.
 import { BEATS, at, clamp } from '../context.js';
 
 const UI = {   // interface words only; the talk itself lives in content.js (content.ui may override any of these)
   nav: 'ฉากของงานนำเสนอ', menu: 'เปิดเมนูฉาก', close: 'ปิดเมนู', full: 'เต็มจอ (F)', unfull: 'ออกจากเต็มจอ (F)',
-  scroll: 'เลื่อนลง', swipe: 'ปัดขึ้น', loading: 'กำลังโหลด', slow: 'เน็ตช้ากว่าปกติ รออีกนิด หรือลองโหลดใหม่',
+  loading: 'กำลังโหลด', slow: 'เน็ตช้ากว่าปกติ รออีกนิด หรือลองโหลดใหม่',
   noModel: 'โหลดภาพ 3 มิติไม่สำเร็จ ยังอ่านเนื้อหาได้ครบ', noGl: 'เครื่องนี้แสดงภาพ 3 มิติไม่ได้ ยังอ่านเนื้อหาได้ครบ',
   prev: 'ฉากก่อนหน้า', next: 'ฉากถัดไป', retry: 'ลองใหม่', dismiss: 'ปิดข้อความ', left: 'ซ้าย', right: 'ขวา', patient: 'ผู้ป่วย', leftFull: 'ซ้ายของผู้ป่วย', rightFull: 'ขวาของผู้ป่วย',
 };
@@ -161,26 +161,6 @@ export function create(ctx) {
     toggleFull();      // by key position, so it also works on a Thai keyboard layout
   });
 
-  /* ---------- edge taps: listened for, not covered, so swipes, links and text selection keep working ---------- */
-  let down = null;
-  addEventListener('pointerdown', (e) => { down = e.isPrimary && e.pointerType === 'touch' ? { x: e.clientX, y: e.clientY, t: e.timeStamp, s: scrollY } : null; }, { passive: true });
-  addEventListener('click', (e) => {
-    const d = down; down = null;
-    if (!d || menuOpen || !ctx.shared.introDone || e.timeStamp - d.t > 350 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10 || Math.abs(scrollY - d.s) > 4) return;
-    if (e.target.closest?.('a,button,input,video,audio,summary,[role=button]') || String(getSelection())) return;
-    const x = e.clientX / innerWidth;
-    if (x > 0.88) ctx.scroll?.next(); else if (x < 0.08) ctx.scroll?.prev();
-  });
-
-  /* ---------- first-visit hint ---------- */
-  let hint = null;
-  if (!store.get('hemi-hint') && !direct) {
-    const touch = matchMedia('(pointer: coarse)').matches;
-    hint = button(`ch-hint${touch ? ' swipe' : ''}`, touch ? T.swipe : T.scroll, '<span></span><svg viewBox="0 0 30 46" aria-hidden="true"><path d="M15 3C7 9 23 14 15 21C8 27 16 33 15 42M5 32L15 43L25 32"/></svg>');
-    hint.firstChild.textContent = touch ? T.swipe : T.scroll;
-    onTap(hint, () => ctx.scroll?.next()); ui.append(hint);
-  }
-
   /* ---------- patient left / right ---------- */
   const lr = el('div', 'ch-lr', `<span class="s"><b></b><em></em></span><span class="mid"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 3L3 10L10 17"/></svg><i></i><small></small><i></i><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 3L9 10L2 17"/></svg></span><span class="s"><em></em><b></b></span>`);
   lr.querySelector('small').textContent = T.patient; lr.setAttribute('role', 'img');
@@ -248,7 +228,6 @@ export function create(ctx) {
           for (const n of [b, items[i]]) if (i === now) n.setAttribute('aria-current', 'step'); else n.removeAttribute('aria-current');
         });
       }
-      if (hint && ctx.shared.introDone && f.t > 0.3) { const h = hint; hint = null; store.set('hemi-hint'); h.classList.add('gone'); setTimeout(() => h.remove(), 400); }
       want = !!ctx.brain && f.beat.id !== 'cause-stroke-scan' && f.k > from - 0.4 && f.k < to - 0.6;
       queueMicrotask(() => { compass(); if (want) place(); });
       return ready && !drawn;

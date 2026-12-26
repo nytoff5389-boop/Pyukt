@@ -1,5 +1,5 @@
 /* ink on the scene colour: the halo is the background colour, so labels read over the drawing too */
-.layer-labels{z-index:3;height:100vh;height:100lvh;overflow:hidden}
+.layer-labels{z-index:3;overflow:hidden}
 .layer-labels svg{position:absolute;left:0;top:0;overflow:visible}
 .lb{position:absolute;left:0;top:0;width:max-content;max-width:15em;color:var(--fg);
   font:500 clamp(20px,1.6vw,36px)/1.2 var(--f-label);will-change:transform}
@@ -28,3 +28,4 @@
 .lb.on::before{opacity:1;transition:opacity .2s linear .35s}
 .lb span{-webkit-text-stroke:0;color:var(--ink)}
 @media (max-width:600px){.lb{font-size:12.5px;max-width:11em}.lb-s{font-size:11.5px}}
+@media (max-width:699px){.layer-labels,.layer-vessels{display:none}}
