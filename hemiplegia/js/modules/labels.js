@@ -4,13 +4,13 @@ import { at } from '../context.js';
 
 // `sub` is the short Thai gloss. open: only shown once the brain is open. hint: the small body-map words.
 const DEFS = [
-  { id: 'mca', text: 'Middle cerebral artery', sub: 'หลอดเลือดที่เลี้ยงสมองด้านข้าง', color: 'vessel', beats: ['cause-stroke-types', 'treatment-medication'] },
+  { id: 'mca', text: 'Middle cerebral artery', sub: 'หลอดเลือดที่เลี้ยงสมองด้านข้าง', color: 'vessel', beats: [] },
   { id: 'motor', text: 'Primary motor area', color: 'motor', beats: ['cause-internal-capsule', 'cause-motor-cortex'] },
   { id: 'sensory', text: 'Primary somatosensory area', wide: true, color: 'sensory', beats: ['cause-motor-cortex'] },
   { id: 'leg', text: 'ขา', hint: true, beats: ['cause-motor-cortex'] },
   { id: 'arm', text: 'แขน', hint: true, beats: ['cause-motor-cortex'] },
   { id: 'face', text: 'หน้า', hint: true, beats: ['cause-motor-cortex'] },
-  { id: 'capsule', text: 'Internal capsule', sub: 'Posterior limb ซีกซ้าย', open: true, beats: ['cause-internal-capsule'] },
+  { id: 'capsule', text: 'Internal capsule', open: true, beats: ['cause-internal-capsule'] },
   { id: 'caudate', text: 'Caudate', open: true, beats: ['cause-basal-ganglia'] },
   { id: 'putamen', text: 'Putamen', open: true, beats: ['cause-basal-ganglia'] },
   { id: 'pallidum', text: 'Globus pallidus', open: true, beats: ['cause-basal-ganglia'] },

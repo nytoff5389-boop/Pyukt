@@ -161,7 +161,7 @@ const PICS = {
 
 export function create(ctx) {
   const layer = ctx.layer('info'); layer.setAttribute('aria-hidden', 'true');
-  const pics = Object.entries(PICS).filter(([id]) => ctx.beats.some((b) => b.id === id)).map(([id, p]) => {
+  const pics = Object.entries(PICS).filter(([id]) => id !== 'treatment-medication' && ctx.beats.some((b) => b.id === id)).map(([id, p]) => {
     const el = document.createElementNS(NS, 'svg'); el.setAttribute('class', 'pic'); el.innerHTML = p.svg(); layer.append(el);
     const q = {}; el.querySelectorAll('[data-id]').forEach((n) => { q[n.dataset.id] = n; });
     return { i: at(id), p, el, q, on: null, L: null };

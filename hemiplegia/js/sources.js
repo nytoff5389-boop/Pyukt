@@ -1,4 +1,4 @@
-// แหล่งอ้างอิง: core = จากรายงานของกลุ่ม, supporting = งานวิชาการที่ใช้ตรวจสอบเพิ่ม
+// แหล่งอ้างอิงจากรายงานของกลุ่ม
 // id ต้องตรงกับ sources ใน content.js
 export const SOURCES = [
   {
@@ -80,45 +80,5 @@ export const SOURCES = [
     "author": "Zao Rehab",
     "year": "2023",
     "url": "https://zaorehab.com/2023/01/16/9-major-areas-of-the-brain-affected-by-stroke-how-location-impacts-effects-recovery/"
-  },
-  {
-    "id": "sp-umn",
-    "title": "Neuroanatomy, Upper Motor Neuron Lesion",
-    "author": "Emos MC, Agarwal S. StatPearls, NCBI Bookshelf",
-    "year": 2023,
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537305/",
-    "tier": "supporting"
-  },
-  {
-    "id": "sp-lcst",
-    "title": "Neuroanatomy, Lateral Corticospinal Tract",
-    "author": "Javed K, Reddy V, Lui F. StatPearls, NCBI Bookshelf",
-    "year": 2023,
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK534818/",
-    "tier": "supporting"
-  },
-  {
-    "id": "sp-precentral",
-    "title": "Neuroanatomy, Precentral Gyrus",
-    "author": "Banker L, Tadi P. StatPearls, NCBI Bookshelf",
-    "year": 2023,
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK544218/",
-    "tier": "supporting"
-  },
-  {
-    "id": "aha-ais2026",
-    "title": "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: A Guideline From the American Heart Association/American Stroke Association",
-    "author": "Prabhakaran S et al., Stroke 57:e316-e436",
-    "year": 2026,
-    "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
-    "tier": "supporting"
-  },
-  {
-    "id": "cochrane-cimt",
-    "title": "Constraint-induced movement therapy for upper extremities in people with stroke",
-    "author": "Corbetta D et al., Cochrane Database of Systematic Reviews, CD004433.pub3",
-    "year": 2015,
-    "url": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD004433.pub3/full",
-    "tier": "supporting"
   }
 ];
