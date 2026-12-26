@@ -10,10 +10,11 @@ const hidden = (m) => [0, ...m.slice(1)];
 const BY_BEAT = {
   opening: MOODS.happy,
   'symptoms-opposite': hidden(MOODS.worried),
+  'cause-cns': MOODS.worried,
   'cause-stroke-types': MOODS.asleep,
-  'cause-others': MOODS.worried,
+  'cause-stroke-scan': MOODS.worried,
   'cause-motor-cortex': [1, 1, 1, .5, .5, 0],
-  'cause-internal-capsule': hidden(MOODS.asleep),
+  'cause-corticospinal': hidden(MOODS.asleep),
   'treatment-medication': MOODS.asleep,
   'treatment-surgery': [1, 0, 1, .15, .7, 0],
   'treatment-physio': hidden(MOODS.tired),

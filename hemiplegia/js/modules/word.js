@@ -4,7 +4,7 @@
 import { BEATS, at, clamp, lerp, range, smooth } from '../context.js';
 
 // Beat where the word is loud (default: first beat of the scene). Chosen where the picture means the word and the text leaves room.
-const FULL = { cause: 'cause-internal-capsule', treatment: 'treatment-physio', sources: 'sources-closing' };
+const FULL = { cause: 'cause-corticospinal', treatment: 'treatment-physio', sources: 'sources-closing' };
 const ASIDE = new Set(['sources']);                    // scenes whose loud beat has big page text: word only over the subject's half, no italic line
 const TINT = 0.085;                                    // strength of the quiet version behind reading beats
 const SPLIT = { HEMIPLEGIA: ['HEMI', 'PLEGIA'] };      // two lines on portrait screens; words with a space split there too

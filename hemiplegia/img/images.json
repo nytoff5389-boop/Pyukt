@@ -4,7 +4,7 @@
   "w": 1300,
   "h": 716,
   "beats": [
-   "symptoms-movement"
+   "symptoms-walking"
   ],
   "title": "Nervous and mental diseases (1908) (14591322220)",
   "author": "Archibald Church & Frederick Peterson, Nervous and Mental Diseases, 1908",
@@ -22,7 +22,7 @@
   "w": 1039,
   "h": 1300,
   "beats": [
-   "cause-stroke-types"
+   "cause-stroke-scan"
   ],
   "title": "CT Brain MCA Infarct",
   "author": "Lucien Monfils (derivative work: Suraj; edited for the Anatomist app)",
@@ -40,7 +40,7 @@
   "w": 830,
   "h": 976,
   "beats": [
-   "cause-stroke-types"
+   "cause-stroke-scan"
   ],
   "title": "Intra Parenchymal Bleed with Edema",
   "author": "James Heilman, MD (edited for the Anatomist app)",

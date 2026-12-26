@@ -31,3 +31,5 @@
 @media (max-width:600px){.md-info{font-size:18px}}
 @keyframes md-in{from{opacity:0;transform:scale(.97)}}
 @media (prefers-reduced-motion:reduce){.md .md-print{transform:rotate(var(--tilt))!important}.md-box[open]{animation:none}}
+.md-at-cause-stroke-scan{--s:calc(clamp(150px,min(23vw,42vh),460px)*var(--size,1))}
+@media (max-width:600px){.md-at-cause-stroke-scan{--s:min(42vw,24vh)}}

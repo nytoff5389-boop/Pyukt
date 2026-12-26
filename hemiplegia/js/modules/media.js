@@ -15,7 +15,7 @@ export function create(ctx) {
   // ---- one group of prints per beat ----
   const groups = [];
   for (const id of [...new Set(pics.flatMap((m) => m.beats))]) {
-    const g = { id, i: at(id), el: el('div', 'md'), on: false, placed: '', wait: 0, list: pics.filter((m) => m.beats.includes(id)) };
+    const g = { id, i: at(id), el: el('div', `md md-at-${id}`), on: false, placed: '', wait: 0, list: pics.filter((m) => m.beats.includes(id)) };
     g.list.forEach((m, n) => {
       const b = el('button', 'md-print'); b.type = 'button'; b.setAttribute('aria-label', `${UI.open}: ${m.alt}`);
       b.style.setProperty('--tilt', `${TILT[(g.i + n) % TILT.length]}deg`); b.style.setProperty('--n', n); b.style.setProperty('--ar', m.w / m.h);

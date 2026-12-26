@@ -15,7 +15,12 @@ const DEFS = [
   { id: 'putamen', text: 'Putamen', open: true, beats: ['cause-basal-ganglia'] },
   { id: 'pallidum', text: 'Globus pallidus', open: true, beats: ['cause-basal-ganglia'] },
   { id: 'thalamus', text: 'Thalamus', open: true, beats: ['cause-basal-ganglia'] },
-  { id: 'medulla', text: 'Medulla', beats: ['cause-decussation'] },
+  { id: 'tract', text: 'Corticospinal tract', open: true, beats: ['cause-corticospinal'] },
+  { id: 'midbrain', text: 'Midbrain', beats: ['cause-brainstem'] },
+  { id: 'pons', text: 'Pons', beats: ['cause-brainstem'] },
+  { id: 'medulla', text: 'Medulla', beats: ['cause-brainstem', 'cause-decussation'] },
+  { id: 'cnsbrain', text: 'Brain', sub: 'สมอง', beats: ['cause-cns'] },
+  { id: 'cnscord', text: 'Spinal cord', sub: 'ไขสันหลัง', beats: ['cause-cns'] },
   { id: 'decussation', text: 'Pyramidal decussation', sub: 'จุดไขว้', beats: ['cause-decussation'] },
   { id: 'cord', text: 'Cervical spinal cord', sub: 'ไขสันหลังส่วนคอ', beats: ['cause-spinal'] },
 ];
@@ -59,13 +64,15 @@ export function create(ctx) {
   const mark = (re) => { const m = marks.find((l) => re.test(l.name)); return m && pin(nodes.core || root, V(...m.position)); };
   const anchors = {
     mca: pick('artery_mca_stem_L', null, (p) => p.x) || centre('artery_mca_cortical_L'),
-    motor: crown('precentral_L', 0.78), sensory: crown('postcentral_L', 0.7),
+    motor: crown('precentral_L', 0.34), sensory: crown('postcentral_L', 0.78),
     leg: crown('precentral_L', 0.95), arm: crown('precentral_L', 0.55), face: crown('precentral_L', 0.14),
     capsule: mark(/^posterior limb of internal capsule$/) || centre('internal_capsule_L'),
     caudate: centre('caudate_L', (p) => p.z > 0.02 && p.y > -0.08), putamen: centre('putamen_L'),
     pallidum: centre('globus_pallidus_L'), thalamus: centre('thalamus_L'),
     medulla: pick('medulla', (p) => p.y > -0.78 && p.y < -0.7, (p) => p.x) || centre('medulla'),
     decussation: mark(/pyramidal decussation/) || pin(nodes.core || root, V(0.012, -0.866, -0.115)),
+    tract: mark(/cerebral peduncle|midbrain/) || centre('midbrain'), midbrain: pick('midbrain', null, (p) => p.x), pons: pick('pons', null, (p) => p.x),
+    cnsbrain: crown('postcentral_L', 0.6), cnscord: centre('spinal_cord_cervical'),
     cord: centre('spinal_cord_cervical') || mark(/^contralateral cord/),
   };
 

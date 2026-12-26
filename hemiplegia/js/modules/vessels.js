@@ -91,7 +91,7 @@ export function create(ctx) {
 
   // ---- names under the pipes: the first word of each line of the beat's own copy
   const iStroke = at('cause-stroke-types'), iMed = at('treatment-medication'), layer = ctx.layer('vessels');
-  const words = (ctx.beats[iStroke].lines || []).slice(0, 2).map((t) => {
+  const words = ['Ischemic', 'Hemorrhagic'].map((t) => {
     const el = document.createElement('div'); el.lang = 'en'; el.setAttribute('aria-hidden', 'true'); el.textContent = String(t).split(/\s/)[0];
     el.style.cssText = 'position:absolute;left:0;top:0;white-space:nowrap;color:var(--fg);font-family:var(--f-en);line-height:1.2;opacity:0'; layer.append(el); return el;
   });

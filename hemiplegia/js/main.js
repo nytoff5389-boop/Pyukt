@@ -68,14 +68,14 @@ async function start() {
   const q = query.get('beat');
   if (q) ctx.scroll.goTo(q, { immediate: true });
 
-  resize(); addEventListener('resize', resize);
+  resize(); addEventListener('resize', () => { sized = false; dirty = true; });
   await document.fonts.ready.catch(() => {});
   if (ctx.renderer) await ctx.renderer.compileAsync(ctx.scene, ctx.camera).catch(() => {});
   ctx.progress(1); ctx.shared.onReady?.();
   requestAnimationFrame(loop);
 }
 
-let governor = null;
+let governor = null, sized = true;      // a new canvas size is applied right before drawing, so no blank frame is ever shown
 function resize() {
   const w = $stage.clientWidth, h = $stage.clientHeight;
   ctx.view = { w, h, portrait: h > w * 1.05 };
@@ -84,12 +84,12 @@ function resize() {
   if (ctx.renderer) { ctx.renderer.setPixelRatio(governor?.scale ?? dpr); ctx.renderer.setSize(w, h, false); }
   mods.forEach((m) => m.resize?.(ctx.view)); dirty = true;
 }
-if (tier === 'mid' || tier === 'high') governor = createGovernor({ max: dpr, apply: () => { resize(); } });
+if (tier === 'mid' || tier === 'high') governor = createGovernor({ max: dpr, apply: () => { sized = false; dirty = true; } });
 
 const f = { t: 0, k: 0, dt: 0, now: 0, index: 0, beat: BEATS[0], jump: 0 };
 // Flat background per beat; text colour flips when the background is dark.
 const lin = (h) => new THREE.Color(h).toArray();
-const bg = track({ opening: lin('#FFF0C2'), symptoms: lin('#D6ECFF'), cause: lin('#E8DFFF'), 'cause-internal-capsule': lin('#B9B4F0'), treatment: lin('#FFE0D1'), sources: lin('#FFF9EE') });
+const bg = track({ opening: lin('#FFF0C2'), symptoms: lin('#D6ECFF'), cause: lin('#E8DFFF'), 'cause-corticospinal': lin('#B9B4F0'), treatment: lin('#FFE0D1'), sources: lin('#FFF9EE') });
 const bgColor = new THREE.Color(); let bgCss = '';
 function paintBackground(k) {
   bgColor.fromArray(bg(k)); ctx.scene.background?.copy(bgColor);
@@ -104,6 +104,7 @@ function loop(now) {
   if (document.hidden) return;
   const moved = ctx.scroll.tick(now);
   if (!moved && !dirty && !active) return;                       // render on demand: nothing moves, nothing is drawn
+  if (!sized) { sized = true; resize(); }
   dirty = false;
   const st = ctx.scroll.state;
   f.t = clamp(st.scenes.reduce((s, x) => s + x.progress, 0) - 0.5, 0, BEATS.length - 1);

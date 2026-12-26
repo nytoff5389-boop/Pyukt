@@ -44,11 +44,12 @@ export function create(ctx) {
   const faces = ['L', 'R'].map((s) => createFace(ctx, hemi[s], s));
   const burst = createBurst(ctx); root.add(burst.group);
 
-  const iOpen = at('cause-internal-capsule'), iLast = at('cause-spinal');
+  const iOpen = at('cause-corticospinal'), iLast = at('cause-spinal');
   const focus = track({ 'opening-title': 0, 'cause-basal-ganglia': 1, 'cause-decussation': 0 });
-  const stem = track({ 'opening-title': 1, 'cause-internal-capsule': 0.55, 'cause-basal-ganglia': 1, 'cause-decussation': 0.35, 'treatment-medication': 1 });
-  const low = track({ 'opening-title': 0, 'cause-decussation': 1, 'treatment-medication': 0 });
-  const cord = track({ 'opening-title': 0, 'cause-internal-capsule': 1, 'treatment-medication': 0 });
+  const stem = track({ 'opening-title': 1, 'cause-corticospinal': 0.55, 'cause-basal-ganglia': 1, 'cause-decussation': 0.35, 'treatment-medication': 1 });
+  const low = track({ 'opening-title': 0, 'cause-brainstem': 0.7, 'cause-decussation': 1, 'treatment-medication': 0 });
+  const cord = track({ 'opening-title': 0, 'cause-corticospinal': 1, 'treatment-medication': 0 });
+  const cns = track({ 'opening-title': 0, 'cause-cns': 1, 'cause-stroke-types': 0 });   // brain and cord together, still closed
 
   const eye = new THREE.Vector3();
   let m = null;                                         // own position on the beat line, follows f.k with a speed limit
@@ -88,7 +89,7 @@ export function create(ctx) {
         const a = back(range(u, 0.2, 0.62), 0.9), s = lerp(1, 0.62, clamp(a)) * (1 - smooth(range(lo, 0, 0.7)));
         place(p, s * (1 + 0.04 * squash), s * (1 - 0.07 * squash), p.dir * 0.52 * a, -0.12 * a, 0.3 * a);
       } else if (p.key === 'spinal_cord_cervical') {
-        place(p, wide, Math.max(0, back(closing ? cord(k) : range(u, 0.6, 1), 0.5)), 0, 0, 0, true);
+        place(p, wide, Math.max(0, back(Math.max(cns(k), closing ? cord(k) : range(u, 0.6, 1)), 0.5)), 0, 0, 0, true);
       } else if (STEM.test(p.key)) {
         place(p, /fourth|aqueduct/.test(p.key) && !closed ? 0 : p.key === 'medulla' ? wide : 1, 1);
       } else if (t && !closed) {

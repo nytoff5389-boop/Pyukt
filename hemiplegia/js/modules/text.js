@@ -21,7 +21,7 @@ const CLINGS_PREV = set('ได้ ลง แล้ว ขึ้น มาก �
 const STARTS_WELL = set('และ หรือ ที่ แต่ เพราะ เมื่อ ก็ ด้วย จาก นับ');
 
 // Never split inside these, even where the dictionary sees two words. การ / ความ always hold on to what follows.
-const WHOLE = /(?:การ|ความ)?(?:เคลื่อนไหว|มองเห็น|อ่อนแรง|อ่อนล้า|แข็งเกร็ง|ทรงตัว|เสียหาย|กินอาหาร)|โรคอัมพาต|ครึ่งซีก|ซีกเดียว|ตรงข้าม|ข้าง(?=อ่อนแรง|ปกติ)|(?:สมอง|ร่างกาย|แขน)(?:ซ้าย|ขวา)(?:เสีย)?|กล้ามเนื้อ|ไขสันหลัง|ปลอกประสาท|ใยประสาท|หลอดเลือด|เส้นเลือด|เลือดออก|ความดัน(?:สูง|โลหิต)?|ลิ่มเลือด|ขาดเลือด|กายภาพบำบัด|กิจวัตรประจำวัน|ไม่ได้|(?:การ|ความ)[ก-ฮเ-ไ][ก-ฮ]?/g;
+const WHOLE = /ทางเดินประสาท|เปลือกสมอง|โพรงสมอง|(?:การ|ความ)?(?:เคลื่อนไหว|มองเห็น|อ่อนแรง|อ่อนล้า|แข็งเกร็ง|ทรงตัว|เสียหาย|กินอาหาร)|โรคอัมพาต|ครึ่งซีก|ซีกเดียว|ตรงข้าม|ข้าง(?=อ่อนแรง|ปกติ)|(?:สมอง|ร่างกาย|แขน)(?:ซ้าย|ขวา)(?:เสีย)?|กล้ามเนื้อ|ไขสันหลัง|ปลอกประสาท|ใยประสาท|หลอดเลือด|เส้นเลือด|เลือดออก|ความดัน(?:สูง|โลหิต)?|ลิ่มเลือด|ขาดเลือด|กายภาพบำบัด|กิจวัตรประจำวัน|ไม่ได้|(?:การ|ความ)[ก-ฮเ-ไ][ก-ฮ]?/g;
 function join(parts) {
   const text = parts.join(''), glue = new Set();
   for (const m of text.matchAll(WHOLE)) for (let i = m.index + 1; i < m.index + m[0].length; i++) glue.add(i);
@@ -84,24 +84,16 @@ const LEADING = { title: 1.45, sub: 1.45, loud: 1.45, unit: 1.45, item: 1.6, led
 const thaiLen = (s) => s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length;
 function compose(b, first) {
   const lines = b.lines.flatMap((l) => l.split(/\s+\/\s+/)).filter(Boolean);
-  const lead = b.headline.match(LEAD), blocks = [];
-  const pairs = lines.filter((l) => LEAD.test(l)).length >= 2;
-  const kind = first ? 'hero' : b.number ? 'number' : lead ? 'term'
-    : lines.length > 1 && lines.every((l) => thaiLen(l) <= 11) ? 'loud' : pairs ? 'pairs' : lines.length > 1 ? 'list' : 'statement';
+  const blocks = [];
+  const kind = first ? 'hero' : b.number ? 'number' : lines.length > 1 ? 'list' : 'statement';      // one clear heading, no sub-headings
   const add = (role, text, gap, tag, extra) => blocks.push({ role, text, gap, tag, ...extra });
   if (b.number) {
     add('num', String(b.number.value), 0, 'num', { unit: b.number.unit });
     if (b.number.label) add('lede', b.number.label, 0.1, 'num');
   }
-  if (kind === 'term') {
-    add('term', lead[1], 0, 'h'); const rest = b.headline.slice(lead[0].length);
-    if (rest) add('sub', rest, 0.2, 'h');
-  } else add(kind === 'loud' || kind === 'number' ? 'sub' : 'title', b.headline, kind === 'number' ? 0.7 : 0, 'h');
+  add(kind === 'number' ? 'sub' : 'title', b.headline, kind === 'number' ? 0.7 : 0, 'h');
   lines.forEach((l, i) => {
-    const m = pairs && l.match(LEAD), rest = m && l.slice(m[0].length);
-    if (rest) { add('pair', m[1], i ? 0.75 : 0.9, i); add('item', rest, 0, i); }
-    else if (kind === 'loud') add('loud', l, i ? 0.02 : 0.35, i);
-    else add(lines.length > 1 ? 'item' : 'lede', l, i ? 0.42 : 0.6, i);
+    add(lines.length > 1 ? 'item' : 'lede', l, i ? 0.42 : 0.6, i);
   });
   return { kind, blocks, count: lines.length };
 }
@@ -132,7 +124,7 @@ const MARKS = {
 };
 const markFor = (kind, i) => ({ number: 'ring', hero: 'marker', loud: 'zig', term: 'marker' }[kind] ?? ['under', 'marker', 'zig'][i % 3]);
 // Marker ink per scene, picked to separate from that scene's flat background. Text on top is always --fg.
-const INK = { treatment: 'lilac' }, INK_BEAT = { 'cause-internal-capsule': 1, 'cause-basal-ganglia': 1, 'cause-decussation': 1, 'cause-spinal': 1 };
+const INK = { treatment: 'lilac' }, INK_BEAT = { 'cause-corticospinal': 1, 'cause-brainstem': 1, 'cause-internal-capsule': 1, 'cause-basal-ganglia': 1, 'cause-decussation': 1, 'cause-spinal': 1 };
 const SVG = 'http://www.w3.org/2000/svg';
 
 const back = (x) => { const c = 1.15, y = x - 1; return 1 + (c + 1) * y ** 3 + c * y * y; };   // about 4% overshoot

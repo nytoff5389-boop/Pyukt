@@ -23,6 +23,7 @@ const P = {
   rest: pose(),
   ask: pose({ EL: [1.36, -.36, .05], HL: [1.78, .55, .12], TL: [-1, .1, .2], ER: [-.93, -1.24, -.02], HR: [-1.0, -2.05, .06], TR: [.5, 0, 1], roll: .035, fist: .35 }),   // "raise both hands": only the left answers
   move: pose(WEAK, { roll: .075, EL: [1.12, -1.02, -.1], HL: [1.62, -1.5, -.12], TL: [0, .3, 1], FL: [.4, FLOOR + .4, .5], FR: [-.72, FLOOR + .47, -.32], toe: .3 }),
+  gait: pose(WEAK, { roll: .1, walk: .9, EL: [1.2, -.95, 0], HL: [1.75, -1.2, .1], TL: [0, .3, 1], toe: .3 }),   // unsteady: the good arm balances, the stiff leg swings out
   face: pose(WEAK, { roll: .02 }),
   sense: pose({ EL: [1.12, -1.12, .35], HL: [1.36, -1.12, 1.0], TL: [-.6, 1, 0], ER: [-1.12, -1.16, .3], HR: [-1.36, -1.42, .95], TR: [.6, 1, 0], fist: .25 }),
   calm: pose({ HR: [-.98, -2.02, .1], ER: [-.95, -1.2, 0], EL: [1.0, -1.18, .1], HL: [.86, -1.85, .42], fist: .4, roll: .045, yaw: .16 }),
@@ -34,6 +35,7 @@ const P = {
 };
 // face: smile, open, droop, brow raise, gaze x, lid, mouth width
 const F = {
+  speak: [-.1, .4, .9, .3, 0, 0, .85], see: [.1, 0, .6, .4, 0, 0, .9], cry: [-.5, .35, .6, -.6, 0, .25, 1],
   rest: [.5, 0, 0, 0, 0, 0, 1], droop: [.65, 0, 1, .3, 0, 0, 1.1], sense: [.02, .22, .75, .5, 1, 0, .8], calm: [-.12, 0, .7, -.5, 1, .5, .85],
   child: [.6, 0, .7, .4, .2, 0, .8], effort: [.5, 0, .45, -.3, -1, 0, .85], step: [.6, .1, .5, .2, 0, 0, 1], talk: [.25, .5, .35, .3, 0, 0, .95], final: [.85, .55, .16, .4, 0, 0, 1.15],
 };
@@ -218,9 +220,9 @@ export function create(ctx) {
   const weak = on({ 'symptoms-opposite': 1, 'treatment-physio': .62, 'treatment-cimt': .5, 'treatment-speech': .42, 'treatment-ongoing': .32 });
   const wipe = on({ 'symptoms-opposite': 1 });
   const hairOn = on({ 'symptoms-face': 1, cause: 0, 'treatment-cimt': 1, sources: 0 });
-  const poseAt = track({ 'opening-title': P.rest, 'symptoms-opposite': P.ask, 'symptoms-movement': P.move, 'symptoms-face': P.face, 'symptoms-senses': P.sense, 'symptoms-behaviour': P.calm, 'symptoms-children': P.child, cause: P.rest, 'treatment-physio': P.step, 'treatment-cimt': P.cimt, 'treatment-speech': P.talk, 'treatment-ongoing': P.final, sources: P.rest });
-  const faceAt = track({ 'opening-title': F.rest, 'symptoms-opposite': F.droop, 'symptoms-senses': F.sense, 'symptoms-behaviour': F.calm, 'symptoms-children': F.child, 'treatment-physio': F.step, 'treatment-cimt': F.effort, 'treatment-speech': F.talk, 'treatment-ongoing': F.final });
-  const child = only('symptoms-children'), mittOn = only('treatment-cimt'), beadLeg = only('treatment-physio');
+  const poseAt = track({ 'opening-title': P.rest, 'symptoms-opposite': P.ask, 'symptoms-movement': P.move, 'symptoms-walking': P.gait, 'symptoms-face': P.face, 'symptoms-senses': P.sense, 'symptoms-behaviour': P.calm, 'symptoms-children': P.child, cause: P.rest, 'treatment-physio': P.step, 'treatment-cimt': P.cimt, 'treatment-speech': P.talk, 'treatment-ongoing': P.final, sources: P.rest });
+  const faceAt = track({ 'opening-title': F.rest, 'symptoms-opposite': F.droop, 'symptoms-speech': F.speak, 'symptoms-senses': F.sense, 'symptoms-vision': F.see, 'symptoms-behaviour': F.calm, 'symptoms-emotion': F.cry, 'symptoms-children': F.child, 'treatment-physio': F.step, 'treatment-cimt': F.effort, 'treatment-speech': F.talk, 'treatment-ongoing': F.final });
+  const child = only('symptoms-children'), mittOn = only('treatment-cimt'), beadLeg = on({ 'treatment-physio': 1, 'treatment-cimt': 0 });
   const beadArm = on({ 'treatment-physio': 1, 'treatment-speech': 0 });
   const bump = (k, id) => smooth(range(near(k, id), .55, 1));
 

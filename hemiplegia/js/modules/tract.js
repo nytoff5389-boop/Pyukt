@@ -26,10 +26,10 @@ export function create(ctx) {
   let over = null;
   const setOver = (v) => { if (v === over) return; over = veil.visible = v; root.traverse((o) => { if (o.userData.slot !== undefined) o.renderOrder = (v ? 900 : -20) + o.userData.slot; }); };
 
-  const iC = at('cause-internal-capsule'), iD = at('cause-decussation'), iS = at('cause-spinal'), iP = at('treatment-physio');
+  const iT = at('cause-corticospinal'), iC = at('cause-internal-capsule'), iD = at('cause-decussation'), iS = at('cause-spinal'), iP = at('treatment-physio');
   // Outside the opened brain the tract is only shown where the body is seen from behind.
-  const extraL = track({ opening: 0, 'symptoms-opposite': 1, 'symptoms-movement': 0, 'treatment-physio': 1, 'treatment-cimt': 0 });
-  const extraR = track({ opening: 0, 'treatment-physio': 1, 'treatment-cimt': 0 });
+  const extraL = track({ opening: 0, 'symptoms-opposite': 1, 'symptoms-movement': 0, 'treatment-physio': 1, 'treatment-walk': 0 });
+  const extraR = track({ opening: 0, 'treatment-physio': 1, 'treatment-walk': 0 });
   const recover = track({ opening: 0, 'treatment-medication': .25, 'treatment-surgery': .35, 'treatment-physio': .7, 'treatment-cimt': .8, 'treatment-ongoing': 1 });
 
   const shared = ctx.shared, nodes = ctx.brain?.nodes ?? {}, inv = new THREE.Matrix4(), m4 = new THREE.Matrix4(), rq = new THREE.Quaternion();
@@ -75,11 +75,13 @@ export function create(ctx) {
   return {
     update(f) {
       const { k } = f; follow();
-      const open = shared.open ?? range(k, iC - .5, iC) * range(k, iS + 1, iS + .5);
-      const early = k < iC - 1, inTreat = k > iS + .5, inside = !early && !inTreat || open > .02;
+      const open = shared.open ?? range(k, iT - .5, iT) * range(k, iS + 1, iS + .5);
+      const early = k < iT - 1, inTreat = k > iS + .5, inside = !early && !inTreat || open > .02;
 
-      if (k > iC + .4 || (f.reduced && open > .9)) { grow = 1; story = END; }              // jumped or walked past it
-      else if (open > .9 && k > iC - .3) { grow = Math.min(1, grow + f.dt / GROW_S); if (grow === 1) story = Math.min(END, story + f.dt); }
+      if (k > iC + .4 || (f.reduced && open > .9)) { grow = 1; story = k > iC - .5 ? END : 0; }              // jumped or walked past it
+      else if (open > .9 && k > iT - .3) {                         // the whole healthy tract first, then the lesion on the next beat
+        grow = Math.min(1, grow + f.dt / GROW_S); if (k < iC - .3) story = Math.max(0, story - f.dt * 4); else if (grow === 1) story = Math.min(END, Math.max(story, HEALTHY - 1) + f.dt);
+      }
       else { story = open < .05 ? 0 : Math.max(0, Math.min(story, HEALTHY + 1) - f.dt * 4); if (story <= HEALTHY) grow = Math.max(0, grow - f.dt / .35); }
 
       const deep = inside && open > .02;

@@ -7,7 +7,7 @@ const UI = {   // interface words only; the talk itself lives in content.js (con
   nav: 'ฉากของงานนำเสนอ', menu: 'เปิดเมนูฉาก', close: 'ปิดเมนู', full: 'เต็มจอ (F)', unfull: 'ออกจากเต็มจอ (F)',
   scroll: 'เลื่อนลง', swipe: 'ปัดขึ้น', loading: 'กำลังโหลด', slow: 'เน็ตช้ากว่าปกติ รออีกนิด หรือลองโหลดใหม่',
   noModel: 'โหลดภาพ 3 มิติไม่สำเร็จ ยังอ่านเนื้อหาได้ครบ', noGl: 'เครื่องนี้แสดงภาพ 3 มิติไม่ได้ ยังอ่านเนื้อหาได้ครบ',
-  retry: 'ลองใหม่', dismiss: 'ปิดข้อความ', left: 'ซ้าย', right: 'ขวา', patient: 'ผู้ป่วย', leftFull: 'ซ้ายของผู้ป่วย', rightFull: 'ขวาของผู้ป่วย',
+  prev: 'ฉากก่อนหน้า', next: 'ฉากถัดไป', retry: 'ลองใหม่', dismiss: 'ปิดข้อความ', left: 'ซ้าย', right: 'ขวา', patient: 'ผู้ป่วย', leftFull: 'ซ้ายของผู้ป่วย', rightFull: 'ขวาของผู้ป่วย',
 };
 const HALF = 'M160 46C151 18 117 14 105 38C80 24 50 42 56 70C28 74 18 106 37 125C16 145 28 180 57 180C64 207 97 214 113 198C126 214 151 212 160 194Z';
 const FOLDS = 'M88 57C99 66 91 80 106 86M54 98C70 92 78 106 92 101M122 60C133 68 124 82 139 90M46 150C60 142 70 154 80 146M88 183C90 172 101 172 104 164';
@@ -126,7 +126,7 @@ export function create(ctx) {
   function openMenu(v) {
     if (v === menuOpen) return;
     menuOpen = v; panel.inert = !v; panel.classList.toggle('open', v); menuBtn.setAttribute('aria-expanded', String(v));
-    nav.inert = tools.inert = v;
+    nav.inert = tools.inert = steps.inert = v;
     if (v) (items[scene] ?? closeBtn).focus({ preventScroll: true }); else menuBtn.focus({ preventScroll: true });
   }
   menuBtn.addEventListener('click', () => openMenu(true)); closeBtn.addEventListener('click', () => openMenu(false));
@@ -204,7 +204,13 @@ export function create(ctx) {
     if (!swap || !on) lr.classList.toggle('on', on && !swap);
   }
 
-  ui.append(lr, nav, tools, panel);
+  /* ---------- previous / next ---------- */
+  const steps = el('div', 'ch-steps'), arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const back = button('ch-step', T.prev, arrow('M15 4.5L7.5 12L15 19.5')), count = el('span', 'ch-count'), ahead = button('ch-step ch-next', T.next, arrow('M9 4.5L16.5 12L9 19.5'));
+  onTap(back, () => ctx.scroll?.prev()); onTap(ahead, () => ctx.scroll?.next());
+  steps.append(back, count, ahead); let counted = -1;
+
+  ui.append(lr, nav, tools, steps, panel);
 
   /* ---------- layout ---------- */
   let slim = false, scene = -1;
@@ -218,7 +224,7 @@ export function create(ctx) {
   function resize({ w, h }) {
     slim = w < 900 || h < 520; ui.classList.toggle('slim', slim);
     if (!slim && menuOpen) openMenu(false);
-    const top = slim ? 64 : 20, bottom = slim ? 24 : 76;
+    const top = slim ? 64 : 20, bottom = slim ? 68 : 76;
     ctx.shared.chrome = { top, bottom };
     root.style.setProperty('--chrome-top', `calc(${top}px + env(safe-area-inset-top))`);
     root.style.setProperty('--chrome-bottom', `calc(${bottom}px + env(safe-area-inset-bottom))`);
@@ -232,6 +238,7 @@ export function create(ctx) {
     resize,
     update(f) {
       if (!drawn && ready && ++frames >= 2) drawn = true;
+      if (f.index !== counted) { counted = f.index; count.textContent = `${counted + 1}/${BEATS.length}`; back.disabled = !counted; ahead.disabled = counted === BEATS.length - 1; }
       const p = f.t + 0.5, now = scenes.findIndex((_, i) => f.index < starts[i] + counts[i]);
       segs.forEach(({ fill }, i) => { fill.style.transform = `scaleX(${clamp((p - starts[i]) / counts[i]).toFixed(4)})`; });
       if (now !== scene) {
@@ -242,7 +249,7 @@ export function create(ctx) {
         });
       }
       if (hint && ctx.shared.introDone && f.t > 0.3) { const h = hint; hint = null; store.set('hemi-hint'); h.classList.add('gone'); setTimeout(() => h.remove(), 400); }
-      want = !!ctx.brain && f.k > from - 0.4 && f.k < to - 0.6;
+      want = !!ctx.brain && f.beat.id !== 'cause-stroke-scan' && f.k > from - 0.4 && f.k < to - 0.6;
       queueMicrotask(() => { compass(); if (want) place(); });
       return ready && !drawn;
     },
