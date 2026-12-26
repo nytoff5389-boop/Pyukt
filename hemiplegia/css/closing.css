@@ -1,7 +1,7 @@
 .src,.fin{position:absolute;inset:0;visibility:hidden;color:var(--fg)}
 .src h2,.fin h2{font:800 clamp(34px,5vw,84px)/1.45 var(--f-head)}
 /* --- list --- */
-.src{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,70fr);gap:clamp(24px,4vw,72px);padding:max(9vh,64px) var(--pad) max(8vh,56px)}
+.src{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,70fr);gap:clamp(24px,4vw,72px);padding:max(9vh,64px) var(--pad) max(8vh,calc(env(safe-area-inset-bottom) + 104px))}
 .src-accent{font:italic 400 clamp(24px,2.6vw,44px)/1.1 var(--f-serif)}
 .src-count{margin-top:.7em;font-weight:600;color:var(--fg-soft)}
 .src-box{position:relative;min-height:0;transform:translateY(calc(var(--in,0)*48px))}
@@ -56,3 +56,4 @@ a.src-link{text-decoration:none}
 .portrait .fin-ring{display:none}
 .portrait .fin-lines{font-size:clamp(18px,3vw,30px)}
 .src-box.end .src-more{visibility:hidden}      /* last page: nothing further to go to */
+@media (max-height:480px) and (orientation:landscape){.src-count{display:none}}      /* phones on their side: the brain sits here */
