@@ -4,21 +4,10 @@ import { at, clamp, range, smooth } from '../context.js';
 import { SOURCES } from '../sources.js';
 
 const UI = {
-  supporting: 'งานวิชาการที่ใช้วิเคราะห์', core: 'จากรายงานของกลุ่ม', images: 'เครดิตภาพ', models: 'โมเดล ฟอนต์ และซอฟต์แวร์',
+  supporting: 'งานวิชาการที่ใช้วิเคราะห์', core: 'จากรายงานของกลุ่ม', images: 'เครดิตภาพ',
   more: 'เลื่อนอ่านรายการต่อ', next: 'ไปหน้าถัดไป', restart: 'เริ่มใหม่ตั้งแต่ต้น', items: 'รายการ', call: 'โทร 1669', list: 'รายการแหล่งที่มา', edited: 'ปรับแต่ง:',
 };
 const EMERGENCY = '1669';
-// Checked against the licence files in fonts/ and vendor/, and the model notes.
-const CREDITS = [
-  { title: 'Mindboggle-101, Colin27-1', author: 'Mindboggle', note: 'cortex, placement reference', licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://mindboggle.info/data.html' },
-  { title: 'BodyParts3D', author: '© The Database Center for Life Science', note: 'deep structures, placement reference', licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html' },
-  { title: 'LINE Seed Sans TH', author: '© LY Corporation', licence: 'SIL OFL 1.1', licenceUrl: 'fonts/LINE-Seed-Sans-TH-OFL.txt' },
-  { title: 'Google Sans', author: '© The Google Sans Project Authors', licence: 'SIL OFL 1.1', licenceUrl: 'fonts/Google-Sans-OFL.txt', url: 'https://github.com/googlefonts/googlesans' },
-  { title: 'Special Gothic, Special Gothic Expanded One', author: '© The Special Gothic Project Authors', licence: 'SIL OFL 1.1', licenceUrl: 'fonts/OFL-SpecialGothic.txt', url: 'https://github.com/AlistairMcCready/Special-Gothic/' },
-  { title: 'Instrument Serif', author: '© The Instrument Serif Project Authors', licence: 'SIL OFL 1.1', licenceUrl: 'fonts/OFL-InstrumentSerif.txt', url: 'https://github.com/Instrument/instrument-serif' },
-  { title: 'three.js', author: '© three.js authors', licence: 'MIT', licenceUrl: 'vendor/THREE-LICENSE', url: 'https://github.com/mrdoob/three.js' },
-];
-
 const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const link = (url, text, cls = 'src-link') => {
   if (!/^(https?:|fonts\/|vendor\/)/.test(url || '')) return null;
@@ -61,7 +50,6 @@ export async function create(ctx) {
     row.append(...[lic || h('span', 'lic-text', c.licence ?? ''), link(c.url)].filter(Boolean)); return [p, row];
   };
   group(UI.images, [ctx.images, decor].flatMap((x) => (Array.isArray(x) ? x : x?.items ?? [])).map((m) => credit({ ...m, title: m.title ?? m.file, licence: m.licence ?? m.license, licenceUrl: m.licenceUrl ?? m.licenseUrl, url: m.source ?? m.url })), 'small');
-  group(UI.models, CREDITS.map(credit), 'small');
   count.textContent = `เอกสารอ้างอิง ${SOURCES.length} ${UI.items}`;
   const more = h('button', 'src-more'); more.type = 'button';
   more.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9V37M11 25L24 38L37 25"/></svg>';

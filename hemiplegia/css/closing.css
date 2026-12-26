@@ -55,3 +55,4 @@ a.src-link{text-decoration:none}
 .portrait .fin-call{font-size:30.5vw}
 .portrait .fin-ring{display:none}
 .portrait .fin-lines{font-size:clamp(18px,3vw,30px)}
+.src-box.end .src-more{visibility:hidden}      /* last page: nothing further to go to */
