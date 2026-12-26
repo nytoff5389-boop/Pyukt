@@ -6,7 +6,7 @@ import { at } from '../context.js';
 const DEFS = [
   { id: 'mca', text: 'Middle cerebral artery', sub: 'หลอดเลือดที่เลี้ยงสมองด้านข้าง', color: 'vessel', beats: ['cause-stroke-types', 'treatment-medication'] },
   { id: 'motor', text: 'Primary motor area', color: 'motor', beats: ['cause-internal-capsule', 'cause-motor-cortex'] },
-  { id: 'sensory', text: 'Primary somatosensory area', wide: true, color: 'sensory', beats: ['cause-internal-capsule', 'cause-motor-cortex'] },
+  { id: 'sensory', text: 'Primary somatosensory area', wide: true, color: 'sensory', beats: ['cause-motor-cortex'] },
   { id: 'leg', text: 'ขา', hint: true, beats: ['cause-motor-cortex'] },
   { id: 'arm', text: 'แขน', hint: true, beats: ['cause-motor-cortex'] },
   { id: 'face', text: 'หน้า', hint: true, beats: ['cause-motor-cortex'] },

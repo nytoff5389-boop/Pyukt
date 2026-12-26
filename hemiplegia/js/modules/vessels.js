@@ -8,7 +8,7 @@ import { pathDistance, distanceAt, territory, REACH, SURFACE, CLOT_POINT } from 
 
 // [centre x, centre y, width] as fractions of the screen, then the largest width as a fraction of screen height
 const BOX = {
-  land: { a: [0.615, 0.67, 0.235, 0.42], b: [0.865, 0.67, 0.235, 0.42], med: [0.74, 0.625, 0.36, 0.64] },
+  land: { a: [0.64, 0.67, 0.215, 0.42], b: [0.875, 0.67, 0.215, 0.42], med: [0.765, 0.625, 0.34, 0.64] },
   port: { a: [0.265, 0.445, 0.445, 0.26], b: [0.735, 0.445, 0.445, 0.26], med: [0.5, 0.445, 0.66, 0.32] },
 };
 const widthOf = (b, v) => Math.min(b[2] * v.w, b[3] * v.h);

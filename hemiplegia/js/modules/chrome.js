@@ -218,7 +218,7 @@ export function create(ctx) {
     const box = ctx.shared.textBox, { w, h, portrait } = ctx.view;
     if (portrait) {
       const free = ui.clientHeight || h;
-      lr.style.top = `${Math.round(box?.h ? Math.min(free * 0.6, Math.max(free * 0.3, box.y - 52)) : free * 0.54)}px`;
+      lr.style.top = `${Math.round(box?.h ? Math.min(free * 0.6, Math.max(free * 0.15, box.y - 46)) : free * 0.54)}px`;
     } else lr.style.top = '';
   }
   function resize({ w, h }) {

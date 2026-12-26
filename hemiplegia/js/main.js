@@ -78,7 +78,7 @@ async function start() {
 let governor = null, sized = true;      // a new canvas size is applied right before drawing, so no blank frame is ever shown
 function resize() {
   const w = $stage.clientWidth, full = $stage.clientHeight, portrait = full > w * 1.05;
-  const h = portrait ? Math.round(full * (w < 700 ? 0.6 : 0.72)) : full;      // upright screens: the drawing keeps the upper part, the reading card gets the rest
+  const h = portrait ? Math.round(full * (w < 700 ? 0.46 : 0.66)) : full;      // upright screens: the drawing keeps the upper part, the reading card gets the rest
   ctx.view = { w, h, portrait }; if (ctx.canvas) ctx.canvas.style.height = `${h}px`;
   document.documentElement.classList.toggle('portrait', ctx.view.portrait);
   ctx.camera.aspect = w / h; ctx.camera.updateProjectionMatrix();

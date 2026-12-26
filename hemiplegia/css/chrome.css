@@ -136,3 +136,5 @@
 .ch-count{min-width:62px;text-align:center;font:600 17px/1 var(--f-label);font-variant-numeric:tabular-nums;color:var(--fg);text-shadow:var(--halo)}
 .slim .ch-steps{left:0;right:0;justify-content:center;bottom:calc(12px + env(safe-area-inset-bottom))}
 .layer-chrome:not(.slim)::before{content:"";position:absolute;left:0;right:0;bottom:0;height:84px;background:linear-gradient(transparent,var(--bg) 42%)}
+@media (max-width:600px){.ch-lr{width:236px;font-size:13.5px;padding:3px 5px;border-width:2px}}
+@media (max-height:480px) and (orientation:landscape){.ch-steps.ch-steps{left:auto;right:14px;transform:none}}
