@@ -15,6 +15,7 @@ const BY_BEAT = {
   'cause-stroke-scan': MOODS.worried,
   'cause-motor-cortex': [1, 1, 1, .5, .5, 0],
   'cause-corticospinal': hidden(MOODS.asleep),
+  'cause-internal-capsule': hidden(MOODS.asleep),
   'treatment-medication': MOODS.asleep,
   'treatment-surgery': [1, 0, 1, .15, .7, 0],
   'treatment-physio': hidden(MOODS.tired),

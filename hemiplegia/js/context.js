@@ -10,8 +10,7 @@ export const BEATS = CONTENT.scenes.flatMap((s, scene) =>
   s.beats.map((b, i) => ({ ...b, scene, sceneId: s.id, sceneTitle: s.title, inScene: i, ofScene: s.beats.length })));
 export const at = (id) => {
   const i = BEATS.findIndex((b) => b.id === id || b.sceneId === id);
-  if (i < 0) console.warn('unknown beat', id);
-  return Math.max(0, i);
+  return i < 0 ? 999 : i;      // a beat that is not in this talk: far away, so whatever is keyed to it never plays
 };
 
 // Raw position t -> held position k: each beat rests on its integer for the first and last 15% of its travel.
@@ -20,7 +19,7 @@ export const hold = (t) => { const i = Math.floor(t); return i + smooth(range(t 
 // track({ 'opening-title': 0, 'cause-motor-cortex': 1 }) -> fn(k). Missing beats keep the previous value.
 // Values: number, or array of numbers (returned array is reused between calls).
 export function track(map) {
-  const keys = Object.entries(map).map(([id, v]) => [at(id), v]).sort((a, b) => a[0] - b[0]);
+  const keys = Object.entries(map).map(([id, v]) => [at(id), v]).filter((e) => e[0] < BEATS.length).sort((a, b) => a[0] - b[0]);
   const full = []; let cur = keys[0][1], n = 0;
   for (let i = 0; i < BEATS.length; i++) { while (n < keys.length && keys[n][0] <= i) cur = keys[n++][1]; full.push(cur); }
   const out = Array.isArray(cur) ? cur.slice() : null;

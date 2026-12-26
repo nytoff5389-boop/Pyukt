@@ -91,7 +91,7 @@ export function create(ctx) {
   const sparks = { L: createSparks(ctx, nodes.precentral_L), R: createSparks(ctx, nodes.precentral_R) };
   shared.setFace = (mood, show = 1) => { face.override = mood ? { mood, show } : null; ctx.invalidate(); };
 
-  const ownGlow = track({ opening: 0, 'symptoms-opposite': 1, 'symptoms-movement': 0 });
+  const ownGlow = track({ opening: 0, 'symptoms-opposite': 1, 'symptoms-movement': 0, 'symptoms-behaviour': 0 });
   let timer = 0;
   // Hand-drawn loops run on twos. A timer asks for single frames, so a resting page draws 12 pictures a second, not 60.
   const again = (ms) => { if (!timer) timer = setTimeout(() => { timer = 0; ctx.invalidate(); }, ms); };
@@ -99,7 +99,7 @@ export function create(ctx) {
   return {
     resize() { ctx.renderer.getDrawingBufferSize(RES.value); },
     update(f) {
-      const paint = near(f.k, 'cause-motor-cortex');
+      const paint = Math.max(near(f.k, 'cause-motor-cortex'), near(f.k, 'cause-internal-capsule'));
       glow.L = Math.max(ownGlow(f.k), extGlow.L); glow.R = extGlow.R;
       time.value = f.reduced ? 0 : (Math.floor(f.now * 12) / 12) % 600;
       let lively = false;

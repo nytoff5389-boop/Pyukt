@@ -77,8 +77,9 @@ async function start() {
 
 let governor = null, sized = true;      // a new canvas size is applied right before drawing, so no blank frame is ever shown
 function resize() {
-  const w = $stage.clientWidth, h = $stage.clientHeight;
-  ctx.view = { w, h, portrait: h > w * 1.05 };
+  const w = $stage.clientWidth, full = $stage.clientHeight, portrait = full > w * 1.05;
+  const h = portrait ? Math.round(full * (w < 700 ? 0.6 : 0.72)) : full;      // upright screens: the drawing keeps the upper part, the reading card gets the rest
+  ctx.view = { w, h, portrait }; if (ctx.canvas) ctx.canvas.style.height = `${h}px`;
   document.documentElement.classList.toggle('portrait', ctx.view.portrait);
   ctx.camera.aspect = w / h; ctx.camera.updateProjectionMatrix();
   if (ctx.renderer) { ctx.renderer.setPixelRatio(governor?.scale ?? dpr); ctx.renderer.setSize(w, h, false); }
@@ -89,7 +90,7 @@ if (tier === 'mid' || tier === 'high') governor = createGovernor({ max: dpr, app
 const f = { t: 0, k: 0, dt: 0, now: 0, index: 0, beat: BEATS[0], jump: 0 };
 // Flat background per beat; text colour flips when the background is dark.
 const lin = (h) => new THREE.Color(h).toArray();
-const bg = track({ opening: lin('#FFF0C2'), symptoms: lin('#D6ECFF'), cause: lin('#E8DFFF'), 'cause-corticospinal': lin('#B9B4F0'), treatment: lin('#FFE0D1'), sources: lin('#FFF9EE') });
+const bg = track({ opening: lin('#FFF0C2'), symptoms: lin('#D6ECFF'), cause: lin('#E8DFFF'), 'cause-corticospinal': lin('#B9B4F0'), 'cause-internal-capsule': lin('#B9B4F0'), treatment: lin('#FFE0D1'), sources: lin('#FFF9EE') });
 const bgColor = new THREE.Color(); let bgCss = '';
 function paintBackground(k) {
   bgColor.fromArray(bg(k)); ctx.scene.background?.copy(bgColor);

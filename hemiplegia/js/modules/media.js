@@ -75,6 +75,7 @@ export function create(ctx) {
     const walls = [text, ...(shared.strokeBoxes || [])];
     for (const e of document.querySelectorAll('.ch-lr,.ch-btn,.ch-full,.ch-menu,.ch-bar')) { const r = e.getBoundingClientRect(); if (r.width && r.width < w * 0.95) walls.push({ x: r.x, y: r.y, w: r.width, h: r.height }); }
     const m = w < 600 ? 12 : Math.max(20, w * 0.022), top = w < 600 ? 60 : Math.max(24, h * 0.04), bottom = h - (portrait ? 16 : Math.max(70, h * 0.11));
+    const toys = [...document.querySelectorAll('.layer-info [data-id^="o"]')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 4).map((r) => ({ x: r.x, y: r.y, w: r.width, h: r.height }));
     let best = null;
     for (const dir of g.list.length > 1 ? ['column', 'row'] : ['row']) for (const size of [1, 0.84, 0.7]) {
       g.el.style.setProperty('--size', size); g.el.style.flexDirection = dir;
@@ -86,6 +87,7 @@ export function create(ctx) {
         for (let y = Math.floor(b.y / h * ROW); y <= (b.y + bh) / h * ROW && y < ROW; y++) for (let x = Math.floor(b.x / w * COL); x <= (b.x + bw) / w * COL && x < COL; x++) { c++; n += grid[y * COL + x]; }
         let cost = n / c * 100 + (1 - size) * 30 - i / 16 * 4;               // prefer full size, then the right side
         for (const k of walls) if (hit(b, k, 10)) cost += 500;
+        for (const k of toys) if (hit(b, k, 2)) cost += 60;
         if (!best || cost < best.cost) best = { ...b, cost, size, dir };
       }
     }

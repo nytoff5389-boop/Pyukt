@@ -4,7 +4,7 @@
 import { BEATS, at, clamp, lerp, range, smooth } from '../context.js';
 
 // Beat where the word is loud (default: first beat of the scene). Chosen where the picture means the word and the text leaves room.
-const FULL = { cause: 'cause-corticospinal', treatment: 'treatment-physio', sources: 'sources-closing' };
+const FULL = { symptoms: 'none', cause: 'none', treatment: 'none', sources: 'none' };      // dense pages keep only the quiet tint
 const ASIDE = new Set(['sources']);                    // scenes whose loud beat has big page text: word only over the subject's half, no italic line
 const TINT = 0.085;                                    // strength of the quiet version behind reading beats
 const SPLIT = { HEMIPLEGIA: ['HEMI', 'PLEGIA'] };      // two lines on portrait screens; words with a space split there too
@@ -41,7 +41,7 @@ export function createWord(ctx) {
 
   // Room above the reading text of the loud beat (text module publishes shared.textBoxes after layout).
   const roomFor = (i) => {
-    const b = ctx.shared.textBoxes?.[BEATS[peaks[i]].id];
+    const b = ctx.shared.textBoxes?.[BEATS[peaks[i]]?.id];
     return view.portrait || !b?.h ? 0 : Math.round(b.y);
   };
 
@@ -106,7 +106,7 @@ export function createWord(ctx) {
       // Loud on one beat, a quiet tint on the reading beats, nothing at a scene change (the texture is swapped there).
       const edge = (i ? smooth(range(k, from - 0.45, from - 0.05)) : 1) * (1 - smooth(range(k, to + 0.05, to + 0.45))) * veil;
       const loud = (1 - smooth(range(Math.abs(k - peak), 0.06, 0.5))) * veil * smooth(range(1 - intro, 0.3, 0.9));
-      const quiet = BEATS[from].sceneId === 'sources' ? 0 : edge;
+      const quiet = 0 * edge;                         // the quiet version is off: nothing behind the reading pages
       if (loud < 0.004 && quiet < 0.004) return;
       if (shown !== i || limit !== roomFor(i)) draw(i);
       mesh.visible = true;

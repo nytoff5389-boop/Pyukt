@@ -31,7 +31,7 @@ const plain = (s) => new DOMParser().parseFromString(String(s ?? ''), 'text/html
 export async function create(ctx) {
   ctx.shared.closingOwns = ['sources-list', 'sources-closing'];      // text.js leaves these beats to us
   const list = at('sources-list'), end = at('sources-closing');
-  const beatList = ctx.beats[list], beatEnd = ctx.beats[end];
+  const beatList = ctx.beats[list], beatEnd = ctx.beats[end] ?? { headline: '', lines: [] };      // the closing page is optional
   const layer = ctx.layer('closing');
 
   const decor = await fetch('img/decor/credits.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);

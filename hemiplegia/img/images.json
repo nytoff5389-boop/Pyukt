@@ -4,7 +4,7 @@
   "w": 1300,
   "h": 716,
   "beats": [
-   "symptoms-walking"
+   "symptoms-opposite"
   ],
   "title": "Nervous and mental diseases (1908) (14591322220)",
   "author": "Archibald Church & Frederick Peterson, Nervous and Mental Diseases, 1908",
@@ -22,7 +22,7 @@
   "w": 1039,
   "h": 1300,
   "beats": [
-   "cause-stroke-scan"
+   "cause-stroke-types"
   ],
   "title": "CT Brain MCA Infarct",
   "author": "Lucien Monfils (derivative work: Suraj; edited for the Anatomist app)",
@@ -40,7 +40,7 @@
   "w": 830,
   "h": 976,
   "beats": [
-   "cause-stroke-scan"
+   "cause-stroke-types"
   ],
   "title": "Intra Parenchymal Bleed with Edema",
   "author": "James Heilman, MD (edited for the Anatomist app)",
@@ -58,7 +58,7 @@
   "w": 1005,
   "h": 1300,
   "beats": [
-   "cause-decussation"
+   "cause-internal-capsule"
   ],
   "title": "DTI visualization of pyramidal decussation",
   "author": "Erik H. Middlebrooks, Jeffrey A. Bennett, Sharatchandra Bidari, Alissa Old Crow",
@@ -70,5 +70,39 @@
   "caption": "MRI: จุดไขว้ในคนจริง",
   "detail": "เส้นสีคือใยประสาทสั่งการ (Corticospinal tract) ทั้งสองข้าง สร้างจาก MRI แบบ Diffusion tensor imaging ลูกศรชี้จุดที่ใยประสาทไขว้ฝั่ง",
   "alt": "ภาพ MRI แสดงใยประสาทสั่งการจากสมองสองซีก ลงมาไขว้กันตรงลูกศร"
+ },
+ {
+  "file": "facial-droop-illustration.webp",
+  "w": 900,
+  "h": 900,
+  "beats": [
+   "symptoms-opposite"
+  ],
+  "title": "Stroke-facial-droop",
+  "author": "Another-anon-artist-234",
+  "by": "Another-anon-artist-234",
+  "licence": "CC0 1.0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Stroke-facial-droop.jpg",
+  "caption": "มุมปากตกข้างเดียว",
+  "detail": "ภาพวาดแสดงใบหน้าอ่อนแรงครึ่งซีก มุมปากข้างหนึ่งตก (ไม่ใช่ผู้ป่วยจริง)",
+  "alt": "Facial droop: มุมปากตกข้างเดียว"
+ },
+ {
+  "file": "rehabilitation-gym-parallel-bars.webp",
+  "w": 1400,
+  "h": 935,
+  "beats": [
+   "treatment-ongoing"
+  ],
+  "title": "Baza de tratament",
+  "author": "PolarisMedical",
+  "by": "PolarisMedical",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Baza_de_tratament.jpg",
+  "caption": "กายภาพบำบัด: ฝึกยืนและเดินกับราวคู่",
+  "detail": "ห้องกายภาพบำบัดในโรงพยาบาลฟื้นฟู มีราวคู่สำหรับฝึกยืนและเดิน",
+  "alt": "กายภาพบำบัด: ฝึกยืนและเดินกับราวคู่"
  }
 ]

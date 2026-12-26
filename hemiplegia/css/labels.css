@@ -22,3 +22,9 @@
 @media (max-width:600px){.lb{font-size:16px;max-width:9.5em}.lb-s{font-size:14px}.lb-line{stroke-width:2}.lb-dot{stroke-width:2}}
 @media (min-width:601px) and (orientation:portrait){.lb{font-size:clamp(20px,2.3vw,32px)}}
 @media (prefers-reduced-motion:reduce){.lb .lb-t{transform:none!important}.layer-labels path{stroke-dashoffset:0!important}}
+/* labels are solid chips, readable over any part of the drawing */
+.lb{padding:.22em .6em .28em;font-size:clamp(16px,1.3vw,30px)}
+.lb::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);border:2.5px solid var(--ink);border-radius:.6em;opacity:0;transition:opacity .16s linear}
+.lb.on::before{opacity:1;transition:opacity .2s linear .35s}
+.lb span{-webkit-text-stroke:0;color:var(--ink)}
+@media (max-width:600px){.lb{font-size:12.5px;max-width:11em}.lb-s{font-size:11.5px}}

@@ -216,10 +216,10 @@ export function create(ctx) {
   const on = (o) => track({ 'opening-title': 0, ...o });
   const next = (id) => ctx.beats[ctx.beats.findIndex((b) => b.id === id) + 1]?.id;
   const only = (id) => on({ [id]: 1, [next(id)]: 0 });
-  const show = on({ 'symptoms-opposite': 1, cause: 0, 'treatment-physio': 1, sources: 0 });
+  const show = on({ 'symptoms-opposite': 1, cause: 0, 'treatment-physio': 1, 'treatment-ongoing': 1, sources: 0 });
   const weak = on({ 'symptoms-opposite': 1, 'treatment-physio': .62, 'treatment-cimt': .5, 'treatment-speech': .42, 'treatment-ongoing': .32 });
   const wipe = on({ 'symptoms-opposite': 1 });
-  const hairOn = on({ 'symptoms-face': 1, cause: 0, 'treatment-cimt': 1, sources: 0 });
+  const hairOn = on({ 'symptoms-face': 1, 'symptoms-behaviour': 1, cause: 0, 'treatment-cimt': 1, 'treatment-ongoing': 1, sources: 0 });
   const poseAt = track({ 'opening-title': P.rest, 'symptoms-opposite': P.ask, 'symptoms-movement': P.move, 'symptoms-walking': P.gait, 'symptoms-face': P.face, 'symptoms-senses': P.sense, 'symptoms-behaviour': P.calm, 'symptoms-children': P.child, cause: P.rest, 'treatment-physio': P.step, 'treatment-cimt': P.cimt, 'treatment-speech': P.talk, 'treatment-ongoing': P.final, sources: P.rest });
   const faceAt = track({ 'opening-title': F.rest, 'symptoms-opposite': F.droop, 'symptoms-speech': F.speak, 'symptoms-senses': F.sense, 'symptoms-vision': F.see, 'symptoms-behaviour': F.calm, 'symptoms-emotion': F.cry, 'symptoms-children': F.child, 'treatment-physio': F.step, 'treatment-cimt': F.effort, 'treatment-speech': F.talk, 'treatment-ongoing': F.final });
   const child = only('symptoms-children'), mittOn = only('treatment-cimt'), beadLeg = on({ 'treatment-physio': 1, 'treatment-cimt': 0 });

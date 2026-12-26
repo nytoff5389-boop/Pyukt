@@ -44,11 +44,11 @@ export function create(ctx) {
   const faces = ['L', 'R'].map((s) => createFace(ctx, hemi[s], s));
   const burst = createBurst(ctx); root.add(burst.group);
 
-  const iOpen = at('cause-corticospinal'), iLast = at('cause-spinal');
+  const iC = at('cause-internal-capsule'), iOpen = Math.min(iC, at('cause-corticospinal')), iLast = at('cause-spinal') < 999 ? at('cause-spinal') : iC;
   const focus = track({ 'opening-title': 0, 'cause-basal-ganglia': 1, 'cause-decussation': 0 });
-  const stem = track({ 'opening-title': 1, 'cause-corticospinal': 0.55, 'cause-basal-ganglia': 1, 'cause-decussation': 0.35, 'treatment-medication': 1 });
+  const stem = track({ 'opening-title': 1, 'cause-corticospinal': 0.55, 'cause-internal-capsule': 0.55, 'cause-basal-ganglia': 1, 'cause-decussation': 0.35, 'treatment-medication': 1 });
   const low = track({ 'opening-title': 0, 'cause-brainstem': 0.7, 'cause-decussation': 1, 'treatment-medication': 0 });
-  const cord = track({ 'opening-title': 0, 'cause-corticospinal': 1, 'treatment-medication': 0 });
+  const cord = track({ 'opening-title': 0, 'cause-corticospinal': 1, 'cause-internal-capsule': 1, 'treatment-medication': 0 });
   const cns = track({ 'opening-title': 0, 'cause-cns': 1, 'cause-stroke-types': 0 });   // brain and cord together, still closed
 
   const eye = new THREE.Vector3();

@@ -5,8 +5,8 @@ import { at } from '../context.js';
 // `sub` is the short Thai gloss. open: only shown once the brain is open. hint: the small body-map words.
 const DEFS = [
   { id: 'mca', text: 'Middle cerebral artery', sub: 'หลอดเลือดที่เลี้ยงสมองด้านข้าง', color: 'vessel', beats: ['cause-stroke-types', 'treatment-medication'] },
-  { id: 'motor', text: 'Primary motor area', color: 'motor', beats: ['cause-motor-cortex'] },
-  { id: 'sensory', text: 'Primary somatosensory area', color: 'sensory', beats: ['cause-motor-cortex'] },
+  { id: 'motor', text: 'Primary motor area', color: 'motor', beats: ['cause-internal-capsule', 'cause-motor-cortex'] },
+  { id: 'sensory', text: 'Primary somatosensory area', wide: true, color: 'sensory', beats: ['cause-internal-capsule', 'cause-motor-cortex'] },
   { id: 'leg', text: 'ขา', hint: true, beats: ['cause-motor-cortex'] },
   { id: 'arm', text: 'แขน', hint: true, beats: ['cause-motor-cortex'] },
   { id: 'face', text: 'หน้า', hint: true, beats: ['cause-motor-cortex'] },
@@ -14,11 +14,12 @@ const DEFS = [
   { id: 'caudate', text: 'Caudate', open: true, beats: ['cause-basal-ganglia'] },
   { id: 'putamen', text: 'Putamen', open: true, beats: ['cause-basal-ganglia'] },
   { id: 'pallidum', text: 'Globus pallidus', open: true, beats: ['cause-basal-ganglia'] },
-  { id: 'thalamus', text: 'Thalamus', open: true, beats: ['cause-basal-ganglia'] },
+  { id: 'thalamus', text: 'Thalamus', open: true, wide: true, beats: ['cause-internal-capsule', 'cause-basal-ganglia'] },
+  { id: 'ganglia', text: 'Basal ganglia', open: true, want: -1, wide: true, beats: ['cause-internal-capsule'] },
   { id: 'tract', text: 'Corticospinal tract', open: true, beats: ['cause-corticospinal'] },
   { id: 'midbrain', text: 'Midbrain', beats: ['cause-brainstem'] },
   { id: 'pons', text: 'Pons', beats: ['cause-brainstem'] },
-  { id: 'medulla', text: 'Medulla', beats: ['cause-brainstem', 'cause-decussation'] },
+  { id: 'medulla', text: 'Medulla', beats: ['cause-internal-capsule', 'cause-brainstem', 'cause-decussation'] },
   { id: 'cnsbrain', text: 'Brain', sub: 'สมอง', beats: ['cause-cns'] },
   { id: 'cnscord', text: 'Spinal cord', sub: 'ไขสันหลัง', beats: ['cause-cns'] },
   { id: 'decussation', text: 'Pyramidal decussation', sub: 'จุดไขว้', beats: ['cause-decussation'] },
@@ -71,7 +72,7 @@ export function create(ctx) {
     pallidum: centre('globus_pallidus_L'), thalamus: centre('thalamus_L'),
     medulla: pick('medulla', (p) => p.y > -0.78 && p.y < -0.7, (p) => p.x) || centre('medulla'),
     decussation: mark(/pyramidal decussation/) || pin(nodes.core || root, V(0.012, -0.866, -0.115)),
-    tract: mark(/cerebral peduncle|midbrain/) || centre('midbrain'), midbrain: pick('midbrain', null, (p) => p.x), pons: pick('pons', null, (p) => p.x),
+    ganglia: centre('putamen_L'), tract: mark(/cerebral peduncle|midbrain/) || centre('midbrain'), midbrain: pick('midbrain', null, (p) => p.x), pons: pick('pons', null, (p) => p.x),
     cnsbrain: crown('postcentral_L', 0.6), cnscord: centre('spinal_cord_cervical'),
     cord: centre('spinal_cord_cervical') || mark(/^contralateral cord/),
   };
@@ -141,7 +142,7 @@ export function create(ctx) {
         const th = (i + 0.5) / 20 * Math.PI * 2, x = l.s.x + Math.cos(th) * r * u * 1.15, y = l.s.y + Math.sin(th) * r * u, side = Math.cos(th) >= 0 ? 1 : -1;
         const b = boxAt(l, x, y, side), end = { x: x - side * 8, y };
         if (b.x < m || b.x + b.w > w - m || b.y < top || b.y + b.h > bottom) continue;
-        let cost = r * 0.9 + Math.abs(Math.sin(th)) * 7;
+        let cost = (l.want && l.want !== side ? 900 : 0) + r * 0.9 + Math.abs(Math.sin(th)) * 7;
         for (const k of blocks) { if (over(b, k, 14)) cost += 4000; if (hits(l.s, end, k)) cost += 300; }
         let n = 0; for (const p of pts) if (p.x > b.x - 10 && p.x < b.x + b.w + 10 && p.y > b.y - 6 && p.y < b.y + b.h + 6) n++;
         cost += Math.min(n, 8) * 11;
@@ -212,7 +213,7 @@ export function create(ctx) {
         const inside = l.s.front && l.s.x > m && l.s.x < view.w - m && l.s.y > m && l.s.y < view.h - m;
         l.dx += (l.tx - l.dx) * ease; l.dy += (l.ty - l.dy) * ease;
         if (Math.hypot(l.tx - l.dx, l.ty - l.dy) > 0.3) busy = true; else { l.dx = l.tx; l.dy = l.ty; }
-        draw(l); show(l, inside && !l.bad);
+        draw(l); show(l, inside && !l.bad && !(l.wide && view.w < 600));
       }
       return busy;
     },

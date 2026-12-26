@@ -9,13 +9,13 @@
 //   at    [x, y] screen fractions for `look`, 0,0 = top left (default: centre of ZONE)
 //   tall  overrides for portrait screens
 // left, top, right, bottom of the subject zone. Below it sit the L/R marker and the scene line.
-export const ZONE = { wide: [0.45, 0.05, 0.98, 0.85], tall: [0.04, 0.09, 0.96, 0.525] };
+export const ZONE = { wide: [0.49, 0.05, 0.98, 0.85], tall: [0.04, 0.09, 0.96, 0.525] };
 
 // Brain: about 1.5 wide, 1.3 tall, 1.8 deep. Figure: head top y 1.25, chin -1.15, feet -5.6.
 const HERO = { look: [0, -0.04, 0], el: 9, fit: [1.02, 1.2], at: [0.79, 0.585], fov: 30, tall: { fit: [1.6, 0.9], at: [0.54, 0.415] } };
 
 export const POSES = {
-  'opening-title':          { ...HERO, az: 25 },
+  'opening-title':          { ...HERO, az: 25, tall: { fit: [2.05, 1.95], at: [0.56, 0.45] } },
   'opening-definition':     { look: [0, -0.1, 0], az: 58, el: 8, fit: [1.85, 1.5] },
 
   'symptoms-opposite':      { look: [0, -2.2, 0], az: 180, el: 5, fit: [4, 7.3], fov: 26 },
@@ -25,12 +25,12 @@ export const POSES = {
   'symptoms-speech':        { look: [0, -0.35, 0], az: 366, el: 3, fit: [3.4, 3.6], fov: 24 },
   'symptoms-senses':        { look: [0, -0.95, 0], az: 352, el: 5, fit: [3.8, 4.7], fov: 26 },
   'symptoms-vision':        { look: [0, 0.0, 0], az: 360, el: 2, fit: [3.3, 3.2], fov: 22, at: [0.655, 0.45], tall: { at: [0.42, 0.31] } },
-  'symptoms-behaviour':     { look: [0, -0.85, 0], az: 374, el: 9, fit: [3.9, 5], fov: 24 },
+  'symptoms-behaviour':     { look: [0, -0.75, 0], az: 368, el: 6, fit: [3.9, 4.6], fov: 24, at: [0.67, 0.46], tall: { at: [0.42, 0.31] } },
   'symptoms-emotion':       { look: [0, -0.5, 0], az: 352, el: 4, fit: [3.9, 4.2], fov: 24, at: [0.675, 0.46], tall: { at: [0.42, 0.31] } },
   'symptoms-children':      { look: [0, -1.65, 0], az: 386, el: 8, fit: [4, 6.5], fov: 26 },
 
   'cause-cns':              { look: [0, -0.72, -0.05], az: 435, el: 5, fit: [2.6, 2.9] },
-  'cause-stroke-types':     { look: [0, -0.13, 0], az: 450, el: 5, fit: [2.1, 2.15], at: [0.725, 0.33], tall: { fit: [1.9, 2.25], at: [0.5, 0.22] } },
+  'cause-stroke-types':     { look: [0, -0.13, 0], az: 450, el: 5, fit: [2.45, 2.9], at: [0.6, 0.27], tall: { fit: [1.9, 2.25], at: [0.5, 0.22] } },
   'cause-stroke-scan':      { look: [0, -0.16, 0], az: 476, el: 12, fit: [3.6, 3.6], at: [0.9, 0.72], tall: { fit: [4, 4], at: [0.86, 0.5] } },
   'cause-trauma':           { look: [0, -0.16, 0], az: 498, el: 10, fit: [1.9, 1.75] },
   'cause-tumor':            { look: [0, -0.16, 0], az: 470, el: 8, fit: [1.9, 1.75] },
@@ -39,7 +39,7 @@ export const POSES = {
   'cause-congenital':       { look: [0, -0.16, 0], az: 404, el: 14, fit: [3.6, 3.2], at: [0.6, 0.3], tall: { fit: [3.6, 2.6], at: [0.26, 0.2] } },
   'cause-motor-cortex':     { look: [0, 0.08, 0], az: 390, el: 56, fit: [1.8, 1.85] },
   'cause-corticospinal':    { look: [0, -0.18, 0], az: 540, el: 7, fit: [2.5, 1.85] },
-  'cause-internal-capsule': { look: [0.02, -0.12, 0], az: 545, el: 9, fit: [2.1, 1.6] },
+  'cause-internal-capsule': { look: [0, -0.2, 0], az: 540, el: 8, fit: [2.5, 1.95] },
   'cause-basal-ganglia':    { look: [0.08, -0.05, 0.08], az: 536, el: 9, fit: [1.7, 1.46], at: [0.79, 0.45], fov: 22, tall: { look: [0, -0.05, 0.08], fit: [1.5, 1.1], at: [0.5, 0.31] } },
   'cause-brainstem':        { look: [0, -0.5, -0.05], az: 540, el: 5, fit: [1.25, 1.2], fov: 22 },
   'cause-decussation':      { look: [0, -0.82, -0.12], az: 540, el: 3, fit: [0.72, 0.74], fov: 18 },
@@ -71,9 +71,11 @@ export const TRAVEL = {
   'symptoms-face':          { lens: 14, lift: 7, bank: -5, over: 0.07 },                // swing round to the front
   'symptoms-senses':        { lens: 5, over: 0.04 },
   'symptoms-children':      { lens: 5, over: 0.04 },
+  'symptoms-behaviour':     { lens: 14, lift: 7, bank: -5, over: 0.07 },
   'cause-cns':              { dive: 0.05, lens: 26, lift: 10, bank: 8, early: 1.6 },    // back into the head
-  'cause-stroke-types':     { lens: 6, early: 1.6 },
+  'cause-stroke-types':     { dive: 0.05, lens: 26, lift: 10, bank: 8, early: 1.6 },
   'cause-motor-cortex':     { dive: -0.15 },
+  'cause-internal-capsule': { dive: -0.35, lift: 6, bank: 4 },
   'cause-corticospinal':    { dive: -0.35, lift: 6, bank: 4 },
   'cause-basal-ganglia':    { over: 0.05 },
   'cause-spinal':           { lens: 4 },

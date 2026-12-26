@@ -33,3 +33,4 @@
 @media (prefers-reduced-motion:reduce){.md .md-print{transform:rotate(var(--tilt))!important}.md-box[open]{animation:none}}
 .md-at-cause-stroke-scan{--s:calc(clamp(150px,min(23vw,42vh),460px)*var(--size,1))}
 @media (max-width:600px){.md-at-cause-stroke-scan{--s:min(42vw,24vh)}}
+.md-at-cause-stroke-types{--s:calc(clamp(92px,min(13vw,24vh),300px)*var(--size,1))}.md-at-cause-stroke-types .md-by,.md-at-cause-internal-capsule .md-by{display:none}.md-at-symptoms-opposite,.md-at-cause-internal-capsule,.md-at-treatment-ongoing{--s:calc(clamp(92px,min(11vw,20vh),260px)*var(--size,1))}

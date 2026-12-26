@@ -31,3 +31,7 @@
 .tx-probe{position:absolute;font-size:100px;font-synthesis:none;visibility:hidden;width:max-content}
 .tx-probe .tb{white-space:nowrap}.tx-probe .w{display:inline-block;white-space:pre}
 .tx-paper{position:absolute;inset:auto 0 0;bottom:0;pointer-events:none;background:linear-gradient(transparent,var(--bg) 60px)}
+.layer-text .tb b,.tx-l b{font-weight:700;font-family:var(--f-head)}
+.tx-card{position:absolute;z-index:-1;background:var(--cream);border:3px solid var(--ink);border-radius:26px;box-shadow:5px 6px 0 var(--ink)}
+.tx-list{z-index:0;isolation:isolate}
+@media (max-width:699px){.tx-card{border-width:2.5px;border-radius:18px;box-shadow:3px 4px 0 var(--ink)}}

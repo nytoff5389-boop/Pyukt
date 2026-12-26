@@ -26,9 +26,9 @@ export function create(ctx) {
   let over = null;
   const setOver = (v) => { if (v === over) return; over = veil.visible = v; root.traverse((o) => { if (o.userData.slot !== undefined) o.renderOrder = (v ? 900 : -20) + o.userData.slot; }); };
 
-  const iT = at('cause-corticospinal'), iC = at('cause-internal-capsule'), iD = at('cause-decussation'), iS = at('cause-spinal'), iP = at('treatment-physio');
+  const iC = at('cause-internal-capsule'), iT = Math.min(iC, at('cause-corticospinal')), iD = at('cause-decussation'), iS = at('cause-spinal') < 999 ? at('cause-spinal') : iC, iP = at('treatment-physio');
   // Outside the opened brain the tract is only shown where the body is seen from behind.
-  const extraL = track({ opening: 0, 'symptoms-opposite': 1, 'symptoms-movement': 0, 'treatment-physio': 1, 'treatment-walk': 0 });
+  const extraL = track({ opening: 0, 'symptoms-opposite': 1, 'symptoms-movement': 0, 'symptoms-behaviour': 0, 'treatment-physio': 1, 'treatment-walk': 0 });
   const extraR = track({ opening: 0, 'treatment-physio': 1, 'treatment-walk': 0 });
   const recover = track({ opening: 0, 'treatment-medication': .25, 'treatment-surgery': .35, 'treatment-physio': .7, 'treatment-cimt': .8, 'treatment-ongoing': 1 });
 

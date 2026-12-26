@@ -46,7 +46,7 @@ const PICS = {
     <circle cx="96" cy="-48" r="24" fill="${C.signal}"/><path d="M40 50V14L74-14L108 14V50Z" fill="${C.cream}"/><path d="M30 18L74-20L118 18" stroke-width="9"/>
     <path d="M-138-102H0V102H-138Q-166 102-166 74V-74Q-166-102-138-102Z" fill="${C.silent}" data-id="a"/><path d="M-120-40l40-40M-130 30l100-100M-90 70L-20 0" class="thin" data-id="b"/><rect x="-168" y="-104" width="336" height="208" rx="30"/>`,
     [0.885, 0.6, 0.76], [0.78, 0.43, 0.6], (q, r) => { q.a.style.opacity = q.b.style.opacity = range(r, 0.55, 1); }),
-  'symptoms-emotion': solo(() => `<g data-id="a" transform="translate(0 -150)"><circle r="70" fill="${C.signal}"/><path d="M-38-14Q-26-30-14-14M14-14Q26-30 38-14"/><path d="M-36 12H36C34 48-34 48-36 12Z" fill="${C.coral}"/><path d="M-88-40l-14-8M-90 0h-16M88-40l14-8M90 0h16" class="thin"/></g>
+  'symptoms-behaviour': solo(() => `<g data-id="a" transform="translate(0 -150)"><circle r="70" fill="${C.signal}"/><path d="M-38-14Q-26-30-14-14M14-14Q26-30 38-14"/><path d="M-36 12H36C34 48-34 48-36 12Z" fill="${C.coral}"/><path d="M-88-40l-14-8M-90 0h-16M88-40l14-8M90 0h16" class="thin"/></g>
     <g data-id="b" transform="translate(0 110)"><circle r="70" fill="${C.aqua}"/><path d="M-40-18Q-26-8-12-18M12-18Q26-8 40-18"/><path d="M-26 40C-22 8 22 8 26 40Z" fill="${C.coral}"/><path d="M-32 0C-44 18-44 32-32 32S-20 18-32 0Z M32 0C20 18 20 32 32 32S44 18 32 0Z" fill="${C.cream}" class="thin"/></g>
     <path d="M-22-48Q-34-22-22 6M-22 6l-10-10M-22 6l8-12M22 6Q34-20 22-48M22-48l-8 12M22-48l10 10" class="thin"/>`, [0.91, 0.46, 0.92], [0.86, 0.33, 0.62], (q, r, d) => { const w = Math.sin(d * 16) * 5; q.a.setAttribute('transform', `translate(0 -150) rotate(${w.toFixed(1)})`); q.b.setAttribute('transform', `translate(0 110) rotate(${(-w).toFixed(1)})`); }),
   'cause-trauma': solo(() => `<path data-id="a" d="M0-128L26-54L96-92L68-22L142 0L72 28L98 98L28 62L4 134L-24 62L-94 96L-66 26L-138 4L-68-22L-96-90L-26-54Z" fill="${C.signal}"/><path d="M0-66L14-26L52-44L36-8L74 4L36 18L50 54L14 36L2 72L-12 36L-50 52L-34 16L-72 4L-34-10L-50-46L-12-26Z" fill="${C.coral}"/>
@@ -140,8 +140,8 @@ const PICS = {
         // brushing, food, dressing, every day of the week
         `<g transform="rotate(-38)"><rect x="-46" y="-7" width="66" height="14" rx="7" fill="${C.aqua}"/><path d="M18-7H48V7H18Z" fill="${C.aqua}"/><path d="M20-7V-22H46V-7M29-20V-9M37-20V-9" fill="${C.cream}" class="thin"/></g><circle cx="33" cy="-42" r="6" fill="${C.cream}" class="thin"/><circle cx="46" cy="-30" r="4" fill="${C.cream}" class="thin"/>`,
         `<path d="M-36-4C-36-26-16-34 0-32C18-36 36-24 36-4Z" fill="${C.cream}"/><path d="M-44-6H44C44 20 26 34 0 34S-44 20-44-6Z" fill="${C.apricot}"/><path d="M-16 36H16" stroke-width="8"/><path d="M-12-18l5 3M4-22l6 1M18-14l4-3" class="thin"/><path d="M-14-46C-20-52-8-56-14-63M10-46C4-52 16-56 10-63" class="thin"/>`,
-        `<path d="M-18-34C-10-24 10-24 18-34L48-20L36 4L24-2V36H-24V-2L-36 4L-48-20Z" fill="${C.lilac}"/><path d="M0-8V26" class="thin"/>`,
-        `<rect x="-38" y="-32" width="76" height="70" rx="10" fill="${C.cream}"/><path d="M-38-12V-22Q-38-32-28-32H28Q38-32 38-22V-12Z" fill="${C.coral}"/><path d="M-18-42V-24M18-42V-24"/><path d="M-22 4l5 5 9-10M8 4l5 5 9-10M-22 24l5 5 9-10" class="thin"/>`,
+        `<path d="M-32-6V36H32V-6" fill="${C.cream}"/><path d="M-46-2L0-42L46-2Z" fill="${C.coral}"/><path d="M-10 36V10C-10 2 10 2 10 10V36Z" fill="${C.lilac}"/><path d="M36 38V20H56V38" class="thin"/>`,
+        `<path d="M0 36C-52 6-42-34-18-34C-6-34 0-24 0-18C0-24 6-34 18-34C42-34 52 6 0 36Z" fill="${C.brain}"/><path d="M-26-14C-26-20-22-23-18-23" class="thin"/>`,
       ];
       return `<ellipse class="dash" data-id="ring"/>` + art.map((a, i) => `<g data-id="o${i}">${a}</g>`).join('') + [0, 1].map((i) => `<path data-id="a${i}" d="M-11-11L4 0L-11 11"/>`).join('');
     },
@@ -166,7 +166,7 @@ export function create(ctx) {
     const q = {}; el.querySelectorAll('[data-id]').forEach((n) => { q[n.dataset.id] = n; });
     return { i: at(id), p, el, q, on: null, L: null };
   });
-  const view = () => ({ w: layer.clientWidth, h: layer.clientHeight, portrait: ctx.view.portrait });
+  const view = () => ({ w: layer.clientWidth, h: Math.min(layer.clientHeight, ctx.view.h), portrait: ctx.view.portrait });
   return {
     resize() { pics.forEach((o) => { o.on = null; }); },
     update(f) {

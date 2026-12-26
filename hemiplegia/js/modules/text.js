@@ -30,6 +30,10 @@ function join(parts) {
   return out;
 }
 function tokenize(text) {
+  if (text.includes('|')) {                                  // 'bold lead| the rest'
+    const [a, ...b] = text.split('|'), x = tokenize(a), y = tokenize(b.join(' '));
+    x.forEach((t) => { t.bold = true; }); if (y[0]) { y[0].space = true; y[0].cost = -0.2; } return [...x, ...y];
+  }
   const out = [];
   text.trim().split(/\s+/).forEach((phrase, pi) => {
     const parts = words && /[\u0E00-\u0E7F]/.test(phrase) ? join([...words.segment(phrase)].map((s) => s.segment)) : [phrase];
@@ -80,7 +84,7 @@ function breakLines(tok, spaceEm, W, maxLines) {
 
 /* ---------- copy -> blocks ---------- */
 // A block is one element laid out as whole lines. Thai roles keep enough leading for stacked marks.
-const LEADING = { title: 1.45, sub: 1.45, loud: 1.45, unit: 1.45, item: 1.6, lede: 1.6, term: 1.06, pair: 1.2, num: 1 };
+const LEADING = { title: 1.45, sub: 1.45, loud: 1.45, unit: 1.45, item: 1.5, lede: 1.6, term: 1.06, pair: 1.2, num: 1 };
 const thaiLen = (s) => s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length;
 function compose(b, first) {
   const lines = b.lines.flatMap((l) => l.split(/\s+\/\s+/)).filter(Boolean);
@@ -104,9 +108,9 @@ function sizes(kind, v, h, s) {
   const body = Math.max(v.min, (p ? 11.5 + v.w * 0.0175 : u * 0.0205) * s);
   const head = (k) => Math.max(v.minHead, u * k * h);
   return {
-    title: head(big), term: u * (p ? 0.19 : 0.104) * h, loud: head(p ? 0.125 : 0.068),
+    title: kind === 'list' ? Math.max(v.minHead * 1.2, u * big * Math.max(h, 0.8)) : head(big), term: u * (p ? 0.19 : 0.104) * h, loud: head(p ? 0.125 : 0.068),
     sub: Math.max(v.min * 1.25, u * (kind === 'loud' ? (p ? 0.07 : 0.034) : p ? 0.078 : 0.041) * h),
-    pair: Math.max(v.min * 1.1, body * 1.22), item: body * (kind === 'list' ? 1.2 : kind === 'term' ? 1.08 : 1),
+    pair: Math.max(v.min * 1.1, body * 1.22), item: Math.max(v.min, body * (kind === 'list' ? 1.1 : kind === 'term' ? 1.08 : 1)),
     lede: body * (kind === 'number' ? 1 : kind === 'hero' ? 1.3 : 1.16), num: u * (p ? 0.36 : 0.185) * h,
   };
 }
@@ -166,8 +170,10 @@ export async function create(ctx) {
     return { b, i, ...c, sec, mark: { host, from, to, type: b.markStyle ?? markFor(c.kind, i) }, in: 0, op: 0, lines: [], shown: null, box: null };
   });
 
-  function fill(node, toks) {      // text plus tagged English runs
+  function fill(row, toks) {      // text plus tagged English runs
+    let node = row;
     toks.forEach((t, j) => {
+      if (!t.bold) node = row; else if (node === row) node = el('b', '', row);
       const s = (j && t.space ? ' ' : '') + t.w; let p = 0;
       for (const m of s.matchAll(LATIN)) {
         if (m.index > p) node.append(s.slice(p, m.index));
@@ -197,28 +203,28 @@ export async function create(ctx) {
     const pad = parseFloat(getComputedStyle(layer).paddingLeft) || w * 0.06;
     const u = p ? Math.min(w, 560 + (w - 560) * 0.62, h * 0.72) : Math.min(w, h * 1.85);
     const edge = sh.chrome?.bottom ?? 24;
-    return { w, h, portrait: p, low, u, min: w < 700 || low ? 17 : 20, minHead: low ? 26 : p ? 30 : 34,
-      x: pad, W: p ? Math.min(w - pad * 2, w * 0.84) : w * (low ? 0.46 : 0.42) - pad,
-      top: p ? Math.min(ctx.view.h * 0.58, h - 300) : h * (low ? 0.07 : 0.11), bottom: p ? h - Math.max(36, h * 0.04, edge) : Math.min(h * 0.92, h - edge - 12) };
+    return { w, h, portrait: p, low, u, min: p && w < 700 ? 14.5 : w < 700 || low ? 15 : p ? 17 : Math.max(16, h * 0.0225), minHead: low ? 26 : p ? 30 : 34,
+      x: pad, W: p ? Math.min(w - pad * 2, w * 0.88) : w * (low ? 0.46 : 0.455) - pad,
+      top: p ? Math.min(ctx.view.h * 0.58, h - 300) : h * (low ? 0.05 : 0.075), bottom: p ? h - Math.max(36, h * 0.04, edge) : Math.min(h * 0.92, h - edge - 30) };
   }
 
   function solve(B, v) {
-    const W = v.W + (B.kind === 'hero' && !v.portrait ? v.w * 0.05 : 0), H = v.bottom - v.top;
+    const W = v.W + (B.kind === 'hero' && !v.portrait ? v.w * 0.015 : 0), H = v.bottom - v.top - (B.kind === 'list' ? 30 : 0);
     let r = null;
     for (let step = 0; step < 60; step++) {
       // headlines give way first, then reading text down to its floor, then headlines again
       const h = step < 14 ? 1 - step * 0.03 : step < 24 ? 0.61 : 0.61 - (step - 24) * 0.015, s = step < 14 ? 1 : Math.max(0.6, 1 - (step - 13) * 0.04);
       const z = sizes(B.kind, v, h, s), rows = []; let y = 0, ok = true;
       B.blocks.forEach((k, i) => {
-        const max = { title: B.kind === 'hero' ? 2 : 3, term: 2, sub: 3, loud: 2, num: 1 }[k.role] ?? 5;
+        const max = { title: B.kind === 'hero' ? 2 : 3, term: 2, sub: 3, loud: 2, num: 1 }[k.role] ?? 6;
         let fs = z[k.role];
         if (k.role === 'num') fs = Math.min(fs, W / (k.tok[0].em + 0.2 + (k.unitEm ?? 0) * 0.24));
         let ls = breakLines(k.tok, k.space, W / fs, max);
         if (!ls && /term|pair/.test(k.role)) { fs = Math.max(20, Math.min(fs, W / Math.max(...k.tok.map((t) => t.em)) * 0.995)); ls = breakLines(k.tok, k.space, W / fs, max); }
         if (!ls) { ok = false; ls = [[0, k.tok.length]]; }
         if (k.role === 'title' && ls.worst > 2 && h > 0.7) ok = false;          // smaller is better than a bad break
-        if (k.role === 'sub' && ls.length > 1) { const one = W / k.tok.reduce((a, t, j) => a + t.em + (j && t.space ? k.space : 0), 0.01); if (one > fs * 0.72) { fs = one; ls = [[0, k.tok.length]]; } }
-        const gap = !i ? 0 : B.blocks[i - 1].role === 'num' ? rows[i - 1].fs * 0.17 : k.gap * (/item|lede|pair/.test(k.role) ? z.item : fs);   // the ring needs room under the number
+        if ((k.role === 'sub' || k.role === 'title' && B.kind === 'list') && ls.length > 1) { const one = W / k.tok.reduce((a, t, j) => a + t.em + (j && t.space ? k.space : 0), 0.01); if (one > fs * 0.62) { fs = one; ls = [[0, k.tok.length]]; } }
+        const gap = !i ? 0 : i === 1 && B.kind === 'list' ? fs * 1.75 : B.blocks[i - 1].role === 'num' ? rows[i - 1].fs * 0.17 : k.gap * (/item|lede|pair/.test(k.role) ? z.item : fs);   // the ring needs room under the number
         rows.push({ k, fs, ls, gap }); y += Math.round(gap) + ls.length * Math.round(fs * LEADING[k.role]);
       });
       r = { rows, height: y, W };
@@ -233,7 +239,7 @@ export async function create(ctx) {
     for (const B of beats) {
       B.off = !!sh.closingOwns?.includes(B.b.id); B.sec.hidden = B.off; B.box = B.path = null; B.lines = []; if (B.off) continue;
       const r = solve(B, v), free = Math.max(0, H - r.height);
-      const y = v.portrait ? v.top + free * (v.w > 700 ? 0.25 : 0.1) : B.b.id === 'sources-list' ? v.top : v.top + free * (B.b.inScene === 0 ? 1 : 0.5)   // scene openers sit low: the giant word needs the sky above them;
+      const y = v.portrait ? v.top + free * (v.w > 700 ? 0.25 : 0.1) : v.top + (B.kind === 'hero' ? free + 18 : Math.max(0, free - 30) * 0.5);
       B.sec.style.transform = `translate(${Math.round(v.x)}px,${Math.round(y)}px)`; B.sec.style.width = `${Math.ceil(r.W + 4)}px`;
       for (const { k, fs, ls, gap } of r.rows) {
         k.el.replaceChildren(); k.el.style.cssText = `font-size:${fs.toFixed(2)}px;margin-top:${Math.round(gap)}px;line-height:${Math.round(fs * LEADING[k.role])}px;--up:${Math.round(fs * 0.4)}px;--down:${Math.round(fs * 0.3)}px`;
@@ -252,13 +258,22 @@ export async function create(ctx) {
       }
       sh.textBoxes[B.b.id] = B.box = { id: B.b.id, x: v.x, y, w: r.W, h: r.height };
     }
+    // the reading card: a solid cream sheet, so the copy never melts into the scene behind it
+    for (const B of beats) {
+      if (B.off || B.kind !== 'list') continue;
+      const first = B.blocks[1].el, px = v.w < 700 ? 13 : 24, py = v.w < 700 ? 9 : 15;
+      B.card ??= el('i', 'tx-card'); B.sec.prepend(B.card);
+      const w = Math.max(...B.lines.filter((l) => !B.blocks[0].el.contains(l.inn)).map((l) => l.inn.offsetWidth)), top = first.offsetTop;
+      B.card.style.cssText = `left:${-px}px;top:${top - py}px;width:${Math.ceil(w + px * 2)}px;height:${Math.ceil(B.box.h - top + py * 2)}px`;
+      B.box.h += py; B.pad = px;
+    }
     // reads together, then the drawn accents (on the last line that holds the marked words)
     const jobs = [];
     for (const B of beats) {
       if (B.off) continue;
       for (const l of B.lines) l.inn.style.transform = 'none';
       const L = B.lines.filter((l) => l.hit).at(-1);
-      B.box.w = Math.min(B.box.w, Math.max(...B.lines.map((l) => l.inn.offsetWidth)));
+      B.box.w = Math.min(B.box.w, Math.max(...B.lines.map((l) => l.inn.offsetWidth))) + (B.pad ?? 0);
       if (!L) continue;
       const foot = el('span', 'foot'); L.hit.prepend(foot);
       const a = L.hit.getBoundingClientRect(), o = L.ln.getBoundingClientRect();
