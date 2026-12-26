@@ -1,0 +1,33 @@
+/* Text module. Sizes, breaks and positions come from js/modules/text.js. */
+.layer-text{padding-left:var(--pad);color:var(--fg)}
+.tx{position:absolute;left:0;top:0;opacity:0;font-synthesis:none;text-align:left;pointer-events:none;text-wrap:balance}
+.tx.on .in{pointer-events:auto;user-select:text;-webkit-user-select:text;cursor:text}
+.tx ::selection{background:var(--fg);color:var(--bg)}
+.layer-text.reduced .tx{transition:opacity .12s linear}
+.layer-text.reduced .tx.on{transition:opacity .2s linear .12s}
+.tx-h{font:inherit}.tx-l{list-style:none;padding:0}
+.tb{display:block;letter-spacing:0}
+.tb-title,.tb-sub,.tb-loud{font-family:var(--f-head);font-weight:800}
+.tx-loud .tb-sub{font-weight:700}
+.tb-term,.tb-num{font-family:var(--f-en);font-weight:400;letter-spacing:-.02em}
+.tb-num{letter-spacing:-.04em}
+.tb-unit{font-family:var(--f-head);font-weight:800;letter-spacing:0}
+.tb-pair{font-family:var(--f-en);font-weight:400;letter-spacing:-.005em}
+.tb-item,.tb-lede{font-family:var(--f-body);font-weight:500}
+.tb-lede{font-weight:600}
+.tb-item .en,.tb-lede .en{font-family:var(--f-label);font-weight:470}
+.tb-lede .en{font-weight:560}
+.tb-lede .big{font-family:var(--f-en);font-weight:400;font-size:1.9em;line-height:.8;letter-spacing:-.02em}
+/* whole pixels only: fractional mask edges leave stale slivers behind while the text slides */
+/* one visual line: accent behind, then a mask with room for Thai marks above and below */
+.ln{display:flow-root;position:relative;white-space:nowrap}
+.foot{display:inline-block;width:0;height:0}
+.mk{display:block;position:relative;overflow:hidden;padding:var(--up) var(--down) var(--down);margin:calc(var(--up)*-1) calc(var(--down)*-1) calc(var(--down)*-1)}
+.in{display:inline-block;transform-origin:0 100%}
+.un{line-height:0;margin-left:.5em;font-size:.24em}
+.dr{position:absolute;width:1px;height:1px;overflow:visible;pointer-events:none}
+.dr path{fill:none;stroke:var(--brain-shade);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.2}
+.dr-marker path{stroke:var(--brain)}
+.tx-probe{position:absolute;font-size:100px;font-synthesis:none;visibility:hidden;width:max-content}
+.tx-probe .tb{white-space:nowrap}.tx-probe .w{display:inline-block;white-space:pre}
+.tx-paper{position:absolute;inset:auto 0 0;bottom:0;pointer-events:none;background:linear-gradient(transparent,var(--bg) 60px)}

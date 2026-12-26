@@ -1,0 +1,23 @@
+:root{
+  --ink:#3B2A52;--cream:#FFF9EE;--signal:#FFD65C;--lesion:#7D4E86;--silent:#C3BCCF;
+  --motor:#7FA8FF;--sensory:#86DDB4;--vessel:#FF8A8F;--brain:#FFB9CB;--brain-shade:#F58FB0;
+  --bg:#FFF0C2;       /* set by core every beat */
+  --fg:var(--ink);--fg-soft:color-mix(in srgb,var(--fg) 72%,var(--bg));
+  --f-head:"LINE Seed Sans TH","Special Gothic Expanded One",system-ui,sans-serif;
+  --f-body:"Google Sans Thai","Special Gothic",system-ui,sans-serif;
+  --f-en:"Special Gothic Expanded One","LINE Seed Sans TH",system-ui,sans-serif;
+  --f-label:"Special Gothic","Google Sans Thai",system-ui,sans-serif;
+  --f-serif:"Instrument Serif","Google Sans Thai",serif; /* italic, short English accents only */
+  --ease:cubic-bezier(.2,.7,.1,1);--ease-io:cubic-bezier(.65,0,.15,1);
+  --pad:max(clamp(20px,6vw,120px),env(safe-area-inset-left));
+}
+*{box-sizing:border-box;margin:0}
+html.night{--fg:var(--cream)}
+html{background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;scrollbar-width:none;overscroll-behavior:none}
+html::-webkit-scrollbar{display:none}
+body{font:500 clamp(18px,1.6vw,30px)/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0 0 auto 0;height:100vh;height:100lvh;overflow:hidden;pointer-events:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.layer{position:absolute;inset:0 0 auto 0;height:100vh;height:100svh;pointer-events:none}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fg);outline-offset:4px}

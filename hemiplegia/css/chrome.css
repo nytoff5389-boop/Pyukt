@@ -1,0 +1,126 @@
+/* Loader, navigation, hint, patient left/right marker. Everything is drawn in var(--fg) so it follows the scene. */
+.layer-chrome{z-index:40;--line:2.5px;--halo:0 0 2px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg),0 0 6px var(--bg);--in:max(clamp(16px,3vw,48px),env(safe-area-inset-left),env(safe-area-inset-right))}
+.layer-chrome button,.loader button{pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.layer-chrome svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.ch-nav,.ch-tools,.ch-hint{opacity:0;transition:opacity .5s .5s}
+.on>.ch-nav,.on>.ch-tools,.on>.ch-hint{opacity:1}
+
+/* scene line */
+.ch-nav{position:absolute;left:var(--in);right:var(--in);bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.ch-seg{flex:1 1 max-content;min-width:44px;height:56px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;text-align:left}
+.layer-chrome .ch-seg{padding-bottom:8px}
+.ch-name{font:500 clamp(16px,1.25vw,24px)/1.5 var(--f-label);color:var(--fg-soft);text-shadow:var(--halo);white-space:nowrap;transition:color .25s}
+.ch-bar{display:grid;align-items:center;height:12px}
+.ch-bar::before,.ch-bar i{grid-area:1/1;content:"";height:3px;border-radius:9px;background:var(--fg);transform-origin:0 50%}
+.ch-bar::before{opacity:.3;transition:height .3s var(--ease)}
+.past .ch-bar i{transform:none!important}
+.now .ch-name{color:var(--fg);font-weight:700}
+.now .ch-bar{border:var(--line) solid var(--fg);border-radius:9px;overflow:hidden}
+.now .ch-bar::before{opacity:0}
+.now .ch-bar i{height:100%;border-radius:0;background:var(--signal);box-shadow:0 0 0 var(--line) var(--fg)}
+@media (hover:hover){.ch-seg:hover .ch-name{color:var(--fg)}.ch-seg:not(.now):hover .ch-bar::before{height:7px}}
+
+/* corner buttons */
+.ch-tools{position:absolute;top:calc(14px + env(safe-area-inset-top));right:var(--in);display:flex;gap:10px}
+.ch-btn{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+.ch-btn svg,.ch-x svg{width:26px;height:26px;stroke-width:2.6}
+.ch-full{opacity:.6;transition:opacity .3s,transform .3s var(--ease)}
+.ch-full .ex,.ch-full.is .in{display:none}.ch-full.is .ex{display:block}
+@media (hover:hover){.ch-full:hover{opacity:1;transform:scale(1.08)}}
+.ch-full:focus-visible{opacity:1}
+.ch-idle,.ch-idle *{cursor:none!important}.ch-idle .ch-full{opacity:0}
+.layer-chrome:not(.slim) .ch-menu{display:none}
+.layer-chrome .ch-menu,.layer-chrome .ch-close{background:var(--bg);border:var(--line) solid var(--fg)}
+
+/* phone: the line goes to the top edge and only shows progress, the menu does the jumping */
+.slim .ch-nav{top:env(safe-area-inset-top);bottom:auto;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));gap:5px;pointer-events:none;visibility:hidden}
+.slim .ch-seg{flex-basis:0;min-width:0;height:16px;pointer-events:none!important;justify-content:center}
+.layer-chrome.slim .ch-seg{padding:0}
+.slim .ch-bar{visibility:visible;height:9px}.slim .ch-name{display:none}
+.slim{--line:2px}
+.slim .ch-tools{top:calc(20px + env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+
+/* menu */
+.ch-panel{position:absolute;inset:0;height:100vh;height:100lvh;background:var(--bg);clip-path:circle(0 at calc(100% - 38px) 44px);visibility:hidden;transition:clip-path .45s var(--ease-io),visibility 0s .45s;touch-action:pan-y}
+.ch-panel.open{clip-path:circle(150% at calc(100% - 38px) 44px);visibility:visible;pointer-events:auto;transition:clip-path .55s var(--ease-io),visibility 0s}
+.ch-close{position:absolute;top:calc(20px + env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+.ch-list{list-style:none;padding:calc(80px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));height:100svh;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.ch-list li{margin:auto 0;padding:4px 0}
+.ch-item{display:flex;align-items:center;gap:18px;width:100%;min-height:56px;text-align:left}
+.ch-item .n{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:2.5px solid var(--fg);font:400 20px/1 var(--f-en)}
+.ch-item .t{font:800 clamp(24px,6.6vw,40px)/1.45 var(--f-head)}
+.ch-item[aria-current] .n{background:var(--signal);color:var(--ink)}
+@media (max-height:520px){.ch-list{padding-top:16px;padding-bottom:16px}.ch-list li{padding:0}.ch-item{min-height:48px}.ch-item .t{font-size:24px}.ch-item .n{width:38px;height:38px}}
+
+/* first-visit hint */
+.ch-hint{position:absolute;right:calc(var(--in) + 6px);bottom:calc(var(--chrome-bottom) + 14px);display:flex;align-items:center;gap:12px;min-height:56px;min-width:44px;font:700 clamp(18px,1.5vw,26px)/1.5 var(--f-body);text-shadow:var(--halo)}
+.ch-hint svg{width:28px;height:43px;stroke-width:3;animation:ch-nod 1.5s steps(9) infinite}
+.ch-hint.swipe svg{animation-name:ch-nod-up}
+.ch-hint.gone{opacity:0!important;transition:opacity .3s;pointer-events:none}
+@keyframes ch-nod{0%,100%{transform:translateY(-4px)}50%{transform:translateY(6px)}}
+@keyframes ch-nod-up{0%,100%{transform:translateY(4px) scaleY(-1)}50%{transform:translateY(-6px) scaleY(-1)}}
+
+/* patient left / right */
+.ch-lr{padding:5px 7px;background:var(--bg);border:2.5px solid var(--fg);border-radius:99px;position:absolute;left:69%;bottom:calc(var(--chrome-bottom) + 10px);transform:translateX(-50%);width:clamp(290px,30vw,520px);display:flex;align-items:center;gap:12px;font:700 clamp(17px,1.35vw,26px)/1.5 var(--f-label);opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s}
+.ch-lr.on{opacity:1;visibility:visible;transition:opacity .3s}
+.ch-lr .s{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ch-lr em{font-style:normal}
+.ch-lr b{width:1.75em;height:1.75em;display:grid;place-items:center;border-radius:50%;background:var(--fg);color:var(--bg);font:400 .9em/1 var(--f-en)}
+.ch-lr .mid{flex:1;display:flex;align-items:center;gap:8px}
+.ch-lr .mid i{flex:1;height:2.5px;border-radius:9px;background:currentColor}
+.ch-lr .mid svg{width:9px;height:15px;stroke-width:3;flex:none}
+.ch-lr .mid svg:first-child{margin-right:-15px}.ch-lr .mid svg:last-child{margin-left:-15px}
+.ch-lr small{font-size:.86em;font-weight:500}
+.portrait .ch-lr{left:50%;bottom:auto;width:min(80vw,440px)}
+
+/* failure strip */
+.ch-notice{position:absolute;z-index:2;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 22px;background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);border-radius:20px;pointer-events:auto;font-size:18px;line-height:1.5}
+.slim .ch-notice{top:calc(80px + env(safe-area-inset-top))}
+.layer-chrome .ch-pill,.loader .ch-pill{flex:none;min-height:44px;padding:4px 20px;border-radius:14px;background:var(--ink);color:var(--cream);font:700 18px/1.5 var(--f-body)}
+.ch-x{flex:none;width:44px;height:44px;display:grid;place-items:center}
+
+/* loader: a drawn brain on the opening colour, one half asleep until the line is full */
+.loader{position:absolute;inset:0;z-index:100;background:var(--bg);color:var(--ink);pointer-events:auto;touch-action:none}
+.ld-line{position:absolute;left:0;right:0;top:46%;height:160px;margin-top:-88px}
+.ld-line svg{width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round}
+.ld-line .a{stroke:var(--ink);stroke-width:17}
+.ld-line .b{stroke:var(--cream);stroke-width:10}
+.ld-line .c{stroke:var(--signal);stroke-width:10;stroke-dasharray:1;stroke-dashoffset:1}
+.ld-mid{position:absolute;left:0;right:0;top:46%;display:flex;flex-direction:column;align-items:center}
+.ld-brain{width:clamp(230px,min(30vw,46vh),460px);aspect-ratio:320/232;margin-top:calc(clamp(230px,min(30vw,46vh),460px)*-.4);overflow:visible;transform-origin:50% 90%;animation:ld-breathe 2.2s steps(12) infinite}
+.ld-skin{fill:var(--brain);transition:fill .3s}
+.ld-rim{fill:none;stroke:var(--ink);stroke-width:6.5;stroke-linejoin:round}
+.ld-shade{fill:var(--brain-shade);opacity:.38;transition:fill .3s}.ld-nap .ld-shade{fill:var(--lesion);opacity:.24}.awake .ld-nap .ld-shade{fill:var(--brain-shade);opacity:.38}
+.ld-blush{fill:var(--brain-shade);opacity:.75}
+.ld-nap .ld-skin{fill:color-mix(in srgb,var(--brain) 40%,var(--silent))}
+.ld-fold{fill:none;stroke:var(--brain-shade);stroke-width:6.5;stroke-linecap:round;transition:stroke .3s}
+.ld-nap .ld-fold{stroke:var(--lesion);opacity:.45}
+.ld-shine{fill:none;stroke:var(--cream);stroke-width:6;stroke-linecap:round}
+.ld-nap .ld-shine{opacity:0}
+.ld-out,.ld-z path{fill:none;stroke:var(--ink);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.ld-eye{fill:var(--ink);transform-box:fill-box;transform-origin:center;animation:ld-blink 3.4s infinite}
+.ld-eye2{opacity:0}
+.ld-z path{stroke-width:5;transform-box:fill-box;transform-origin:0 100%;animation:ld-z 2.2s steps(12) infinite}
+.ld-z path+path{animation-delay:-1.5s}
+.ld-text{display:flex;align-items:baseline;gap:.6em;margin-top:clamp(18px,4vh,44px);font:800 clamp(26px,3vw,46px)/1.45 var(--f-head)}
+.ld-num{min-width:2.2em;text-align:right;font:400 .8em/1 var(--f-en);font-variant-numeric:tabular-nums}
+.ld-num::after{content:"%"}
+.ld-slow{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:20px;padding:0 24px;text-align:center}
+.ld-slow[hidden]{display:none}
+.awake .ld-nap .ld-skin{fill:var(--brain)}.awake .ld-nap .ld-fold{stroke:var(--brain-shade);opacity:1}.awake .ld-nap .ld-shine{opacity:1}
+.awake .ld-eye2{opacity:1}.awake .ld-shut,.awake .ld-z{opacity:0}
+.awake .ld-brain{animation:ld-hop .6s var(--ease)}
+/* the curtain drags a lumpy pink hem behind it */
+.ld-wave{position:absolute;left:-2%;width:104%;top:calc(100% - 3px);height:clamp(80px,13vh,150px);visibility:hidden;overflow:visible}
+.ld-wave path{fill:var(--bg);stroke:var(--ink);stroke-width:6;vector-effect:non-scaling-stroke}
+.ld-wave.w2{height:clamp(170px,28vh,320px)}.ld-wave.w2 path{fill:var(--brain)}
+.lift{animation:ld-lift 1.15s cubic-bezier(.6,-.14,.2,1) both;pointer-events:none}
+.lift .ld-wave{visibility:visible}
+.portrait .ld-wave{width:260%}
+.fade{opacity:0;transition:opacity .3s;pointer-events:none}
+@keyframes ld-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025,.965)}}
+@keyframes ld-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes ld-z{0%{transform:translate(-8px,10px) scale(.6);opacity:0}25%,70%{opacity:1}100%{transform:translate(8px,-12px) scale(1.1);opacity:0}}
+@keyframes ld-hop{0%{transform:none}20%{transform:scale(1.09,.86)}52%{transform:translateY(-26px) scale(.95,1.07)}80%{transform:scale(1.05,.94)}100%{transform:none}}
+@keyframes ld-lift{to{transform:translateY(-150%)}}
+@media (prefers-reduced-motion:reduce){.loader *,.ch-hint svg{animation:none!important}.ch-hint.swipe svg{transform:scaleY(-1)}.ch-panel{transition:none}}

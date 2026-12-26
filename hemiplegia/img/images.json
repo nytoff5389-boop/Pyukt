@@ -1,0 +1,74 @@
+[
+ {
+  "file": "hemiplegic-gait-1908.webp",
+  "w": 1300,
+  "h": 716,
+  "beats": [
+   "symptoms-movement"
+  ],
+  "title": "Nervous and mental diseases (1908) (14591322220)",
+  "author": "Archibald Church & Frederick Peterson, Nervous and Mental Diseases, 1908",
+  "by": "Church & Peterson 1908",
+  "licence": "No known copyright restrictions",
+  "licenceUrl": "https://www.flickr.com/commons/usage/",
+  "source": "https://commons.wikimedia.org/wiki/File:Nervous_and_mental_diseases_(1908)_(14591322220).jpg",
+  "modifications": "Resized and converted to WebP; Cropped below the chin so the patient cannot be recognised",
+  "caption": "เดินแบบ Hemiplegia ปี 1908",
+  "detail": "ภาพถ่ายปี 1908 ผู้ป่วยอัมพาตครึ่งซีกเหวี่ยงขาข้างอ่อนแรงออกด้านข้างเป็นวง และใช้ไม้เท้าช่วยทรงตัว",
+  "alt": "ภาพถ่ายสามช่วงของการเดิน ผู้ป่วยใช้ไม้เท้าและเหวี่ยงขาข้างอ่อนแรงออกเป็นวง"
+ },
+ {
+  "file": "ct-mca-infarct-right.webp",
+  "w": 1039,
+  "h": 1300,
+  "beats": [
+   "cause-stroke-types"
+  ],
+  "title": "CT Brain MCA Infarct",
+  "author": "Lucien Monfils (derivative work: Suraj; edited for the Anatomist app)",
+  "by": "Lucien Monfils",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:CT_Brain_MCA_Infarct.jpg",
+  "modifications": "Resized and converted to WebP",
+  "caption": "CT: สมองซีกขวาขาดเลือด",
+  "detail": "พื้นที่สีเข้มคือเนื้อสมองที่ขาดเลือด ในบริเวณที่ Middle cerebral artery ข้างขวาเลี้ยง ภาพ CT กลับข้าง ซ้ายของภาพคือซีกขวาของผู้ป่วย",
+  "alt": "ภาพ CT สมองซีกขวาขาดเลือด เห็นเป็นพื้นที่สีเข้มกว้างทางซ้ายของภาพ"
+ },
+ {
+  "file": "ct-intracerebral-haemorrhage.webp",
+  "w": 830,
+  "h": 976,
+  "beats": [
+   "cause-stroke-types"
+  ],
+  "title": "Intra Parenchymal Bleed with Edema",
+  "author": "James Heilman, MD (edited for the Anatomist app)",
+  "by": "James Heilman, MD",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Intra_Parenchymal_Bleed_with_Edema.jpg",
+  "modifications": "Resized and converted to WebP",
+  "caption": "CT: เลือดออกในสมอง",
+  "detail": "ก้อนสีขาวคือเลือดที่ออกในเนื้อสมอง ขอบสีเข้มรอบก้อนคือสมองที่บวม",
+  "alt": "ภาพ CT เลือดออกในเนื้อสมอง เห็นเป็นก้อนสีขาว มีขอบบวมสีเข้มล้อมรอบ"
+ },
+ {
+  "file": "dti-pyramidal-decussation.webp",
+  "w": 1005,
+  "h": 1300,
+  "beats": [
+   "cause-decussation"
+  ],
+  "title": "DTI visualization of pyramidal decussation",
+  "author": "Erik H. Middlebrooks, Jeffrey A. Bennett, Sharatchandra Bidari, Alissa Old Crow",
+  "by": "Middlebrooks et al. 2014",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:DTI_visualization_of_pyramidal_decussation.png",
+  "modifications": "Resized and converted to WebP",
+  "caption": "MRI: จุดไขว้ในคนจริง",
+  "detail": "เส้นสีคือใยประสาทสั่งการ (Corticospinal tract) ทั้งสองข้าง สร้างจาก MRI แบบ Diffusion tensor imaging ลูกศรชี้จุดที่ใยประสาทไขว้ฝั่ง",
+  "alt": "ภาพ MRI แสดงใยประสาทสั่งการจากสมองสองซีก ลงมาไขว้กันตรงลูกศร"
+ }
+]
