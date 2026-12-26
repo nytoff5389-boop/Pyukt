@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt ตกแต่งสไลด์พาสเทล</title>
+<meta name="claude:search" content="A Thai prompt template for making cute pastel cartoon presentation slides in 2D and 3D. Copy the whole prompt with one button and see two example slides made in this style. Pastel yellow page with thick purple outlines. Also: slide design prompt, prompt ทำสไลด์.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Mitr:wght@600&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffefc0;color:#3b2a55;font:17px/1.75 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
+header,main{max-width:1100px;margin:auto;padding:32px max(16px,4vw)}
+h1,h2,button{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:600;line-height:1.3}
+h1{font-size:clamp(32px,6vw,48px);margin:0 0 4px}
+header p{margin:0 0 22px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+img{display:block;width:100%;border:3px solid;border-radius:18px;box-shadow:5px 6px 0 #3b2a55}
+.band{background:#d6ecff;border-top:3px solid}
+section{background:#fffaef;border:3px solid;border-radius:18px;box-shadow:5px 6px 0 #3b2a55;overflow:hidden;margin-bottom:26px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#ffd55a;border-bottom:3px solid;padding:10px 20px}
+h2{font-size:22px;margin:0}
+button{font-size:17px;min-height:46px;padding:6px 22px;border:3px solid #3b2a55;border-radius:99px;background:#ffb3cd;color:inherit;cursor:pointer}
+button:hover{background:#ff9dbe}button:focus-visible{outline:3px solid #6a3fd0;outline-offset:3px}
+#p{padding:6px 22px 14px;user-select:text}#p p{margin:12px 0;max-width:70ch}
+.mint .top{background:#a8e6d6}.mint ul{margin:14px 0;padding:0 22px 0 42px}
+</style></head><body>
+<header><h1>Prompt ตกแต่ง<wbr><span style="white-space:nowrap">สไลด์พาสเทล</span></h1><p>ก๊อปทั้งก้อน แนบเนื้อหาของคุณ แล้วส่งได้เลย ภาพด้านล่างคือสไลด์จริงที่ทำด้วยแนวนี้</p>
+<div class="shots"><img src="cover.jpg" alt="ตัวอย่างหน้าปก สมองการ์ตูน 3D บนพื้นเหลืองพาสเทล"><img src="content.jpg" alt="ตัวอย่างหน้าเนื้อหา กล่องข้อความฝั่งซ้าย ภาพใหญ่ฝั่งขวา"></div></header>
+<div class="band"><main>
+<section><div class="top"><h2>Prompt</h2><button id="copy" aria-live="polite">คัดลอก prompt</button></div><div id="p">
+<p>ช่วยทำสไลด์พรีเซนต์จากเนื้อหาที่แนบ แนวนอน 16:9 สไตล์การ์ตูนน่ารักผสม 2D กับ 3D โทนสีพาสเทล ให้ความรู้สึกเหมือนหนังสือภาพ ตัวการ์ตูนและวัตถุหลักเป็น 3D แบบเซลเชด มีเส้นขอบหนาสีม่วงเข้ม เงาเป็นสีเรียบ มีลายจุดฮาล์ฟโทนเล็กน้อย และมีหน้ายิ้มตาโตแก้มชมพูให้ดูเป็นมิตร แต่ละหัวข้อใช้สีพื้นเรียบคนละสี เช่น เหลืองครีม ฟ้าอ่อน ม่วงลาเวนเดอร์ และส้มพีช เพื่อให้รู้ทันทีว่าเปลี่ยนหัวข้อแล้ว</p>
+<p>หน้าปกใช้ชื่อเรื่องภาษาอังกฤษตัวใหญ่ยักษ์แบบมีขอบหนาและเงา 3D เอียงเล็กน้อย วางซ้อนอยู่หลังตัวการ์ตูนหลัก ส่วนชื่อเรื่องภาษาไทยตัวหนาอยู่ด้านซ้าย มีแถบไฮไลต์สีชมพูเหมือนปากกาเน้นข้อความ</p>
+<p>หน้าเนื้อหาให้วางข้อความฝั่งซ้ายประมาณครึ่งจอ และวางภาพใหญ่ภาพเดียวที่ตรงกับเนื้อหาไว้ฝั่งขวา หัวข้อใหญ่อยู่มุมซ้ายบน ตกแต่งด้วยเส้นขีดหรือเส้นหยักเหมือนวาดมือ เนื้อหาแบ่งเป็นกล่องเรียงสองคอลัมน์ หน้าละ 4-6 กล่อง แต่ละกล่องมุมมน ขอบหนา มีเงาทึบเยื้องลงขวา หัวกล่องเป็นแถบสีสดตัวหนา ส่วนเนื้อหาเป็นพื้นสีครีมตัวหนังสือสีเข้ม เพื่อให้แยกหัวข้อย่อยกับเนื้อหาออกจากกันชัดเจน และใช้กล่องยาวเต็มแถวสีมิ้นต์ปิดท้ายหน้าสำหรับประเด็นสรุป</p>
+<p>รูปถ่ายจริงให้ใส่กรอบแบบโพลารอยด์ เอียงเล็กน้อยและแปะเทปสีเหลือง พร้อมคำบรรยายสั้น ๆ ตกแต่งที่ว่างด้วยสติกเกอร์การ์ตูนขอบขาวที่เข้ากับเนื้อหา เช่น ก้อนเมฆ ดาว หัวใจ หน้าละ 2-3 ชิ้น อย่าให้รก</p>
+<p>ใช้ฟอนต์ไทยไม่มีหัวตัวหนาสำหรับหัวข้อ และฟอนต์ที่อ่านง่ายสำหรับเนื้อหา ขนาดใหญ่พอให้คนหลังห้องอ่านได้ ตัดบรรทัดไม่ให้คำขาดกลาง ข้อความต้องไม่กลืนกับพื้นหลัง ไม่ทับภาพ ไม่ล้นกล่อง และทุกหน้าต้องใช้ระยะขอบ เส้น และสไตล์เดียวกันทั้งชุด ถ้าต้องเลือกระหว่างความสวยกับอ่านง่าย ให้เลือกอ่านง่ายก่อน</p>
+</div></section>
+<section class="mint"><div class="top"><h2>ปรับให้เข้ากับเรื่องของคุณ</h2></div><ul><li>เติมท้ายประโยคแรกว่าตัวการ์ตูนหลักคืออะไร เช่น “ตัวการ์ตูนหลักเป็นหัวใจ” หรือ “ตัวการ์ตูนหลักเป็นโลก”</li><li>เปลี่ยนสีพื้นได้ แต่ให้แต่ละหัวข้อใช้คนละสี</li></ul></section>
+<p style="font-size:14px;margin:0">ภาพ CT ในสไลด์ตัวอย่าง: Lucien Monfils และ James Heilman, MD (Wikimedia Commons, CC BY-SA) สติกเกอร์: OpenMoji (CC BY-SA 4.0)</p>
+</main></div>
+<script>{
+const b=document.getElementById('copy'),p=document.getElementById('p');
+const say=t=>{b.textContent=t;setTimeout(()=>b.textContent='คัดลอก prompt',2500)};
+b.addEventListener('click',async()=>{const t=[...p.children].map(x=>x.textContent).join('\n\n');
+try{await navigator.clipboard.writeText(t);say('คัดลอกแล้ว')}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);say('เลือกข้อความแล้ว กดคัดลอกเอง')}});
+}</script></body></html>
