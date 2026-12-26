@@ -1,0 +1,36 @@
+.layer-media{z-index:4}
+.md{position:absolute;left:0;top:0;display:flex;gap:clamp(10px,1.1vw,22px);align-items:flex-start;visibility:hidden;transition:visibility 0s .2s;
+  --s:calc(clamp(120px,min(15vw,27vh),300px)*var(--size,1))}
+.md.on{visibility:visible;transition:none}
+.md-print{position:relative;display:block;width:calc(var(--s) + 2*var(--e));--e:clamp(6px,.6vw,12px);padding:var(--e);border:2.5px solid var(--ink);border-radius:5px;
+  background:var(--cream);color:var(--ink);text-align:left;cursor:zoom-in;touch-action:pan-y;
+  box-shadow:.35em .4em 0 color-mix(in srgb,var(--ink) 22%,transparent);transform:translateY(-26px) rotate(calc(var(--tilt)*-2.4)) scale(1.14);opacity:0;transition:opacity .16s linear,transform .16s linear}
+.md.on .md-print{pointer-events:auto;opacity:1;transform:rotate(var(--tilt));transition:opacity .12s linear calc(.25s + var(--n)*.18s),transform .5s cubic-bezier(.3,1.6,.5,1) calc(.25s + var(--n)*.18s)}
+.md-tape{position:absolute;left:50%;top:-.75em;width:34%;height:1.35em;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--signal) 72%,transparent);
+  clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
+.md-img{display:block;width:100%;height:auto;aspect-ratio:var(--ar);background:#000}
+.md-cap{display:block;margin-top:.35em;font:700 clamp(17px,1.25vw,26px)/1.45 var(--f-body)}
+.md-by{display:block;font:500 clamp(12px,.8vw,16px)/1.4 var(--f-label);overflow-wrap:anywhere}
+@media (hover:hover){.md.on .md-print:hover{transform:rotate(0) scale(1.03);transition:transform .25s var(--ease)}}
+@media (max-width:600px){.md{--s:92px;gap:8px}.md-print{border-width:2px}.md-by{display:none}.md-cap{font-size:14px;line-height:1.4;margin-top:.15em}.md-tape{height:1em;top:-.55em}}
+
+.md-box{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+  background:none;color:var(--ink);overscroll-behavior:contain}
+.md-box::backdrop{background:color-mix(in srgb,var(--bg,#e8dfff) 94%,transparent)}
+.md-box[open]{animation:md-in .28s var(--ease)}
+.md-fig{height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,72px)}
+.md-big{width:auto;height:auto;max-height:86%;max-width:min(58vw,calc(82vh*var(--ar)));flex:0 1 auto;aspect-ratio:var(--ar);object-fit:contain;background:#000;border:clamp(8px,.9vw,16px) solid var(--cream);outline:3px solid var(--ink);border-radius:4px;transform:rotate(-.8deg);height:82vh}
+.md-info{max-width:17em;font-size:clamp(20px,1.6vw,32px)}
+.md-h{font:800 1.5em/1.45 var(--f-head)}
+.md-d{margin-top:.4em;line-height:1.65}
+.md-c{margin-top:1em;font-size:max(16px,.66em);line-height:1.6}
+.md-c a{text-underline-offset:.2em}
+.md-shut{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));width:52px;height:52px;border:3px solid var(--ink);border-radius:50%;background:var(--cream);cursor:pointer;display:grid;place-items:center}
+.md-shut svg{width:26px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+@media (orientation:portrait){.md-fig{flex-direction:column;gap:22px}.md-big{height:auto;width:min(100%,calc(58vh*var(--ar)));max-width:none;max-height:none}.md-info{max-width:26em}}
+@media (max-width:600px){.md-info{font-size:18px}}
+@keyframes md-in{from{opacity:0;transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.md .md-print{transform:rotate(var(--tilt))!important}.md-box[open]{animation:none}}
+.md-at-cause-stroke-scan{--s:calc(clamp(150px,min(23vw,42vh),460px)*var(--size,1))}
+@media (max-width:600px){.md-at-cause-stroke-scan{--s:min(42vw,24vh)}}
+.md-at-cause-stroke-types{--s:calc(clamp(92px,min(13vw,24vh),300px)*var(--size,1))}.md-at-cause-stroke-types .md-by,.md-at-cause-internal-capsule .md-by{display:none}.md-at-symptoms-opposite,.md-at-cause-internal-capsule,.md-at-treatment-ongoing{--s:calc(clamp(92px,min(11vw,20vh),260px)*var(--size,1))}

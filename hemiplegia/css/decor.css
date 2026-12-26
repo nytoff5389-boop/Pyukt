@@ -1,0 +1,9 @@
+/* Stickers around the edges. The layer sits right above the 3D canvas and below every other layer. */
+.layer-decor{overflow:hidden;height:100vh;height:100lvh}
+.dc{position:absolute;left:0;top:0;will-change:transform;visibility:hidden}
+.dc img{display:block;width:100%;height:100%;animation:dc-wob 1.9s steps(1) infinite;animation-delay:var(--d,0s);transform-origin:50% 70%;user-select:none;-webkit-user-drag:none}
+.dc.float img{animation-name:dc-float;animation-duration:2.6s}
+/* on twos: a few held drawings instead of a smooth tween */
+@keyframes dc-wob{0%,100%{transform:rotate(-2.4deg)}25%{transform:rotate(.4deg) scale(1.012,.99)}50%{transform:rotate(2.4deg)}75%{transform:rotate(.6deg) scale(.99,1.012)}}
+@keyframes dc-float{0%,100%{transform:none}17%{transform:translateY(-2%) rotate(1deg)}34%{transform:translateY(-4%) rotate(2deg)}50%{transform:translateY(-5%) rotate(1.4deg)}67%{transform:translateY(-3.4%) rotate(-.6deg)}84%{transform:translateY(-1.2%) rotate(-1.2deg)}}
+@media (prefers-reduced-motion:reduce){.dc img{animation:none}}

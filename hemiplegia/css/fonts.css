@@ -1,0 +1,45 @@
+/* Thai glyphs only: Latin, digits and spaces fall through to the English face.
+   Example: font-family: "LINE Seed Sans TH", <English display>, sans-serif;
+            font-family: "Google Sans Thai", <English body>, sans-serif; */
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/line-seed-sans-th-thai-700-normal.woff2") format("woff2");
+  unicode-range: U+0E01-0E3A, U+0E3F-0E5B, U+200B-200D;
+}
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/line-seed-sans-th-thai-800-normal.woff2") format("woff2");
+  unicode-range: U+0E01-0E3A, U+0E3F-0E5B, U+200B-200D;
+}
+@font-face {
+  font-family: "Google Sans Thai";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/google-sans-thai-wght-normal.woff2") format("woff2");
+  unicode-range: U+0E01-0E3A, U+0E3F-0E5B, U+200B-200D, U+25CC;
+}
+/* English faces. OFL 1.1, licence texts in fonts/. Thai comes from the Thai face named after these in the stack.
+   size-adjust: 102% fits Anuphan. Use 101% for LINE Seed Sans TH, 92% for Kanit (see NOTES.md). */
+@font-face {
+  font-family: "Special Gothic Expanded One";
+  src: url("../fonts/special-gothic-expanded-one-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap; size-adjust: 101%;
+  unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Special Gothic";
+  src: url("../fonts/special-gothic-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap; size-adjust: 101%;
+  unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+}
