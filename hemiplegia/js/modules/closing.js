@@ -4,7 +4,7 @@ import { at, clamp, range, smooth } from '../context.js';
 import { SOURCES } from '../sources.js';
 
 const UI = {
-  supporting: 'งานวิชาการเพิ่มเติม', core: 'จากรายงานของกลุ่ม', images: 'เครดิตภาพ',
+  refs: 'งานวิจัยที่ใช้วิเคราะห์', images: 'เครดิตภาพ',
   more: 'เลื่อนอ่านรายการต่อ', next: 'ไปหน้าถัดไป', restart: 'เริ่มใหม่ตั้งแต่ต้น', items: 'รายการ', call: 'โทร 1669', list: 'รายการแหล่งที่มา', edited: 'ปรับแต่ง:',
 };
 const EMERGENCY = '1669';
@@ -41,8 +41,7 @@ export async function create(ctx) {
   const cite = ({ author, year, title, journal, url }) => {
     const p = h('p', 'src-cite'); p.append(h('b', '', author), ` (${year}). ${title}.${journal ? ` ${journal}.` : ''}`); return [p, link(url)].filter(Boolean);
   };
-  group(UI.core, SOURCES.filter((s) => s.tier === 'core').map(cite));
-  group(UI.supporting, SOURCES.filter((s) => s.tier !== 'core').map(cite));
+  group(UI.refs, SOURCES.map(cite));
   const credit = (c) => {
     const p = h('p', 'src-cite'); p.append(h('b', '', plain(c.title)), ` ${plain(c.author)}`); if (c.note) p.append(` (${c.note})`);
     if (c.modifications) p.append(h('small', '', ` ${UI.edited} ${plain(c.modifications)}`));
